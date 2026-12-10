@@ -1,4 +1,4 @@
-# Cài đặt môi trường Docker cho Odoo 19
+# Cài đặt môi trường Docker - Odoo 19
 
 ## 1. Kiến thức nền tảng
 
@@ -78,16 +78,18 @@ Kiểm tra ảo hóa bằng Task Manager > Performance > CPU, dòng "Ảo hóa" 
 - Phiên bản Docker Desktop: 29.10.1
 - Backend: WSL 2
 
-## 5. Kết quả chạy lệnh
+## 5. Kết quả chạy lệnh kiểm tra 
+
 ### docker version
 ![docker version](images/docker-version.jpg)
 
 ### docker compose version
 ![docker compose](images/docker-compose.jpg)
+
 ### docker run --rm hello-world
 ![docker-run-hello-world](images/docker-run-hello-world.jpg)
 
-## 6. Pull image
+## 6. Pull image Odoo 19 và PostgresSQL 15
 
 Các lệnh đã chạy:
 
@@ -104,11 +106,17 @@ docker images
 - **Cách xử lý:** mở Docker Desktop, đợi trạng thái "Engine running", rồi chạy lại lệnh.
 ![docker run](images/docker-run.png)
 
+### Pull image odoo:19.0
+![docker pull odoo:19.0](images/docker-pull-odoo-19.png)
+
+### Pull image postgres:15
+![docker pull postgres:15](images/docker-pull-postgres-15.png)
+
+### Kiểm tra bằng docker images
 
 
 Kết quả: `docker images` hiển thị image `odoo` tag `19.0` và image `postgres` tag `15`,
 xác nhận hai image đã được tải về máy.
-![docker images](images/docker-images.png)
 
 ### Vai trò của hai image
 - `odoo:19.0`: chứa Odoo server (Python), chạy phần giao diện web (Presentation)
