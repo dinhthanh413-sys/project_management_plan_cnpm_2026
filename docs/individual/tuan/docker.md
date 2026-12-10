@@ -74,7 +74,7 @@ Các lệnh sử dụng:
 ```powershell
 git --version
 git config --global user.name "Nguyen Quoc Tuan"
-git config --global user.email "tuan0972350841@gmail.com"
+git config --global user.email "[REDACTED]m"
 git config --global --list
 ```
 
