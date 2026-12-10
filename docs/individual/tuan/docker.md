@@ -256,7 +256,3 @@ Odoo Community là phiên bản mã nguồn mở của nền tảng quản trị
 Trong môi trường Docker Compose, Odoo và PostgreSQL chạy trong hai container riêng biệt. Container Odoo kết nối đến container PostgreSQL thông qua mạng nội bộ Docker để truy xuất và lưu trữ dữ liệu.
 
 **Kết luận:** Môi trường phát triển đã sẵn sàng cho công việc tiếp theo là triển khai Odoo 19 kết hợp PostgreSQL 15.
-4. Kết quả chạy thử Hello World.
-5. Kết quả tải Docker Image Odoo 19.
-6. Kết quả tải Docker Image PostgreSQL 15.
-7. Danh sách Docker Images và Containers.
