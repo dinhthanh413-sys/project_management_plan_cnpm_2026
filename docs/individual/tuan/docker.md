@@ -207,6 +207,53 @@ Các thành phần đã được cài đặt và kiểm tra:
 - Docker Image `postgres:15`.
 
 Quá trình chạy thử Docker bằng Hello World thành công. Các Image cần thiết cũng đã được tải và kiểm tra đầy đủ.
+## 7. Tổng quan về ERP và Odoo Community
+
+### 7.1. ERP là gì?
+
+ERP (Enterprise Resource Planning) là hệ thống hoạch định nguồn lực doanh nghiệp. Hệ thống giúp doanh nghiệp quản lý và tích hợp các hoạt động như bán hàng, mua hàng, kho hàng, kế toán và nhân sự trên cùng một nền tảng.
+
+### 7.2. Odoo Community là gì?
+
+Odoo Community là phiên bản mã nguồn mở của nền tảng quản trị doanh nghiệp Odoo. Phiên bản này cung cấp các ứng dụng quản lý doanh nghiệp cơ bản và cho phép người dùng tùy chỉnh, phát triển thêm các module theo nhu cầu.
+
+## 8. Ba tầng kiến trúc của Odoo
+
+### 8.1. Presentation Layer (Tầng giao diện)
+
+- Là tầng tương tác trực tiếp với người dùng.
+- Hiển thị giao diện website, biểu mẫu, danh sách và các chức năng.
+- Tiếp nhận thao tác từ người dùng và gửi yêu cầu đến tầng xử lý nghiệp vụ.
+
+### 8.2. Business Logic Layer (Tầng xử lý nghiệp vụ)
+
+- Xử lý các quy tắc và nghiệp vụ của hệ thống.
+- Thực hiện các chức năng như tạo đơn hàng, quản lý sản phẩm và cập nhật tồn kho.
+- Odoo sử dụng Python và ORM để xử lý dữ liệu và tương tác với cơ sở dữ liệu.
+
+### 8.3. Persistence Layer (Tầng lưu trữ dữ liệu)
+
+- Đảm nhiệm việc lưu trữ và truy xuất dữ liệu.
+- Odoo sử dụng PostgreSQL làm hệ quản trị cơ sở dữ liệu.
+- Dữ liệu được lưu lại để có thể truy xuất khi hệ thống hoạt động trở lại.
+
+## 9. Vai trò của Docker Image Odoo và PostgreSQL
+
+### 9.1. Odoo Image
+
+- Cung cấp môi trường chạy ứng dụng Odoo 19.0.
+- Chứa mã nguồn và các thành phần cần thiết để khởi chạy máy chủ Odoo.
+- Tiếp nhận yêu cầu từ người dùng và thực hiện xử lý nghiệp vụ.
+
+### 9.2. PostgreSQL Image
+
+- Cung cấp hệ quản trị cơ sở dữ liệu PostgreSQL 15.
+- Lưu trữ dữ liệu của Odoo như thông tin khách hàng, sản phẩm, đơn hàng và các dữ liệu nghiệp vụ khác.
+- Được Odoo kết nối để thực hiện thao tác đọc và ghi dữ liệu.
+
+### 9.3. Quan hệ giữa hai Image
+
+Trong môi trường Docker Compose, Odoo và PostgreSQL chạy trong hai container riêng biệt. Container Odoo kết nối đến container PostgreSQL thông qua mạng nội bộ Docker để truy xuất và lưu trữ dữ liệu.
 
 **Kết luận:** Môi trường phát triển đã sẵn sàng cho công việc tiếp theo là triển khai Odoo 19 kết hợp PostgreSQL 15.
 4. Kết quả chạy thử Hello World.
