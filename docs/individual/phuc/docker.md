@@ -88,5 +88,31 @@ Kiểm tra ảo hóa bằng Task Manager > Performance > CPU, dòng "Ảo hóa" 
 ![docker-run-hello-world](images/docker-run-hello-world.jpg)
 
 ## 6. Pull image
+
+Các lệnh đã chạy:
+
+```bash
+docker pull odoo:19.0
+docker pull postgres:15
+docker images
+```
+
+### Lỗi: Không kết nối được Docker daemon
+- **Hiện tượng:** chạy `docker pull odoo:19.0` báo "failed to connect to the docker API at
+  npipe:////./pipe/dockerDesktopLinuxEngine".
+- **Nguyên nhân:** Docker Desktop chưa được mở nên Docker Engine chưa chạy.
+- **Cách xử lý:** mở Docker Desktop, đợi trạng thái "Engine running", rồi chạy lại lệnh.
+![docker run](images/docker-run.png)
+
+
+
+Kết quả: `docker images` hiển thị image `odoo` tag `19.0` và image `postgres` tag `15`,
+xác nhận hai image đã được tải về máy.
 ![docker images](images/docker-images.png)
-Hai image `odoo:19.0` và `postgres:15` đã có trên máy.
+
+### Vai trò của hai image
+- `odoo:19.0`: chứa Odoo server (Python), chạy phần giao diện web (Presentation)
+  và xử lý nghiệp vụ (Business logic).
+- `postgres:15`: chứa cơ sở dữ liệu PostgreSQL, lưu dữ liệu của Odoo (Persistence).
+
+Odoo cần PostgreSQL để lưu dữ liệu, vì vậy phải có cả hai image để chạy hệ thống.
