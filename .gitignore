@@ -221,3 +221,14 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Odoo local configuration and private data
+.env.*
+!.env.example
+config/odoo.conf
+backups/
+filestore/
+*.dump
+*.py[cod]
+.DS_Store
+.vscode/
