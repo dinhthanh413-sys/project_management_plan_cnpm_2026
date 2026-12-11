@@ -49,45 +49,55 @@ WSL WSL 2 (Default Version: 2)
 
 Kiểm tra ảo hóa bằng Task Manager > Performance > CPU, dòng "Ảo hóa" hiển thị "Kích hoạt".
 
-![Kiểm tra ảo hóa](images/virtualization.png)
+![Kiểm tra ảo hóa](Images/virtualization.png)
 
 ## 3. Lỗi gặp phải và cách xử lý
 
 ### Lỗi 1: WSL chưa được cài đặt
-- **Hiện tượng** : chạy 'wsl --status' trong PowerShell (Admin) báo
+- **Hiện tượng** : chạy `wsl --status` trong PowerShell (Admin) báo
   "The Windows Subsystem for Linux is not installed".
 - **Nguyên nhân:** máy chưa cài WSL, trong khi Docker Desktop cần WSL 2 để chạy.
-- **Cách xử lý:** chạy 'wsl --install', hệ thống tải và cài WSL cùng thành phần
+- **Cách xử lý:** chạy `wsl --install`, hệ thống tải và cài WSL cùng thành phần
   VirtualMachinePlatform, sau đó khởi động lại máy.
-- **Kết quả:** chạy lại 'wsl --status' hiển thị 'Default Version: 2'. Hai dòng cảnh báo
+- **Kết quả:** chạy lại `wsl --status` hiển thị `Default Version: 2`. Hai dòng cảnh báo
   "WSL1 is not supported with your current machine configuration" chỉ cho biết máy không hỗ trợ
   WSL 1, không ảnh hưởng vì task dùng WSL 2.
 
-![Lỗi và cài đặt WSL](images/wsl-install.jpg)
-![WSL sau khi sửa](images/wsl-done.jpg)
+![Lỗi và cài đặt WSL](Images/wsl-install.jpg)
+![WSL sau khi sửa](Images/wsl-done.jpg)
 
 ### Lỗi 2: Máy chưa cài Git
-- **Hiện tượng:** chạy 'git --version' báo "'git' is not recognized as the name of a cmdlet...".
+- **Hiện tượng:** chạy `git --version` báo "'git' is not recognized as the name of a cmdlet...".
 - **Cách xử lý:** cài Git for Windows (winget hoặc file cài từ git-scm.com), mở lại PowerShell
-  rồi kiểm tra lại bằng 'git --version'.
+  rồi kiểm tra lại bằng `git --version`.
 
-![Lỗi git chưa cài](images/git-not-found.png)
-![Git sau khi cài đặt](images/git_done.png)
+![Lỗi git chưa cài](Images/git-not-found.png)
+![Git sau khi cài đặt](Images/git-done.png)
 
-## 4. Cài Docker Desktop
-- Phiên bản Docker Desktop: 29.10.1
-- Backend: WSL 2
+## 4. Cài Docker Desktop 
+Mở Powershell Chạy lệnh sau:
+``` bash
+docker version
+ ```
+Cách phân biệt Docker Desktop version và Docker Engine version:
+- Docker Desktop version: phiên bản ứng dụng Docker Desktop, xem tại About Docker Desktop.
+![Docker Desktop version](Images/Docker-Desktop-version.png)
+- Docker Engine version: phiên bản Docker Engine, xem ở dòng Server Version trong kết quả docker version.
+![Docker Engine version](Images/Docker-Engine-version.png)
 
 ## 5. Kết quả chạy lệnh kiểm tra 
 
 ### docker version
-![docker version](images/docker-version.jpg)
+Chạy lệnh: `docker version` trên Powershell
+![docker version](Images/docker-version.jpg)
 
 ### docker compose version
-![docker compose](images/docker-compose.jpg)
+Chạy lệnh: `docker compose version` trên Powershell
+![docker compose](Images/docker-compose.jpg)
 
 ### docker run --rm hello-world
-![docker-run-hello-world](images/docker-run-hello-world.jpg)
+Chạy lệnh: `docker run --rm hello-world` trên Powershell
+![docker-run-hello-world](Images/docker-run-hello-world.jpg)
 
 ## 6. Pull image Odoo 19 và PostgresSQL 15
 
@@ -104,17 +114,17 @@ docker images
   npipe:////./pipe/dockerDesktopLinuxEngine".
 - **Nguyên nhân:** Docker Desktop chưa được mở nên Docker Engine chưa chạy.
 - **Cách xử lý:** mở Docker Desktop, đợi trạng thái "Engine running", rồi chạy lại lệnh.
-![docker run](images/docker-run.png)
+![docker run](Images/docker-run.png)
 
 ### Pull image odoo:19.0
-![docker pull odoo:19.0](images/docker-pull-odoo-19.png)
+![docker pull odoo:19.0](Images/docker-pull-odoo-19.png)
 
 ### Pull image postgres:15
-![docker pull postgres:15](images/docker-pull-postgres-15.png)
+![docker pull postgres:15](Images/docker-pull-postgres-15.png)
 
 ### Kiểm tra bằng docker images
 
-
+![docker images](Images/docker-images.png)
 Kết quả: `docker images` hiển thị image `odoo` tag `19.0` và image `postgres` tag `15`,
 xác nhận hai image đã được tải về máy.
 
