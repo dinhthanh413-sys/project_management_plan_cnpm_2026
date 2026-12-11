@@ -71,8 +71,8 @@ Kiểm tra ảo hóa bằng Task Manager > Performance > CPU, dòng "Ảo hóa" 
 - **Cách xử lý:** cài Git for Windows (winget hoặc file cài từ git-scm.com), mở lại PowerShell
   rồi kiểm tra lại bằng `git --version`.
 
-![Lỗi git chưa cài](Images/git-not-found.png)
-![Git sau khi cài đặt](Images/git-done.png)
+![Lỗi git chưa cài](Images/git-not-found.jpg)
+![Git sau khi cài đặt](Images/git-done.jpg)
 
 ## 4. Cài Docker Desktop 
 Mở Powershell Chạy lệnh sau:
