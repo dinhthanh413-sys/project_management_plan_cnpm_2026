@@ -81,9 +81,9 @@ docker version
  ```
 Cách phân biệt Docker Desktop version và Docker Engine version:
 - Docker Desktop version: phiên bản ứng dụng Docker Desktop, xem tại About Docker Desktop.
-![Docker Desktop version](Images/Docker-Desktop-version.png)
+![Docker Desktop version](Images/Docker%20Desktop%20version.png)
 - Docker Engine version: phiên bản Docker Engine, xem ở dòng Server Version trong kết quả docker version.
-![Docker Engine version](Images/Docker-Engine-version.png)
+![Docker Engine version](Images/Docker%20Engine%20version.png)
 
 ## 5. Kết quả chạy lệnh kiểm tra 
 
