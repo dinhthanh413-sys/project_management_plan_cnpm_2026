@@ -50,7 +50,32 @@ PR sử dụng tiêu đề có mã task, ví dụ `[PMP-12] Configure Docker Com
 
 ## 5. Dữ liệu và bảo mật
 
-Commit custom addons, cấu hình mẫu, tài liệu, test và dữ liệu demo giả lập. Không commit .env, config/odoo.conf chứa mật khẩu, token, database dump, filestore, backups, thông tin cá nhân hoặc dữ liệu doanh nghiệp thật. Repository hiện công khai; kiểm tra kỹ nội dung trước khi push. .gitignore không loại bỏ bí mật đã được Git theo dõi; nếu phát hiện lộ bí mật, báo Leader và thay đổi thông tin xác thực.
+
+### 5.1. Các file và thư mục nên commit
+
+- `compose.yaml`: Cấu hình Docker Compose.
+- `.env.example`: File biến môi trường mẫu.
+- `.gitignore`: Quy định loại trừ file.
+- `config/odoo.conf.example`: Cấu hình Odoo mẫu.
+- `addons/`: Mã nguồn custom addons.
+- Tài liệu dự án, test và dữ liệu demo giả lập.
+
+### 5.2. Các file và dữ liệu không được commit
+
+- `.env`: Biến môi trường chứa thông tin nhạy cảm.
+- `config/odoo.conf` chứa mật khẩu.
+- Mật khẩu, token và API Key.
+- Database dump.
+- `filestore/`.
+- `backups/`.
+- Thông tin cá nhân và dữ liệu doanh nghiệp thật.
+
+Repository hiện công khai; kiểm tra kỹ nội dung
+trước khi push.
+
+.gitignore không loại bỏ bí mật đã được Git
+theo dõi. Nếu phát hiện lộ bí mật, báo Leader
+và thay đổi thông tin xác thực.
 
 ## 6. Báo cáo và họp
 
