@@ -41,7 +41,8 @@ odoo-lab/
 
 **Hình 3.1. Cấu trúc thư mục triển khai thực tế**
 
-![Cấu trúc thư mục](evidence/<img width="1722" height="1702" alt="01-folder-structure" src="https://github.com/user-attachments/assets/8a6ba357-1972-45fa-ab10-aef3a9f63de1" />
+![Cấu trúc thư mục](evidence/<img width="432" height="858" alt="01-folder-structure" src="https://github.com/user-attachments/assets/34f77a31-6177-4e5c-b1e5-26bfe77455ed" />
+
 )
 
 Chức năng các tệp và thư mục:
@@ -70,15 +71,18 @@ Cấu hình các nội dung:
 
 **Hình 4.1.1. Cấu hình dịch vụ trong compose.yaml**
 
-![Cấu hình Compose](evidence/02a-compose.png)
+![Cấu hình Compose](evidence/<img width="1876" height="1618" alt="02a-compose" src="https://github.com/user-attachments/assets/51dc5c2e-27f7-4079-b9cd-eff7ebdd1325" />
+)
 
 **Hình 4.1.2. Cấu hình biến môi trường trong .env**
 
-![Cấu hình môi trường](evidence/02b-env.png)
+![Cấu hình môi trường](evidence/<img width="1742" height="978" alt="02b-env" src="https://github.com/user-attachments/assets/61ee45eb-0107-4ebf-bc4a-19b4b51eff37" />
+)
 
 **Hình 4.1.3. Cấu hình Odoo trong odoo.conf**
 
-![Cấu hình Odoo](evidence/02c-odoo-conf.png)
+![Cấu hình Odoo](evidence/<img width="1840" height="962" alt="02c-odoo-conf" src="https://github.com/user-attachments/assets/9a76dd24-e736-474d-a8e3-edf5b379bdf9" />
+)
 
 *Lưu ý: Các giá trị mật khẩu và thông tin nhạy cảm đã được che trong ảnh minh chứng.*
 
@@ -94,7 +98,8 @@ docker compose config --quiet
 
 **Hình 4.2. Kết quả kiểm tra cấu hình Docker Compose**
 
-![Kiểm tra cấu hình](evidence/03-compose-config-check.png)
+![Kiểm tra cấu hình](evidence/<img width="1834" height="1082" alt="03-compose-config-check" src="https://github.com/user-attachments/assets/eb6ae9d0-d7aa-4571-a815-3969a3274458" />
+
 
 ### 4.3. Khởi chạy hệ thống
 
@@ -150,7 +155,8 @@ odoo_lab
 
 **Hình 4.5. Minh chứng cơ sở dữ liệu odoo_lab**
 
-![Database odoo_lab](evidence/04-odoo-database.png)
+![Database odoo_lab](evidence/<img width="1082" height="670" alt="04-odoo-database" src="https://github.com/user-attachments/assets/9b44efd8-7eed-4c87-9e98-f451d44490bb" />
+)
 
 Sau khi tạo thành công, truy cập được giao diện quản trị Odoo 19.
 
@@ -177,7 +183,8 @@ Thực hiện kiểm tra dữ liệu sau khi khởi động lại Docker.
 
 **Hình 5.1. Dữ liệu thử nghiệm trước khi dừng container**
 
-![Dữ liệu trước restart](evidence/05-before-restart.png)
+![Dữ liệu trước restart](evidence/<img width="2880" height="1420" alt="05-before-restart" src="https://github.com/user-attachments/assets/940c6015-2e82-4892-8b93-2cd035e0dd2b" />
+
 
 **Bước 2:** Dừng các dịch vụ Docker:
 
@@ -199,13 +206,15 @@ docker compose ps
 
 **Hình 5.2. Trạng thái container sau khi khởi động lại**
 
-![Container sau restart](evidence/06-container-after-restart.png)
+![Container sau restart](evidence/<img width="1722" height="784" alt="06-container-after-restart" src="https://github.com/user-attachments/assets/34007ca9-7c95-42b0-833e-1d403fa762a5" />
+)
 
 **Bước 5:** Truy cập lại Odoo, mở ứng dụng Contacts và kiểm tra liên hệ thử nghiệm.
 
 **Hình 5.3. Dữ liệu thử nghiệm sau khi khởi động lại container**
 
-![Dữ liệu sau restart](evidence/07-data-after-restart.png)
+![Dữ liệu sau restart](evidence/<img width="2880" height="1186" alt="07-data-after-restart" src="https://github.com/user-attachments/assets/fe5e0219-4c0f-4584-9719-ececf31f9b9c" />
+)
 
 **Kết quả:** Liên hệ thử nghiệm vẫn xuất hiện sau khi khởi động lại các container. Điều này xác nhận dữ liệu được lưu trữ thành công và không bị mất khi dừng, khởi động lại dịch vụ.
 
