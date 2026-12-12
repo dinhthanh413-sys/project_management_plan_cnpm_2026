@@ -54,43 +54,43 @@ docker images
 
 ### 7.1. Kiểm tra Virtualization
 
-![Virtualization](images/image-20261211-163844.png)
+![Virtualization](images/01-virtualization.webp)
 
 Hình 1 - Task Manager, Virtualization.
 
 ### 7.2. Kiểm tra WSL 2
 
-![WSL 2](images/image-20261211-163918.png)
+![WSL 2](images/02-wsl2.webp)
 
 Hình 2 - WSL 2.
 
 ### 7.3. Kiểm tra Docker version
 
-![Docker version](images/image-20261211-164013.png)
+![Docker version](images/03-docker-version.webp)
 
 Hình 3 - Docker version.
 
 ### 7.4. Kiểm tra Docker Compose
 
-![Docker Compose](images/image-20261211-164049.png)
+![Docker Compose](images/04-docker-compose.webp)
 
 Hình 4 - Docker Compose version.
 
 ### 7.5. Docker Desktop
 
-![Docker Desktop](images/image-20261211-164111.png)
+![Docker Desktop](images/05-docker-desktop.webp)
 
 Hình 5 - Docker Desktop.
 
 ### 7.6. Kiểm thử Hello World
 
-![Hello World](images/image-20261211-164302.png)
+![Hello World](images/06-hello-world.webp)
 
 Hình 6 - Hello World.
 
 ### 7.7. Kiểm tra Docker Images
 
-![Docker Images](images/image-20261211-164321.png)
+![Docker Images](images/07-docker-images.webp)
 
 Hình 7 - Docker Images.
 
