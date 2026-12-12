@@ -34,6 +34,42 @@ Docker Compose hỗ trợ triển khai các dịch vụ Odoo và PostgreSQL tron
 ---
 
 ## 2. Kết quả thực hành và môi trường
+# PMP-10 – BÁO CÁO CÁ NHÂN
+## Tìm hiểu Git, cấu trúc dự án và Odoo 19 ERP
+
+**Người thực hiện:** Nguyễn Quốc Tuấn  
+**Nhiệm vụ:** PMP-10  
+**Dự án:** Odoo 19 ERP – Docker và Custom Module
+
+---
+
+## 1. Tổng quan về ERP và kiến trúc Odoo
+
+### 1.1. ERP là gì?
+
+ERP (Enterprise Resource Planning) là hệ thống hoạch định nguồn lực doanh nghiệp, giúp quản lý và kết nối các hoạt động như:
+
+- Quản lý khách hàng.
+- Quản lý bán hàng.
+- Quản lý kho.
+- Quản lý nhân sự.
+- Quản lý kế toán và tài chính.
+
+Odoo là một nền tảng ERP có nhiều ứng dụng tích hợp. Doanh nghiệp có thể cài đặt các ứng dụng có sẵn hoặc phát triển module riêng để đáp ứng nhu cầu quản lý.
+
+### 1.2. Kiến trúc cơ bản của Odoo
+
+Odoo có thể được hiểu thông qua ba thành phần chính:
+
+- **Presentation Layer:** Giao diện người dùng, nơi người dùng thao tác trên trình duyệt.
+- **Application Layer:** Xử lý nghiệp vụ bằng Python, các module và ORM của Odoo.
+- **Data Layer:** Cơ sở dữ liệu PostgreSQL dùng để lưu trữ thông tin.
+
+Docker Compose hỗ trợ triển khai các dịch vụ Odoo và PostgreSQL trong những container riêng biệt.
+
+---
+
+## 2. Kết quả thực hành và môi trường
 
 ### 2.1. Môi trường đã chuẩn bị
 
@@ -47,12 +83,12 @@ Các công cụ và môi trường đã được kiểm tra trong quá trình ch
 | Docker Engine | Phiên bản 29.10.1 |
 | Docker Compose | Phiên bản 5.8.1 |
 | Git | Phiên bản 2.56.1 |
-| Odoo image 19.0 | Đã tải |
-| PostgreSQL image 15 | Đã tải |
+| Odoo image 19.0 | Đã tải và sử dụng |
+| PostgreSQL image 15 | Đã tải và sử dụng |
 
-### 2.2. Kết quả kiểm tra
+### 2.2. Kết quả kiểm tra môi trường
 
-Các thao tác đã thực hiện và có kết quả:
+Các thao tác đã thực hiện:
 
 - Kiểm tra phiên bản Git.
 - Kiểm tra phiên bản Docker và Docker Compose.
@@ -61,21 +97,29 @@ Các thao tác đã thực hiện và có kết quả:
 - Tải image `postgres:15`.
 - Kiểm tra danh sách Docker images.
 
-**Kết quả:** Các bước kiểm tra công cụ và tải image Docker đã thực hiện thành công.
+**Kết quả:** Các công cụ cần thiết đã được cài đặt và kiểm tra. Hai image Odoo 19.0 và PostgreSQL 15 đã được tải thành công để phục vụ triển khai.
 
-### 2.3. Những nội dung chưa xác nhận
+### 2.3. Kết quả triển khai Odoo thực tế
 
-Tại thời điểm viết báo cáo, chưa có đủ bằng chứng để xác nhận các bước sau đã hoàn thành:
+Trong nhiệm vụ PMP-9, em đã tiếp tục sử dụng môi trường Docker đã chuẩn bị để triển khai Odoo 19 Community cùng PostgreSQL 15 bằng Docker Compose.
 
-- Khởi chạy toàn bộ hệ thống bằng `docker compose up -d`.
-- Kiểm tra trạng thái dịch vụ Odoo và PostgreSQL.
-- Truy cập giao diện Odoo tại `http://localhost:8069`.
-- Tạo cơ sở dữ liệu thực hành.
-- Cài đặt và kiểm tra Contacts, Sales, Inventory.
-- Kiểm tra dữ liệu vẫn được giữ lại sau khi dừng và khởi động lại container.
-- Hoàn thành custom addon và kiểm thử addon trên Odoo.
+Các công việc đã thực hiện và xác nhận:
 
-Các nội dung trên cần tiếp tục thực hiện và bổ sung ảnh minh chứng. Không xem việc tải image thành công là bằng chứng hệ thống Odoo đã triển khai thành công.
+1. Tạo cấu hình `compose.yaml` để khai báo hai dịch vụ Odoo và PostgreSQL.
+2. Chuẩn bị các biến môi trường và cấu hình kết nối cơ sở dữ liệu.
+3. Kiểm tra cấu hình bằng lệnh `docker compose config --quiet`.
+4. Khởi chạy các dịch vụ bằng lệnh `docker compose up -d`.
+5. Kiểm tra trạng thái container bằng `docker compose ps`. Container PostgreSQL ở trạng thái Healthy và container Odoo đã khởi chạy.
+6. Kiểm tra phiên bản máy chủ Odoo, kết quả là `Odoo Server 19.0-20261203`.
+7. Truy cập giao diện Odoo thông qua địa chỉ `http://127.0.0.1:8069`.
+8. Tạo cơ sở dữ liệu thực hành có tên `odoo_lab`.
+9. Cài đặt và kiểm tra các ứng dụng Contacts, Sales và Inventory.
+10. Tạo dữ liệu thử nghiệm, dừng và khởi động lại container bằng `docker compose stop` và `docker compose start`.
+11. Kiểm tra lại trạng thái container và dữ liệu sau khi khởi động lại. Dữ liệu thử nghiệm vẫn được giữ lại.
+
+**Kết quả:** Việc triển khai Odoo 19 và PostgreSQL 15 bằng Docker Compose đã thực hiện thành công. Giao diện Odoo truy cập được, các ứng dụng cần kiểm tra đã được cài đặt và dữ liệu được duy trì sau khi dừng, khởi động lại container.
+
+**Phạm vi:** Kết quả trên là kết quả triển khai hệ thống tại PMP-9. Không đồng nghĩa với việc custom addon Lab Equipment đã được phát triển, cài đặt hoặc kiểm thử thành công.
 
 ---
 
@@ -90,7 +134,7 @@ Các nội dung trên cần tiếp tục thực hiện và bổ sung ảnh minh 
 | `.gitignore` | Có | Quy định các file không được đưa lên Git |
 | `config/odoo.conf.example` | Có | Cung cấp mẫu cấu hình Odoo |
 | `addons/` | Có | Chứa mã nguồn module mở rộng |
-| `docs/` | Có | Lưu tài liệu phân tích, thiết kế và kiểm thử |
+| Tài liệu kỹ thuật trong `docs/` | Có | Lưu tài liệu kỹ thuật cần quản lý phiên bản |
 | `README.md` | Có | Hướng dẫn sử dụng và triển khai dự án |
 | `requirements.txt` (nếu có) | Có | Khai báo các thư viện cần thiết |
 
@@ -100,8 +144,8 @@ Các nội dung trên cần tiếp tục thực hiện và bổ sung ảnh minh 
 |---|---|---|
 | `.env` | Không | Có thể chứa mật khẩu và thông tin bí mật |
 | `config/odoo.conf` | Không nếu chứa mật khẩu thật | Có thể chứa master password |
-| `backups/` | Không | Chứa dữ liệu sao lưu, có thể có dữ liệu nhạy cảm |
-| Database dump | Không | Có thể chứa toàn bộ dữ liệu hệ thống |
+| `backups/` | Không nếu chứa dữ liệu thực tế hoặc nhạy cảm | Có thể chứa dữ liệu hệ thống |
+| Database dump | Không nếu chứa dữ liệu thực tế hoặc nhạy cảm | Có thể chứa thông tin của người dùng |
 | Filestore | Không | Chứa file đính kèm và dữ liệu phát sinh |
 | `__pycache__/` | Không | File cache Python, không cần thiết |
 | `*.pyc` | Không | File bytecode được tạo tự động |
@@ -116,7 +160,11 @@ Các nội dung trên cần tiếp tục thực hiện và bổ sung ảnh minh 
 - Mỗi thành viên tự tạo `.env` và `config/odoo.conf` trên máy cá nhân.
 - `.gitignore` giúp hạn chế việc đưa nhầm file nhạy cảm lên repository.
 
-### 3.4. Cấu trúc repository đề xuất
+### 3.4. Cấu trúc repository và quy định lưu trữ tài liệu
+
+Cấu trúc đề xuất cần phân biệt rõ mã nguồn, cấu hình, tài liệu kỹ thuật trên GitHub và báo cáo cá nhân trên Confluence.
+
+**Cấu trúc đề xuất trên GitHub:**
 
 ```text
 odoo-lab/
@@ -146,20 +194,29 @@ odoo-lab/
 │       ├── views/
 │       └── security/
 │
-└── docs/
-    ├── SRS.md
-    ├── SWD.md
-    ├── TEST_PLAN.md
-    ├── DATA_DICTIONARY.md
-    ├── ROLE_MATRIX.md
-    ├── DEPLOYMENT.md
-    │
-    └── individual/
-        └── tuan/
-            └── report.md
+├── docs/
+│   ├── SRS.md
+│   ├── SWD.md
+│   ├── TEST_PLAN.md
+│   ├── DATA_DICTIONARY.md
+│   ├── ROLE_MATRIX.md
+│   └── DEPLOYMENT.md
+│
+└── evidence/
+    └── Các ảnh minh chứng kỹ thuật phù hợp
 ```
 
-Cấu trúc trên là cấu trúc đề xuất để tổ chức mã nguồn và tài liệu, không khẳng định tất cả các file và module đã được tạo hoàn chỉnh.
+**Quy định lưu trữ tài liệu của nhóm:**
+
+| Nền tảng | Nội dung lưu trữ |
+|---|---|
+| GitHub | Mã nguồn, cấu hình mẫu, tài liệu kỹ thuật, hướng dẫn triển khai và các minh chứng kỹ thuật phù hợp |
+| Confluence | Báo cáo cá nhân, báo cáo tuần, biên bản cuộc họp và nội dung báo cáo phục vụ nghiệm thu |
+| Jira | Quản lý nhiệm vụ, tiến độ, trạng thái công việc và liên kết đến kết quả nghiệm thu |
+
+Báo cáo cá nhân PMP-9 và PMP-10 được đăng thành hai trang riêng trong Confluence, tại mục `04. Individual Reports`. Không xem báo cáo cá nhân trên Confluence là tài liệu bắt buộc phải lưu trong thư mục `docs/individual/` trên GitHub.
+
+Cấu trúc trên là cấu trúc đề xuất để tổ chức repository và tài liệu; không khẳng định tất cả các thư mục, file và module đã được tạo hoàn chỉnh.
 
 ---
 
@@ -252,26 +309,42 @@ Các nội dung cần kiểm thử:
 
 Đối với giao diện Odoo 19, cần lưu ý sử dụng cú pháp `<list>` và `view_mode="list,form"` theo hướng dẫn, thay vì sử dụng cú pháp `<tree>` cũ.
 
-**Lưu ý:** Đây là các yêu cầu và nội dung phân tích phục vụ phát triển, chưa phải kết quả kiểm thử thực tế của module.
+**Lưu ý về kết quả thực hành:** Các nội dung tại mục 4 là phần nghiên cứu, phân tích thiết kế và xác định yêu cầu kiểm thử. Trong phạm vi công việc đã xác nhận, em đã triển khai và kiểm tra hệ thống Odoo 19 tại PMP-9, nhưng chưa có kết quả thực tế chứng minh module Lab Equipment đã được phát triển, cài đặt và kiểm thử hoàn chỉnh. Vì vậy, các trường hợp kiểm thử trên được trình bày dưới dạng nội dung cần thực hiện, không phải kết quả đã đạt.
 
 ---
 
 ## 5. Bằng chứng thực hành và xử lý lỗi
 
-### 5.1. Bằng chứng đã có
+### 5.1. Bằng chứng triển khai hệ thống
 
-Các kết quả đã xác nhận trong quá trình chuẩn bị:
+Các minh chứng triển khai Odoo 19 được thực hiện trong nhiệm vụ PMP-9. Những nội dung cần giữ lại và liên kết trong báo cáo này gồm:
 
-- WSL2 Ubuntu đã được cài đặt.
-- Docker Desktop đã được cài đặt.
-- Lệnh chạy thử `hello-world` thành công.
-- Image Odoo 19.0 đã được tải.
-- Image PostgreSQL 15 đã được tải.
-- Git đã được cài đặt và kiểm tra phiên bản.
+- Ảnh cấu trúc thư mục triển khai.
+- Ảnh cấu hình Docker Compose và cấu hình môi trường đã che thông tin bí mật.
+- Ảnh kiểm tra cấu hình Docker Compose.
+- Ảnh trạng thái các container Odoo và PostgreSQL.
+- Ảnh phiên bản Odoo.
+- Ảnh giao diện Odoo và database `odoo_lab`.
+- Ảnh các ứng dụng Contacts, Sales và Inventory đã cài đặt.
+- Ảnh dữ liệu trước và sau khi dừng, khởi động lại container.
 
-Cần bổ sung ảnh chụp màn hình thực tế vào báo cáo hoặc thư mục tài liệu minh chứng khi có.
+**Liên kết báo cáo thực hành PMP-9:** [[https://github.com/dinhthanh413-sys/project_management_plan_cnpm_2026/pull/3](https://github.com/dinhthanh413-sys/project_management_plan_cnpm_2026/pull/3) link dẫn pmp 9]
 
-### 5.2. Các vấn đề cần lưu ý
+Các ảnh minh chứng cần được đính kèm trực tiếp vào trang Confluence hoặc dẫn liên kết đến vị trí lưu trữ phù hợp trên GitHub. Khi sử dụng ảnh từ GitHub, cần kiểm tra đường dẫn và quyền truy cập trước khi Publish.
+
+### 5.2. Minh chứng dữ liệu sau khi khởi động lại
+
+Trong quá trình PMP-9, em đã tạo dữ liệu thử nghiệm, dừng container và khởi động lại bằng Docker Compose. Sau đó, em kiểm tra lại dữ liệu trên giao diện Odoo và xác nhận dữ liệu vẫn được giữ lại.
+
+Minh chứng cần trình bày theo thứ tự:
+
+1. Ảnh dữ liệu trước khi dừng container.
+2. Ảnh trạng thái container sau khi khởi động lại.
+3. Ảnh dữ liệu sau khi khởi động lại.
+
+**Lưu ý bảo mật:** Trước khi đưa ảnh Data Persistence vào báo cáo chính thức, cần che email, số điện thoại và các thông tin cá nhân khác nếu xuất hiện. Đồng thời kiểm tra các ảnh đã đăng trên GitHub; nếu ảnh cũ còn để lộ thông tin cá nhân, cần thay thế bằng ảnh đã che hoặc xử lý quyền truy cập phù hợp.
+
+### 5.3. Các vấn đề và hướng xử lý
 
 | Vấn đề | Hướng xử lý |
 |---|---|
@@ -281,22 +354,38 @@ Cần bổ sung ảnh chụp màn hình thực tế vào báo cáo hoặc thư m
 | Thay đổi addon không được cập nhật | Kiểm tra mount volume và cập nhật module |
 | File bí mật có nguy cơ bị commit | Kiểm tra `.gitignore` và trạng thái Git trước khi commit |
 
-Các tình huống trên là những lỗi có thể gặp và cách xử lý đề xuất, không phải khẳng định rằng tất cả đã xảy ra trong quá trình thực hành.
+Các tình huống trên là những lỗi có thể gặp và cách xử lý đề xuất; không phải khẳng định rằng tất cả đã xảy ra trong quá trình thực hành.
 
 ---
 
-## 6. Nội dung chưa hoàn thành và hạn chế
+## 6. Kết quả thực hiện và những nội dung còn hạn chế
 
-Tại thời điểm lập báo cáo, các nội dung sau cần tiếp tục kiểm tra hoặc bổ sung minh chứng:
+### 6.1. Kết quả đã thực hiện
 
-1. Chưa xác nhận hệ thống Odoo và PostgreSQL đã khởi chạy hoàn chỉnh bằng Docker Compose.
-2. Chưa xác nhận đã truy cập được giao diện Odoo trên trình duyệt.
-3. Chưa xác nhận đã tạo database thực hành và cài đặt các ứng dụng Contacts, Sales, Inventory.
-4. Chưa xác nhận dữ liệu được bảo toàn sau khi dừng và khởi động lại container.
-5. Chưa có bằng chứng hoàn chỉnh về việc tạo, cài đặt và kiểm thử custom addon.
-6. Chưa có kết quả kiểm thử backup và restore thực tế.
+Qua quá trình chuẩn bị môi trường và triển khai tại PMP-9, em đã thực hiện được:
 
-Các bước tiếp theo là thực hiện những nội dung còn thiếu, lưu ảnh minh chứng và cập nhật báo cáo khi có kết quả thực tế.
+1. Cài đặt và kiểm tra WSL2, Docker Desktop và Git.
+2. Tải và sử dụng image Odoo 19.0 cùng PostgreSQL 15.
+3. Tạo cấu hình Docker Compose cho hai dịch vụ Odoo và PostgreSQL.
+4. Kiểm tra cấu hình và khởi chạy hệ thống bằng Docker Compose.
+5. Truy cập giao diện Odoo 19 trên trình duyệt.
+6. Tạo database thực hành `odoo_lab`.
+7. Cài đặt các ứng dụng Contacts, Sales và Inventory.
+8. Kiểm tra trạng thái container và phiên bản máy chủ Odoo.
+9. Dừng và khởi động lại container, sau đó xác nhận dữ liệu thử nghiệm vẫn được duy trì.
+
+Những kết quả trên là bằng chứng thực hành triển khai hệ thống Odoo 19, được thực hiện trong nhiệm vụ PMP-9 và được sử dụng để cập nhật báo cáo PMP-10.
+
+### 6.2. Nội dung còn hạn chế
+
+Bên cạnh các kết quả đã đạt được, vẫn còn những nội dung cần tiếp tục thực hiện:
+
+- Chưa có bằng chứng về việc phát triển và cài đặt hoàn chỉnh custom addon Lab Equipment.
+- Chưa có kết quả kiểm thử thực tế cho các trường hợp nghiệp vụ của module Lab Equipment.
+- Chưa có kết quả kiểm thử backup và restore cơ sở dữ liệu thực tế.
+- Cần tiếp tục hoàn thiện tài liệu kỹ thuật và tổ chức minh chứng theo quy định của nhóm.
+
+Các hạn chế trên được phân biệt với kết quả triển khai Odoo tại PMP-9 để tránh nhầm lẫn giữa việc hệ thống đã chạy thành công và việc custom addon đã được phát triển, kiểm thử hoàn chỉnh.
 
 ---
 
@@ -304,9 +393,11 @@ Các bước tiếp theo là thực hiện những nội dung còn thiếu, lưu
 
 Qua nhiệm vụ PMP-10, em đã tìm hiểu được cách tổ chức repository cho dự án Odoo 19, cách phân loại file cần commit và không nên commit, vai trò của Docker Compose, Custom Addon và ORM.
 
-Em cũng hiểu được tầm quan trọng của việc bảo vệ thông tin cấu hình, không đưa mật khẩu và dữ liệu nhạy cảm lên GitHub. Việc sử dụng module riêng giúp mở rộng chức năng Odoo mà không cần chỉnh sửa trực tiếp mã nguồn lõi.
+Thông qua phần thực hành tại PMP-9, em đã triển khai thành công Odoo 19 Community cùng PostgreSQL 15 bằng Docker Compose, truy cập được giao diện hệ thống, tạo database `odoo_lab`, cài đặt Contacts, Sales và Inventory. Em cũng đã kiểm tra việc duy trì dữ liệu sau khi dừng và khởi động lại container.
 
-Các bước triển khai và kiểm thử Odoo còn chưa được xác nhận đầy đủ sẽ tiếp tục được thực hiện và bổ sung minh chứng.
+Bên cạnh đó, em hiểu rõ hơn tầm quan trọng của việc bảo vệ thông tin cấu hình, không đưa mật khẩu và dữ liệu nhạy cảm lên GitHub. Việc sử dụng module riêng giúp mở rộng chức năng Odoo mà không cần chỉnh sửa trực tiếp mã nguồn lõi.
+
+Các nội dung phát triển và kiểm thử custom addon vẫn cần được thực hiện và có minh chứng riêng. Em sẽ tiếp tục hoàn thiện những phần còn thiếu, đồng thời tuân thủ quy định của nhóm về quản lý mã nguồn trên GitHub, báo cáo trên Confluence và theo dõi nhiệm vụ trên Jira.
 
 ---
 
@@ -324,6 +415,7 @@ Các bước triển khai và kiểm thử Odoo còn chưa được xác nhận 
 Trong quá trình thực hiện nhiệm vụ, em có sử dụng **ChatGPT (OpenAI)** làm công cụ hỗ trợ học tập và soạn thảo báo cáo.
 
 ChatGPT được sử dụng để:
+
 - Hỗ trợ tìm hiểu và hệ thống hóa kiến thức về Git, Odoo 19, Custom Addon và ORM.
 - Giải thích chức năng của các thành phần trong cấu trúc dự án.
 - Hỗ trợ phân loại file cần commit và không nên commit.
