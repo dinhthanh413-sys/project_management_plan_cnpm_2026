@@ -3,74 +3,123 @@
 - Chạy docker compose config --quiet, docker compose up -d, docker compose ps
 - Mở localhost:8069, tạo database lab
 - cài thử Contacts/Sales/Inventory, kiểm tra dừng/chạy lại vẫn giữ dữ liệu
-2. Cấu hình
-Đã tạo file cấu hình:
-- compose.yaml
-- .env
-- config/odoo.conf
-Đã kiểm tra cấu hình bằng lệnh ở Powershell:
-``` docker compose config --quiet ```
-Kết quả: Cấu hình hợp lệ không xảy ra lỗi 
-![docker compose config](Images/docker-compose-config.jpg)
-3. Khởi chạy Odoo
-Các lệnh thực hiện:
-```
-    docker compose up -d
-    docker compose pd
-```
-Kết quả: Các container hoạt động bình thường
-![docker compose up -d](Images/docker-compose-up-d.jpg)
+## 2. Môi trường
+Hệ điều hành Windows 11 
+Docker Desktop 4.102.0 
+Docker Engine 29.10.1
+Odoo 19.0 (`Odoo Server 19.0-20261203`) |
+PostgreSQL 15 
+## 3. Cấu trúc thư mục local
+Thư mục làm việc `C:\odoo-lab` nằm ngoài repo, không ghi đè cấu hình chung:
 
-Lệnh này sẽ hiển thị trạng thái các container:
-- odoo: Up
-- db: Up
-- Cổng truy cập: 8069
-- ![docker compose ps](Images/docker-compose-ps.jpg)
-
-4. Kiểm tra giao diện Odoo
-- Địa chỉ: http://localhost:8069
-- Database: lab
-- Ứng dụng đã kiểm tra: Contacts, Sales, Inventory.
-![Cài Contacts,Sales,Inventory](Images/Cai-Contact-Sales-Inventory.jpg)
-
-5.Kiểm tra trạng thái container và log
-Các lệnh:
 ```
+odoo-lab/
+├── compose.yaml
+├── .env              # không commit
+├── .gitignore
+├── config/odoo.conf  # không commit
+├── addons/
+└── backups/
+```
+## 4. Cấu hình
+Mật khẩu trong `.env` và `odoo.conf` được lưu cục bộ, không đưa lên Git
+
+`.env`:
+```
+ODOO_DB_USER=odoo
+ODOO_DB_PASSWORD=******
+ODOO_HTTP_PORT=8069
+```
+
+`config/odoo.conf`:
+```
+[options]
+admin_passwd = ******
+addons_path = /mnt/extra-addons
+data_dir = /var/lib/odoo
+list_db = True
+workers = 0
+log_level = info
+```
+`compose.yaml`: 
+```yalm
+name: odoo-lab
+services:
+  db:
+    image: postgres:15
+    environment:
+      POSTGRES_DB: postgres
+      POSTGRES_USER: ${ODOO_DB_USER:-odoo}
+      POSTGRES_PASSWORD: ${ODOO_DB_PASSWORD:?Set ODOO_DB_PASSWORD in .env}
+    volumes:
+      - db_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $$POSTGRES_USER -d postgres"]
+      interval: 5s
+      timeout: 5s
+      retries: 15
+    restart: unless-stopped
+
+  web:
+    image: odoo:19.0
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:${ODOO_HTTP_PORT:-8069}:8069"
+    environment:
+      HOST: db
+      PORT: "5432"
+      USER: ${ODOO_DB_USER:-odoo}
+      PASSWORD: ${ODOO_DB_PASSWORD:?Set ODOO_DB_PASSWORD in .env}
+    volumes:
+      - odoo_data:/var/lib/odoo
+      - ./config/odoo.conf:/etc/odoo/odoo.conf:ro
+      - ./addons:/mnt/extra-addons
+    restart: unless-stopped
+
+volumes:
+  db_data:
+  odoo_data:
+```
+## 5. Các lệnh đã chạy
+```powershell
+docker compose config --quiet
+docker compose up -d
 docker compose ps
-docker compose logs --tail=50
-
-```
-Kết quả: 
-
-6. Kiểm tra phiên bản Odoo
-
-docker compose exec odoo odoo --version
-
-Kết quả: 
-
-Minh chứng: 
-
-7. Kiểm tra Persistence
-
-Thực hiện dừng và khởi động lại container:
-```
+docker compose logs --tail=50 web
+docker compose exec web odoo --version
 docker compose stop
 docker compose start
-docker compose ps
 ```
-Sau khi khởi động lại, kiểm tra database lab và các ứng dụng đã cài đặt.
+## 6. Minh chứng
+### Trạng thái container
+![docker compose ps](Images/compose-ps.png)
 
-Kết quả: 
+### Log Odoo
+![log web](Images/compose-logs.png)
 
-Minh chứng: 
+### Phiên bản Odoo
+![odoo version](Images/odoo-version.png)
 
-8. Kết luận
+### Giao diện Odoo và các ứng dụng đã cài
+Database `odoo_lab`, đã cài Contacts, Sales, Inventory.
 
-Đã thực hiện triển khai Odoo bằng Docker Compose và kiểm tra cấu hình, trạng thái container, phiên bản Odoo và khả năng lưu trữ dữ liệu sau khi khởi động lại.
+![ứng dụng Odoo](Images/odoo-apps.png)
 
-9. Bảo mật
+## 7. Kiểm tra dữ liệu còn sau khi dừng/chạy lại
+Tạo liên hệ `Khach Test`, chạy `docker compose stop` rồi `docker compose start`,
+đăng nhập lại thì liên hệ vẫn còn, nghĩa là dữ liệu được giữ nhờ named volume.
 
-Không đưa mật khẩu, file .env chứa secret hoặc thông tin nhạy cảm lên Git.
+![sau stop](Images/ps-after-stop.png)
+![sau start](Images/ps-after-start.png)
+![Khach Test còn sau khi chạy lại](Images/khach-test-after-run-back.png)
+
+## 8. Lưu ý bảo mật
+`.env` và `config/odoo.conf` chỉ nằm trên máy cá nhân, đã khai báo trong `.gitignore`, không đưa lên Git. Trong bài, mật khẩu được ghi là `******`.
+## 9. Nguồn
+Odoo_19_ERP_Docker_Custom_Module_Guide_Illustrated.pdf, trang 7-12.
+
 
 
 
