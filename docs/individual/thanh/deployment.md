@@ -6,7 +6,7 @@
 | Thông tin | Nội dung |
 |---|---|
 | Mã nhiệm vụ | PMP-13 |
-| Người thực hiện | Trần Dình Thành |
+| Người thực hiện | Trần Đình Thành |
 | Dự án | CNPM 2026 – Odoo ERP |
 | Sprint | Sprint 1 |
 | Branch | PMP-13-deploy-odoo |
@@ -14,8 +14,7 @@
 
 ## 2. Mục tiêu
 
-[Trình bày mục tiêu triển khai Odoo 19, PostgreSQL 15 bằng Docker Compose và kiểm tra khả năng lưu trữ dữ liệu.]
-
+	Triển khai Odoo 19, PostgreSQL 15, cài đặt module và kiểm tra lưu trữ dữ liệu.
 ## 3. Môi trường thực hiện
 
 | Thành phần | Thông tin |
@@ -35,7 +34,7 @@
 docker images
 ```
 
-[Nhận xét kết quả kiểm tra image.]
+	Đã có odoo:19.0 và postgres:15
 
 ![Docker Images](images/pmp-13/01-docker-images.jpg)
 
@@ -58,8 +57,18 @@ odoo-lab/
 ├── .gitignore
 └── compose.yaml
 ```
-
-[Giải thích vai trò của từng thư mục và file.]
+| Thư mục/File | Vai trò |
+|---|---|
+| addons/ | Chứa các module Odoo tùy chỉnh. |
+| .gitkeep | Giúp Git theo dõi thư mục chưa có nội dung. |
+| backups/ | Lưu các bản sao lưu dữ liệu. |
+| config/ | Chứa các file cấu hình Odoo. |
+| odoo.conf | Cấu hình Odoo sử dụng trên môi trường thực hành. |
+| odoo.conf.example | File cấu hình Odoo mẫu. |
+| .env | Chứa các biến môi trường thực tế. |
+| .env.example | Cung cấp mẫu khai báo biến môi trường. |
+| .gitignore | Khai báo các file và thư mục Git cần bỏ qua. |
+| compose.yaml | Định nghĩa các service, network và volume của hệ thống. |
 
 ![Cấu trúc thư mục](images/pmp-13/02-project-structure.jpg)
 
@@ -67,7 +76,9 @@ odoo-lab/
 
 ### 4.2. Cấu hình biến môi trường
 
-[Giải thích ODOO_DB_USER, ODOO_DB_PASSWORD và ODOO_HTTP_PORT.]
+- `ODOO_DB_USER`: Tên tài khoản kết nối PostgreSQL.
+- `ODOO_DB_PASSWORD`: Mật khẩu kết nối PostgreSQL.
+- `ODOO_HTTP_PORT`: Cổng truy cập Odoo trên máy host, được thiết lập là 8069.
 
 ![Cấu hình biến môi trường](images/pmp-13/03-env-local.jpg)
 
@@ -75,7 +86,15 @@ odoo-lab/
 
 ### 4.3. Cấu hình Gitignore
 
-[Giải thích tại sao không đưa mật khẩu, backup và cache lên Git.]
+| Thành phần | Lý do loại trừ khỏi Git |
+|---|---|
+| .env | Chứa thông tin kết nối và mật khẩu. |
+| config/odoo.conf | Có thể chứa Master Password của Odoo. |
+| backups/ | Có thể chứa dữ liệu nhạy cảm. |
+| __pycache__/ | Bộ nhớ đệm do Python tạo ra. |
+| *.py[cod] | Các tệp phát sinh trong quá trình thực thi Python. |
+| .DS_Store | Tệp metadata của macOS. |
+| .vscode/ | Cấu hình môi trường soạn thảo cá nhân. |
 
 ![Gitignore](images/pmp-13/04-gitignore.jpg)
 
@@ -83,7 +102,12 @@ odoo-lab/
 
 ### 4.4. File môi trường mẫu
 
-[Giải thích sự khác nhau giữa .env và .env.example.]
+| Tiêu chí | .env | .env.example |
+|---|---|---|
+| Nội dung | Giá trị cấu hình thực tế | Giá trị cấu hình mẫu |
+| Mật khẩu | Mật khẩu thực | Giá trị thay thế |
+| Quản lý trên Git | Không | Có |
+| Mục đích | Vận hành hệ thống | Hướng dẫn thiết lập môi trường |
 
 ![Env example](images/pmp-13/05-env-example.jpg)
 
@@ -91,7 +115,17 @@ odoo-lab/
 
 ### 4.5. Cấu hình Docker Compose
 
-[Giải thích service db, service web, healthcheck, ports, environment và volumes.]
+| Thành phần | Chức năng |
+|---|---|
+| Service db | Chạy PostgreSQL 15 để lưu trữ dữ liệu. |
+| Service web | Chạy Odoo 19 và cung cấp giao diện web. |
+| healthcheck | Kiểm tra trạng thái sẵn sàng của PostgreSQL. |
+| depends_on | Đảm bảo PostgreSQL sẵn sàng trước khi khởi động Odoo. |
+| ports | Ánh xạ cổng truy cập Odoo từ container ra máy host. |
+| environment | Truyền các biến cấu hình vào container. |
+| db_data | Volume lưu trữ dữ liệu PostgreSQL. |
+| odoo_data | Volume lưu trữ dữ liệu tệp của Odoo. |
+| restart: unless-stopped | Tự động khởi động lại container, trừ trường hợp chủ động dừng. |
 
 ![Docker Compose](images/pmp-13/06-compose-yaml.jpg)
 
