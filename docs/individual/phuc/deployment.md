@@ -29,7 +29,7 @@
 
 Kiểm tra `docker compose version`:
 
-![docker compose version](Images%20PMP-7/compose-version.png)
+![docker version](Images%20PMP-7/docker-version.png)
 
 Kiểm tra `docker images`:
 
@@ -173,7 +173,7 @@ Hình ảnh đã nhập:
 ![sign in odoo](Images%20PMP-7/sign-in-odoo.png)
 
 Giao diện chính Odoo:
-![giao dien chinh odoo](Images%20PMP-7/giao-dien-chinh-odoo.png)
+![giao dien chinh odoo](Images%20PMP-7/giao%20dien%20chinh%20odoo.png)
 
 Cài 3 apps Contacts, Sales, Inventory
 ![3 apps cho odoo](Images%20PMP-7/3-apps-cho-odoo.png)
