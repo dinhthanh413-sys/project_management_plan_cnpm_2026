@@ -1,4 +1,4 @@
-1. Mục tiêu
+## 1. Mục tiêu
 - Tạo compose.yaml, .env và config/odoo.conf
 - Chạy docker compose config --quiet, docker compose up -d, docker compose ps
 - Mở localhost:8069, tạo database lab
