@@ -94,27 +94,27 @@ docker compose start
 ```
 ## 6. Minh chứng
 ### Trạng thái container
-![docker compose ps](Images-PMP-7/compose-ps.png)
+![docker compose ps](Images%20PMP-7/compose-ps.png)
 
 ### Log Odoo
-![log web](Images-PMP-7/compose-logs.png)
+![log web](Images%20PMP-7/compose-logs.png)
 
 ### Phiên bản Odoo
-![odoo version](Images-PMP-7/odoo-version.png)
+![odoo version](Images%20PMP-7/odoo-version.png)
 
 ### Giao diện Odoo và các ứng dụng đã cài
 Database `odoo_lab`, đã cài Contacts, Sales, Inventory.
 
-![ứng dụng Odoo](Images-PMP-7/odoo-apps.png)
+![ứng dụng Odoo](Images%20PMP-7/odoo-apps.png)
 
 ## 7. Kiểm tra dữ liệu còn sau khi dừng/chạy lại
 Tạo liên hệ `Khach Test`, chạy `docker compose stop` rồi `docker compose start`,
 đăng nhập lại thì liên hệ vẫn còn, nghĩa là dữ liệu được giữ nhờ named volume.
 
-![khach test](Images-PMP-7/contact-khach-test.png)
-![sau stop](Images-PMP-7/ps-after-stop.png)
-![sau start](Images-PMP-7/ps-after-start.png)
-![Khach Test còn sau khi chạy lại](Images-PMP-7/khach-test-after-run-back.png)
+![khach test](Images%20PMP-7/contact-khach-test.png)
+![sau stop](Images%20PMP-7/ps-after-stop.png)
+![sau start](Images%20PMP-7/ps-after-start.png)
+![Khach Test còn sau khi chạy lại](Images%20PMP-7/khach-test-after-run-back.png)
 
 ## 8. Lưu ý bảo mật
 `.env` và `config/odoo.conf` chỉ nằm trên máy cá nhân, đã khai báo trong `.gitignore`, không đưa lên Git. Trong bài, mật khẩu được ghi là `******`.
