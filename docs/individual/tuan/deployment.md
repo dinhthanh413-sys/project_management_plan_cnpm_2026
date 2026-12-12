@@ -41,7 +41,8 @@ odoo-lab/
 
 **Hình 3.1. Cấu trúc thư mục triển khai thực tế**
 
-![Cấu trúc thư mục](evidence/01-folder-structure.png)
+![Cấu trúc thư mục](evidence/<img width="1722" height="1702" alt="01-folder-structure" src="https://github.com/user-attachments/assets/8a6ba357-1972-45fa-ab10-aef3a9f63de1" />
+)
 
 Chức năng các tệp và thư mục:
 - `compose.yaml`: Khai báo và cấu hình các dịch vụ Odoo, PostgreSQL.
