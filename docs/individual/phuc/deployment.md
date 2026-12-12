@@ -111,7 +111,7 @@ Database `odoo_lab`, đã cài Contacts, Sales, Inventory.
 Tạo liên hệ `Khach Test`, chạy `docker compose stop` rồi `docker compose start`,
 đăng nhập lại thì liên hệ vẫn còn, nghĩa là dữ liệu được giữ nhờ named volume.
 
-![khach test](Images%20PMP-7/contact-Khach-Test.png)
+![khach test](Images%20PMP-7/contact-khach-test.png)
 ![sau stop](Images%20PMP-7/ps-after-stop.png)
 ![sau start](Images%20PMP-7/ps-after-start.png)
 ![Khach Test còn sau khi chạy lại](Images%20PMP-7/Khach-Test-after-run-back.png)
