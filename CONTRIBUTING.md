@@ -61,6 +61,20 @@ PR sử dụng tiêu đề có mã task, ví dụ `[PMP-12] Configure Docker Com
 - Chuyển lại In Review và yêu cầu nghiệm thu.
 - Chỉ Merge khi được Approve và đáp ứng tiêu chí nghiệm thu.
 
+### 3.3. Quy định Commit Message
+
+- Mỗi commit phải có mã nhiệm vụ Jira.
+- Mô tả cụ thể nội dung thêm, sửa hoặc xóa.
+- Không sử dụng các mô tả chung chung như Update, Fix, Done.
+- Một commit chỉ tập trung vào các thay đổi có liên quan.
+- Thành viên phải giải thích được nội dung commit của mình.
+- Sử dụng Extended description khi thay đổi phức tạp.
+
+Cú pháp: PMP-XX: <Nội dung thay đổi>
+
+Ví dụ:
+- PMP-16: Add pull request template
+- PMP-16: Update pull request guidelines
 
 ## 4. Kiểm soát chất lượng
 
