@@ -148,3 +148,12 @@ trên Jira: trước 00h00 ngày 16/12/2026.
 - [Jira Project](https://dinhthanh413.atlassian.net/jira/software/projects/PMP/boards/3)
 - [GitHub Repository](https://github.com/dinhthanh413-sys/project_management_plan_cnpm_2026)
 - [PMP-3 - Kickoff Meeting](https://dinhthanh413.atlassian.net/browse/PMP-3)
+## 9. Hình ảnh minh chứng (Evidence)
+
+![Kickoff Meeting](images/PMP-3/01-google-meet.jpg)
+
+*Hình 1. Minh chứng cuộc họp Kickoff.*
+
+![Kickoff Meeting](images/PMP-3/02-google-meet.jpg)
+
+*Hình 2. Minh chứng quá trình họp nhóm.*
