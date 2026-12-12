@@ -39,6 +39,10 @@ odoo-lab/
 └── compose.yaml
 ```
 
+**Hình 3.1. Cấu trúc thư mục triển khai thực tế**
+
+![Cấu trúc thư mục](evidence/01-folder-structure.png)
+
 Chức năng các tệp và thư mục:
 - `compose.yaml`: Khai báo và cấu hình các dịch vụ Odoo, PostgreSQL.
 - `.env`: Lưu thông tin cấu hình và thông tin kết nối cơ sở dữ liệu trên máy cục bộ.
@@ -63,6 +67,20 @@ Cấu hình các nội dung:
 - Thiết lập kiểm tra trạng thái hoạt động của PostgreSQL.
 - Cấu hình volume để lưu trữ dữ liệu lâu dài.
 
+**Hình 4.1.1. Cấu hình dịch vụ trong compose.yaml**
+
+![Cấu hình Compose](evidence/02a-compose.png)
+
+**Hình 4.1.2. Cấu hình biến môi trường trong .env**
+
+![Cấu hình môi trường](evidence/02b-env.png)
+
+**Hình 4.1.3. Cấu hình Odoo trong odoo.conf**
+
+![Cấu hình Odoo](evidence/02c-odoo-conf.png)
+
+*Lưu ý: Các giá trị mật khẩu và thông tin nhạy cảm đã được che trong ảnh minh chứng.*
+
 ### 4.2. Kiểm tra cấu hình
 
 Sử dụng lệnh:
@@ -72,6 +90,10 @@ docker compose config --quiet
 ```
 
 **Kết quả:** Cấu hình Docker Compose được kiểm tra thành công, không xuất hiện lỗi.
+
+**Hình 4.2. Kết quả kiểm tra cấu hình Docker Compose**
+
+![Kiểm tra cấu hình](evidence/03-compose-config-check.png)
 
 ### 4.3. Khởi chạy hệ thống
 
@@ -119,11 +141,15 @@ Truy cập địa chỉ:
 http://127.0.0.1:8069
 ```
 
-Tiến hành tạo cơ sở dữ liệu với tên:
+Tiến hành tạo và sử dụng cơ sở dữ liệu với tên:
 
 ```text
 odoo_lab
 ```
+
+**Hình 4.5. Minh chứng cơ sở dữ liệu odoo_lab**
+
+![Database odoo_lab](evidence/04-odoo-database.png)
 
 Sau khi tạo thành công, truy cập được giao diện quản trị Odoo 19.
 
@@ -148,6 +174,10 @@ Thực hiện kiểm tra dữ liệu sau khi khởi động lại Docker.
 | Tên | Test PMP9 |
 | Email | testpmp9@example.com |
 
+**Hình 5.1. Dữ liệu thử nghiệm trước khi dừng container**
+
+![Dữ liệu trước restart](evidence/05-before-restart.png)
+
 **Bước 2:** Dừng các dịch vụ Docker:
 
 ```powershell
@@ -166,9 +196,17 @@ docker compose start
 docker compose ps
 ```
 
+**Hình 5.2. Trạng thái container sau khi khởi động lại**
+
+![Container sau restart](evidence/06-container-after-restart.png)
+
 **Bước 5:** Truy cập lại Odoo, mở ứng dụng Contacts và kiểm tra liên hệ thử nghiệm.
 
-**Kết quả:** Liên hệ `Test PMP9` với email `testpmp9@example.com` vẫn xuất hiện sau khi khởi động lại các container. Điều này xác nhận dữ liệu được lưu trữ thành công và không bị mất khi dừng, khởi động lại dịch vụ.
+**Hình 5.3. Dữ liệu thử nghiệm sau khi khởi động lại container**
+
+![Dữ liệu sau restart](evidence/07-data-after-restart.png)
+
+**Kết quả:** Liên hệ thử nghiệm vẫn xuất hiện sau khi khởi động lại các container. Điều này xác nhận dữ liệu được lưu trữ thành công và không bị mất khi dừng, khởi động lại dịch vụ.
 
 ## 6. Cấu hình bảo mật
 
@@ -178,6 +216,7 @@ Trong quá trình triển khai, thực hiện các biện pháp bảo mật sau:
 - Lưu Master Password của Odoo trong `config/odoo.conf`.
 - Sử dụng `.gitignore` để loại trừ các tệp chứa mật khẩu khỏi Git.
 - Không đưa mật khẩu và thông tin nhạy cảm lên GitHub.
+- Che thông tin cá nhân như email và số điện thoại trong ảnh minh chứng công khai.
 
 ## 7. Các vấn đề gặp phải và cách xử lý
 
@@ -185,8 +224,9 @@ Trong quá trình triển khai, thực hiện các biện pháp bảo mật sau:
 |---|---|
 | Docker Engine chưa hoạt động | Khởi động lại Docker Desktop. |
 | Không truy cập được Docker API | Kiểm tra trạng thái Docker Desktop và khởi động Docker Engine. |
-| Master Password không chính xác | Cập nhật lại `admin_passwd` trong `odoo.conf` và khởi động lại dịch vụ Odoo. |
-| Cảnh báo thư mục addons không hợp lệ | Kiểm tra thư mục addons; cảnh báo không ảnh hưởng đến việc chạy Odoo cơ bản khi chưa có module tùy chỉnh. |
+| Master Password không chính xác | Kiểm tra lại cấu hình `admin_passwd` trong `odoo.conf`. |
+| Quên mật khẩu đăng nhập tài khoản Odoo | Sử dụng Odoo Shell kết nối đúng database `odoo_lab`, kiểm tra tài khoản và đặt lại mật khẩu đăng nhập. |
+| Cảnh báo thư mục addons không hợp lệ | Kiểm tra đường dẫn thư mục addons; cảnh báo không ảnh hưởng đến việc chạy Odoo cơ bản khi chưa có module tùy chỉnh. |
 
 Các dịch vụ Docker đã được khởi động lại thành công mà không xóa các volume dữ liệu.
 
