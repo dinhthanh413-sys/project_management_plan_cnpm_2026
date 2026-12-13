@@ -51,12 +51,12 @@ wsl -l -v
 
 **Hình 1. Kiểm tra phiên bản và thông tin WSL.**
 
-![Kiểm tra WSL](<img width="1565" height="795" alt="01-wsl-check" src="https://github.com/user-attachments/assets/9ef5a807-1b5e-4e48-8e92-a3d499260d9c" />
+![Kiểm tra WSL](evidence<img width="1565" height="795" alt="01-wsl-check" src="https://github.com/user-attachments/assets/9ef5a807-1b5e-4e48-8e92-a3d499260d9c" />
 )
 
 **Hình 2. Kiểm tra tài khoản Ubuntu và thông tin hệ thống Linux.**
 
-![Kiểm tra Ubuntu](<img width="2880" height="1310" alt="02-ubuntu-check" src="https://github.com/user-attachments/assets/64d2d9a7-7a5b-4f99-8372-503927e82cbc" />
+![Kiểm tra Ubuntu](evidence<img width="2880" height="1310" alt="02-ubuntu-check" src="https://github.com/user-attachments/assets/64d2d9a7-7a5b-4f99-8372-503927e82cbc" />
 )
 
 ### 3.2. Cài đặt Docker Desktop
@@ -80,7 +80,7 @@ docker compose version
 
 **Hình 3. Kiểm tra phiên bản Docker Engine và Docker Compose.**
 
-![Kiểm tra Docker](<img width="1278" height="1184" alt="04-docker-version" src="https://github.com/user-attachments/assets/87a8096b-dbf9-4924-8d76-6730b9c59074" />
+![Kiểm tra Docker](evidence<img width="1278" height="1184" alt="04-docker-version" src="https://github.com/user-attachments/assets/87a8096b-dbf9-4924-8d76-6730b9c59074" />
 )
 
 ### 3.3. Cài đặt và cấu hình Git
@@ -104,7 +104,7 @@ git config --global --list
 
 **Hình 4. Kiểm tra phiên bản Git và cấu hình thông tin người dùng (email đã được che).**
 
-![Kiểm tra Git](<img width="1600" height="633" alt="03-git-check" src="https://github.com/user-attachments/assets/27596ab3-9ed3-4427-9ecb-d04f9d07c0fa" />
+![Kiểm tra Git](evidence<img width="1600" height="633" alt="03-git-check" src="https://github.com/user-attachments/assets/27596ab3-9ed3-4427-9ecb-d04f9d07c0fa" />
 )
 
 ### 3.4. Kiểm tra Virtualization
@@ -122,7 +122,7 @@ Tiến hành kiểm tra trạng thái Virtualization trên máy tính thông qua
 
 **Hình 5. Kiểm tra trạng thái Virtualization trên máy tính.**
 
-![Kiểm tra Virtualization](<img width="2808" height="1146" alt="09-virtualization-check" src="https://github.com/user-attachments/assets/a4e8962e-0faa-45a2-87ac-a28f8adafc2a" />
+![Kiểm tra Virtualization](evidence<img width="2808" height="1146" alt="09-virtualization-check" src="https://github.com/user-attachments/assets/a4e8962e-0faa-45a2-87ac-a28f8adafc2a" />
 )
 
 ## 4. Kiểm tra hoạt động của Docker
@@ -148,7 +148,7 @@ Kết quả này xác nhận Docker có thể kết nối với Docker Daemon, t
 
 **Hình 6. Kết quả chạy thử container Hello World.**
 
-![Docker Hello World](<img width="1602" height="914" alt="05-hello-world" src="https://github.com/user-attachments/assets/83be1bb5-b832-4ba5-9aad-8ba77b8e9cd1" />
+![Docker Hello World](evidence<img width="1602" height="914" alt="05-hello-world" src="https://github.com/user-attachments/assets/83be1bb5-b832-4ba5-9aad-8ba77b8e9cd1" />
 )
 
 ### 4.2. Tải Docker Image Odoo 19
@@ -167,7 +167,7 @@ docker pull odoo:19.0
 
 **Hình 7. Kết quả tải Docker Image Odoo 19.0.**
 
-![Odoo Image](<img width="1574" height="262" alt="06-odoo-image" src="https://github.com/user-attachments/assets/92df035e-b5ed-4a8e-90ad-4e264cc27e7e" />
+![Odoo Image](evidence<img width="1574" height="262" alt="06-odoo-image" src="https://github.com/user-attachments/assets/92df035e-b5ed-4a8e-90ad-4e264cc27e7e" />
 )
 
 ### 4.3. Tải Docker Image PostgreSQL 15
@@ -186,7 +186,7 @@ docker pull postgres:15
 
 **Hình 8. Kết quả tải Docker Image PostgreSQL 15.**
 
-![PostgreSQL Image](<img width="1626" height="258" alt="07-postgres-image" src="https://github.com/user-attachments/assets/200333c4-f03b-449e-9be5-47b2ee4f8ed5" />
+![PostgreSQL Image](evidence<img width="1626" height="258" alt="07-postgres-image" src="https://github.com/user-attachments/assets/200333c4-f03b-449e-9be5-47b2ee4f8ed5" />
 )
 
 ### 4.4. Kiểm tra Docker Images và Containers
@@ -212,7 +212,7 @@ Danh sách Container hiện tại không có dữ liệu. Nguyên nhân là Cont
 
 **Hình 9. Kiểm tra danh sách Docker Images và Containers.**
 
-![Kiểm tra Docker Images](<img width="2880" height="370" alt="08-docker-images" src="https://github.com/user-attachments/assets/260f96e4-98cb-4fd0-9fe0-a2e79ebd12d7" />
+![Kiểm tra Docker Images](evidence<img width="2880" height="370" alt="08-docker-images" src="https://github.com/user-attachments/assets/260f96e4-98cb-4fd0-9fe0-a2e79ebd12d7" />
 )
 
 ## 5. Các vấn đề gặp phải và cách khắc phục
