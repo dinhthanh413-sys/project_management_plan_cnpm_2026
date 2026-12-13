@@ -149,8 +149,6 @@ Trạng thái container:
 ```powershell
 docker compose logs --tail=50 web
 docker compose exec web odoo --version
-docker compose stop
-docker compose start
 ```
 ![docker compose logs](Images%20PMP-7/compose-logs.png)
 ![odoo server](Images%20PMP-7/odoo-server.png)
@@ -223,7 +221,7 @@ Vào liên hệ tạo Khach Test:
 Chạy lệnh `docker compose stop` 
 ![docker compose stop](Images%20PMP-7/docker-compose-stop.png)
 
-Sau đó chạy `docker compose ps` sẽ xuất hiện kết quả sau khi dùng lệnh dừng là tất cả đều đã trống không còn dữ liệu.
+Sau đó chạy `docker compose ps` sẽ xuất hiện kết quả sau khi dùng lệnh dừng là tất cả đều đã trống không có container nào đang chạy.
 ![docker after stop](Images%20PMP-7/docker-after-stop.png)
 
 Rồi chạy tiếp `docker compose start` 
