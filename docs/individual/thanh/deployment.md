@@ -133,14 +133,14 @@ odoo-lab/
 
 ### 4.6. Cấu hình Odoo
 
-Mục 4.6 — Giải thích cấu hình Odoo
-Thông số	Ý nghĩa
-admin_passwd	Mật khẩu quản lý cơ sở dữ liệu Odoo.
-addons_path	Đường dẫn chứa addon mở rộng.
-data_dir	Thư mục lưu dữ liệu tệp của Odoo.
-list_db = True	Cho phép liệt kê database.
-workers = 0	Sử dụng chế độ máy chủ đa luồng mặc định.
-log_level = info	Ghi log ở mức INFO trở lên.
+| Thông số | Ý nghĩa |
+|---|---|
+| `admin_passwd` | Mật khẩu quản lý cơ sở dữ liệu Odoo. |
+| `addons_path` | Đường dẫn chứa các addon mở rộng. |
+| `data_dir` | Thư mục lưu dữ liệu tệp của Odoo. |
+| `list_db = True` | Cho phép liệt kê cơ sở dữ liệu. |
+| `workers = 0` | Sử dụng chế độ máy chủ đa luồng. |
+| `log_level = info` | Thiết lập mức ghi log INFO. |
 
 ![Odoo config](images/pmp-13/07-odoo-conf-local.jpg)
 
@@ -148,7 +148,7 @@ log_level = info	Ghi log ở mức INFO trở lên.
 
 ### 4.7. File cấu hình Odoo mẫu
 
-Giải thích odoo.conf.example dùng để chia sẻ cấu hình cho thành viên khác mà không chứa mật khẩu thật.
+odoo.conf.example dùng để chia sẻ cấu hình cho thành viên khác mà không chứa mật khẩu thật.
 
 ![Odoo config example](images/pmp-13/08-odoo-conf-example.jpg)
 
@@ -162,8 +162,6 @@ Giải thích odoo.conf.example dùng để chia sẻ cấu hình cho thành vi�
 docker compose config --quiet
 $LASTEXITCODE
 ```
-
-Kết quả quan sát: Exit code 0.
 
 Exit code 0: Cấu hình Compose hợp lệ.
 
@@ -230,17 +228,20 @@ http://localhost:8069
 
 ### 6.2. Thiết lập thông tin cơ sở dữ liệu
 
-Tên database: `odoo_lab`.
-
-[Mô tả các thông tin đã thiết lập, không ghi mật khẩu.]
+| Thành phần | Thông tin |
+|---|---|
+| Database Name | `odoo_lab` |
+| Master Password | Đã che |
+| Email | Đã che thông tin cá nhân |
+| Password | Đã che |
+| Ngôn ngữ | Tiếng Việt |
+| Demo Data | Không chọn |
 
 ![Thiết lập database](images/pmp-13/14-database-input.jpg)
 
 *Hình 14. Nhập thông tin cơ sở dữ liệu.*
 
-### 6.3. Kiển tra database hiện có
-
-
+### 6.3. Kiểm tra database hiện có
 
 ![check database](images/pmp-13/15-database-already-exists.jpg)
 
@@ -248,7 +249,7 @@ Tên database: `odoo_lab`.
 
 ### 6.4. Đăng nhập Odoo
 
-[Mô tả kết quả đăng nhập.]
+Giao diện  đầy đủ Email và mật khẩu để điền
 
 ![Đăng nhập Odoo](images/pmp-13/16-odoo-login.jpg)
 
@@ -264,10 +265,11 @@ Tên database: `odoo_lab`.
 
 ### 7.2. Kết quả cài đặt
 
-Module	Vai trò
-Contacts	Quản lý khách hàng và thông tin liên hệ.
-Sales	Quản lý báo giá và đơn bán hàng.
-Inventory	Quản lý hàng tồn kho, nhập và xuất kho.
+| Module | Vai trò |
+|---|---|
+| Contacts | Quản lý khách hàng và thông tin liên hệ. |
+| Sales | Quản lý báo giá và đơn bán hàng. |
+| Inventory | Quản lý hàng tồn kho, nhập và xuất kho. |
 
 ![Ứng dụng đã cài đặt](images/pmp-13/18-installed-apps.jpg)
 
@@ -288,6 +290,12 @@ Trước khi dừng: Có liên hệ Test PMP-13, ID 6.
 ![Dữ liệu trước khi dừng](images/pmp-13/20-contact-before-stop.jpg)
 
 *Hình 20. Dữ liệu liên hệ trước khi dừng container.*
+### 8.3. Dừng hệ thống
+
+```powershell
+docker compose stop
+docker compose ps -a
+```
 
 Sau khi dừng hệ thống, hai container đều ở trạng thái `Exited (0)`.
 
@@ -344,7 +352,7 @@ Docker Volume giúp duy trì dữ liệu độc lập với vòng đời của c
 - Healthcheck kiểm tra trạng thái sẵn sàng của PostgreSQL.
 - Docker Volume duy trì dữ liệu sau khi dừng và khởi động lại container.
 - .env và odoo.conf chứa thông tin nhạy cảm, cần được loại trừ khỏi Git.
-- File cấu hình mẫu giúp các thành viên tái lập môi trường triển kha
+- File cấu hình mẫu giúp các thành viên tái lập môi trường triển 
 
 ## 11. Công cụ hỗ trợ
 
@@ -362,7 +370,6 @@ Docker Volume giúp duy trì dữ liệu độc lập với vòng đời của c
 ## 12. Kết luận
 
 
-Các kết quả có đủ minh chứng để đưa vào kết luận:
 - Triển khai Odoo 19 và PostgreSQL 15 thành công.
 - Truy cập được hệ thống tại localhost:8069.
 - Cài đặt được Contacts, Sales và Inventory.
