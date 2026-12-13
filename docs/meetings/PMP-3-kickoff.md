@@ -1,4 +1,4 @@
-
+# KICKOFF MEETING - CNPM 2026 - ODOO ERP
 ## 1. Thông tin cuộc họp
 
 | Nội dung | Thông tin |
@@ -10,14 +10,22 @@
 | Lịch họp trên Jira | 23h00 ngày 12/12/2026 |
 | Hình thức | Google Meet |
 | Chủ trì | Trần Đình Thành |
+| Thời gian bắt đầu thực tế | 11h05 |
+| Thời gian kết thúc thực tế |  |
 
-## 2. Thành viên dự kiến tham dự
 
-| STT | Thành viên | Vai trò |
-|---|---|---|
-| 1 | Trần Đình Thành | Leader |
-| 2 | Nguyễn Quốc Tuấn | Member |
-| 3 | Nguyễn Huỳnh Thiên Phúc | Member |
+## 2. Thành viên tham dự thực tế
+
+| STT | Thành viên | Vai trò | Trạng thái |
+|---|---|---|---|
+| 1 | Trần Đình Thành | Leader | Có mặt |
+| 2 | Nguyễn Quốc Tuấn | Member | Có mặt |
+| 3 | Nguyễn Huỳnh Thiên Phúc | Member | Có mặt |
+
+Tổng số thành viên: 3.
+Số thành viên tham dự: 3/3.
+Tỷ lệ tham dự: 100%.
+Số thành viên vắng mặt: 0.
 
 ## 3. Mục tiêu và phạm vi Sprint 1
 
@@ -75,6 +83,16 @@ Quy trình nghiệm thu:
 ### Quy trình Jira
 
     To Do -> In Progress -> In Review -> Done
+
+
+### 4.1. Quyết định đã chốt tại cuộc họp
+- Thống nhất quy định đặt tên branch và commit theo mã Jira.
+- Sử dụng Pull Request Template chung.
+- Báo cáo kỹ thuật được trình bày bằng Markdown, có minh chứng thực tế.
+- Thực hiện nghiệm thu chéo giữa các thành viên.
+- Tiếp tục hoàn thiện các nhiệm vụ còn tồn đọng trong Sprint 1.
+- Tổ chức Weekly Meeting vào thứ Ba, ngày 15/12/2026.
+
 
 ## 5. Tiến độ nhiệm vụ
 
@@ -148,12 +166,19 @@ trên Jira: trước 00h00 ngày 16/12/2026.
 - [Jira Project](https://dinhthanh413.atlassian.net/jira/software/projects/PMP/boards/3)
 - [GitHub Repository](https://github.com/dinhthanh413-sys/project_management_plan_cnpm_2026)
 - [PMP-3 - Kickoff Meeting](https://dinhthanh413.atlassian.net/browse/PMP-3)
+
+
+
 ## 9. Hình ảnh minh chứng (Evidence)
 
-![Kickoff Meeting](images/PMP-3/01-google-meet.jpg)
+### 9.1. Kiểm tra tiến độ Sprint 1
 
-*Hình 1. Minh chứng cuộc họp Kickoff.*
+![Kiểm tra tiến độ Jira](images/PMP-3/01-google-meet.jpg)
 
-![Kickoff Meeting](images/PMP-3/02-google-meet.jpg)
+*Hình 1. Cuộc họp Kickoff lúc 23h11 ngày 12/12/2026. Ba thành viên tham dự, trưởng nhóm chia sẻ bảng quản lý nhiệm vụ Sprint 1 trên Jira.*
 
-*Hình 2. Minh chứng quá trình họp nhóm.*
+### 9.2. Hướng dẫn quy trình GitHub
+
+![Hướng dẫn GitHub](images/PMP-3/02-google-meet.jpg)
+
+*Hình 2. Cuộc họp lúc 23h13 ngày 12/12/2026. Trưởng nhóm chia sẻ repository GitHub và danh sách branch của dự án.*
