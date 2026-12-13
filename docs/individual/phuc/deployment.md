@@ -179,7 +179,7 @@ docker compose exec web ls -la /mnt/extra-addons
 ![docker compose logs web short](Images%20PMP-7/docker-compose-logs-web-short.png)
 
 **Bước 3: kiểm tra thư mục bên trong container bằng `ls -la`.** [ls extra addons]
-![ls extra addons](Images%20PMP-7/ls-extra-addons.png)
+![ls extra addons](Images%20PMP-7/ls-extra-addons.png.png)
 
 Kết quả: thư mục `/mnt/extra-addons` tồn tại nhưng chỉ có `.` và `..`, tức là đang rỗng.
 
