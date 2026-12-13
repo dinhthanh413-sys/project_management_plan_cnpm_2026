@@ -1,249 +1,187 @@
-# PMP-9 – TRIỂN KHAI ODOO 19
+# PMP-9: BÁO CÁO TRIỂN KHAI ODOO 19 BẰNG DOCKER COMPOSE
 
-**Người thực hiện:** Nguyễn Quốc Tuấn  
-**Mã công việc:** PMP-9 – Deploy Odoo 19  
-**Nhánh Git:** `PMP-9-deploy-odoo`  
-**Trạng thái:** Hoàn thành – Chờ trưởng nhóm đánh giá
+**Sinh viên:** Nguyễn Quốc Tuấn  
+**Mã công việc:** PMP-9  
+**Dự án:** ERP Odoo 19  
+**Branch:** `PMP-9-deploy-odoo`  
+**Thời gian thực hiện:** 10/12/2026 – 13/12/2026
+
+---
 
 ## 1. Mục tiêu
 
-Triển khai hệ thống Odoo 19 bằng Docker Compose, sử dụng PostgreSQL làm hệ quản trị cơ sở dữ liệu.
+Thực hiện triển khai hệ thống Odoo 19 Community bằng Docker Compose kết hợp PostgreSQL 15. Kiểm tra khả năng khởi động hệ thống, truy cập giao diện Odoo, cài đặt các ứng dụng cơ bản và khả năng duy trì dữ liệu sau khi dừng và khởi động lại container.
 
-Các mục tiêu chính:
-- Cài đặt và khởi chạy Odoo 19 thành công.
-- Kết nối Odoo với PostgreSQL.
-- Truy cập được giao diện quản trị Odoo trên trình duyệt.
-- Cài đặt và kiểm tra các ứng dụng Contacts, Sales và Inventory.
-- Kiểm tra khả năng lưu trữ dữ liệu sau khi khởi động lại các container Docker.
+## 2. Môi trường thực hiện
 
-## 2. Môi trường triển khai
-
-| Thành phần | Phiên bản / Cấu hình |
+| Thành phần | Thông tin |
 |---|---|
 | Hệ điều hành | Windows |
-| Docker Desktop | 4.102.0 |
-| Docker Engine | 29.10.1 |
-| Docker Compose | v5.8.1 |
-| Odoo | 19.0-20261203 |
-| PostgreSQL | 15 |
-| Cổng truy cập | 8069 |
+| Công cụ triển khai | Docker Desktop |
+| Công cụ quản lý container | Docker Compose |
+| Hệ thống ERP | Odoo 19 Community |
+| Cơ sở dữ liệu | PostgreSQL 15 |
+| Địa chỉ truy cập | http://localhost:8069 |
+| Database thực hành | `odoo_lab` |
 
-## 3. Cấu trúc thư mục triển khai
+## 3. Cấu trúc thư mục
 
-```text
-odoo-lab/
-├── addons/
-├── config/
-│   └── odoo.conf
-├── .env
-└── compose.yaml
-```
+Các file cấu hình và hình ảnh minh chứng được sắp xếp theo cấu trúc dự án để thuận tiện quản lý và kiểm tra.
 
-**Hình 3.1. Cấu trúc thư mục triển khai thực tế**
-
-![Cấu trúc thư mục](evidence/<img width="432" height="858" alt="01-folder-structure" src="https://github.com/user-attachments/assets/34f77a31-6177-4e5c-b1e5-26bfe77455ed" />
-
+![Cấu trúc thư mục dự án](evidence/<img width="432" height="858" alt="01-folder-structure" src="https://github.com/user-attachments/assets/1b7005aa-8ae6-4fc2-a923-ee607c5304db" />
 )
 
-Chức năng các tệp và thư mục:
-- `compose.yaml`: Khai báo và cấu hình các dịch vụ Odoo, PostgreSQL.
-- `.env`: Lưu thông tin cấu hình và thông tin kết nối cơ sở dữ liệu trên máy cục bộ.
-- `config/odoo.conf`: Chứa cấu hình hoạt động của Odoo.
-- `addons/`: Thư mục chứa các module tùy chỉnh của Odoo.
+## 4. Cấu hình Docker Compose
 
-Các tệp chứa thông tin nhạy cảm được loại trừ khỏi Git thông qua `.gitignore`.
+Sử dụng Docker Compose để định nghĩa và quản lý hai dịch vụ chính là Odoo và PostgreSQL.
 
-## 4. Các bước triển khai
+### 4.1. File Compose
 
-### 4.1. Cấu hình Docker Compose
-
-Tạo tệp `compose.yaml` với hai dịch vụ chính:
-
-- **db:** Sử dụng PostgreSQL 15 để quản lý cơ sở dữ liệu.
-- **web:** Sử dụng Odoo 19 làm ứng dụng chính.
-
-Cấu hình các nội dung:
-- Kết nối giữa Odoo và PostgreSQL.
-- Thiết lập cổng truy cập.
-- Khai báo biến môi trường.
-- Thiết lập kiểm tra trạng thái hoạt động của PostgreSQL.
-- Cấu hình volume để lưu trữ dữ liệu lâu dài.
-
-**Hình 4.1.1. Cấu hình dịch vụ trong compose.yaml**
-
-![Cấu hình Compose](evidence/<img width="1876" height="1618" alt="02a-compose" src="https://github.com/user-attachments/assets/51dc5c2e-27f7-4079-b9cd-eff7ebdd1325" />
+![Cấu hình Docker Compose](evidence/<img width="1876" height="1618" alt="02a-compose" src="https://github.com/user-attachments/assets/0fe92c99-d304-4ed9-a0b6-54c91965f0fc" />
 )
 
-**Hình 4.1.2. Cấu hình biến môi trường trong .env**
+### 4.2. File biến môi trường
 
-![Cấu hình môi trường](evidence/<img width="1742" height="978" alt="02b-env" src="https://github.com/user-attachments/assets/61ee45eb-0107-4ebf-bc4a-19b4b51eff37" />
+Các biến môi trường được thiết lập riêng trong file `.env`, giúp quản lý thông tin cấu hình và hạn chế đưa thông tin nhạy cảm trực tiếp vào mã nguồn.
+
+![Cấu hình biến môi trường](evidence/<img width="1742" height="978" alt="02b-env" src="https://github.com/user-attachments/assets/21ae3cd2-a18a-4849-ac8e-49038fef1727" />
 )
 
-**Hình 4.1.3. Cấu hình Odoo trong odoo.conf**
+### 4.3. File cấu hình Odoo
 
-![Cấu hình Odoo](evidence/<img width="1840" height="962" alt="02c-odoo-conf" src="https://github.com/user-attachments/assets/9a76dd24-e736-474d-a8e3-edf5b379bdf9" />
+![Cấu hình Odoo](evidence/<img width="1840" height="962" alt="02c-odoo-conf" src="https://github.com/user-attachments/assets/27dddb5b-8d29-4d22-8571-e10264416ce0" />
 )
 
-*Lưu ý: Các giá trị mật khẩu và thông tin nhạy cảm đã được che trong ảnh minh chứng.*
+### 4.4. Kiểm tra cấu hình
 
-### 4.2. Kiểm tra cấu hình
-
-Sử dụng lệnh:
+Sử dụng lệnh sau để kiểm tra tính hợp lệ của cấu hình Docker Compose:
 
 ```powershell
 docker compose config --quiet
+$LASTEXITCODE
 ```
 
-**Kết quả:** Cấu hình Docker Compose được kiểm tra thành công, không xuất hiện lỗi.
+Kết quả mã thoát bằng `0` cho biết cấu hình hợp lệ.
 
-**Hình 4.2. Kết quả kiểm tra cấu hình Docker Compose**
-
-![Kiểm tra cấu hình](evidence/<img width="1834" height="1082" alt="03-compose-config-check" src="https://github.com/user-attachments/assets/eb6ae9d0-d7aa-4571-a815-3969a3274458" />
-
-
-### 4.3. Khởi chạy hệ thống
-
-Sử dụng lệnh:
-
-```powershell
-docker compose up -d
-```
-
-**Kết quả:**
-- Container PostgreSQL được tạo và khởi chạy thành công.
-- Container Odoo 19 được tạo và khởi chạy thành công.
-- Docker Network và các Volume cần thiết được tạo.
-
-### 4.4. Kiểm tra trạng thái hoạt động
-
-Sử dụng lệnh:
-
-```powershell
-docker compose ps
-```
-
-Kết quả kiểm tra:
-- PostgreSQL: Hoạt động với trạng thái Healthy.
-- Odoo: Hoạt động với trạng thái Up.
-- Cổng truy cập: `127.0.0.1:8069`.
-
-Kiểm tra phiên bản Odoo bằng lệnh:
-
-```powershell
-docker compose exec web odoo --version
-```
-
-Kết quả:
-
-```text
-Odoo Server 19.0-20261203
-```
-
-### 4.5. Truy cập giao diện Odoo
-
-Truy cập địa chỉ:
-
-```text
-http://127.0.0.1:8069
-```
-
-Tiến hành tạo và sử dụng cơ sở dữ liệu với tên:
-
-```text
-odoo_lab
-```
-
-**Hình 4.5. Minh chứng cơ sở dữ liệu odoo_lab**
-
-![Database odoo_lab](evidence/<img width="1082" height="670" alt="04-odoo-database" src="https://github.com/user-attachments/assets/9b44efd8-7eed-4c87-9e98-f451d44490bb" />
+![Kết quả kiểm tra Docker Compose](evidence/<img width="1834" height="1082" alt="03-compose-config-check" src="https://github.com/user-attachments/assets/d600069c-f0b1-4ade-b32e-d554f85a090e" />
 )
 
-Sau khi tạo thành công, truy cập được giao diện quản trị Odoo 19.
+## 5. Triển khai hệ thống Odoo 19
 
-### 4.6. Cài đặt các ứng dụng
+Sau khi hoàn tất cấu hình, tiến hành khởi chạy các dịch vụ bằng Docker Compose.
 
-Tiến hành cài đặt và kiểm tra ba ứng dụng:
+### 5.1. Kiểm tra trạng thái container
 
-- **Contacts:** Quản lý thông tin liên hệ và khách hàng.
-- **Sales:** Quản lý hoạt động bán hàng.
-- **Inventory:** Quản lý hàng hóa và kho.
+![Trạng thái container](evidence/<img width="2338" height="1204" alt="04a-container-status" src="https://github.com/user-attachments/assets/5bec09be-53a7-44e7-9ba5-f56d90cee733" />
+)
 
-**Kết quả:** Cả ba ứng dụng đều được cài đặt và sử dụng trên hệ thống Odoo 19.
+### 5.2. Kiểm tra phiên bản Odoo
 
-## 5. Kiểm tra khả năng lưu trữ dữ liệu
+Phiên bản máy chủ được kiểm tra là Odoo Server 19.0-20261203.
 
-Thực hiện kiểm tra dữ liệu sau khi khởi động lại Docker.
+![Phiên bản Odoo](evidence/<img width="2322" height="1214" alt="04b-odoo-version" src="https://github.com/user-attachments/assets/3e294bc5-0a9a-4404-b8a4-0dfc20b9e61b" />
+)
 
-**Bước 1:** Tạo một liên hệ thử nghiệm trong ứng dụng Contacts với thông tin:
+### 5.3. Truy cập giao diện hệ thống
 
-| Trường | Giá trị |
-|---|---|
-| Tên | Test PMP9 |
-| Email | testpmp9@example.com |
+Truy cập Odoo thông qua địa chỉ `http://localhost:8069`.
 
-**Hình 5.1. Dữ liệu thử nghiệm trước khi dừng container**
+![Giao diện Odoo](evidence/<img width="2874" height="1620" alt="04c-odoo-interface" src="https://github.com/user-attachments/assets/f16f0a62-e62b-42e0-8648-2f2ecdc15a24" />
+)
 
-![Dữ liệu trước restart](evidence/<img width="2880" height="1420" alt="05-before-restart" src="https://github.com/user-attachments/assets/940c6015-2e82-4892-8b93-2cd035e0dd2b" />
+### 5.4. Kiểm tra cơ sở dữ liệu
 
+Cơ sở dữ liệu sử dụng trong quá trình thực hành là `odoo_lab`.
 
-**Bước 2:** Dừng các dịch vụ Docker:
+![Cơ sở dữ liệu Odoo](evidence/04-odoo-database.png)
+
+### 5.5. Cài đặt ứng dụng
+
+Tiến hành cài đặt và kiểm tra các ứng dụng cơ bản:
+- Contacts.
+- Sales.
+- Inventory.
+
+![Các ứng dụng đã cài đặt](evidence/<img width="392" height="664" alt="04d-installed-apps" src="https://github.com/user-attachments/assets/bfedacfe-e9cb-4a65-8188-219760a277df" />
+)
+
+## 6. Kiểm tra khả năng duy trì dữ liệu
+
+Để kiểm tra dữ liệu có được duy trì sau khi khởi động lại container hay không, tiến hành tạo một liên hệ thử nghiệm có tên `Test PMP9`.
+
+### 6.1. Dữ liệu trước khi khởi động lại
+
+![Dữ liệu trước khi restart](evidence/<img width="1738" height="1240" alt="05-before-restart" src="https://github.com/user-attachments/assets/3af39761-d056-4449-8599-af7138665542" />
+)
+
+### 6.2. Dừng và khởi động lại container
+
+Sử dụng các lệnh:
 
 ```powershell
 docker compose stop
-```
-
-**Bước 3:** Khởi động lại các dịch vụ:
-
-```powershell
 docker compose start
-```
-
-**Bước 4:** Kiểm tra trạng thái container:
-
-```powershell
 docker compose ps
 ```
 
-**Hình 5.2. Trạng thái container sau khi khởi động lại**
+Sau khi khởi động lại, kiểm tra trạng thái hoạt động của các container.
 
-![Container sau restart](evidence/<img width="1722" height="784" alt="06-container-after-restart" src="https://github.com/user-attachments/assets/34007ca9-7c95-42b0-833e-1d403fa762a5" />
+![Container sau khi restart](evidence/<img width="2338" height="1214" alt="06-container-after-restart" src="https://github.com/user-attachments/assets/6d46ffa1-c9ae-4186-b556-abfd1ba415da" />
 )
 
-**Bước 5:** Truy cập lại Odoo, mở ứng dụng Contacts và kiểm tra liên hệ thử nghiệm.
+### 6.3. Kiểm tra dữ liệu sau khi khởi động lại
 
-**Hình 5.3. Dữ liệu thử nghiệm sau khi khởi động lại container**
+Truy cập lại hệ thống Odoo và kiểm tra liên hệ `Test PMP9`. Kết quả cho thấy bản ghi vẫn được giữ lại sau quá trình dừng và khởi động lại container.
 
-![Dữ liệu sau restart](evidence/<img width="2880" height="1186" alt="07-data-after-restart" src="https://github.com/user-attachments/assets/fe5e0219-4c0f-4584-9719-ececf31f9b9c" />
+![Dữ liệu sau khi restart](evidence/<img width="2856" height="1516" alt="07-data-after-restart" src="https://github.com/user-attachments/assets/2519364e-c150-4501-962d-814ea926e921" />
 )
 
-**Kết quả:** Liên hệ thử nghiệm vẫn xuất hiện sau khi khởi động lại các container. Điều này xác nhận dữ liệu được lưu trữ thành công và không bị mất khi dừng, khởi động lại dịch vụ.
+## 7. Khó khăn và cách xử lý
 
-## 6. Cấu hình bảo mật
-
-Trong quá trình triển khai, thực hiện các biện pháp bảo mật sau:
-
-- Lưu thông tin kết nối PostgreSQL trong tệp `.env`.
-- Lưu Master Password của Odoo trong `config/odoo.conf`.
-- Sử dụng `.gitignore` để loại trừ các tệp chứa mật khẩu khỏi Git.
-- Không đưa mật khẩu và thông tin nhạy cảm lên GitHub.
-- Che thông tin cá nhân như email và số điện thoại trong ảnh minh chứng công khai.
-
-## 7. Các vấn đề gặp phải và cách xử lý
-
-| Vấn đề | Cách xử lý |
+| Khó khăn | Cách xử lý |
 |---|---|
-| Docker Engine chưa hoạt động | Khởi động lại Docker Desktop. |
-| Không truy cập được Docker API | Kiểm tra trạng thái Docker Desktop và khởi động Docker Engine. |
-| Master Password không chính xác | Kiểm tra lại cấu hình `admin_passwd` trong `odoo.conf`. |
-| Quên mật khẩu đăng nhập tài khoản Odoo | Sử dụng Odoo Shell kết nối đúng database `odoo_lab`, kiểm tra tài khoản và đặt lại mật khẩu đăng nhập. |
-| Cảnh báo thư mục addons không hợp lệ | Kiểm tra đường dẫn thư mục addons; cảnh báo không ảnh hưởng đến việc chạy Odoo cơ bản khi chưa có module tùy chỉnh. |
+| Chạy lệnh Docker Compose tại sai thư mục nên không tìm thấy file cấu hình. | Di chuyển đến đúng thư mục chứa file Compose trước khi thực hiện lệnh. |
+| Docker Desktop Engine chưa hoạt động nên một số lệnh Docker không thực hiện được. | Khởi động Docker Desktop và chờ Engine sẵn sàng. |
+| Cần xác minh dữ liệu có còn sau khi container khởi động lại. | Tạo bản ghi thử nghiệm, thực hiện stop/start và kiểm tra lại dữ liệu. |
 
-Các dịch vụ Docker đã được khởi động lại thành công mà không xóa các volume dữ liệu.
+## 8. Kết quả thực hiện
 
-## 8. Kết luận
+Qua quá trình triển khai, đã đạt được các kết quả:
 
-Công việc triển khai Odoo 19 bằng Docker Compose đã được thực hiện thành công.
+- Cấu hình và kiểm tra Docker Compose thành công.
+- Triển khai Odoo 19 Community kết hợp PostgreSQL 15.
+- Truy cập được giao diện Odoo thông qua cổng 8069.
+- Tạo và sử dụng cơ sở dữ liệu `odoo_lab`.
+- Cài đặt các ứng dụng Contacts, Sales và Inventory.
+- Tạo dữ liệu thử nghiệm `Test PMP9`.
+- Dừng và khởi động lại container thành công.
+- Kiểm tra dữ liệu vẫn được duy trì sau khi khởi động lại.
 
+## 9. Công cụ hỗ trợ
+
+| Công cụ | Mục đích sử dụng |
+|---|---|
+| Docker Desktop | Quản lý môi trường Docker. |
+| Docker Compose | Cấu hình và triển khai các dịch vụ. |
+| Odoo 19 Community | Hệ thống ERP thực hành. |
+| PostgreSQL 15 | Quản lý cơ sở dữ liệu. |
+| PowerShell | Thực hiện lệnh triển khai và kiểm tra. |
+| Visual Studio Code | Chỉnh sửa file cấu hình và tài liệu. |
+| Git và GitHub | Quản lý phiên bản và lưu trữ mã nguồn, tài liệu. |
+| ChatGPT | Hỗ trợ giải thích lệnh, hướng dẫn xử lý lỗi và rà soát báo cáo. |
+
+## 10. Tài liệu tham khảo
+
+1. Odoo Documentation 19.0: https://www.odoo.com/documentation/19.0/
+2. Docker Compose Documentation: https://docs.docker.com/compose/
+3. Docker Documentation: https://docs.docker.com/
+4. PostgreSQL Documentation 15: https://www.postgresql.org/docs/15/
+
+## 11. Kết luận
+
+Thông qua nhiệm vụ PMP-9, mình đã thực hiện triển khai Odoo 19 Community bằng Docker Compose kết hợp PostgreSQL 15. Hệ thống có thể truy cập và sử dụng các ứng dụng cơ bản. Ngoài ra, mình đã kiểm tra khả năng duy trì dữ liệu thông qua quá trình dừng và khởi động lại container.
+
+Các kết quả thực hiện được ghi nhận bằng hình ảnh minh chứng trong thư mục `evidence` của repository.
 Hệ thống đáp ứng các yêu cầu:
 - Odoo 19 hoạt động và kết nối được với PostgreSQL.
 - Truy cập được giao diện quản trị thông qua trình duyệt.
