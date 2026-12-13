@@ -78,7 +78,7 @@ workers = 0
 log_level = info
 ```
 `compose.yaml`: 
-```yalm
+```yaml
 name: odoo-lab
 services:
   db:
@@ -136,6 +136,7 @@ docker compose config --services
 docker compose up -d
 docker compose ps
 ```
+Chạy docker compose config --quiet trong C:\odoo-lab. Lệnh không in ra lỗi hay cảnh báo nào, nghĩa là cú pháp compose.yaml hợp lệ và biến ODOO_DB_PASSWORD trong .env đã được nhận. 
 ![docker compose quiet và services](Images%20PMP-7/docker-compose-quiet-và-services.png)
 
 ![docker compose up](Images%20PMP-7/docker-compose-up.png)
@@ -154,8 +155,44 @@ docker compose start
 ![docker compose logs](Images%20PMP-7/compose-logs.png)
 ![odoo server](Images%20PMP-7/odoo-server.png)
 
-Sau khi chạy `docker compose exec web odoo --version` thì tiếp theo sẽ vào giao diện web Odoo (http://localhost:8069/) 
+## 6.3. Kiểm tra cảnh báo trong log
 
+Trong ảnh `compose-logs.png` (lệnh `docker compose logs --tail=50 web`) có hai cảnh báo:
+
+1. `invalid addons directory '/mnt/extra-addons', skipped` (xuất hiện 2 lần liên tiếp)
+2. `missing --http-interface/http_interface, using 0.0.0.0 by default, will change to 127.0.0.1 in 20.0`
+
+![docker compose logs hien 2 canh bao](Images%20PMP-7/docker-compose-logs-hien-2-canh-bao.png)
+
+Để tìm nguyên nhân của cảnh báo thứ nhất, chạy các lệnh sau:
+
+```powershell
+docker compose logs web | Select-String "addons"
+docker compose logs web | Select-String "invalid addons"
+docker compose exec web ls -la /mnt/extra-addons
+```
+**Bước 1: lọc log theo từ khóa `addons`.** Kết quả khá dài vì từ này xuất hiện trong nhiều dòng log khác. Phần đầu cho thấy hai dòng WARNING và dòng `INFO odoo: addons paths`; dòng này cho thấy Odoo vẫn nạp các đường dẫn addons mặc định. 
+![docker compose logs web](Images%20PMP-7/docker-compose-logs-web.png)
+
+
+**Bước 2: lọc kỹ hơn bằng `invalid addons`.** Kết quả chỉ còn các dòng `WARNING ... invalid addons directory '/mnt/extra-addons', skipped`. 
+![docker compose logs web short](Images%20PMP-7/docker-compose-logs-web-short.png)
+
+**Bước 3: kiểm tra thư mục bên trong container bằng `ls -la`.** [ls extra addons]
+![ls extra addons](Images%20PMP-7/ls-extra-addons.png)
+
+Kết quả: thư mục `/mnt/extra-addons` tồn tại nhưng chỉ có `.` và `..`, tức là đang rỗng.
+
+| Cảnh báo | Nguyên nhân | Xử lý | Kết quả |
+|---|---|---|---|
+| `invalid addons directory '/mnt/extra-addons', skipped` | `./addons` được mount vào `/mnt/extra-addons` nhưng chưa có module nào (không có `__manifest__.py`), nên Odoo bỏ qua đường dẫn này | Giữ nguyên cấu hình vì thư mục dành cho custom module ở các bước sau; khi có module, cảnh báo sẽ tự hết | Odoo vẫn nạp các đường dẫn addons mặc định (`/usr/lib/python3/dist-packages/odoo/addons`, `/var/lib/odoo/addons/19.0`), khởi động và chạy bình thường |
+| `missing --http-interface/http_interface, using 0.0.0.0 by default` | `odoo.conf` chưa khai báo `http_interface`, nên Odoo lắng nghe trên mọi địa chỉ bên trong container | Giữ nguyên; việc giới hạn truy cập đã làm ở cổng ánh xạ `127.0.0.1:8069:8069` trong `compose.yaml` | Chỉ máy local truy cập được `http://localhost:8069/`; đây là thông báo về thay đổi mặc định ở bản 20.0, không ảnh hưởng bản 19.0 |
+
+Ngoài hai cảnh báo trên, log xác nhận Odoo 19.0 dùng đúng file cấu hình `/etc/odoo/odoo.conf`, kết nối cơ sở dữ liệu `odoo@db:5432` và dịch vụ HTTP chạy trên cổng 8069. Các cron job sau đó chạy ổn định.
+
+## 6.4 Tạo database và cài ứng dụng
+
+Sau khi chạy `docker compose exec web odoo --version` thì tiếp theo sẽ vào giao diện web Odoo (http://localhost:8069/) 
 Hình ảnh giao diện:
 ![giao dien odoo](Images%20PMP-7/giao-dien-odoo.png)
 
@@ -182,7 +219,7 @@ Vào liên hệ tạo Khach Test:
 ![tao Khach Test](Images%20PMP-7/tao-Khach-Test.png)
 
 
-## 6.3. Kiểm tra dữ liệu sau khi dừng/chạy lại
+## 6.5. Kiểm tra dữ liệu sau khi dừng/chạy lại
 Chạy lệnh `docker compose stop` 
 ![docker compose stop](Images%20PMP-7/docker-compose-stop.png)
 
