@@ -133,7 +133,14 @@ odoo-lab/
 
 ### 4.6. Cấu hình Odoo
 
-[Giải thích admin_passwd, addons_path, data_dir, list_db, workers và log_level.]
+Mục 4.6 — Giải thích cấu hình Odoo
+Thông số	Ý nghĩa
+admin_passwd	Mật khẩu quản lý cơ sở dữ liệu Odoo.
+addons_path	Đường dẫn chứa addon mở rộng.
+data_dir	Thư mục lưu dữ liệu tệp của Odoo.
+list_db = True	Cho phép liệt kê database.
+workers = 0	Sử dụng chế độ máy chủ đa luồng mặc định.
+log_level = info	Ghi log ở mức INFO trở lên.
 
 ![Odoo config](images/pmp-13/07-odoo-conf-local.jpg)
 
@@ -141,7 +148,7 @@ odoo-lab/
 
 ### 4.7. File cấu hình Odoo mẫu
 
-[Giải thích mục đích của odoo.conf.example.]
+Giải thích odoo.conf.example dùng để chia sẻ cấu hình cho thành viên khác mà không chứa mật khẩu thật.
 
 ![Odoo config example](images/pmp-13/08-odoo-conf-example.jpg)
 
@@ -158,7 +165,7 @@ $LASTEXITCODE
 
 Kết quả quan sát: Exit code 0.
 
-[Giải thích ý nghĩa kết quả.]
+Exit code 0: Cấu hình Compose hợp lệ.
 
 ![Kiểm tra cấu hình](images/pmp-13/09-compose-config-check.jpg)
 
@@ -170,7 +177,9 @@ Kết quả quan sát: Exit code 0.
 docker compose up -d
 ```
 
-[Mô tả quá trình tạo network, volume và khởi động container.]
+- Network odoo-lab_default được tạo.
+- Hai volume odoo-lab_db_data và odoo-lab_odoo_data được tạo.
+- PostgreSQL Healthy, Odoo Started.
 
 ![Khởi động Docker Compose](images/pmp-13/10-compose-up.jpg)
 
@@ -229,19 +238,11 @@ Tên database: `odoo_lab`.
 
 *Hình 14. Nhập thông tin cơ sở dữ liệu.*
 
-### 6.3. Xử lý lỗi cơ sở dữ liệu đã tồn tại
+### 6.3. Kiển tra database hiện có
 
-Thông báo lỗi:
 
-```text
-Database creation error: database 'odoo_lab' already exists!
-```
 
-Nguyên nhân: [Giải thích nguyên nhân thực tế.]
-
-Cách xử lý: [Mô tả cách đã thực hiện để tiếp tục sử dụng database.]
-
-![Lỗi database](images/pmp-13/15-database-already-exists.jpg)
+![check database](images/pmp-13/15-database-already-exists.jpg)
 
 *Hình 15. Thông báo cơ sở dữ liệu đã tồn tại.*
 
@@ -263,11 +264,10 @@ Cách xử lý: [Mô tả cách đã thực hiện để tiếp tục sử dụn
 
 ### 7.2. Kết quả cài đặt
 
-| Module | Tên tiếng Việt | Vai trò |
-|---|---|---|
-| Contacts | Liên hệ | [Bổ sung] |
-| Sales | Bán hàng | [Bổ sung] |
-| Inventory | Tồn kho | [Bổ sung] |
+Module	Vai trò
+Contacts	Quản lý khách hàng và thông tin liên hệ.
+Sales	Quản lý báo giá và đơn bán hàng.
+Inventory	Quản lý hàng tồn kho, nhập và xuất kho.
 
 ![Ứng dụng đã cài đặt](images/pmp-13/18-installed-apps.jpg)
 
@@ -284,19 +284,12 @@ Tên liên hệ: `Test PMP-13`.
 *Hình 19. Tạo dữ liệu liên hệ thử nghiệm.*
 
 ### 8.2. Kiểm tra dữ liệu trước khi dừng hệ thống
-
+Trước khi dừng: Có liên hệ Test PMP-13, ID 6.
 ![Dữ liệu trước khi dừng](images/pmp-13/20-contact-before-stop.jpg)
 
 *Hình 20. Dữ liệu liên hệ trước khi dừng container.*
 
-### 8.3. Dừng hệ thống
-
-```bash
-docker compose stop
-docker compose ps -a
-```
-
-[Nhận xét trạng thái Exited (0) của các container.]
+Sau khi dừng hệ thống, hai container đều ở trạng thái `Exited (0)`.
 
 ![Dừng container](images/pmp-13/21-compose-stop.jpg)
 
@@ -309,7 +302,7 @@ docker compose start
 docker compose ps
 ```
 
-[Nhận xét trạng thái container sau khi khởi động lại.]
+Sau khi khởi động lại, PostgreSQL ở trạng thái Healthy và Odoo ở trạng thái Up.
 
 ![Khởi động lại container](images/pmp-13/22-compose-start.jpg)
 
@@ -321,40 +314,62 @@ docker compose ps
 
 *Hình 23. Kiểm tra lại dữ liệu Test PMP-13.*
 
-[So sánh dữ liệu trước và sau khi stop/start. Giải thích vai trò của Docker Volume.]
+Dữ liệu sau khi khởi động lại vẫn còn liên hệ `Test PMP-13` với ID 6.
+
+Docker Volume giúp duy trì dữ liệu độc lập với vòng đời của container.
+
 
 ## 9. Tổng hợp kết quả kiểm tra
 
 | STT | Nội dung kiểm tra | Kết quả |
 |---|---|---|
-| 1 | Kiểm tra Docker Images | [Kết quả] |
-| 2 | Kiểm tra cấu hình Compose | [Kết quả] |
-| 3 | Khởi động PostgreSQL | [Kết quả] |
-| 4 | Khởi động Odoo | [Kết quả] |
-| 5 | Kiểm tra phiên bản Odoo | [Kết quả] |
-| 6 | Truy cập localhost:8069 | [Kết quả] |
-| 7 | Thiết lập database | [Kết quả] |
-| 8 | Cài đặt Contacts | [Kết quả] |
-| 9 | Cài đặt Sales | [Kết quả] |
-| 10 | Cài đặt Inventory | [Kết quả] |
-| 11 | Tạo dữ liệu thử nghiệm | [Kết quả] |
-| 12 | Dừng và khởi động lại hệ thống | [Kết quả] |
-| 13 | Kiểm tra dữ liệu sau khi khởi động lại | [Kết quả] |
+| 1 | Kiểm tra Docker Images | Có odoo:19.0 và postgres:15 |
+| 2 | Kiểm tra cấu hình Compose | Exit code 0 |
+| 3 | Khởi động PostgreSQL | Healthy |
+| 4 | Khởi động Odoo | Up |
+| 5 | Kiểm tra phiên bản Odoo | 19.0-20261203 |
+| 6 | Truy cập localhost:8069 | Thành công |
+| 7 | Kiểm tra database | odoo_lab |
+| 8 | Cài đặt Contacts | Thành công |
+| 9 | Cài đặt Sales | Thành công |
+| 10 | Cài đặt Inventory | Thành công |
+| 11 | Tạo dữ liệu thử nghiệm | Test PMP-13 |
+| 12 | Dừng và khởi động lại hệ thống | Thành công |
+| 13 | Kiểm tra dữ liệu sau khi khởi động lại | Dữ liệu vẫn được duy trì |
 
-## 10. Lỗi gặp phải và cách xử lý
 
-| Lỗi | Nguyên nhân | Cách xử lý | Kết quả |
-|---|---|---|---|
-| Database odoo_lab đã tồn tại | [Bổ sung] | [Bổ sung] | [Bổ sung] |
+## 10. Kiến thức thu được
 
-## 11. Kiến thức thu được
+- Docker Compose quản lý đồng thời Odoo và PostgreSQL.
+- Healthcheck kiểm tra trạng thái sẵn sàng của PostgreSQL.
+- Docker Volume duy trì dữ liệu sau khi dừng và khởi động lại container.
+- .env và odoo.conf chứa thông tin nhạy cảm, cần được loại trừ khỏi Git.
+- File cấu hình mẫu giúp các thành viên tái lập môi trường triển kha
 
-[Tự trình bày kiến thức về Docker Compose, PostgreSQL, Odoo, Docker Volume và bảo mật cấu hình sau khi thực hành.]
+## 11. Công cụ hỗ trợ
+
+| Công cụ | Mục đích sử dụng |
+|---|---|
+| Docker Desktop | Quản lý môi trường Docker |
+| Docker Compose | Triển khai và quản lý container |
+| Odoo 19 Community | Hệ thống ERP thực hành |
+| PostgreSQL 15 | Quản lý cơ sở dữ liệu |
+| PowerShell | Thực hiện các lệnh triển khai |
+| Visual Studio Code | Soạn thảo cấu hình và tài liệu |
+| Git và GitHub | Quản lý phiên bản và báo cáo |
+| ChatGPT | Hỗ trợ tìm hiểu kiến thức, hướng dẫn thực hành và rà soát báo cáo |
 
 ## 12. Kết luận
 
-[Đánh giá mức độ hoàn thành nhiệm vụ PMP-13, những nội dung đã thực hiện được và những hạn chế còn tồn tại.]
+
+Các kết quả có đủ minh chứng để đưa vào kết luận:
+- Triển khai Odoo 19 và PostgreSQL 15 thành công.
+- Truy cập được hệ thống tại localhost:8069.
+- Cài đặt được Contacts, Sales và Inventory.
+- Kiểm tra thành công khả năng duy trì dữ liệu sau stop/start.
+- Có 23 ảnh minh chứng thực hành.
+- Chưa kiểm tra riêng log hoạt động của Odoo.
 
 ## 13. Tài liệu tham khảo
 
-- Odoo_19_ERP_Docker_Custom_Module_Guide_Illustrated.pdf – Tài liệu giảng viên cung cấp.
+- Odoo_19_ERP_Docker_Custom_Module_Guide_Illustrated.pdf – Tài liệu giảng viên cung cấp, trang 7–12.
