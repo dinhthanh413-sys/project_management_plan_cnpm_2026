@@ -1,4 +1,4 @@
-# Báo cáo triển khai Odoo 19 bằng Docker Compose
+# PMP-7 Báo cáo triển khai Odoo 19 bằng Docker Compose - Nguyễn Huỳnh Thiên Phúc
 
 ## 1. Thông tin nhiệm vụ
 
