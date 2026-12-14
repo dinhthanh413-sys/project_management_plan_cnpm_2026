@@ -1,5 +1,4 @@
-
-# PMP-13 – Triển khai Odoo 19 bằng Docker Compose
+# PMP-13 – Triển khai Odoo 19 bằng Docker Compose – Trần Đình Thành
 
 ## 1. Thông tin nhiệm vụ
 
@@ -14,7 +13,7 @@
 
 ## 2. Mục tiêu
 
-	Triển khai Odoo 19, PostgreSQL 15, cài đặt module và kiểm tra lưu trữ dữ liệu.
+Triển khai Odoo 19, PostgreSQL 15, cài đặt module và kiểm tra lưu trữ dữ liệu.
 ## 3. Môi trường thực hiện
 
 | Thành phần | Thông tin |
@@ -34,7 +33,7 @@
 docker images
 ```
 
-	Đã có odoo:19.0 và postgres:15
+Đã có odoo:19.0 và postgres:15
 
 ![Docker Images](images/pmp-13/01-docker-images.jpg)
 
@@ -183,11 +182,14 @@ docker compose up -d
 
 *Hình 10. Khởi động hệ thống Odoo và PostgreSQL.*
 
+
 ### 5.3. Kiểm tra trạng thái container
 
 ```bash
 docker compose ps
 ```
+
+Kết quả kiểm tra:
 
 | Service | Image | Trạng thái quan sát |
 |---|---|---|
@@ -218,9 +220,7 @@ Odoo Server 19.0-20261203
 
 ### 6.1. Truy cập Odoo
 
-Địa chỉ truy cập:
-
-http://localhost:8069
+Địa chỉ truy cập: http://localhost:8069
 
 ![Giao diện tạo database](images/pmp-13/13-database-form.jpg)
 
@@ -243,17 +243,23 @@ http://localhost:8069
 
 ### 6.3. Kiểm tra database hiện có
 
-![check database](images/pmp-13/15-database-already-exists.jpg)
+![Kiểm tra database](images/pmp-13/15-database-already-exists.jpg)
 
 *Hình 15. Thông báo cơ sở dữ liệu đã tồn tại.*
 
-### 6.4. Đăng nhập Odoo
+- Hiện tượng: Database creation error: database 'odoo_lab' already exists!
+- Nguyên nhân: Nhấn nút Create database hai lần, dẫn đến yêu cầu tạo cơ sở dữ liệu trùng tên.
+- Cách xử lý: Sử dụng cơ sở dữ liệu odoo_lab đã tồn tại thay vì tiếp tục tạo mới.
+- Kết quả: Truy cập được giao diện đăng nhập Odoo và tiếp tục quá trình thực hành.
 
-Giao diện  đầy đủ Email và mật khẩu để điền
+### 6.4. Đăng nhập Odoo
 
 ![Đăng nhập Odoo](images/pmp-13/16-odoo-login.jpg)
 
 *Hình 16. Giao diện đăng nhập Odoo.*
+
+- Email và Password: Thông tin xác thực tài khoản người dùng Odoo.
+- Master Password: Mật khẩu quản lý cơ sở dữ liệu, không phải mật khẩu đăng nhập người dùng.
 
 ## 7. Cài đặt các ứng dụng Odoo
 
@@ -286,7 +292,11 @@ Tên liên hệ: `Test PMP-13`.
 *Hình 19. Tạo dữ liệu liên hệ thử nghiệm.*
 
 ### 8.2. Kiểm tra dữ liệu trước khi dừng hệ thống
-Trước khi dừng: Có liên hệ Test PMP-13, ID 6.
+
+- Tên liên hệ: Test PMP-13.
+- ID bản ghi: 6.
+- Trạng thái: Dữ liệu đã được lưu và hiển thị trong ứng dụng Contacts.
+
 ![Dữ liệu trước khi dừng](images/pmp-13/20-contact-before-stop.jpg)
 
 *Hình 20. Dữ liệu liên hệ trước khi dừng container.*
@@ -324,7 +334,11 @@ Sau khi khởi động lại, PostgreSQL ở trạng thái Healthy và Odoo ở 
 
 Dữ liệu sau khi khởi động lại vẫn còn liên hệ `Test PMP-13` với ID 6.
 
-Docker Volume giúp duy trì dữ liệu độc lập với vòng đời của container.
+- db_data: Lưu trữ dữ liệu PostgreSQL.
+- odoo_data: Lưu trữ dữ liệu tệp và filestore của Odoo.
+
+Kết quả kiểm tra xác nhận dữ liệu vẫn được duy trì sau khi dừng và khởi động lại container.
+
 
 
 ## 9. Tổng hợp kết quả kiểm tra
@@ -346,13 +360,24 @@ Docker Volume giúp duy trì dữ liệu độc lập với vòng đời của c
 | 13 | Kiểm tra dữ liệu sau khi khởi động lại | Dữ liệu vẫn được duy trì |
 
 
+### 9.1. Lỗi phát sinh và cách xử lý
+
+| Nội dung | Ghi nhận |
+|---|---|
+| Lỗi phát sinh | Database odoo_lab already exists |
+| Nguyên nhân | Nhấn nút Create database hai lần |
+| Cách xử lý | Sử dụng database đã tồn tại |
+| Kết quả | Đăng nhập Odoo và tiếp tục thực hành thành công |
+
+
 ## 10. Kiến thức thu được
 
 - Docker Compose quản lý đồng thời Odoo và PostgreSQL.
 - Healthcheck kiểm tra trạng thái sẵn sàng của PostgreSQL.
 - Docker Volume duy trì dữ liệu sau khi dừng và khởi động lại container.
 - .env và odoo.conf chứa thông tin nhạy cảm, cần được loại trừ khỏi Git.
-- File cấu hình mẫu giúp các thành viên tái lập môi trường triển 
+- File cấu hình mẫu giúp các thành viên tái lập môi trường triển khai mà không cần chia sẻ thông tin nhạy cảm.
+- Cần phân biệt Master Password quản lý cơ sở dữ liệu và mật khẩu đăng nhập Odoo.
 
 ## 11. Công cụ hỗ trợ
 
