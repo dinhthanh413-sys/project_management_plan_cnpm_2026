@@ -56,12 +56,14 @@ Sau đó dùng lệnh `dir` để hiện danh sách file cấu hình cục bộ,
 ![Danh sách file cấu hình cục bộ](Images%20PMP-8/folder-structure.png)
 *Hình 1. Các file cấu hình trong thư mục làm việc `C:\odoo-lab` (nằm ngoài repo).*
 
-![Thư mục config](Images%20PMP-8/config-dir.png)
+![Thư mục config](Images%20PMP-8/dir-config.png)
+
 *Hình 2. `config/` có `odoo.conf` (không commit) và `odoo.conf.example` (commit).*
 
 Ảnh gitignore.png là kết quả lệnh type .gitignore, cho thấy .env, config/odoo.conf và backups/ nằm trong danh sách không đưa lên Git. 
 
 ![Nội dung .gitignore](Images%20PMP-8/gitignore.png)
+
 *Hình 3. `.gitignore` loại trừ `.env`, `config/odoo.conf` và `backups/`.*
 
 ## 4. Cấu trúc repository đề xuất
@@ -130,16 +132,20 @@ Thông tin môi trường (theo Definition of Done, trang 39):
 | Image digest | <ghi cột DIGEST của odoo:19.0 và postgres:15 từ Hình 4> |
 
 ![Image và digest](Images%20PMP-8/images-digests.png)
+
 *Hình 4. `docker images --digests`: image `odoo:19.0` và `postgres:15`.*
 
-![Trạng thái container](Images%20PMP-8/compose-ps.png)
+![Trạng thái container](Images%20PMP-8/docker-compose-ps.png)
+
 *Hình 5. `docker compose ps`: `db` healthy, `web` Up.*
 
 ![3 ứng dụng đã cài](Images%20PMP-8/3-apps-cho-odoo.png)
+
 *Hình 6. Contacts, Sales, Inventory đã được cài.*
 
 ![Dữ liệu còn sau khi chạy lại](Images%20PMP-8/Khach-Test-sau-khi-chay-1.png)
 ![Dữ liệu còn sau khi chạy lại](Images%20PMP-8/Khach-Test-sau-khi-chay-2.png)
+
 *Hình 7. Liên hệ `Khach Test` vẫn còn sau `docker compose stop` và `docker compose start`.*
 
 Liên hệ với phần quản lý Git: các file `.env` và `odoo.conf` chứa mật khẩu nên được giữ cục bộ, còn `compose.yaml` chỉ tham chiếu biến nên có thể commit.
