@@ -22,9 +22,9 @@ Odoo Community là phiên bản ERP mã nguồn mở của Odoo, có cấu trúc
 
 | Tầng | Chức năng |
 |---|---|
-| Presentation | Hiển thị giao diện và tiếp nhận thao tác người dùng. |
-| Business Logic | Xử lý nghiệp vụ bằng Python và ORM. |
-| Persistence | Lưu trữ và truy xuất dữ liệu bằng PostgreSQL. |
+| Presentation | Cung cấp giao diện web, hiển thị dữ liệu và tiếp nhận các thao tác của người dùng. |
+| Business Logic | Xử lý các quy tắc nghiệp vụ bằng Python, kiểm tra dữ liệu và sử dụng ORM để tương tác với cơ sở dữ liệu. |
+| Persistence | Sử dụng PostgreSQL để lưu trữ và truy xuất dữ liệu nghiệp vụ. Filestore hỗ trợ lưu trữ các tệp đính kèm. |
 
 ## 5. Kiểm tra môi trường Docker
 
@@ -88,11 +88,34 @@ Hình 5 - Docker Desktop.
 
 Hình 6 - Hello World.
 
-### 7.7. Kiểm tra Docker Images
+### 7.7. Kiểm tra Docker Pull
+
+![Pull Odoo](images/08-pull-odoo.png)
+
+*Hình 7. Kiểm tra docker pull odoo:19.0.*
+
+![Pull PostgreSQL](images/09-pull-postgres.png)
+
+*Hình 8. Kiểm tra docker pull postgres:15.*
+Kết quả kiểm tra bổ sung ngày 14/12/2026: Cả hai lệnh docker pull đều trả về Image is up to date.
+### 7.8. Kiểm tra Docker Images
 
 ![Docker Images](images/07-docker-images.webp)
 
-Hình 7 - Docker Images.
+*Hình 9. Kiểm tra Docker Images ban đầu.*
+
+![Docker Images List](images/10-docker-images-list.png)
+
+*Hình 10. Danh sách Docker Images trong lần kiểm tra bổ sung.*
+
+![Docker Images Check](images/11-docker-images-check.png)
+
+*Hình 11. Kiểm tra riêng Odoo 19.0 và PostgreSQL 15.*
+
+### 7.9. Ghi nhận lỗi phát sinh
+
+Trong lần thực hành ban đầu không phát sinh lỗi. Trong lần kiểm tra bổ sung, Docker Engine chưa sẵn sàng kết nối. Sau khi khởi động Docker Desktop, các lệnh kiểm tra và docker pull đều thực hiện thành công.
+
 
 ## 8. Kết luận
 
@@ -100,7 +123,6 @@ Môi trường Docker trên máy tính cá nhân đã được kiểm tra và ho
 
 Hai image Odoo 19.0 và PostgreSQL 15 đã có trên máy, sẵn sàng cho nhiệm vụ triển khai Odoo bằng Docker Compose.
 
-**Kết quả thực hành:** Đạt yêu cầu.
 
 ## 9. Tài liệu tham khảo
 
