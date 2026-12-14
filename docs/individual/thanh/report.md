@@ -15,13 +15,22 @@
 
 ## 2. Mục tiêu
 
-[Trình bày mục tiêu nghiên cứu Odoo, phân loại tài sản Git, đề xuất repository và tìm hiểu Addon, ORM.]
+- Nghiên cứu kiến thức nền tảng về Odoo 19 Community.
+- Tổng hợp kết quả nghiên cứu và thực hành từ PMP-12 và PMP-13.
+- Phân loại tài sản nên và không nên quản lý bằng Git.
+- Giải thích lý do quản lý hoặc loại trừ từng nhóm tài sản.
+- Đề xuất cấu trúc repository phù hợp với dự án.
+- Tìm hiểu Custom Addon, ORM, phân quyền và kiểm thử.
 
 ## 3. Tổng quan ERP và kiến trúc Odoo 19
 
 ### 3.1. ERP và Odoo Community
 
-[Tổng hợp kiến thức mục 2 và 3 của PMP-12.]
+ERP (Enterprise Resource Planning) là hệ thống hoạch định nguồn lực doanh nghiệp, giúp tích hợp các nghiệp vụ như bán hàng, mua hàng, kho và kế toán trên một hệ thống thống nhất.
+
+Odoo Community là phiên bản ERP mã nguồn mở của Odoo, có cấu trúc module, sử dụng Python để xử lý nghiệp vụ và PostgreSQL để lưu trữ dữ liệu.
+
+
 
 ### 3.2. Kiến trúc ba tầng
 
@@ -68,7 +77,7 @@ Báo cáo: [PMP-12](https://github.com/dinhthanh413-sys/project_management_plan_
 | Odoo Server | `19.0-20261203` |
 | Thư mục | `C:\Projects\odoo-lab` |
 | Database | `odoo_lab` |
-| Docker Compose | Exit code 0 |
+| Kiểm tra cấu hình Docker Compose | `docker compose config --quiet`, Exit code 0 |
 | PostgreSQL | Healthy |
 | Odoo | Up |
 | Ứng dụng | Contacts, Sales, Inventory |
