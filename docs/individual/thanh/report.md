@@ -487,8 +487,6 @@ Trong phạm vi PMP-15, các nội dung lập trình Custom Addon, kiểm thử 
 ## 15. Công cụ hỗ trợ và tài liệu tham khảo
 
 
-## 15. Công cụ hỗ trợ và tài liệu tham khảo
-
 ### 15.1. Công cụ hỗ trợ
 
 | Công cụ | Mục đích sử dụng |
