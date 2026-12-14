@@ -41,6 +41,41 @@ Review không đạt: ghi rõ vấn đề và chuyển lại In Progress. Không
 
 PR sử dụng tiêu đề có mã task, ví dụ `[PMP-12] Configure Docker Compose`. Nội dung PR nêu mục tiêu, thay đổi, cách kiểm tra, kết quả thực tế, hạn chế và link Jira. Đề nghị một thành viên khác review. Nếu chưa tích hợp Jira-GitHub tự động, dán link PR/commit vào task Jira.
 
+
+### 3.1. Quy định mô tả Pull Request
+
+- Sử dụng mẫu `.github/pull_request_template.md`.
+- Ghi rõ mã Jira, Sprint, người thực hiện và deadline.
+- Liệt kê các công việc đã thực hiện và sản phẩm bàn giao.
+- Nếu nhiều thành viên cùng thực hiện, ghi rõ đóng góp của từng người.
+- Cung cấp kết quả kiểm tra và minh chứng thực tế.
+- Ghi rõ hạn chế và nguyên nhân trễ hạn nếu có.
+- PR thiếu thông tin hoặc minh chứng cần được bổ sung trước khi nghiệm thu.
+
+### 3.2. Quy trình chỉnh sửa sau Review
+
+- Reviewer ghi rõ nội dung đạt và chưa đạt.
+- Assignee sửa trên branch hiện tại.
+- Commit chỉnh sửa phải có mã nhiệm vụ.
+- Cập nhật nội dung đã sửa trong Description của PR hoặc comment.
+- Chuyển lại In Review và yêu cầu nghiệm thu.
+- Chỉ Merge khi được Approve và đáp ứng tiêu chí nghiệm thu.
+
+### 3.3. Quy định Commit Message
+
+- Mỗi commit phải có mã nhiệm vụ Jira.
+- Mô tả cụ thể nội dung thêm, sửa hoặc xóa.
+- Không sử dụng các mô tả chung chung như Update, Fix, Done.
+- Một commit chỉ tập trung vào các thay đổi có liên quan.
+- Thành viên phải giải thích được nội dung commit của mình.
+- Sử dụng Extended description khi thay đổi phức tạp.
+
+Cú pháp: PMP-XX: <Nội dung thay đổi>
+
+Ví dụ:
+- PMP-16: Add pull request template
+- PMP-16: Update pull request guidelines
+
 ## 4. Kiểm soát chất lượng
 
 - Task tài liệu: kiểm tra nội dung, thuật ngữ, đường dẫn, khả năng truy xuất yêu cầu.
@@ -80,5 +115,8 @@ và thay đổi thông tin xác thực.
 ## 6. Báo cáo và họp
 
 Daily Meeting: cập nhật công việc đã làm, dự kiến làm và trở ngại. Weekly Meeting: demo, đối chiếu kế hoạch với thực tế, đánh giá thành viên, ghi nhận tồn đọng/backlog và lập kế hoạch tuần sau. Leader tổng hợp W1.md đến W8.md; chỉ tính hoàn thành khi task đã được nghiệm thu, không đánh giá đóng góp chỉ bằng số commit.
+- GitHub: quản lý mã nguồn, tài liệu kỹ thuật và báo cáo cá nhân Markdown tại `docs/individual/`.
+- Jira: quản lý nhiệm vụ, tiến độ, deadline và liên kết minh chứng nghiệm thu.
+
 
 Lịch và phân công cụ thể sẽ được nhóm thống nhất trong PMP.
