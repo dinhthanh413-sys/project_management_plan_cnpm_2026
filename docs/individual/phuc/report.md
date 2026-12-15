@@ -62,20 +62,19 @@ Nhóm dùng GitHub để lưu cấu hình mẫu, mã addon và tài liệu, còn
 Không commit mật khẩu, secret, DB dump hoặc dữ liệu thật. Mẫu cấu hình (`*.example`) được commit, bản thật nằm cục bộ. Mỗi thay đổi đi qua branch, pull request, reviewer và có minh chứng kiểm thử.
 Cần lưu ý: thêm tên file vào `.gitignore` chỉ ngăn Git theo dõi file **chưa** được commit. Nếu một file chứa mật khẩu đã lỡ commit, nó vẫn nằm trong lịch sử. Khi đó phải gỡ khỏi Git (ví dụ `git rm --cached <file>`), thêm vào `.gitignore` và **đổi mật khẩu đã lộ**. Vì vậy cần kiểm tra kỹ trước mỗi lần commit, không dựa vào việc xóa sau.
 
-Sau đó dùng lệnh `dir` để hiện danh sách file cấu hình cục bộ, liệt kê các file trong C:\odoo-lab. Cho thấy .env, .gitignore, compose.yaml và các thư mục addons, backups, config.
+Các hình dưới đây là kết quả thực tế trên máy cá nhân, trong thư mục làm việc `C:\odoo-lab` (nằm ngoài repository).
 
 ![Danh sách file cấu hình cục bộ](Images%20PMP-8/folder-structure.png)
-*Hình 1. Các file cấu hình trong thư mục làm việc `C:\odoo-lab` (nằm ngoài repo).*
+
+*Hình 1. Kết quả lệnh `dir`: `.env`, `.gitignore`, `compose.yaml` và các thư mục `addons`, `backups`, `config`.*
 
 ![Thư mục config](Images%20PMP-8/dir-config.png)
 
-*Hình 2. `config/` có `odoo.conf` (không commit) và `odoo.conf.example` (commit).*
-
-Ảnh gitignore.png là kết quả lệnh type .gitignore, cho thấy .env, config/odoo.conf và backups/ nằm trong danh sách không đưa lên Git. 
+*Hình 2. `config/` có `odoo.conf` (không commit).*
 
 ![Nội dung .gitignore](Images%20PMP-8/gitignore.png)
 
-*Hình 3. `.gitignore` loại trừ `.env`, `config/odoo.conf` và `backups/`.*
+*Hình 3. Kết quả lệnh `type .gitignore`: xuất hiện 7 dòng loại trừ .env, config/odoo.conf, backups/*
 
 ## 4. Cấu trúc repository đề xuất
 
@@ -156,15 +155,15 @@ CI đề xuất bằng GitHub Actions (`.github/workflows/`): kiểm tra cú ph�
 
 Kiến trúc 3 lớp trong Odoo có vai trò là:
 
-Presentation (trình bày): Giao diện người dùng nhìn thấy và thao tác.Web client trên trình duyệt: form, list, menu; view được định nghĩa bằng XML.
-Business logic (nghiệp vụ): Xử lý quy tắc và tính toán nghiệp vụ.Code Python: model, field, method, ORM.
-Persistence (lưu trữ): Lưu và truy xuất dữ liệu lâu dài.Cơ sở dữ liệu PostgreSQL.
-Luồng hoạt động:
-Người dùng thao tác trên giao diện (Presentation) -> yêu cầu gửi tới server Odoo
-Xử lý (Business logic) -> Odoo đọc/ghi dữ liệu trong PostgreSQL (Persistence) -> kết quả trả về và hiển thị trên giao diện.
-*Đây là phần được lấy dữ liệu ở mục 
+| Lớp | Vai trò | Trong Odoo |
+|---|---|---|
+| Presentation (trình bày) | Giao diện người dùng nhìn thấy và thao tác | Web client trên trình duyệt: form, list, menu; view định nghĩa bằng XML |
+| Business Logic (nghiệp vụ) | Xử lý quy tắc và tính toán nghiệp vụ | Code Python: model, field, method, ORM |
+| Persistence (lưu trữ) | Lưu và truy xuất dữ liệu lâu dài | Cơ sở dữ liệu PostgreSQL |
 
-- **PMP-5:** cài Docker Desktop, kiểm tra WSL 2, pull `odoo:19.0` và `postgres:15` qua bài thực hành, em hiểu được ERP là gì, vai trò của phần mềm Odoo trong quản lý doanh nghiệp và kiến trúc 3 lớp của Odoo gồm Presentation, Business Logic và Persistence. Đồng thời, em hiểu được Docker là công cụ giúp triển khai ứng dụng thông qua container, biết vai trò của hai image Odoo 19 và PostgreSQL 15, cũng như cách cài đặt, kiểm tra Docker, tải image và xử lý một số lỗi cơ bản trong quá trình thiết lập môi trường.
+Luồng hoạt động: người dùng thao tác trên giao diện (Presentation), yêu cầu được gửi tới server Odoo xử lý nghiệp vụ (Business Logic), Odoo đọc/ghi dữ liệu trong PostgreSQL (Persistence), rồi kết quả trả về và hiển thị trên giao diện. Phần kiến thức này được rút ra từ quá trình thực hành PMP-5 và PMP-7 trình bày dưới đây.
+
+- **PMP-5:** cài Docker Desktop, kiểm tra WSL 2, pull `odoo:19.0` và `postgres:15`. Qua bài thực hành, em hiểu được ERP là gì, vai trò của phần mềm Odoo trong quản lý doanh nghiệp và kiến trúc 3 lớp của Odoo gồm Presentation, Business Logic và Persistence. Đồng thời, em hiểu được Docker là công cụ giúp triển khai ứng dụng thông qua container, biết vai trò của hai image Odoo 19 và PostgreSQL 15, cũng như cách cài đặt, kiểm tra Docker, tải image và xử lý một số lỗi cơ bản trong quá trình thiết lập môi trường.
 - **PMP-7:** triển khai Odoo + PostgreSQL bằng Docker Compose trong `C:\odoo-lab`, tạo database `odoo_lab`. Qua bài này bản thân em đã hiểu được cách triển khai hệ thống Odoo 19 bằng Docker Compose, cách cấu hình và kết nối Odoo với PostgreSQL, sử dụng Docker để quản lý container và volume lưu trữ dữ liệu. Ngoài ra, em biết cách tạo database, cài đặt các ứng dụng ERP và kiểm tra khả năng duy trì dữ liệu khi dừng, chạy lại hệ thống.
 
 Thông tin môi trường (theo Definition of Done, trang 39):
@@ -177,7 +176,7 @@ Thông tin môi trường (theo Definition of Done, trang 39):
 | Docker Engine | 29.10.1 |
 | Odoo | 19.0 |
 | PostgreSQL | 15 |
-| Image digest | `docker images --digests`: image `odoo:19.0` và `postgres:15` |
+| Image digest | Xem cột DIGEST ở Hình 4 |
 
 ![Image và digest](Images%20PMP-8/images-digests.png)
 
@@ -197,7 +196,11 @@ Thông tin môi trường (theo Definition of Done, trang 39):
 *Hình 7. Liên hệ `Khach Test` vẫn còn sau `docker compose stop` và `docker compose start`.*
 
 - Liên hệ với phần quản lý Git: các file `.env` và `odoo.conf` chứa mật khẩu nên được giữ cục bộ, còn `compose.yaml` chỉ tham chiếu biến nên có thể commit.
-- Từ kết quả trên có thể thấy ba tầng của Odoo hoạt động thực tế: giao diện web (Presentation) nhận thông tin khi em tạo liên hệ **Khach Test** trong Contacts; Python và ORM (Business Logic) xử lý yêu cầu. PostgreSQL (Persistence) lưu bản ghi. Việc liên hệ vẫn còn sau `docker compose stop` và `start` (Hình 7) cho thấy dữ liệu nằm ở Docker volume chứ không mất theo container.
+- Từ kết quả trên có thể thấy hai lớp của Odoo hoạt động thực tế: giao diện web (Presentation) nhận
+thông tin khi em tạo liên hệ Khach Test trong Contacts, và PostgreSQL (Persistence) lưu bản ghi.
+Theo kiến trúc của Odoo, lớp Business Logic (Python và ORM) xử lý yêu cầu ở giữa; em chưa trực tiếp
+chạy ORM trong bài này. Việc liên hệ vẫn còn sau `docker compose stop` và `start` (Hình 7) cho thấy
+dữ liệu nằm ở Docker volume chứ không mất theo container.
 
 ## 8. Lỗi gặp phải và cách xử lý 
 ### 8.1. Tổng hợp
@@ -205,7 +208,7 @@ Thông tin môi trường (theo Definition of Done, trang 39):
 | Nhiệm vụ | Lỗi / cảnh báo | Nguyên nhân | Cách xử lý | Kết quả |
 |---|---|---|---|---|
 | PMP-5 | `wsl --status` báo "The Windows Subsystem for Linux is not installed" | Máy chưa cài WSL, trong khi Docker Desktop cần WSL 2 để chạy | Chạy `wsl --install` (cài WSL và VirtualMachinePlatform), sau đó khởi động lại máy | `wsl --status` hiển thị `Default Version: 2`. Hai dòng cảnh báo "WSL1 is not supported with your current machine configuration" chỉ cho biết máy không hỗ trợ WSL 1, không ảnh hưởng vì bài dùng WSL 2 |
-| PMP-5 | `git --version` báo "'git' is not recognized as the name of a cmdlet..." | Máy chưa cài Git nên PowerShell không nhận lệnh `git` | Cài Git for Windows (winget hoặc file cài từ git-scm.com), mở lại PowerShell | Kiểm tra lại bằng `git --version`, lệnh nhận được <ghi phiên bản Git bạn thấy> |
+| PMP-5 | `git --version` báo "'git' is not recognized as the name of a cmdlet..." | Máy chưa cài Git nên PowerShell không nhận lệnh `git` | Cài Git for Windows (winget hoặc file cài từ git-scm.com), mở lại PowerShell | Kiểm tra lại bằng `git --version`, lệnh trả về git version 2.56.1.windows.2 |
 | PMP-7 | Cảnh báo `invalid addons directory '/mnt/extra-addons', skipped` | `./addons` được mount vào `/mnt/extra-addons` nhưng chưa có module nào (không có `__manifest__.py`) nên Odoo bỏ qua đường dẫn này | Giữ nguyên cấu hình vì thư mục dành cho custom module ở các bước sau; khi có module, cảnh báo sẽ tự hết | Odoo vẫn nạp các đường dẫn addons mặc định (`/usr/lib/python3/dist-packages/odoo/addons`, `/var/lib/odoo/addons/19.0`), khởi động và chạy bình thường |
 | PMP-7 | Cảnh báo `missing --http-interface/http_interface, using 0.0.0.0 by default` | `odoo.conf` chưa khai báo `http_interface` nên Odoo lắng nghe trên mọi địa chỉ bên trong container | Giữ nguyên; việc giới hạn truy cập đã làm ở cổng ánh xạ `127.0.0.1:8069:8069` trong `compose.yaml` | Chỉ máy local truy cập được `http://localhost:8069/`. Đây là thông báo về thay đổi mặc định ở bản 20.0, không ảnh hưởng bản 19.0 |
 
@@ -267,11 +270,11 @@ Các nội dung về addon, ORM, phân quyền và kiểm thử trong báo cáo 
 
 ## 11. Kết luận
 - Qua bài nghiên cứu, em xác định nhóm tài sản nên đưa lên Git gồm `compose.yaml`, các file mẫu (`.env.example`, `config/odoo.conf.example`), `.gitignore`, mã nguồn addon và tài liệu, vì đây là phần giúp cả nhóm tái lập môi trường và theo dõi thay đổi.
-- Cấu trúc repository đề xuất tách rõ cấu hình triển khai, `addons/` và `docs/`. Qua PMP-5 và PMP-7, em đã triển khai Odoo 19 với PostgreSQL 15 bằng Docker Compose và kiểm tra dữ liệu còn sau khi dừng/chạy lại. Phần custom addon, kiểm thử và backup/restore chưa thực hiện, được nêu ở mục 7.
+- Cấu trúc repository đề xuất tách rõ cấu hình triển khai, `addons/` và `docs/`. Qua PMP-5 và PMP-7, em đã triển khai Odoo 19 với PostgreSQL 15 bằng Docker Compose và kiểm tra dữ liệu còn sau khi dừng/chạy lại. Phần custom addon, kiểm thử và backup/restore chưa thực hiện, được nêu ở mục 9.
 
 ## 12. Tài liệu tham khảo
 - Odoo_19_ERP_Docker_Custom_Module_Guide_Illustrated.pdf:
-  - Sử dụng dữ liệu ở [PMP-5] VÀ [PMP-7]
+  - Dữ liệu thực hành lấy từ báo cáo PMP-5 (https://github.com/dinhthanh413-sys/project_management_plan_cnpm_2026/pull/4) và PMP-7 ([PR #6](https://github.com/dinhthanh413-sys/project_management_plan_cnpm_2026/pull/6)).
   - Trang 7-9 (mục 4.1-4.5): cấu trúc dự án, `.env`, `compose.yaml`, `odoo.conf`, `.gitignore`.
   - Trang 19-20 (mục 9): kiến trúc addon và ORM.
   - Trang 37 (mục 14.2): Lab 1 – bàn giao repo, compose, ảnh/log chạy thành công.
