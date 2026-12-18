@@ -1,6 +1,6 @@
 # Quy định đóng góp (Git Guideline)
 
-Bản đề xuất để thống nhất tại Kickoff. Mỗi thành viên sử dụng tài khoản GitHub và thông tin tác giả Git của chính mình; không làm thay hoặc ghi nhận đóng góp không đúng thực tế. Nếu dùng AI hỗ trợ, ghi rõ trong PR hoặc tài liệu liên quan và tự kiểm tra kết quả.
+Quy định làm việc chung của nhóm CNPM 2026 - Odoo Sign ERP, áp dụng từ Sprint 2. Các quy định được cập nhật theo yêu cầu dự án và kết quả thống nhất của nhóm. Mỗi thành viên sử dụng tài khoản GitHub và thông tin tác giả Git của chính mình; không làm thay hoặc ghi nhận đóng góp không đúng thực tế. Nếu dùng AI hỗ trợ, ghi rõ trong PR hoặc tài liệu liên quan và tự kiểm tra kết quả.
 
 ## 1. Quản lý task trên Jira
 
@@ -26,6 +26,61 @@ git add compose.yaml
 git diff --cached
 git commit -m "PMP-12: Configure Docker Compose"
 git push -u origin PMP-12-setup-odoo
+
+
+## 2.1. Quy trình Fork và đồng bộ repository
+
+- Repository gốc (upstream): `dinhthanh413-sys/project_management_plan_cnpm_2026`.
+- Thành viên thực hiện nhiệm vụ trên Fork cá nhân, không push trực tiếp lên repository gốc.
+- Trưởng nhóm làm việc trên branch riêng và không push trực tiếp vào main.
+- Đồng bộ main với upstream trước khi tạo branch thực hiện nhiệm vụ.
+- Mỗi nhiệm vụ sử dụng branch riêng có mã PMP.
+- Thành viên tạo Pull Request từ branch trên Fork cá nhân vào main của repository gốc.
+- Người thực hiện không tự phê duyệt Pull Request của mình.
+- Chỉ trưởng nhóm được Merge Pull Request vào repository gốc sau khi đáp ứng đầy đủ điều kiện review.
+- Chỉ trưởng nhóm thực hiện phát hành Release và Tag trên repository gốc.
+- Khi có commit thay đổi nội dung sau Approval, Pull Request phải được review lại.
+- Các nhận xét cần được xử lý trước khi Merge.
+- Nhiệm vụ của trưởng nhóm cũng phải được thành viên khác review.
+- Không xóa lịch sử commit, branch hoặc Pull Request của Sprint trước để thay đổi thông tin đóng góp.
+
+
+### 2.2. Thao tác Git trên Fork cá nhân
+
+Thiết lập lần đầu sau khi tạo Fork trên GitHub:
+
+```bash
+git clone https://github.com/<USERNAME>/project_management_plan_cnpm_2026.git
+cd project_management_plan_cnpm_2026
+git remote add upstream https://github.com/dinhthanh413-sys/project_management_plan_cnpm_2026.git
+git remote -v
+```
+
+Trước khi bắt đầu nhiệm vụ mới:
+
+```bash
+git switch main
+git fetch upstream
+git merge --ff-only upstream/main
+git push origin main
+git switch -c PMP-50-docker-compose
+```
+
+Sau khi thực hiện và tự kiểm tra sản phẩm:
+
+```bash
+git status
+git add compose.yaml
+git diff --cached
+git commit -m "PMP-50: Configure shared Docker Compose"
+git push -u origin PMP-50-docker-compose
+```
+
+Tạo Pull Request trên GitHub với base repository là repository gốc, base branch là main, head repository là Fork cá nhân và compare branch là branch nhiệm vụ.
+
+Thay USERNAME, mã PMP, tên branch và danh sách file bằng thông tin thực tế. Nếu phát sinh conflict hoặc không thể đồng bộ fast-forward, báo trưởng nhóm; không tự ý force-push.
+
+
 ```
 
 ## 3. Pull request và workflow
