@@ -711,9 +711,9 @@ Nguồn: Sign/REQUIREMENTS.md, mục 5.
 | FR-02-03 | Hồ sơ, người ký, policy | signer_ref, expiry_policy, version_ref | Tạo lời mời đúng người, đúng bản, có hạn | Tham chiếu lời mời | AC-02-04 |
 | FR-02-04 | Lời mời, người nhận | invitation_ref, recipient_ref, channel_policy | Gửi hoặc cung cấp theo phương thức được duyệt | Kết quả thông báo | AC-02-05 |
 | FR-02-05 | Token, hồ sơ | invitation_token, request_ref, current_time | Kiểm tra hiệu lực, trạng thái và phạm vi | Kết quả hiệu lực | AC-02-06, 07, 08 |
-| FR-02-06 | Dữ liệu xác minh | identity_ref, auth_policy, verification_input | Xác minh và đối chiếu đúng danh tính | Kết quả xác minh | AC-02-09 |
+| FR-02-06 | Dữ liệu xác minh | identity_ref, auth_policy, verification_input | Xác minh và đối chiếu đúng danh tính | Kết quả xác minh | AC-02-09, 13, 20 |
 | FR-02-07 | Kết quả xác minh lỗi | attempt_state, retry_policy | Giới hạn thử, không cấp quyền khi thất bại | Kết quả hạn chế | AC-02-10 |
-| FR-02-08 | Danh tính, hồ sơ, lượt ký | actor_ref, order, state, version_ref | Kiểm tra quyền tại máy chủ, phân biệt xem và ký | Quyết định cấp quyền | AC-02-11, 12, 13 |
+| FR-02-08 | Danh tính, hồ sơ, lượt ký | actor_ref, order, state, version_ref | Kiểm tra quyền tại máy chủ, phân biệt xem và ký | Quyết định cấp quyền | AC-02-11, 12, 13, 20 |
 | FR-02-09 | Yêu cầu cấp lại | invitation_ref, issuer_ref, reissue_policy | Kiểm tra quyền và không tạo người ký trùng | Kết quả cấp lại | AC-02-15, 16 |
 | FR-02-10 | Yêu cầu lặp hoặc token đã dùng | request_key, token_state | Ngăn tác động nghiệp vụ trùng và ký lại trái quy định | Kết quả xử lý | AC-02-08, 16, 17 |
 | FR-02-11 | Sự kiện nghiệp vụ | actor_ref, event_time, result | Truy vết theo policy, không ghi secret | Audit Information | AC-02-18, 19 |
@@ -1069,13 +1069,16 @@ Chưa xác nhận khả năng triển khai đầy đủ của từng thành ph�
 | Acceptance Criteria | Draft |
 | Requirements Traceability Matrix | Draft |
 | Chính sách Pending G0 | Draft |
-| Main Flow Diagram Draw.io | Pending |
-| Main Flow Diagram SVG | Pending |
+| Main Flow Diagram Draw.io | Hoàn thành bản Draft |
+| Main Flow Diagram SVG | Hoàn thành bản Draft |
+| Liên kết sơ đồ trong Markdown | Đã bổ sung |
 | Đối chiếu mã chi tiết PMP-56 | Pending |
-| Người thực hiện tự đọc và hiệu chỉnh | Pending |
+| Người thực hiện tự đọc và hiệu chỉnh | Đang thực hiện |
 | Reviewer xác nhận | Pending |
 | Runtime Odoo | Ngoài phạm vi |
 | Gate G0 Passed | Chưa xác nhận |
+
+Các sản phẩm tài liệu đã được bàn giao dưới dạng Draft v0.1. Việc hoàn thành bản nháp không đồng nghĩa với việc đã được nghiệm thu hoặc xác nhận G0 Passed.
 
 ---
 
@@ -1087,20 +1090,24 @@ Phạm vi phân tích bao gồm kiểm tra điều kiện phát hành, chuyển 
 
 Business Rules, Functional Requirements, Main Flow, Alternative Flow và Acceptance Criteria được liên kết thông qua Requirements Traceability Matrix.
 
+Main Flow Diagram đã được xây dựng theo mô hình Swimlane, thể hiện năm bước nghiệp vụ chính, trách nhiệm của các tác nhân, các điều kiện kiểm tra và những nhánh ngoại lệ liên quan.
+
+Sơ đồ được bàn giao dưới hai định dạng Draw.io và SVG, đồng thời được liên kết tại Mục 10.3 của tài liệu.
+
 Nguyên tắc trọng tâm là việc biết URL hồ sơ không đủ để thực hiện ký trái danh tính.
 
 Các chính sách chưa được xác nhận tiếp tục giữ Pending G0. Tài liệu chưa xác nhận việc triển khai runtime, hiệu lực pháp lý hoặc khả năng tích hợp nhà cung cấp.
 
-Bản Draft cần hoàn thiện sơ đồ, đối chiếu với các nhiệm vụ liên quan và được reviewer nghiệm thu trước khi chuyển Done.
-
+Bản Draft v0.1 đã được bàn giao để reviewer kiểm tra tính chính xác, tính nhất quán và khả năng truy vết trước khi nghiệm thu nhiệm vụ PMP-34.
 
 ---
-
 ## 23. Change Log
 
 | Phiên bản | Ngày | Người cập nhật | Nội dung | Trạng thái |
 | --- | --- | --- | --- | --- |
 | v0.1 | 18/12/2026 | Trần Đình Thành | Khởi tạo bản Draft phân tích SIG-UR-02 | Draft |
+| v0.1 | 18/12/2026 | Trần Đình Thành | Bổ sung Main Flow Diagram, Draw.io, SVG và liên kết sơ đồ trong Markdown | Draft |
+| v0.1 | 18/12/2026 | Trần Đình Thành | Đồng bộ FR và AC, cập nhật checklist nghiệm thu và kết luận | Draft |
 
-
+---
 ---
