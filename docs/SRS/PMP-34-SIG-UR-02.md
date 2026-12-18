@@ -1,0 +1,1106 @@
+
+# PMP-34 — ĐẶC TẢ YÊU CẦU PHÁT HÀNH LỜI MỜI VÀ XÁC MINH NGƯỜI KÝ
+
+## 1. Thông tin tài liệu
+
+| Thuộc tính | Nội dung |
+| --- | --- |
+| Dự án | CNPM 2026 — Odoo ERP |
+| Phân hệ | Sign |
+| Mã nhiệm vụ | PMP-34 |
+| Business Requirement | SIG-BR-02 |
+| User Requirement | SIG-UR-02 |
+| Functional Requirement | SIG-FR-02 |
+| Main Flow | SIG-MF-02 |
+| Acceptance Criteria | SIG-AC-02 |
+| Core Requirement | SIG-RQ-CORE-02 |
+| Người thực hiện | Trần Đình Thành |
+| Reviewer | Nguyễn Huỳnh Thiên Phúc |
+| Sprint | Sprint 2 |
+| Deadline | 20/12/2026 |
+| Ngày lập bản nháp | 18/12/2026 |
+| Phiên bản | v0.1 |
+| Trạng thái | Draft |
+| Baseline kỹ thuật | Odoo 19.0 Community |
+| Gate | G0 — Pending |
+| Phạm vi | Software Requirements |
+
+---
+
+## 2. Mục tiêu
+
+### 2.1. Mục tiêu nghiệp vụ
+
+Phân tích và đặc tả yêu cầu phát hành lời mời ký và xác minh danh tính người ký trong hệ thống Odoo Sign.
+
+Bảo đảm lời mời được phát hành đúng hồ sơ, đúng phiên bản tài liệu, đúng đối tượng và có thời hạn hiệu lực xác định.
+
+Người truy cập đường dẫn lời mời không mặc nhiên được phép ký nếu chưa đáp ứng điều kiện xác minh danh tính, quyền truy cập và thứ tự ký.
+
+### 2.2. Mục tiêu kỹ thuật
+
+- Xác định tác nhân và trách nhiệm.
+- Xác định dữ liệu đầu vào và đầu ra.
+- Xây dựng Business Rules Register.
+- Đặc tả Main Flow và Alternative Flow.
+- Bóc tách Functional Requirements.
+- Xác định Acceptance Criteria có khả năng kiểm chứng.
+- Xây dựng Requirements Traceability Matrix.
+- Ghi nhận các chính sách chưa được xác nhận tại G0.
+- Cung cấp đầu vào cho thiết kế, lập trình và kiểm thử.
+
+### 2.3. Vấn đề cần giải quyết
+
+Nếu hệ thống chỉ phát hành một đường dẫn và cho phép bất kỳ người nào biết đường dẫn thực hiện ký, các rủi ro sau có thể xảy ra:
+
+- Người khác ký thay người được chỉ định.
+- Lời mời hết hạn vẫn được sử dụng.
+- Lời mời đã sử dụng bị dùng lại để ký.
+- Người ký thực hiện thao tác khi chưa đến lượt.
+- Quyết định ký áp dụng sai phiên bản tài liệu.
+- Phát hành lại lời mời làm phát sinh người ký trùng.
+- Thông tin xác thực bị lộ qua log hoặc dữ liệu xuất.
+
+SIG-UR-02 được phân tích nhằm kiểm soát các rủi ro trên trước khi người ký thực hiện quyết định ký.
+
+---
+
+## 3. Tài liệu nguồn và căn cứ phân tích
+
+### 3.1. Danh sách nguồn
+
+| Mã nguồn | Tài liệu | Phạm vi sử dụng |
+| --- | --- | --- |
+| SRC-01 | Sign/REQUIREMENTS.md | Nguồn yêu cầu chính của phân hệ Sign |
+| SRC-02 | Jira PMP-34 | Phạm vi, sản phẩm bàn giao và điều kiện nghiệm thu |
+| SRC-03 | PMP-33 — SIG-UR-01 | Đầu vào hồ sơ và tuyến ký |
+| SRC-04 | PMP-56 — Business Policy G0 | Các chính sách và quyết định còn Pending |
+| SRC-05 | Odoo 18 — Sign Documentation | Nguồn tham khảo được dẫn trong REQUIREMENTS.md |
+| SRC-06 | CUSTOMIZATION_GUIDE.md | Hướng dẫn triển khai custom cần đối chiếu ở giai đoạn thiết kế |
+
+### 3.2. Vị trí yêu cầu trong tài liệu nguồn chính
+
+| Mục | Nội dung |
+| --- | --- |
+| Mục 3 | Tác nhân và phân quyền |
+| Mục 4 | Dữ liệu và vòng đời nghiệp vụ |
+| Mục 5 | SIG-FR-02 và các quy tắc chung |
+| Mục 6 | SIG-MF-02 và SIG-AC-02 |
+| Mục 8 | Bảo mật, toàn vẹn, truy vết và nghiệm thu |
+| Mục 9 | Giả định, giới hạn và điểm cần chốt |
+| Mục 11 | Phần mềm tham khảo và các điểm xác nhận G0 |
+| Mục 12 | SIG-RQ-CORE-02 |
+
+### 3.3. Nguyên tắc sử dụng nguồn
+
+- Giữ nguyên các mã FR, MF, AC và RQ từ REQUIREMENTS.md.
+- SIG-BR-02 và SIG-UR-02 được sử dụng theo phạm vi quản lý yêu cầu trên Jira.
+- Các mã Business Rule, Functional Requirement chi tiết, Alternative Flow và Acceptance Criteria chi tiết trong tài liệu này là mã phân rã phục vụ quản lý yêu cầu.
+- Không trình bày mã phân rã như mã có sẵn trong tài liệu nguồn.
+- Không tự xác nhận các chính sách chưa được phê duyệt.
+- Không suy diễn tính năng Odoo Enterprise thành khả năng có sẵn của Odoo Community.
+- Không tuyên bố đã triển khai hoặc kiểm thử runtime khi chưa có minh chứng.
+
+### 3.4. Liên kết tham chiếu
+
+- Jira PMP-34: https://dinhthanh413.atlassian.net/browse/PMP-34
+- Jira PMP-33: https://dinhthanh413.atlassian.net/browse/PMP-33
+- Jira PMP-56: https://dinhthanh413.atlassian.net/browse/PMP-56
+- Jira PMP-35: https://dinhthanh413.atlassian.net/browse/PMP-35
+- PMP-33 PR: https://github.com/dinhthanh413-sys/project_management_plan_cnpm_2026/pull/19
+- PMP-56 PR: https://github.com/dinhthanh413-sys/project_management_plan_cnpm_2026/pull/20
+- Odoo Sign tham khảo: https://www.odoo.com/documentation/18.0/applications/productivity/sign.html
+
+PMP-33 và PMP-56 được tham chiếu ở trạng thái bản nháp chờ nghiệm thu. Nội dung liên quan phải được cập nhật nếu reviewer yêu cầu thay đổi.
+
+---
+
+## 4. Phạm vi nghiệp vụ
+
+### 4.1. Trong phạm vi
+
+- Kiểm tra điều kiện phát hành hồ sơ.
+- Kiểm tra quyền người phát hành.
+- Kiểm tra dữ liệu bắt buộc.
+- Chuyển hồ sơ sang trạng thái chờ ký.
+- Tạo lời mời hoặc liên kết có thời hạn.
+- Gửi hoặc cung cấp lời mời qua phương thức được xác nhận.
+- Kiểm tra hiệu lực lời mời.
+- Xác minh danh tính người ký.
+- Kiểm soát quyền xem tài liệu.
+- Kiểm soát quyền thực hiện thao tác ký.
+- Kiểm tra thứ tự ký.
+- Xử lý lời mời hết hạn hoặc không hợp lệ.
+- Xử lý phát hành lại lời mời.
+- Kiểm soát việc sử dụng lại lời mời đã dùng.
+- Ghi nhận các sự kiện nghiệp vụ cần truy vết.
+
+### 4.2. Ngoài phạm vi
+
+- Chuẩn bị hồ sơ và tuyến ký: PMP-33.
+- Thực hiện quyết định ký hoặc từ chối: PMP-35.
+- Hoàn thành tuyến ký và lưu bộ chứng cứ: PMP-36.
+- Xử lý vòng đời từ chối, hết hạn hoặc thu hồi hồ sơ: PMP-37.
+- Huấn luyện và tích hợp model AI.
+- Triển khai dịch vụ chữ ký số.
+- Thiết kế database chi tiết.
+- Lập trình Python, XML và Odoo ORM.
+- Kiểm thử runtime trên Odoo.
+
+### 4.3. Ranh giới nghiệp vụ
+
+Đầu vào của SIG-MF-02 là hồ sơ đã được chuẩn bị đầy đủ từ SIG-MF-01.
+
+Đầu ra của SIG-MF-02 là người ký được xác minh trong phạm vi hồ sơ và được cấp quyền phù hợp.
+
+SIG-MF-02 không tự ghi nhận quyết định ký hoặc chuyển hồ sơ sang trạng thái hoàn tất.
+
+---
+
+## 5. Thuật ngữ và định nghĩa
+
+| Thuật ngữ | Định nghĩa |
+| --- | --- |
+| Signing Request | Hồ sơ hoặc yêu cầu ký |
+| Signer | Người được chỉ định thực hiện ký |
+| Invitation | Lời mời thực hiện ký |
+| Invitation Token | Giá trị dùng để nhận diện và kiểm tra lời mời |
+| Identity Reference | Tham chiếu đến danh tính người được chỉ định |
+| Authentication | Xác thực danh tính |
+| Authorization | Kiểm tra quyền truy cập và thực hiện thao tác |
+| Authentication Policy | Chính sách xác minh danh tính |
+| Expiration | Thời điểm hết hiệu lực |
+| Reissue | Phát hành lại lời mời |
+| Checksum | Giá trị hỗ trợ kiểm tra tính toàn vẹn tài liệu |
+| Replay | Sử dụng lại yêu cầu hoặc thông tin đã sử dụng |
+| Idempotency | Xử lý lặp không tạo thêm tác động nghiệp vụ ngoài ý muốn |
+| ACL | Cơ chế kiểm soát quyền truy cập |
+| Audit Trail | Dữ liệu truy vết thao tác nghiệp vụ |
+| RTM | Requirements Traceability Matrix |
+| G0 | Gate xác định phạm vi, chính sách và tính khả thi |
+
+Authentication thành công không đồng nghĩa Authorization thành công.
+
+Người dùng có danh tính hợp lệ vẫn phải được kiểm tra quyền đối với hồ sơ, phiên bản tài liệu và lượt ký tương ứng.
+
+---
+
+## 6. Tác nhân và trách nhiệm
+
+### 6.1. Danh sách tác nhân
+
+| Mã | Tác nhân | Trách nhiệm |
+| --- | --- | --- |
+| ACT-01 | Người khởi tạo | Phát hành lời mời theo quyền được cấp |
+| ACT-02 | Người ký | Truy cập lời mời và thực hiện xác minh |
+| ACT-03 | Quản lý hồ sơ | Theo dõi và xử lý nghiệp vụ theo chính sách |
+| SYS-01 | Hệ thống Odoo Sign | Kiểm tra điều kiện, phát hành lời mời và kiểm soát quyền |
+| EXT-01 | Dịch vụ xác minh hoặc thông báo | Tác nhân hỗ trợ nếu được lựa chọn tại G0 |
+
+EXT-01 là thành phần dự kiến, chưa xác nhận nhà cung cấp hoặc cơ chế tích hợp.
+
+### 6.2. Ma trận trách nhiệm nghiệp vụ
+
+| Thao tác | Người khởi tạo | Người ký | Quản lý hồ sơ | Hệ thống |
+| --- | --- | --- | --- | --- |
+| Yêu cầu phát hành | Theo quyền | Không | Theo policy | Kiểm tra |
+| Tạo lời mời | Yêu cầu | Không | Theo policy | Xử lý |
+| Truy cập lời mời | Theo quyền | Theo lời mời | Theo policy | Kiểm tra |
+| Xác minh danh tính | Không thay người ký | Thực hiện | Không mặc nhiên thay thế | Xác minh |
+| Phát hành lại | Theo quyền | Yêu cầu | Theo policy | Xử lý |
+| Cấp quyền thao tác | Không tự cấp trái policy | Không | Theo policy | Kiểm tra và áp dụng |
+
+Đây là ma trận trách nhiệm ở mức phân tích nghiệp vụ, không phải ACL kỹ thuật đã được phê duyệt.
+
+---
+
+## 7. Business Requirement và User Requirement
+
+### 7.1. SIG-BR-02 — Business Requirement
+
+Doanh nghiệp cần quản lý việc phát hành lời mời ký và xác minh người ký nhằm bảo đảm chỉ đối tượng phù hợp mới được thực hiện thao tác trên đúng hồ sơ và đúng phiên bản tài liệu.
+
+Nội dung trên là diễn giải nghiệp vụ phục vụ PMP-34, cần đối chiếu với Business Requirement trên Jira khi hoàn thiện SRS tổng hợp.
+
+### 7.2. SIG-UR-02 — User Requirement
+
+Người khởi tạo cần phát hành lời mời ký cho các đối tượng đã được xác định trong tuyến ký.
+
+Người ký cần truy cập lời mời và thực hiện xác minh danh tính để được xem tài liệu và thực hiện thao tác phù hợp với quyền và lượt ký.
+
+### 7.3. Giá trị nghiệp vụ
+
+- Giảm nguy cơ ký sai danh tính.
+- Kiểm soát thời hạn lời mời.
+- Bảo đảm đúng hồ sơ và phiên bản tài liệu.
+- Kiểm soát thứ tự ký.
+- Hạn chế sử dụng lại lời mời trái quy định.
+- Hỗ trợ truy vết quá trình phát hành và xác minh.
+
+---
+
+## 8. Business Rules Register
+
+### 8.1. Quy ước mã
+
+Mã quy tắc chi tiết sử dụng định dạng:
+
+`SIG-BRR-02-XX`
+
+Trong đó:
+
+- SIG: Phân hệ Sign.
+- BRR: Business Rules Register.
+- 02: Phạm vi SIG-UR-02.
+- XX: Số thứ tự quy tắc.
+
+Các mã này được tạo để phân rã và truy vết yêu cầu, không thay thế mã nguồn.
+
+### 8.2. Danh sách Business Rules
+
+| Mã | Nội dung quy tắc | Nguồn | Trạng thái |
+| --- | --- | --- | --- |
+| SIG-BRR-02-01 | Chỉ người có quyền mới được phát hành lời mời ký. | SRC-01, mục 3 và 6 | Specified |
+| SIG-BRR-02-02 | Hồ sơ phải hoàn chỉnh và phương thức xác minh đã được cấu hình trước khi phát hành. | SRC-01, mục 6 | Specified |
+| SIG-BRR-02-03 | Lời mời phải gắn với hồ sơ, phiên bản tài liệu và người ký tương ứng. | SRC-01, mục 4, 5 và 12 | Derived |
+| SIG-BRR-02-04 | Hồ sơ được chuyển sang trạng thái chờ ký trong quy trình phát hành. | SRC-01, mục 6 | Specified |
+| SIG-BRR-02-05 | Lời mời hoặc liên kết phải có thời hạn hiệu lực. | SRC-01, mục 6 và 12 | Specified |
+| SIG-BRR-02-06 | Người ký phải được xác minh theo phương thức đã được xác nhận. | SRC-01, mục 6 và 12 | Specified |
+| SIG-BRR-02-07 | Việc biết URL hồ sơ không đủ để thực hiện ký trái danh tính. | SRC-01, SIG-AC-02 | Specified |
+| SIG-BRR-02-08 | Xác minh thất bại phải giới hạn số lần thử và không cấp quyền. | SRC-01, mục 6 | Specified |
+| SIG-BRR-02-09 | Lời mời hết hạn không được sử dụng để ký. | SRC-01, mục 12 | Specified |
+| SIG-BRR-02-10 | Token đã sử dụng để ký không được sử dụng để ghi nhận quyết định ký lần nữa. | SRC-01, mục 12 | Specified |
+| SIG-BRR-02-11 | Việc cấp lại lời mời phải được thực hiện theo quyền. | SRC-01, mục 6 | Specified |
+| SIG-BRR-02-12 | Phát hành lại lời mời không được tạo người ký trùng. | SRC-01, mục 12 | Specified |
+| SIG-BRR-02-13 | Không ghi token, mật khẩu hoặc secret vào log. | SRC-01, mục 8 và 12 | Specified |
+| SIG-BRR-02-14 | Chỉ người đúng lượt và đủ xác minh mới được thực hiện quyết định ký. | SRC-01, mục 5 | Specified |
+| SIG-BRR-02-15 | Quyền truy cập phải được kiểm tra tại máy chủ, kể cả khi mở URL trực tiếp. | SRC-01, mục 3 và 8 | Specified |
+| SIG-BRR-02-16 | Không áp dụng lời mời hoặc quyết định ký của phiên bản cũ cho phiên bản tài liệu mới. | SRC-01, mục 5 và RQ-CORE-01 | Derived |
+| SIG-BRR-02-17 | Gửi lại cùng yêu cầu không được tạo thêm tác động nghiệp vụ ngoài ý muốn. | SRC-01, mục 8 | Specified |
+| SIG-BRR-02-18 | Các thao tác nhạy cảm cần có thông tin truy vết phù hợp. | SRC-01, mục 8 | Proposed |
+| SIG-BRR-02-19 | Không tự khẳng định mọi phương thức ký và xác minh có giá trị pháp lý tương đương. | SRC-01, mục 5 và 9 | Specified |
+
+### 8.3. Giải thích trạng thái
+
+| Trạng thái | Ý nghĩa |
+| --- | --- |
+| Specified | Quy tắc được nêu trực tiếp trong nguồn |
+| Derived | Quy tắc được phân tích từ các yêu cầu liên quan |
+| Proposed | Nội dung đề xuất cần được xác nhận |
+| Pending | Chính sách hoặc quyết định chưa được xác nhận |
+| Confirmed | Đã được người có thẩm quyền xác nhận và có minh chứng |
+
+Specified không đồng nghĩa với việc mọi tham số chính sách liên quan đã được Confirmed.
+
+### 8.4. Đối chiếu với PMP-56
+
+| Nhóm quy tắc PMP-34 | Nội dung liên quan tại PMP-56 |
+| --- | --- |
+| BRR-02-01, 11, 15 | Quyền phát hành, phát hành lại và kiểm soát truy cập |
+| BRR-02-03, 16 | Phiên bản và tính toàn vẹn tài liệu |
+| BRR-02-05, 09, 10 | Thời hạn và chống sử dụng lại lời mời |
+| BRR-02-06, 07, 08 | Xác minh danh tính |
+| BRR-02-12, 17 | Không tạo dữ liệu trùng khi gửi lại |
+| BRR-02-13 | Bảo mật secret |
+| BRR-02-14 | Thứ tự ký |
+| BRR-02-18 | Truy vết thao tác |
+| BRR-02-19 | Giới hạn pháp lý |
+
+Các nhóm quy tắc cần được đối chiếu mã BRR cụ thể với bản PMP-56 sau khi tài liệu đó được nghiệm thu.
+
+---
+
+## 9. Phân tích dữ liệu nghiệp vụ
+
+### 9.1. Dữ liệu đầu vào
+
+| Mã | Dữ liệu | Ý nghĩa | Ràng buộc |
+| --- | --- | --- | --- |
+| IN-01 | Signing Request Reference | Tham chiếu hồ sơ | Hồ sơ tồn tại và đủ điều kiện |
+| IN-02 | Document Version | Phiên bản tài liệu | Gắn đúng hồ sơ |
+| IN-03 | Document Checksum | Giá trị kiểm tra toàn vẹn | Phù hợp phiên bản |
+| IN-04 | Signer Reference | Tham chiếu người ký | Thuộc tuyến ký |
+| IN-05 | Signer Role | Vai trò người ký | Theo cấu hình hồ sơ |
+| IN-06 | Signing Order | Thứ tự ký | Theo chính sách được duyệt |
+| IN-07 | Issuer Identity | Danh tính người phát hành | Có quyền phát hành |
+| IN-08 | Authentication Policy | Chính sách xác minh | Đã được cấu hình |
+| IN-09 | Expiration Policy | Chính sách thời hạn | Theo quyết định G0 |
+| IN-10 | Invitation Token | Giá trị nhận diện lời mời | Có thời hạn và được bảo vệ |
+| IN-11 | Recipient Identity Reference | Tham chiếu danh tính người nhận | Gắn đúng người ký |
+| IN-12 | Verification Input | Dữ liệu phục vụ xác minh | Theo phương thức đã chốt |
+
+### 9.2. Dữ liệu đầu ra
+
+| Mã | Dữ liệu | Ý nghĩa |
+| --- | --- | --- |
+| OUT-01 | Issuance Result | Kết quả kiểm tra và phát hành |
+| OUT-02 | Signing Request Status | Trạng thái hồ sơ sau phát hành |
+| OUT-03 | Invitation Reference | Tham chiếu lời mời |
+| OUT-04 | Invitation Expiration | Thời điểm hết hiệu lực |
+| OUT-05 | Notification Result | Kết quả gửi hoặc cung cấp lời mời |
+| OUT-06 | Verification Result | Kết quả xác minh danh tính |
+| OUT-07 | Access Decision | Kết quả kiểm tra quyền truy cập |
+| OUT-08 | Reissue Result | Kết quả phát hành lại |
+| OUT-09 | Audit Information | Thông tin truy vết theo chính sách |
+
+### 9.3. Lưu ý về dữ liệu
+
+Các tên dữ liệu trên là tên logic phục vụ đặc tả yêu cầu.
+
+Chưa xác định tên field Python, tên bảng PostgreSQL, kiểu dữ liệu vật lý hoặc cấu trúc model Odoo.
+
+Việc lựa chọn cấu trúc lưu trữ token và cơ chế xác minh thuộc giai đoạn thiết kế bảo mật.
+
+---
+
+## 10. Main Flow — SIG-MF-02
+
+### 10.1. Thông tin luồng
+
+| Thuộc tính | Nội dung |
+| --- | --- |
+| Mã | SIG-MF-02 |
+| Tên | Phát hành lời mời và xác minh người ký |
+| Tác nhân chính | Người khởi tạo, Người ký |
+| Kích hoạt | Người khởi tạo phát hành |
+| Tiền điều kiện | Hồ sơ hoàn chỉnh và phương thức xác minh đã cấu hình |
+| Yêu cầu liên quan | SIG-FR-02 |
+| Hậu điều kiện | Người ký được xác minh trong phạm vi hồ sơ |
+| Acceptance Criteria | SIG-AC-02 |
+| Core Requirement | SIG-RQ-CORE-02 |
+
+### 10.2. Main Flow gốc
+
+Theo mục 6 của Sign/REQUIREMENTS.md:
+
+1. Kiểm tra quyền phát hành và dữ liệu bắt buộc.
+2. Chuyển hồ sơ sang chờ ký.
+3. Tạo lời mời hoặc liên kết có thời hạn.
+4. Người ký xác minh bằng phương thức đã chốt.
+5. Cấp quyền xem và thao tác đúng lượt.
+
+### 10.3. Main Flow Diagram
+
+![SIG-MF-02 — Phát hành lời mời và xác minh người ký](diagrams/PMP-34-SIG-MF-02.svg)
+
+*Hình 1. Main Flow Diagram — SIG-MF-02.*
+
+[File Draw.io gốc](diagrams/PMP-34-SIG-MF-02.drawio)
+
+Sơ đồ được xây dựng theo mô hình Swimlane, phân chia trách nhiệm giữa ba tác nhân: Người khởi tạo, Hệ thống Odoo Sign và Người ký.
+
+Sơ đồ thể hiện:
+
+- Năm bước nghiệp vụ chính S01–S05.
+- Kiểm tra điều kiện phát hành hồ sơ.
+- Tạo và cung cấp lời mời có thời hạn.
+- Kiểm tra hiệu lực lời mời.
+- Xác minh danh tính người ký.
+- Kiểm soát quyền xem và thứ tự ký.
+- Xử lý các nhánh ngoại lệ.
+- Kiểm soát việc thử lại xác minh theo chính sách.
+
+Các luồng ngoại lệ được đặc tả chi tiết tại Mục 11.
+
+Các tham số chính sách chưa được xác nhận tiếp tục giữ trạng thái Pending G0.
+
+### 10.4. Đặc tả bước S01
+
+**Mã:** SIG-MF-02-S01
+
+**Tên:** Kiểm tra quyền phát hành và dữ liệu bắt buộc.
+
+**Tác nhân:** Người khởi tạo, hệ thống.
+
+**Input:**
+
+- Tham chiếu hồ sơ.
+- Danh tính người phát hành.
+- Phiên bản và checksum.
+- Tuyến ký.
+- Chính sách xác minh.
+- Chính sách thời hạn.
+
+**Xử lý:**
+
+1. Kiểm tra hồ sơ tồn tại.
+2. Kiểm tra quyền phát hành.
+3. Kiểm tra hồ sơ đủ dữ liệu bắt buộc.
+4. Kiểm tra phiên bản tài liệu.
+5. Kiểm tra cấu hình xác minh và thời hạn.
+6. Xác định hồ sơ đủ điều kiện phát hành.
+
+**Output:** Kết quả kiểm tra điều kiện phát hành.
+
+**Ngoại lệ:**
+
+- Không có quyền phát hành.
+- Hồ sơ thiếu dữ liệu.
+- Phiên bản không phù hợp.
+- Chưa có cấu hình xác minh hợp lệ.
+
+**Kết quả:** Chỉ tiếp tục S02 khi đáp ứng điều kiện phát hành.
+
+### 10.5. Đặc tả bước S02
+
+**Mã:** SIG-MF-02-S02
+
+**Tên:** Chuyển hồ sơ sang chờ ký.
+
+**Tác nhân:** Hệ thống.
+
+**Input:**
+
+- Hồ sơ đã vượt qua S01.
+- Trạng thái hiện tại.
+- Phiên bản hồ sơ.
+
+**Xử lý:**
+
+1. Kiểm tra lại trạng thái và phiên bản.
+2. Thực hiện chuyển trạng thái nghiệp vụ phù hợp.
+3. Bảo đảm quá trình phát hành không áp dụng sai phiên bản.
+4. Kiểm soát lỗi giữa bước chuyển trạng thái và tạo lời mời.
+
+**Output:** Hồ sơ được chuyển sang trạng thái Waiting trong quy trình phát hành thành công.
+
+**Ngoại lệ:**
+
+- Hồ sơ đã bị thay đổi.
+- Trạng thái không cho phép phát hành.
+- Phát sinh lỗi trong quá trình xử lý.
+
+**Kết quả:** Không báo phát hành thành công nếu trạng thái hồ sơ và kết quả tạo lời mời không nhất quán.
+
+Cơ chế transaction, rollback và xử lý lỗi chi tiết được xác định tại Software Design.
+
+### 10.6. Đặc tả bước S03
+
+**Mã:** SIG-MF-02-S03
+
+**Tên:** Tạo lời mời hoặc liên kết có thời hạn.
+
+**Tác nhân:** Hệ thống.
+
+**Input:**
+
+- Tham chiếu hồ sơ.
+- Phiên bản tài liệu.
+- Người ký.
+- Tham chiếu danh tính người nhận.
+- Chính sách thời hạn.
+- Chính sách gửi lời mời.
+
+**Xử lý:**
+
+1. Xác định đối tượng nhận lời mời.
+2. Tạo lời mời hoặc liên kết gắn đúng hồ sơ.
+3. Gắn lời mời với phiên bản tài liệu và người ký.
+4. Xác định thời hạn hiệu lực theo policy.
+5. Gửi hoặc cung cấp lời mời qua phương thức được duyệt.
+6. Ghi nhận kết quả phát hành và thông báo.
+7. Bảo vệ token và thông tin xác thực.
+
+**Output:**
+
+- Tham chiếu lời mời.
+- Thời hạn hiệu lực.
+- Kết quả gửi hoặc cung cấp lời mời.
+
+**Ngoại lệ:**
+
+- Không tạo được lời mời.
+- Không gửi được thông báo.
+- Phát hiện yêu cầu phát hành trùng.
+
+**Kết quả:** Lời mời được tạo đúng đối tượng, có thời hạn và không làm phát sinh người ký trùng.
+
+### 10.7. Đặc tả bước S04
+
+**Mã:** SIG-MF-02-S04
+
+**Tên:** Người ký xác minh bằng phương thức đã chốt.
+
+**Tác nhân:** Người ký, hệ thống.
+
+**Input:**
+
+- Invitation Token.
+- Recipient Identity Reference.
+- Authentication Policy.
+- Dữ liệu xác minh.
+
+**Xử lý:**
+
+1. Người ký truy cập lời mời.
+2. Hệ thống kiểm tra hiệu lực lời mời.
+3. Kiểm tra lời mời có thuộc hồ sơ và phiên bản phù hợp không.
+4. Kiểm tra tình trạng hết hạn hoặc đã sử dụng để ký.
+5. Thực hiện xác minh theo phương thức được xác nhận.
+6. Đối chiếu danh tính đã xác minh với người được chỉ định.
+7. Ghi nhận kết quả xác minh.
+8. Áp dụng giới hạn thử khi xác minh thất bại.
+
+**Output:** Kết quả xác minh danh tính trong phạm vi hồ sơ.
+
+**Ngoại lệ:**
+
+- Lời mời không hợp lệ.
+- Lời mời hết hạn.
+- Token đã được sử dụng để ký.
+- Xác minh thất bại.
+- Danh tính không phù hợp.
+- Dịch vụ xác minh không khả dụng.
+
+**Kết quả:** Không cấp quyền dựa trên URL hoặc token đơn thuần khi chưa đáp ứng yêu cầu xác minh.
+
+### 10.8. Đặc tả bước S05
+
+**Mã:** SIG-MF-02-S05
+
+**Tên:** Cấp quyền xem và thao tác đúng lượt.
+
+**Tác nhân:** Hệ thống, người ký.
+
+**Input:**
+
+- Kết quả xác minh.
+- Tham chiếu người ký.
+- Trạng thái hồ sơ.
+- Phiên bản tài liệu.
+- Thứ tự ký.
+- Chính sách phân quyền.
+
+**Xử lý:**
+
+1. Kiểm tra kết quả xác minh.
+2. Kiểm tra người dùng có quyền đối với hồ sơ.
+3. Kiểm tra phiên bản và trạng thái hiện tại.
+4. Kiểm tra thứ tự ký.
+5. Xác định quyền xem tài liệu.
+6. Xác định quyền thực hiện thao tác ký.
+7. Từ chối thao tác không đáp ứng điều kiện.
+
+**Output:** Kết quả cấp quyền xem và thao tác theo phạm vi được phép.
+
+**Ngoại lệ:**
+
+- Người dùng không có quyền.
+- Người ký chưa đến lượt.
+- Hồ sơ đã thay đổi hoặc không còn cho phép thao tác.
+- Kết quả xác minh không còn hiệu lực theo policy.
+
+**Kết quả:** Người ký được xác minh trong phạm vi hồ sơ và chỉ được thực hiện thao tác phù hợp.
+
+Quyền xem và quyền ký phải được kiểm tra riêng. Việc người chưa đến lượt có được xem tài liệu hay không cần được xác nhận tại G0.
+
+---
+
+## 11. Alternative Flow và Exception Flow
+
+### 11.1. Danh sách luồng ngoại lệ
+
+| Mã | Tình huống | Bước liên quan | Kết quả mong đợi |
+| --- | --- | --- | --- |
+| SIG-AF-02-01 | Không có quyền phát hành | S01 | Từ chối phát hành |
+| SIG-AF-02-02 | Hồ sơ thiếu dữ liệu hoặc cấu hình | S01 | Yêu cầu hoàn thiện dữ liệu |
+| SIG-AF-02-03 | Trạng thái hoặc phiên bản không phù hợp | S01, S02 | Không phát hành trên dữ liệu sai |
+| SIG-AF-02-04 | Lỗi tạo lời mời | S03 | Không báo thành công sai |
+| SIG-AF-02-05 | Lỗi gửi thông báo | S03 | Ghi nhận lỗi, xử lý theo policy |
+| SIG-AF-02-06 | Lời mời không hợp lệ | S04 | Từ chối quyền truy cập từ lời mời |
+| SIG-AF-02-07 | Lời mời hết hạn | S04 | Yêu cầu cấp lại theo quyền |
+| SIG-AF-02-08 | Token đã sử dụng để ký | S04 | Không cho phép ký lại |
+| SIG-AF-02-09 | Xác minh thất bại | S04 | Giới hạn thử, không cấp quyền |
+| SIG-AF-02-10 | Danh tính không phù hợp | S04 | Không cấp quyền trái danh tính |
+| SIG-AF-02-11 | Người ký chưa đến lượt | S05 | Không cho phép thực hiện ký |
+| SIG-AF-02-12 | Không có quyền truy cập | S05 | Từ chối thao tác |
+| SIG-AF-02-13 | Phiên bản tài liệu thay đổi | S04, S05 | Không áp dụng lời mời cũ cho bản mới |
+| SIG-AF-02-14 | Gửi lại yêu cầu hoặc phát hành lại | S03, S04 | Không tạo người ký trùng |
+| SIG-AF-02-15 | Dịch vụ xác minh không khả dụng | S04 | Không tự xác nhận thành công |
+
+Các ngoại lệ ngoài hai nhánh gốc của SIG-MF-02 được phân tích bổ sung từ Jira, quy tắc chung và RQ-CORE.
+
+### 11.2. Luồng lời mời hết hạn
+
+**Mã:** SIG-AF-02-07
+
+**Điều kiện:** Người ký truy cập lời mời đã hết thời hạn hiệu lực.
+
+**Xử lý:**
+
+1. Hệ thống kiểm tra thời hạn.
+2. Xác định lời mời đã hết hiệu lực.
+3. Không cho phép sử dụng lời mời đó để ký.
+4. Thông báo tình trạng hết hạn.
+5. Cho phép yêu cầu cấp lại theo quy trình và quyền được xác nhận.
+
+**Hậu điều kiện:** Lời mời hết hạn không được sử dụng để thực hiện quyết định ký.
+
+### 11.3. Luồng xác minh thất bại
+
+**Mã:** SIG-AF-02-09
+
+**Điều kiện:** Kết quả xác minh không đáp ứng chính sách.
+
+**Xử lý:**
+
+1. Ghi nhận xác minh thất bại.
+2. Không cấp quyền dựa trên lần xác minh thất bại.
+3. Kiểm tra giới hạn thử.
+4. Cho phép thử lại nếu chính sách còn cho phép.
+5. Từ chối hoặc áp dụng biện pháp hạn chế khi đạt giới hạn.
+
+**Hậu điều kiện:** Người chưa xác minh thành công không được cấp quyền trái chính sách.
+
+Số lần thử và thời gian hạn chế chưa được xác nhận tại G0.
+
+### 11.4. Luồng phát hành lại lời mời
+
+**Mã:** SIG-AF-02-14
+
+**Điều kiện:** Có yêu cầu phát hành lại lời mời.
+
+**Xử lý:**
+
+1. Kiểm tra quyền của người yêu cầu.
+2. Kiểm tra hồ sơ, phiên bản và trạng thái lượt ký.
+3. Xác định lời mời cần cấp lại.
+4. Áp dụng chính sách phát hành lại.
+5. Tạo hoặc cập nhật lời mời theo phương án được xác nhận.
+6. Bảo đảm không tạo người ký trùng.
+7. Ghi nhận kết quả xử lý.
+
+**Hậu điều kiện:** Lời mời được cấp lại hợp lệ mà không làm phát sinh người ký trùng.
+
+Cơ chế vô hiệu hóa lời mời cũ và lựa chọn thời hạn mới cần được xác nhận tại G0.
+
+---
+
+## 12. Functional Requirements
+
+### 12.1. Yêu cầu chức năng gốc
+
+**SIG-FR-02**
+
+Hệ thống phải hỗ trợ phát hành lời mời và xác minh người ký. Người ký được xác minh trong phạm vi hồ sơ.
+
+Nguồn: Sign/REQUIREMENTS.md, mục 5.
+
+### 12.2. Phân rã yêu cầu chức năng
+
+| Mã | Tên chức năng | Bước liên quan |
+| --- | --- | --- |
+| SIG-FR-02-01 | Kiểm tra điều kiện phát hành | S01 |
+| SIG-FR-02-02 | Chuyển trạng thái hồ sơ | S02 |
+| SIG-FR-02-03 | Tạo lời mời có thời hạn | S03 |
+| SIG-FR-02-04 | Gửi hoặc cung cấp lời mời | S03 |
+| SIG-FR-02-05 | Kiểm tra hiệu lực lời mời | S04 |
+| SIG-FR-02-06 | Xác minh danh tính người ký | S04 |
+| SIG-FR-02-07 | Kiểm soát xác minh thất bại | S04 |
+| SIG-FR-02-08 | Kiểm soát quyền xem và thao tác | S05 |
+| SIG-FR-02-09 | Phát hành lại lời mời | AF-02-07, AF-02-14 |
+| SIG-FR-02-10 | Kiểm soát sử dụng lại và xử lý trùng | S03, S04 |
+| SIG-FR-02-11 | Ghi nhận thông tin truy vết | S01–S05 |
+
+### 12.3. Bảng đặc tả chức năng chi tiết
+
+| Mã FR | Input | Tham số logic | Xử lý và ràng buộc | Output | AC |
+| --- | --- | --- | --- | --- | --- |
+| FR-02-01 | Hồ sơ, người phát hành | request_ref, issuer_ref, version_ref | Kiểm tra quyền, dữ liệu và cấu hình | Kết quả kiểm tra | AC-02-01, 02 |
+| FR-02-02 | Hồ sơ hợp lệ | request_ref, state, version_ref | Chuyển trạng thái nhất quán, không ghi đè sai phiên bản | Trạng thái hồ sơ | AC-02-03, 14 |
+| FR-02-03 | Hồ sơ, người ký, policy | signer_ref, expiry_policy, version_ref | Tạo lời mời đúng người, đúng bản, có hạn | Tham chiếu lời mời | AC-02-04 |
+| FR-02-04 | Lời mời, người nhận | invitation_ref, recipient_ref, channel_policy | Gửi hoặc cung cấp theo phương thức được duyệt | Kết quả thông báo | AC-02-05 |
+| FR-02-05 | Token, hồ sơ | invitation_token, request_ref, current_time | Kiểm tra hiệu lực, trạng thái và phạm vi | Kết quả hiệu lực | AC-02-06, 07, 08 |
+| FR-02-06 | Dữ liệu xác minh | identity_ref, auth_policy, verification_input | Xác minh và đối chiếu đúng danh tính | Kết quả xác minh | AC-02-09 |
+| FR-02-07 | Kết quả xác minh lỗi | attempt_state, retry_policy | Giới hạn thử, không cấp quyền khi thất bại | Kết quả hạn chế | AC-02-10 |
+| FR-02-08 | Danh tính, hồ sơ, lượt ký | actor_ref, order, state, version_ref | Kiểm tra quyền tại máy chủ, phân biệt xem và ký | Quyết định cấp quyền | AC-02-11, 12, 13 |
+| FR-02-09 | Yêu cầu cấp lại | invitation_ref, issuer_ref, reissue_policy | Kiểm tra quyền và không tạo người ký trùng | Kết quả cấp lại | AC-02-15, 16 |
+| FR-02-10 | Yêu cầu lặp hoặc token đã dùng | request_key, token_state | Ngăn tác động nghiệp vụ trùng và ký lại trái quy định | Kết quả xử lý | AC-02-08, 16, 17 |
+| FR-02-11 | Sự kiện nghiệp vụ | actor_ref, event_time, result | Truy vết theo policy, không ghi secret | Audit Information | AC-02-18, 19 |
+
+Các mã FR và AC rút gọn trong bảng thuộc namespace SIG.
+
+Tên tham số chỉ là định danh logic phục vụ phân tích, không phải tên field hoặc API đã được thiết kế.
+
+---
+
+## 13. Vòng đời và trạng thái
+
+### 13.1. Trạng thái hồ sơ ký
+
+| Trạng thái | Ý nghĩa |
+| --- | --- |
+| Draft | Hồ sơ nháp |
+| Waiting | Hồ sơ chờ ký |
+| Signing | Hồ sơ đang ký |
+| Completed | Hồ sơ hoàn tất |
+| Rejected | Hồ sơ bị từ chối |
+| Expired | Hồ sơ hết hạn |
+| Revoked | Hồ sơ bị thu hồi |
+
+PMP-34 tập trung vào quá trình phát hành hồ sơ từ Draft sang Waiting.
+
+Các trạng thái Signing, Completed, Rejected, Expired và Revoked được sử dụng để xác định điều kiện truy cập nhưng không thuộc phạm vi triển khai đầy đủ của PMP-34.
+
+### 13.2. Trạng thái lượt ký
+
+| Trạng thái | Ý nghĩa |
+| --- | --- |
+| Not Ready | Chưa đến lượt |
+| Ready | Sẵn sàng thực hiện |
+| Signed | Đã ký |
+| Rejected | Đã từ chối |
+
+Việc xác định Ready phải tuân theo thứ tự ký và chính sách được xác nhận.
+
+### 13.3. Tình trạng lời mời
+
+| Tình trạng logic | Ý nghĩa |
+| --- | --- |
+| Valid | Lời mời còn hiệu lực |
+| Expired | Lời mời đã hết hạn |
+| Used | Token đã sử dụng để thực hiện ký |
+| Invalid | Lời mời không đáp ứng điều kiện hợp lệ |
+
+Đây là các tình trạng logic phục vụ phân tích.
+
+Chưa xác định chúng sẽ được lưu thành field trạng thái riêng hay được suy ra từ dữ liệu và điều kiện kiểm tra.
+
+### 13.4. Phân biệt các loại trạng thái
+
+Lời mời hết hạn không mặc nhiên đồng nghĩa toàn bộ hồ sơ ký đã hết hạn.
+
+Xác minh thành công không đồng nghĩa người ký đã thực hiện ký.
+
+Người ký truy cập tài liệu không mặc nhiên đồng nghĩa token đã được sử dụng để ghi nhận quyết định ký.
+
+Việc thay đổi trạng thái phải tuân theo chính sách vòng đời được xác nhận.
+
+---
+
+## 14. Yêu cầu bảo mật và toàn vẹn
+
+| Mã | Yêu cầu | Nguồn |
+| --- | --- | --- |
+| SIG-SEC-02-01 | Kiểm tra quyền tại máy chủ | SRC-01, mục 3 |
+| SIG-SEC-02-02 | Không dùng URL đơn thuần làm căn cứ cho phép ký | SIG-AC-02 |
+| SIG-SEC-02-03 | Token có thời hạn | SIG-RQ-CORE-02 |
+| SIG-SEC-02-04 | Không ghi secret vào log | SIG-RQ-CORE-02 |
+| SIG-SEC-02-05 | Kiểm soát truy cập trực tiếp qua URL | SRC-01, mục 8 |
+| SIG-SEC-02-06 | HTTPS/TLS khi triển khai | SRC-01, mục 8 |
+| SIG-SEC-02-07 | Kiểm soát xác minh thất bại | SIG-MF-02 |
+| SIG-SEC-02-08 | Không cho phép ký lại bằng token hết hạn hoặc đã dùng | SIG-RQ-CORE-02 |
+| SIG-SEC-02-09 | Kiểm tra phiên bản tài liệu | SRC-01, mục 5 và 12 |
+| SIG-SEC-02-10 | Không tạo tác động nghiệp vụ trùng | SRC-01, mục 8 |
+| SIG-SEC-02-11 | Không đưa secret vào dữ liệu xuất | SRC-01, mục 8 |
+
+Cơ chế tạo token, lưu token, quản lý session, transaction và ACL kỹ thuật sẽ được xác định trong Software Design.
+
+Tài liệu này không tuyên bố các biện pháp bảo mật đã được triển khai thành công.
+
+---
+
+## 15. Acceptance Criteria
+
+### 15.1. Acceptance Criteria gốc
+
+**SIG-AC-02**
+
+Biết URL hồ sơ không đủ để thực hiện ký trái danh tính.
+
+Nguồn: Sign/REQUIREMENTS.md, mục 6.
+
+### 15.2. Acceptance Criteria chi tiết
+
+| Mã | Điều kiện kiểm tra | Kết quả mong đợi |
+| --- | --- | --- |
+| SIG-AC-02-01 | Người không có quyền yêu cầu phát hành | Hệ thống từ chối |
+| SIG-AC-02-02 | Hồ sơ thiếu dữ liệu hoặc cấu hình xác minh | Không phát hành thành công |
+| SIG-AC-02-03 | Hồ sơ hợp lệ được phát hành | Chuyển sang chờ ký nhất quán với kết quả phát hành |
+| SIG-AC-02-04 | Tạo lời mời hợp lệ | Gắn đúng hồ sơ, phiên bản, người ký và thời hạn |
+| SIG-AC-02-05 | Gửi hoặc cung cấp lời mời | Kết quả được ghi nhận đúng, không báo thành công giả |
+| SIG-AC-02-06 | Truy cập lời mời không hợp lệ | Không cấp quyền từ lời mời |
+| SIG-AC-02-07 | Truy cập lời mời hết hạn | Không cho phép ký |
+| SIG-AC-02-08 | Sử dụng token đã dùng để ký | Không ghi nhận thêm quyết định ký |
+| SIG-AC-02-09 | Người khác có URL nhưng sai danh tính | Không được ký thay người được chỉ định |
+| SIG-AC-02-10 | Xác minh thất bại | Không cấp quyền và áp dụng giới hạn thử |
+| SIG-AC-02-11 | Người đúng danh tính nhưng chưa đến lượt | Không được thực hiện ký |
+| SIG-AC-02-12 | Truy cập trực tiếp khi không có quyền | Máy chủ từ chối thao tác |
+| SIG-AC-02-13 | Người ký đáp ứng điều kiện xác minh, quyền và lượt ký | Được cấp quyền phù hợp |
+| SIG-AC-02-14 | Phiên bản thay đổi hoặc xử lý phát hành bị lỗi | Không áp dụng lời mời sai bản hoặc báo thành công sai |
+| SIG-AC-02-15 | Người không có quyền yêu cầu cấp lại | Hệ thống từ chối |
+| SIG-AC-02-16 | Phát hành lại lời mời | Không tạo người ký trùng |
+| SIG-AC-02-17 | Gửi lặp cùng yêu cầu nghiệp vụ | Không tạo tác động nghiệp vụ ngoài ý muốn |
+| SIG-AC-02-18 | Kiểm tra log và dữ liệu xuất | Không có secret bị lộ |
+| SIG-AC-02-19 | Thao tác nhạy cảm cần truy vết | Có thông tin truy vết theo chính sách được xác nhận |
+| SIG-AC-02-20 | Hiển thị phương thức ký và mức xác minh | Không tuyên bố giá trị pháp lý vượt quá căn cứ |
+
+### 15.3. Tình huống nghiệm thu trọng tâm
+
+**Tình huống 1 — Phát hành hợp lệ**
+
+Given: Người khởi tạo có quyền, hồ sơ hoàn chỉnh và cấu hình xác minh hợp lệ.
+
+When: Người khởi tạo yêu cầu phát hành.
+
+Then: Hồ sơ được chuyển sang chờ ký và lời mời có thời hạn được tạo đúng đối tượng.
+
+**Tình huống 2 — Truy cập sai danh tính**
+
+Given: Một người không thuộc đối tượng được chỉ định có đường dẫn lời mời.
+
+When: Người đó truy cập và yêu cầu thực hiện ký.
+
+Then: Hệ thống không cho phép ký trái danh tính.
+
+**Tình huống 3 — Lời mời hết hạn**
+
+Given: Lời mời đã hết thời hạn hiệu lực.
+
+When: Người ký sử dụng lời mời.
+
+Then: Hệ thống không cho phép ký bằng lời mời hết hạn và hướng dẫn xử lý cấp lại theo quyền.
+
+**Tình huống 4 — Token đã sử dụng**
+
+Given: Token đã được sử dụng để ghi nhận quyết định ký.
+
+When: Có yêu cầu sử dụng lại token để ký.
+
+Then: Không phát sinh quyết định ký mới trái quy định.
+
+**Tình huống 5 — Xác minh thất bại**
+
+Given: Người truy cập không đáp ứng chính sách xác minh.
+
+When: Hệ thống thực hiện xác minh.
+
+Then: Không cấp quyền và áp dụng giới hạn thử theo policy.
+
+**Tình huống 6 — Chưa đến lượt ký**
+
+Given: Người ký có danh tính hợp lệ nhưng chưa đến lượt.
+
+When: Người ký yêu cầu thực hiện thao tác ký.
+
+Then: Hệ thống từ chối thao tác ký.
+
+**Tình huống 7 — Phát hành lại**
+
+Given: Có yêu cầu cấp lại lời mời và người yêu cầu có quyền.
+
+When: Hệ thống xử lý phát hành lại.
+
+Then: Không tạo người ký trùng và áp dụng chính sách hiệu lực lời mời đã được xác nhận.
+
+Các tình huống trên là tiêu chí nghiệm thu dự kiến, chưa phải kết quả kiểm thử runtime.
+
+---
+
+## 16. Requirements Traceability Matrix
+
+### 16.1. Quy ước
+
+Các mã BRR, FR, MF, AF và AC trong bảng được rút gọn để dễ đọc.
+
+Ví dụ:
+
+- BRR-02-01 tương ứng SIG-BRR-02-01.
+- FR-02-01 tương ứng SIG-FR-02-01.
+- S01 tương ứng SIG-MF-02-S01.
+- AC-02-01 tương ứng SIG-AC-02-01.
+
+Tất cả các dòng thuộc phạm vi SIG-BR-02 và SIG-UR-02.
+
+### 16.2. Ma trận truy vết
+
+| Business Rule | Functional Requirement | Main Flow / AF | Yêu cầu nguồn | Acceptance Criteria |
+| --- | --- | --- | --- | --- |
+| BRR-02-01 | FR-02-01 | S01, AF-02-01 | Mục 3, MF-02 | AC-02-01 |
+| BRR-02-02 | FR-02-01 | S01, AF-02-02 | MF-02 | AC-02-02 |
+| BRR-02-03 | FR-02-03, 05, 08 | S03–S05 | Mục 4, CORE-01, 02 | AC-02-04, 14 |
+| BRR-02-04 | FR-02-02 | S02 | MF-02 | AC-02-03 |
+| BRR-02-05 | FR-02-03, 05 | S03, S04 | CORE-02 | AC-02-04, 07 |
+| BRR-02-06 | FR-02-06 | S04 | MF-02, CORE-02 | AC-02-09, 13 |
+| BRR-02-07 | FR-02-06, 08 | S04, S05 | AC-02 | AC-02-09, 12 |
+| BRR-02-08 | FR-02-07 | S04, AF-02-09 | MF-02 | AC-02-10 |
+| BRR-02-09 | FR-02-05 | S04, AF-02-07 | CORE-02 | AC-02-07 |
+| BRR-02-10 | FR-02-05, 10 | S04, AF-02-08 | CORE-02 | AC-02-08 |
+| BRR-02-11 | FR-02-09 | AF-02-07, 14 | MF-02 | AC-02-15 |
+| BRR-02-12 | FR-02-09, 10 | AF-02-14 | CORE-02 | AC-02-16 |
+| BRR-02-13 | FR-02-03, 06, 11 | S03, S04 | CORE-02, mục 8 | AC-02-18 |
+| BRR-02-14 | FR-02-08 | S05, AF-02-11 | Mục 5 | AC-02-11, 13 |
+| BRR-02-15 | FR-02-01, 08 | S01, S05 | Mục 3, 8 | AC-02-01, 12 |
+| BRR-02-16 | FR-02-02, 03, 05, 08 | S02–S05 | CORE-01 | AC-02-14 |
+| BRR-02-17 | FR-02-04, 10 | S03, AF-02-14 | Mục 8 | AC-02-05, 17 |
+| BRR-02-18 | FR-02-11 | S01–S05 | Mục 8 | AC-02-19 |
+| BRR-02-19 | FR-02-06, 08 | S04, S05 | Mục 5, 9 | AC-02-20 |
+
+### 16.3. Đánh giá độ bao phủ
+
+| Thành phần | Số lượng trong bản Draft |
+| --- | --- |
+| Business Rules | 19 |
+| Main Flow Steps | 5 |
+| Alternative/Exception Flows | 15 |
+| Functional Requirements chi tiết | 11 |
+| Acceptance Criteria chi tiết | 20 |
+| Dòng RTM | 19 |
+
+Số lượng trên là kết quả phân rã yêu cầu trong tài liệu này, không phải định mức bắt buộc từ giảng viên.
+
+Ma trận đã liên kết các Business Rule với FR, MF và AC ở mức bản nháp. Reviewer cần kiểm tra tính chính xác và đầy đủ của từng liên kết.
+
+---
+
+## 17. Các chính sách Pending G0
+
+| Mã | Nội dung cần xác nhận | Liên quan PMP-56 | Trạng thái |
+| --- | --- | --- | --- |
+| SIG-P34-P01 | Phương thức ký được hỗ trợ | DEC-01 | Pending |
+| SIG-P34-P02 | Phương thức và mức xác minh danh tính | DEC-02 | Pending |
+| SIG-P34-P03 | Ký tuần tự hoặc song song | DEC-03 | Pending |
+| SIG-P34-P04 | Thời hạn hiệu lực lời mời | DEC-04 | Pending |
+| SIG-P34-P05 | Điều kiện và quyền phát hành lại | DEC-05 | Pending |
+| SIG-P34-P06 | Hiệu lực lời mời cũ sau khi cấp lại | DEC-05 | Pending |
+| SIG-P34-P07 | Số lần xác minh thất bại và thời gian hạn chế | DEC-02 | Pending |
+| SIG-P34-P08 | Quyền xem tài liệu khi chưa đến lượt ký | DEC-08 | Pending |
+| SIG-P34-P09 | Phạm vi quyền phát hành, xem và thao tác | DEC-08 | Pending |
+| SIG-P34-P10 | Phương thức gửi hoặc cung cấp lời mời | DEC-11, cần đối chiếu | Pending |
+| SIG-P34-P11 | Nhà cung cấp xác minh hoặc chữ ký số | DEC-10 | Pending |
+| SIG-P34-P12 | Phân loại Native, Custom và Integration | DEC-11 | Pending |
+| SIG-P34-P13 | Phạm vi dữ liệu audit và thời gian lưu | DEC-07 | Pending |
+
+Các mã DEC được tham chiếu từ bản Draft PMP-56 và cần kiểm tra lại sau khi tài liệu đó được nghiệm thu.
+
+### 17.1. Nguyên tắc xử lý
+
+- Không tự xác nhận chính sách OTP.
+- Không tự đặt thời hạn lời mời cố định.
+- Không tự xác định số lần thử xác minh.
+- Không tự lựa chọn nhà cung cấp.
+- Không tự phê duyệt ma trận phân quyền.
+- Không tuyên bố có giá trị chữ ký số pháp lý khi chưa đủ căn cứ.
+
+### 17.2. Quy trình cập nhật
+
+1. Tiếp nhận kết quả khảo sát và xác nhận chính sách.
+2. Cập nhật Decision Log của PMP-56.
+3. Xác định yêu cầu PMP-34 bị ảnh hưởng.
+4. Cập nhật Business Rules, FR, MF và AC.
+5. Cập nhật RTM.
+6. Ghi Change Log.
+7. Gửi reviewer kiểm tra lại.
+
+---
+
+## 18. Phụ thuộc và liên kết nhiệm vụ
+
+| Task | Nội dung | Quan hệ với PMP-34 |
+| --- | --- | --- |
+| PMP-33 | Chuẩn bị hồ sơ và tuyến ký | Cung cấp đầu vào |
+| PMP-56 | Chính sách nghiệp vụ G0 | Cung cấp căn cứ chính sách |
+| PMP-35 | Thực hiện quyết định ký | Tiếp nhận kết quả xác minh và phân quyền |
+| PMP-36 | Hoàn thành tuyến ký và lưu chứng cứ | Sử dụng thông tin nghiệp vụ liên quan |
+| PMP-37 | Từ chối, hết hạn, thu hồi | Cung cấp điều kiện vòng đời liên quan |
+| PMP-40 | Khảo sát Fit-Gap Odoo Community | Cung cấp căn cứ lựa chọn Native/Custom |
+| PMP-50 | Docker Compose dùng chung | Cung cấp môi trường triển khai sau này |
+| PMP-44 | Phân quyền và kiểm soát truy cập | Hiện thực các yêu cầu phân quyền liên quan |
+
+Các quan hệ trên phục vụ phối hợp và truy vết yêu cầu, không tự xác lập quan hệ phụ thuộc cứng trên Jira.
+
+---
+
+## 19. Rủi ro và biện pháp kiểm soát
+
+| Mã | Rủi ro | Ảnh hưởng | Biện pháp đề xuất |
+| --- | --- | --- | --- |
+| RISK-02-01 | Lộ đường dẫn lời mời | Ký sai danh tính | Xác minh danh tính và kiểm tra quyền |
+| RISK-02-02 | Lời mời hết hạn vẫn sử dụng được | Vi phạm policy | Kiểm tra hiệu lực tại máy chủ |
+| RISK-02-03 | Token đã dùng bị sử dụng lại | Quyết định ký trùng | Kiểm soát token và idempotency |
+| RISK-02-04 | Xác minh bị thử nhiều lần | Rủi ro bảo mật | Giới hạn thử theo policy |
+| RISK-02-05 | Phát hành lại tạo người ký trùng | Sai tuyến ký | Kiểm tra đối tượng và yêu cầu lặp |
+| RISK-02-06 | Tài liệu thay đổi sau phát hành | Ký sai phiên bản | Kiểm tra version và checksum |
+| RISK-02-07 | Lỗi giữa chuyển trạng thái và tạo lời mời | Hồ sơ không nhất quán | Thiết kế xử lý lỗi và transaction |
+| RISK-02-08 | Gửi thông báo thất bại | Người ký không nhận lời mời | Ghi nhận kết quả và quy trình xử lý |
+| RISK-02-09 | Chính sách G0 chưa xác nhận | Phải sửa yêu cầu và thiết kế | Quản lý Pending và RTM |
+| RISK-02-10 | Secret xuất hiện trong log | Lộ thông tin xác thực | Kiểm soát logging và dữ liệu xuất |
+| RISK-02-11 | Nhầm xác minh với giá trị pháp lý | Sai phạm vi sản phẩm | Phân biệt phương thức ký và mức xác minh |
+
+Các biện pháp trên là yêu cầu hoặc đề xuất kiểm soát, chưa phải kết quả kiểm chứng kỹ thuật.
+
+---
+
+## 20. Phân loại triển khai dự kiến
+
+| Thành phần | Phân loại dự kiến | Ghi chú |
+| --- | --- | --- |
+| Người dùng và quyền nền tảng | Native/Custom | Cần khảo sát khả năng đáp ứng |
+| Hồ sơ và lượt ký | Custom | Theo phạm vi addon Sign |
+| Phát hành lời mời | Custom/Integration | Phụ thuộc Fit-Gap |
+| Gửi thông báo | Native/Custom/Integration | Phụ thuộc phương thức được chọn |
+| Xác minh danh tính | Native/Custom/Integration | Pending G0 |
+| Kiểm tra thời hạn | Custom dự kiến | Cần thiết kế |
+| Kiểm soát token | Custom dự kiến | Cần thiết kế bảo mật |
+| Kiểm tra thứ tự ký | Custom dự kiến | Pending policy |
+| AI | Ngoài phạm vi trực tiếp | Không có quyền tự ký hoặc xác minh thay người dùng |
+
+Baseline: Odoo 19.0 Community.
+
+Addon đề xuất từ nguồn: erp_sign_student.
+
+Dependencies public được nêu trong nguồn: base, mail.
+
+Chưa xác nhận khả năng triển khai đầy đủ của từng thành phần. Kết quả phân loại phải được đối chiếu với PMP-40.
+
+---
+
+## 21. Checklist nghiệm thu tài liệu
+
+| Nội dung | Trạng thái |
+| --- | --- |
+| Xác định mục tiêu và phạm vi | Draft |
+| Xác định tác nhân và trách nhiệm | Draft |
+| Business Rules Register | Draft |
+| Đặc tả SIG-MF-02 | Draft |
+| Alternative Flow | Draft |
+| Functional Requirements | Draft |
+| Input, Output và tham số | Draft |
+| Acceptance Criteria | Draft |
+| Requirements Traceability Matrix | Draft |
+| Chính sách Pending G0 | Draft |
+| Main Flow Diagram Draw.io | Pending |
+| Main Flow Diagram SVG | Pending |
+| Đối chiếu mã chi tiết PMP-56 | Pending |
+| Người thực hiện tự đọc và hiệu chỉnh | Pending |
+| Reviewer xác nhận | Pending |
+| Runtime Odoo | Ngoài phạm vi |
+| Gate G0 Passed | Chưa xác nhận |
+
+---
+
+## 22. Kết luận
+
+Tài liệu xây dựng bản đặc tả yêu cầu SIG-UR-02 về phát hành lời mời và xác minh danh tính người ký.
+
+Phạm vi phân tích bao gồm kiểm tra điều kiện phát hành, chuyển trạng thái hồ sơ, tạo lời mời có thời hạn, xác minh danh tính, kiểm soát quyền và xử lý ngoại lệ.
+
+Business Rules, Functional Requirements, Main Flow, Alternative Flow và Acceptance Criteria được liên kết thông qua Requirements Traceability Matrix.
+
+Nguyên tắc trọng tâm là việc biết URL hồ sơ không đủ để thực hiện ký trái danh tính.
+
+Các chính sách chưa được xác nhận tiếp tục giữ Pending G0. Tài liệu chưa xác nhận việc triển khai runtime, hiệu lực pháp lý hoặc khả năng tích hợp nhà cung cấp.
+
+Bản Draft cần hoàn thiện sơ đồ, đối chiếu với các nhiệm vụ liên quan và được reviewer nghiệm thu trước khi chuyển Done.
+
+
+---
+
+## 23. Change Log
+
+| Phiên bản | Ngày | Người cập nhật | Nội dung | Trạng thái |
+| --- | --- | --- | --- | --- |
+| v0.1 | 18/12/2026 | Trần Đình Thành | Khởi tạo bản Draft phân tích SIG-UR-02 | Draft |
+
+
+---
