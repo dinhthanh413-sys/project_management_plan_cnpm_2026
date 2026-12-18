@@ -1,3 +1,4 @@
+
 ## 1. Thông tin nhiệm vụ
 
 - Mã Jira:
@@ -6,6 +7,11 @@
 - Người thực hiện:
 - Reviewer:
 - Deadline:
+- Mã yêu cầu BR/UR/FR/MF/RQ/AC (nếu áp dụng):
+- Tài liệu nguồn:
+- Odoo edition/version:
+- Phân loại Native/Custom/AI:
+- Gate G0–G4 (nếu áp dụng):
 
 ## 2. Phân loại thay đổi
 
