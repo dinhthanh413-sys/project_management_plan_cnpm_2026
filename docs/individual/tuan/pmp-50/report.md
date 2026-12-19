@@ -169,11 +169,11 @@ Kết quả kiểm tra thực tế ghi nhận các bảng dữ liệu của Odoo
 
 ![Database tables](evidence/<img width="2880" height="1754" alt="08-database-tables" src="https://github.com/user-attachments/assets/6c18f5a0-3515-431b-84c6-01f871d88f41" />
 )
-![Database tables](evidence/<img width="2880" height="1746" alt="08a-database-tables" src="https://github.com/user-attachments/assets/da4ee16c-208a-4012-88f4-60539bf6ab4b" />
+![Database tables - Phần 2](evidence/<img width="2880" height="1746" alt="08a-database-tables" src="https://github.com/user-attachments/assets/da4ee16c-208a-4012-88f4-60539bf6ab4b" />
 )
-![Database tables](evidence/<img width="2880" height="1752" alt="08b-database-tables" src="https://github.com/user-attachments/assets/d03323c9-781a-4749-826f-de6921266072" />
+![Database tables - Phần 3](evidence/<img width="2880" height="1752" alt="08b-database-tables" src="https://github.com/user-attachments/assets/d03323c9-781a-4749-826f-de6921266072" />
 )
-![Database tables](evidence/<img width="2880" height="1744" alt="08c-database-tables" src="https://github.com/user-attachments/assets/c27bd71f-7e02-4106-947b-da6a18e0b476" />
+![Database tables - Phần 4](evidence/<img width="2880" height="1744" alt="08c-database-tables" src="https://github.com/user-attachments/assets/c27bd71f-7e02-4106-947b-da6a18e0b476" />
 )
 
 
