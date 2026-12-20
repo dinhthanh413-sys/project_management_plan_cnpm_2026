@@ -134,6 +134,12 @@ Môi trường sử dụng hai Docker image:
 
 - `odoo:19.0`.
 - `postgres:15`.
+**Phiên bản thực tế đã kiểm tra:**
+
+- Odoo: `19.0-20261203`.
+- PostgreSQL: `15.20`.
+
+Các phiên bản trên được ghi nhận từ môi trường Docker đang triển khai.
 
 **Hình 06. Docker Images**
 
@@ -192,18 +198,20 @@ Kiểm tra khả năng đăng nhập và truy cập giao diện hệ thống.
 
 ## 8. Kiểm thử khả năng duy trì dữ liệu
 
-Mục tiêu của kiểm thử là xác định dữ liệu có được giữ lại sau khi dịch vụ được khởi động lại hay không.
+Mục tiêu của kiểm thử là xác định dữ liệu có được giữ lại sau khi các dịch vụ Docker Compose được khởi động lại hay không.
 
-Quy trình:
+**Dữ liệu kiểm thử:** `PMP-50 Persistence Test`.
 
-1. Tạo dữ liệu kiểm thử trên hệ thống Odoo.
-2. Ghi nhận trạng thái dữ liệu trước khi khởi động lại.
-3. Khởi động lại các dịch vụ Docker Compose.
-4. Truy cập lại Odoo.
-5. Kiểm tra dữ liệu sau khi khởi động lại.
+Quy trình thực hiện:
 
-Việc sử dụng volume `postgres_data` giúp dữ liệu PostgreSQL được lưu trữ độc lập với vòng đời của container.
+1. Tạo bản ghi `PMP-50 Persistence Test` trên hệ thống Odoo.
+2. Kiểm tra và ghi nhận bản ghi trước khi khởi động lại.
+3. Thực hiện dừng các dịch vụ Docker Compose.
+4. Khởi động lại các dịch vụ Docker Compose.
+5. Truy cập lại Odoo tại `http://localhost:8069`.
+6. Tìm lại bản ghi `PMP-50 Persistence Test` và kiểm tra dữ liệu.
 
+**Kết quả:** Bản ghi vẫn tồn tại sau khi khởi động lại các dịch vụ. Điều này xác nhận dữ liệu được duy trì thông qua volume lưu trữ PostgreSQL (`postgres_data`).
 **Hình 10. Dữ liệu trước khi khởi động lại**
 
 ![Minh chứng 10 - Persistence before restart](evidence/<img width="2872" height="1674" alt="10-persistence-before" src="https://github.com/user-attachments/assets/e5ec6140-74eb-4ad4-9000-1550a89fb15c" />
