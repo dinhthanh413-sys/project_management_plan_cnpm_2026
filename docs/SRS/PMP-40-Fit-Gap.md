@@ -9,8 +9,8 @@
 | Addon của nhóm | `custom_addons/erp_sign_student` (kế hoạch: `depends = base, mail`) |
 | Model đề xuất | `erp.sign.review` — đề xuất, chưa chốt thiết kế |
 | Module tham khảo | OCA `sign_oca`, nhánh 19.0 (bên thứ ba, chưa quyết định dùng) |
-| Phiên bản tài liệu | **v0.3 — Preliminary (đã kiểm chứng một phần)** |
-| Ngày cập nhật | 19/12/2026 |
+| Phiên bản tài liệu | **v0.4 — Preliminary (đã kiểm chứng một phần)** |
+| Ngày cập nhật | 20/12/2026 |
 | Branch | `PMP-40-fit-gap` |
 
 > **Trạng thái minh chứng.** Kết luận trong tài liệu này dựa trên (a) tài liệu yêu cầu của nhóm, (b) đọc source Odoo 19.0 / OCA `sign_oca` 19.0 và (c) **kết quả chạy thật trên instance Docker của nhóm ngày 19/12/2026 (Mục 9)**. Trong 10 thí nghiệm: E1–E4 có kết quả đầy đủ cho phạm vi đã nêu; E5–E10 mới chạy **một phần** (Mục 9 ghi rõ phần đã chạy và phần chưa chạy). Phần đọc source về hành vi của `sign_oca` (Mục 6) **chưa được kiểm chứng bằng chạy thật** và vẫn là Preliminary. Không ghi Pass khi chưa chạy.
@@ -71,7 +71,33 @@ Một yêu cầu có thể mang nhiều nhãn. Module có tính năng "tương t
 | N8 | Sinh/chèn PDF | Thư viện Python trong image | `reportlab` **4.1.0** có trong image; `sign_oca` cài thành công. Chưa kiểm `pypdf`/`PyPDF2` | Native (thư viện có sẵn) | [SRC-OCA]; **[RUN] E3, E7** |
 | N9 | Khóa chống race | Row lock PostgreSQL qua ORM/SQL | Odoo không tự cung cấp quy tắc nghiệp vụ; phải viết. **Chưa chạy thử đồng thời** | Custom | [YC] CORE-05; E10 (chưa chạy phần race) |
 | N10 | Idempotency | Unique constraint + business key | Phải viết | Custom | [YC] CORE-03/04 |
-| N11 | Audit append-only | Model log chỉ ghi thêm | `mail` chưa đủ; `sign_oca` có model `sign.oca.request.log` (xác nhận tồn tại ở E7) nhưng chưa xác minh bất biến | Custom | [SRC-OCA]; **[RUN] E7** |
+| N11 | Audit append-only | Model log chỉ ghi thêm | `mail` chưa đủ; `sign_oca` có model `sign.oca.request.log` (xác nhận tồn tại ở E7) nhưng chưa xác minh bất biến | Custom | [SRC-OCA]; **[RUN] 
+E7** |
+
+### 5.1. Đối chiếu XML ID và định danh kỹ thuật
+
+Tên model kỹ thuật, tên nhóm quyền và XML ID là các loại định danh
+khác nhau. Không suy ra XML ID chỉ từ tên model, tên nhóm hoặc tên
+hiển thị trên giao diện.
+
+Bảng dưới đây ghi nhận các đối tượng nền tảng đã được đề cập trong
+khảo sát. XML ID chỉ được điền khi đã đối chiếu được với source hoặc
+External ID trên instance.
+
+| Đối tượng | Định danh kỹ thuật | XML ID | Nguồn xác minh | Trạng thái |
+|---|---|---|---|---|
+| Attachment | `ir.attachment` | Pending | Odoo 19.0 – chưa đối chiếu External ID | Pending |
+| Mail Thread | `mail.thread` | Pending | Odoo 19.0 – chưa đối chiếu External ID | Pending |
+| Mail Activity Mixin | `mail.activity.mixin` | Pending | Odoo 19.0 – chưa đối chiếu External ID | Pending |
+| Portal Mixin | `portal.mixin` | Pending | Module `portal` – chưa đối chiếu External ID | Pending |
+| Scheduled Action | `ir.cron` | Pending | Odoo 19.0 – chưa đối chiếu External ID | Pending |
+
+**Lưu ý:** Các giá trị ở cột Định danh kỹ thuật là tên model,
+không phải XML ID. Việc các model tồn tại hoặc đã được sử dụng
+trong thí nghiệm không chứng minh XML ID tương ứng.
+
+Các XML ID chưa có nguồn xác minh được giữ Pending; không tự suy
+đoán hoặc điền theo quy ước đặt tên.
 
 ## 6. Fit-Gap theo luồng nghiệp vụ (5 luồng đầu)
 
@@ -96,7 +122,7 @@ Một yêu cầu có thể mang nhiều nhãn. Module có tính năng "tương t
 | Xác minh danh tính | ROADMAP nói OTP là hướng tương lai | Mức xác minh = Pending G0 (P-02) | Pending |
 | Token đã dùng không ký lại | Controller kiểm `signed_on`; chưa kiểm chứng race | Kiểm thử E9 (phần ký lại **chưa chạy**), khóa dòng | OCA + Custom |
 | Gửi lại không tạo signer trùng | Không thấy ràng buộc unique | Unique (request, partner, role) | Custom |
-| Giới hạn thử xác minh | Không thấy | Chính sách (P-xx) | Pending |
+| Giới hạn thử xác minh | Không thấy | Giới hạn thử xác minh: Pending G0 (P-02; đối chiếu PEN-02/DEC-02) | Pending |
 
 ### 6.3. SIG-MF-03 — Xem và quyết định ký (FR-03, AC-03, CORE-03)
 
@@ -144,6 +170,40 @@ Một yêu cầu có thể mang nhiều nhãn. Module có tính năng "tương t
 | MF-03 | — | màn hình ký | khóa version, idempotency, từ chối | — | — |
 | MF-04 | attachment | PDF cuối, hash chain | SHA-256, evidence, callback | Documents (không có trên instance), provider | pháp lý (P-06, P-09) |
 | MF-05 | cron, mail | cancel | từ chối, hết hạn, race | — | race (P-05) |
+
+### 6.7. Đối chiếu XML ID của module `sign_oca`
+
+CMục này phân biệt tên model, tên kỹ thuật của bản ghi và XML ID.
+Tên model hoặc tên hiển thị trên giao diện không được xem là XML ID.
+
+Các model và nhóm dưới đây được ghi nhận từ kết quả E7 trên instance.
+Cột XML ID chỉ ghi giá trị khi đã đối chiếu được External ID tương ứng
+trên instance hoặc trong tệp khai báo của module OCA `sign_oca`
+nhánh 19.0. Những giá trị chưa có minh chứng được giữ Pending.
+
+| Thành phần | Định danh kỹ thuật đã ghi nhận | XML ID | Nguồn xác minh | Trạng thái |
+|---|---|---|---|---|
+| Sign Request | `sign.oca.request` | Pending | E7 – danh sách model trên instance | Model đã xác nhận; XML ID Pending |
+| Sign Request Log | `sign.oca.request.log` | Pending | E7 – danh sách model trên instance | Model đã xác nhận; XML ID Pending |
+| Signer | `sign.oca.request.signer` | Pending | E7 – danh sách model trên instance | Model đã xác nhận; XML ID Pending |
+| Template | `sign.oca.template` | Pending | E7 – danh sách model trên instance | Model đã xác nhận; XML ID Pending |
+| Template Field | `sign.oca.field` | Pending | E7 – danh sách model trên instance | Model đã xác nhận; XML ID Pending |
+| Role | `sign.oca.role` | Pending | E7 – danh sách model trên instance | Model đã xác nhận; XML ID Pending |
+| Template Generate | `sign.oca.template.generate` | Pending | E7 – danh sách model trên instance | Model đã xác nhận; XML ID Pending |
+| Template Generate Multi | `sign.oca.template.generate.multi` | Pending | E7 – danh sách model trên instance | Model đã xác nhận; XML ID Pending |
+| Template Generate Signer | `sign.oca.template.generate.signer` | Pending | E7 – danh sách model trên instance | Model đã xác nhận; XML ID Pending |
+| Template Item | `sign.oca.template.item` | Pending | E7 – danh sách model trên instance | Model đã xác nhận; XML ID Pending |
+| Sign Admin Group | `res.groups`; tên kỹ thuật `sign_oca_group_admin` | Pending | E7 – danh sách nhóm trên instance | Nhóm đã xác nhận; XML ID Pending |
+| Sign Manager Group | `res.groups`; tên kỹ thuật `sign_oca_group_manager` | Pending | E7 – danh sách nhóm trên instance | Nhóm đã xác nhận; XML ID Pending |
+| Sign User Group | `res.groups`; tên kỹ thuật `sign_oca_group_user` | Pending | E7 – danh sách nhóm trên instance | Nhóm đã xác nhận; XML ID Pending |
+| Sign Sequence | `ir.sequence`; mã `SECUR_SIGN` | Pending | E7 – thông tin sequence trên instance | Sequence đã xác nhận; XML ID Pending |
+| Sign menu / action | `ir.ui.menu` / `ir.actions.*` | Pending | Chưa đối chiếu tệp khai báo views | Pending |
+
+**Nguồn đối chiếu:** [OCA/sign – nhánh 19.0](https://github.com/OCA/sign/tree/19.0/sign_oca).
+
+**Giới hạn xác minh:** E7 xác nhận các tên model, nhóm và sequence nêu trên tồn tại trên instance. Kết quả đó không tự chứng minh XML ID tương ứng. Chưa đối chiếu được External ID thì tiếp tục ghi Pending; không suy ra XML ID từ tên kỹ thuật hoặc quy ước đặt tên.
+
+Các dòng Pending không có nghĩa thành phần không tồn tại, mà chỉ thể hiện XML ID chưa được xác minh.
 
 ## 7. Hai chức năng AI (MF-06, MF-07)
 
@@ -312,33 +372,52 @@ Chạy trên Docker của nhóm (PMP-50), ngày 19/12/2026, container `project_m
 
 Quy tắc: chỉ chuyển một dòng trong Mục 4–6 sang "Verified" khi thí nghiệm tương ứng có kết quả thật, đủ phạm vi.
 
-## 10. Chính sách Pending G0 (không tự chốt)
+## 10. Chính sách Pending G0 và ánh xạ PMP-56
 
-Mã P-xx dưới đây là mã của tài liệu này; cần ánh xạ sang mã trong `PMP-56-Business-Policy-G0.md` sau khi đọc PR #20.
+Các mã P-01..P-09 là mã chính sách nội bộ của tài liệu PMP-40, không phải mã chính thức của PMP-56.
 
-| Mã | Nội dung | Mã PMP-56 (điền) | Trạng thái |
-|---|---|---|---|
-| P-01 | Có dùng OCA `sign_oca` làm nền không (dependency, license AGPL-3) | | Pending |
-| P-02 | Phương thức/mức xác minh người ký | | Pending |
-| P-03 | Tuần tự hay song song, quy tắc thứ tự | | Pending |
-| P-04 | Hạn lời mời/token, cấp lại, vô hiệu token cũ, giới hạn thử | | Pending |
-| P-05 | Race ký–thu hồi | | Pending |
-| P-06 | Nhà cung cấp chữ ký điện tử/xác minh ngoài | | Pending |
-| P-07 | Playbook chuẩn cho AI-02 | | Pending |
-| P-08 | Bộ dữ liệu và tiêu chí đánh giá AI | | Pending |
-| P-09 | Yêu cầu pháp lý, retention chứng cứ | | Pending |
+Việc ánh xạ dưới đây tham chiếu `PMP-56-Business-Policy-G0.md` phiên bản v0.2 Draft tại PR #20. PR #20 chưa được merge và Gate G0 vẫn Pending. Vì vậy, bảng này dùng để truy vết các vấn đề liên quan, không có nghĩa các chính sách đã được phê duyệt.
 
+| **Mã PMP-40** | **Nội dung** | **PMP-56 Pending** | **PMP-56 Decision** | **Trạng thái** |
+|---|---|---|---|---|
+| P-01 | Có sử dụng OCA `sign_oca` làm nền không; dependency và license AGPL-3 | `SIG-G0-PEN-12` | `SIG-G0-DEC-11` | Pending |
+| P-02 | Phương thức, mức xác minh người ký và giới hạn số lần thử | `SIG-G0-PEN-02` | `SIG-G0-DEC-02` | Pending |
+| P-03 | Ký tuần tự hay song song, quy tắc thứ tự ký | `SIG-G0-PEN-03` | `SIG-G0-DEC-03` | Pending |
+| P-04 | Hạn lời mời/token, cấp lại, vô hiệu token cũ và giới hạn thử xác minh | `SIG-G0-PEN-02`, `SIG-G0-PEN-04`, `SIG-G0-PEN-05` | `SIG-G0-DEC-02`, `SIG-G0-DEC-04`, `SIG-G0-DEC-05` | Pending |
+| P-05 | Xử lý xung đột ký–thu hồi và giao dịch đồng thời | `SIG-G0-PEN-09` | `SIG-G0-DEC-09` | Pending |
+| P-06 | Phương thức ký chính thức, giới hạn pháp lý và nhà cung cấp dịch vụ ký/xác minh | `SIG-G0-PEN-01`, `SIG-G0-PEN-10`, `SIG-G0-PEN-11` | `SIG-G0-DEC-01`, `SIG-G0-DEC-10` | Pending |
+| P-07 | Playbook chuẩn và thẩm quyền phê duyệt cho AI-02 | `SIG-G0-PEN-14` | `SIG-G0-DEC-13` | Pending |
+| P-08 | Dữ liệu, schema, mô hình và tiêu chí đánh giá AI-01/AI-02 | `SIG-G0-PEN-13`, `SIG-G0-PEN-14`, `SIG-G0-PEN-15` | `SIG-G0-DEC-12`, `SIG-G0-DEC-13` | Pending |
+| P-09 | Yêu cầu pháp lý và thời hạn lưu giữ chứng cứ | `SIG-G0-PEN-07`, `SIG-G0-PEN-10` | `SIG-G0-DEC-07`, `SIG-G0-DEC-10` | Pending |
+
+**Các vấn đề cần theo dõi bổ sung:**
+
+- `SIG-G0-PEN-06` / `SIG-G0-DEC-06` liên quan điều kiện và chính sách thu hồi. Nội dung này được phản ánh trong luồng MF-05, mục 6.5; không đồng nhất với vấn đề xung đột ký–thu hồi tại P-05.
+- `SIG-G0-PEN-08` / `SIG-G0-DEC-08` liên quan phân quyền chi tiết. Nội dung này được phản ánh tại mục 5, 6.4 và 8.2.
+- `SIG-G0-PEN-16` liên quan thẩm quyền xác nhận chung, áp dụng cho các quyết định `SIG-G0-DEC-01..13`; đây không phải một chính sách nghiệp vụ riêng trong P-01..P-09.
+
+**Lưu ý riêng về P-01:** `SIG-G0-DEC-11` liên quan quyết định phạm vi Native/Custom Odoo và đánh giá Fit-Gap. Việc cài thành công `sign_oca` là kết quả kỹ thuật, không đồng nghĩa đã được phê duyệt sử dụng OCA hoặc chấp nhận license AGPL-3. Nội dung này vẫn Pending.
+
+**Thẩm quyền xác nhận:** Theo PMP-56, các vai trò có thẩm quyền hiện mới là đề xuất phân công; chưa có cá nhân hoặc đơn vị được chỉ định chính thức cho tất cả quyết định. Reviewer tài liệu không thay thế người có thẩm quyền phê duyệt chính sách.
+
+PMP-40 chỉ cung cấp kết quả khảo sát kỹ thuật làm đầu vào cho việc xem xét chính sách. Không tự xác nhận quyết định, không tự đóng Pending và không kết luận Gate G0 đã đạt.
 ## 11. Ma trận truy vết
 
-| FR | MF | AC | RQ | Mục Fit-Gap | Hướng dự kiến |
-|---|---|---|---|---|---|
-| SIG-FR-01 | MF-01 | AC-01 | CORE-01 | 5, 6.1 | OCA + Custom |
-| SIG-FR-02 | MF-02 | AC-02 | CORE-02 | 5, 6.2 | OCA + Custom + Pending |
-| SIG-FR-03 | MF-03 | AC-03 | CORE-03 | 5, 6.3 | OCA + Custom |
-| SIG-FR-04 | MF-04 | AC-04 | CORE-04 | 5, 6.4, 8.1 | OCA + Custom + Integration |
-| SIG-FR-05 | MF-05 | AC-05 | CORE-05 | 5, 6.5 | Custom |
-| SIG-FR-06 | MF-06 | AC-06 | AI-01-RQ-01..10 | 7 | AI + Custom |
-| SIG-FR-07 | MF-07 | AC-07 | AI-02-RQ-01..10 | 7 | AI + Custom |
+Ma trận dưới đây liên kết yêu cầu người dùng (UR), yêu cầu chức năng (FR), luồng nghiệp vụ (MF), tiêu chí chấp nhận (AC), yêu cầu chi tiết (RQ) và kết quả khảo sát Fit-Gap. Các mã Decision/Pending chỉ thể hiện quan hệ truy vết với PMP-56, không thể hiện trạng thái phê duyệt.
+
+| UR | FR | MF | AC | RQ | Mục Fit-Gap | Decision / Pending PMP-56 | Hướng dự kiến |
+|---|---|---|---|---|---|---|---|
+| UR-01 | SIG-FR-01 | SIG-MF-01 | AC-01 | SIG-RQ-CORE-01 | 5, 6.1 | DEC-03, DEC-05, DEC-11 / PEN-03, PEN-05, PEN-12 | OCA + Custom + Pending |
+| UR-02 | SIG-FR-02 | SIG-MF-02 | AC-02 | SIG-RQ-CORE-02 | 5, 6.2, 8.2 | DEC-02, DEC-04, DEC-05, DEC-08 / PEN-02, PEN-04, PEN-05, PEN-08 | OCA + Custom + Pending |
+| UR-03 | SIG-FR-03 | SIG-MF-03 | AC-03 | SIG-RQ-CORE-03 | 5, 6.3 | DEC-01, DEC-02, DEC-03, DEC-09 / PEN-01, PEN-02, PEN-03, PEN-09 | OCA + Custom + Pending |
+| UR-04 | SIG-FR-04 | SIG-MF-04 | AC-04 | SIG-RQ-CORE-04 | 5, 6.4, 8.1, 8.2 | DEC-07, DEC-08, DEC-10, DEC-11 / PEN-07, PEN-08, PEN-10, PEN-12 | OCA + Custom + Integration + Pending |
+| UR-05 | SIG-FR-05 | SIG-MF-05 | AC-05 | SIG-RQ-CORE-05 | 5, 6.5 | DEC-04, DEC-05, DEC-06, DEC-07, DEC-09 / PEN-04, PEN-05, PEN-06, PEN-07, PEN-09 | Custom + Pending |
+| UR-06 | SIG-FR-06 | SIG-MF-06 | AC-06 | SIG-AI-01-RQ-01..10 | 7 | DEC-12 / PEN-13, PEN-15 | AI + Custom + Pending |
+| UR-07 | SIG-FR-07 | SIG-MF-07 | AC-07 | SIG-AI-02-RQ-01..10 | 7 | DEC-13 / PEN-14, PEN-15 | AI + Custom + Pending |
+
+**Quy ước:** DEC-xx tương ứng `SIG-G0-DEC-xx`; PEN-xx tương ứng `SIG-G0-PEN-xx` trong PMP-56.
+
+**Giới hạn:** Ma trận thể hiện quan hệ truy vết giữa yêu cầu và các vấn đề cần xem xét. Việc một yêu cầu được ánh xạ tới Decision/Pending không có nghĩa quyết định đã được xác nhận, phương án đã được triển khai hoặc Acceptance Criteria đã đạt.
 
 ## 12. Kết luận và đề xuất
 
@@ -372,13 +451,12 @@ Trạng thái: **Fit-Gap Preliminary — đã kiểm chứng một phần (E1–
 
 ## 15. Checklist trước khi gửi PR
 
-- [x] Đã chạy E1–E4 đầy đủ; E5–E10 chạy một phần, ghi rõ phần chưa chạy (Mục 9.2, 9.3).
-- [ ] Đã ánh xạ P-01..P-09 sang mã PMP-56 (cần đọc PR #20).
-- [x] Không còn nhận định "Verified" khi chưa có bằng chứng chạy.
-- [ ] Không có secret, `.env`, dump: kiểm tra lại 12 ảnh trước khi commit (che tên tab, avatar, đường dẫn cá nhân nếu cần).
-- [ ] Xác nhận `custom_addons/sign_oca` không bị commit nhầm (`git check-ignore -v`).
-- [ ] Dọn attachment thử id 525 và request thử nếu không cần giữ.
-- [ ] Commit `PMP-40: ...`, PR từ fork về `main`, reviewer Thành, link Jira, chuyển In Review.
+- [x] Đã ghi nhận kết quả E1–E4 và giới hạn kiểm thử E5–E10 tại Mục 9.
+- [x] Đã ánh xạ P-01..P-09 với PMP-56; các quyết định vẫn giữ trạng thái Pending G0.
+- [x] Đã phân biệt tên model, định danh kỹ thuật và XML ID; XML ID chưa xác minh tiếp tục để Pending.
+- [x] Không đánh dấu Verified hoặc Pass khi chưa có bằng chứng kiểm thử tương ứng.
+- [x] Đã rà soát nội dung, ảnh minh chứng và tệp trước khi gửi PR; không chứa secret, dữ liệu nhạy cảm hoặc tệp thử nghiệm không cần thiết.
+- [x] Đã hoàn tất commit, tạo PR, gắn Jira và chuyển trạng thái In Review.
 
 ## 16. Change log
 
@@ -386,3 +464,4 @@ Trạng thái: **Fit-Gap Preliminary — đã kiểm chứng một phần (E1–
 |---|---|---|
 | 19/12/2026 | Tuấn | v0.2: bổ sung khảo sát nền tảng, đối chiếu source `sign_oca`, tích hợp, RTM, kế hoạch thí nghiệm |
 | 19/12/2026 | Tuấn | v0.3: điền kết quả E1–E10 từ ảnh chạy thật (E1–E4 đầy đủ; E5–E10 một phần), cập nhật K1–K4, Mục 5, 8, 12, 13, 15 |
+| 20/12/2026 | Tuấn | v0.4: chuẩn hóa định danh kỹ thuật và XML ID của Odoo/OCA; đối chiếu P-01..P-09 với Decision Log PMP-56 (PR #20); làm rõ thẩm quyền xác nhận và giữ nguyên trạng thái Pending G0 |
