@@ -240,9 +240,32 @@ Các kết quả trên được ghi nhận từ môi trường Docker thực t�
 
 ## 10. Hạn chế và lưu ý
 
-- Thư mục `custom_addons` đã được mount vào container Odoo. Tuy nhiên, thư mục module hiện tại mới có README, chưa có đầy đủ cấu trúc module Odoo như `__manifest__.py` và `__init__.py`. Vì vậy chưa thể xem đây là một module tùy chỉnh đã cài đặt thành công.
-- Cần tiếp tục kiểm tra cảnh báo liên quan đến đường dẫn `/mnt/extra-addons` trong log Odoo nếu triển khai module tùy chỉnh.
-- Không đưa mật khẩu thật và tệp cấu hình cá nhân lên repository.
+### 10.1. Kiểm tra `custom_addons` và `addons_path`
+
+**Mục tiêu:** Xác minh thư mục addon tùy chỉnh trên máy host được ánh xạ vào container Odoo và được khai báo trong cấu hình `addons_path`.
+
+**Kết quả kiểm tra thực tế:**
+
+| Thành phần | Đường dẫn host | Đường dẫn container |
+|---|---|---|
+| Custom addons | `custom_addons` | `/mnt/extra-addons` |
+| Odoo config | `config/odoo.conf` | `/etc/odoo/odoo.conf` |
+| Odoo data | Docker volume `odoo_data` | `/var/lib/odoo` |
+
+Cấu hình `addons_path` trong container:
+
+```ini
+addons_path = /usr/lib/python3/dist-packages/odoo/addons,/mnt/extra-addons
+```
+
+Kết quả kiểm tra thư mục `/mnt/extra-addons` cho thấy addon `sign_oca` đang tồn tại. Chưa tìm thấy thư mục `erp_sign_student` trong container tại thời điểm kiểm tra.
+
+**Kết luận:** Bind mount `custom_addons` và cấu hình `addons_path` đã được xác minh hoạt động đúng về mặt đường dẫn. Việc mount thư mục không đồng nghĩa addon tùy chỉnh đã được triển khai hoặc cài đặt hoàn chỉnh.
+
+### 10.2. Lưu ý khi sử dụng
+
+- Trong phạm vi log 24 giờ gần nhất được kiểm tra, không tìm thấy dòng khớp với `addons_path`, `extra-addons`, `WARNING` hoặc `ERROR`.
+- Không đưa mật khẩu thật và tệp cấu hình cá nhân chứa thông tin nhạy cảm lên repository.
 - Không sử dụng lệnh xóa volume khi cần giữ dữ liệu database.
 
 ## 11. Kết luận
@@ -251,6 +274,6 @@ Nhiệm vụ PMP-50 đã triển khai được môi trường Docker Compose g�
 
 Các dịch vụ được cấu hình kết nối, sử dụng volume lưu trữ dữ liệu và network riêng. Những bước kiểm tra cấu hình, trạng thái container, database và giao diện Odoo đã được thực hiện trên môi trường thực tế.
 
-Báo cáo kèm theo 11 hình ảnh minh chứng nhằm thể hiện cấu trúc dự án, cấu hình, quá trình triển khai và kiểm thử.
+Báo cáo kèm theo các hình ảnh minh chứng nhằm thể hiện cấu trúc dự án, cấu hình, quá trình triển khai và kiểm thử.
 
 **Phạm vi báo cáo:** tập trung vào môi trường Docker Compose; không khẳng định chức năng của module Sign hoặc module tùy chỉnh đã hoàn thành nếu chưa có kiểm thử tương ứng.
