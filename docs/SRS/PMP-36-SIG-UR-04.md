@@ -2192,4 +2192,272 @@ trong Software Design.
 Các chính sách chưa được xác nhận tiếp tục
 giữ trạng thái Pending G0.
 
+## 19. Deliverables
+
+### 19.1. Danh sách sản phẩm bàn giao
+
+| STT | Sản phẩm bàn giao | Đường dẫn |
+| --- | --- | --- |
+| 1 | Tài liệu đặc tả SIG-UR-04 | docs/SRS/PMP-36-SIG-UR-04.md |
+| 2 | Sơ đồ luồng nghiệp vụ có thể chỉnh sửa | docs/SRS/diagrams/PMP-36-SIG-MF-04.drawio |
+| 3 | Sơ đồ luồng nghiệp vụ dạng SVG | docs/SRS/diagrams/PMP-36-SIG-MF-04.svg |
+
+### 19.2. Nội dung bàn giao
+
+Tài liệu đặc tả bao gồm:
+
+- Phân tích yêu cầu nguồn và phạm vi nghiệp vụ.
+- Danh sách tác nhân và thuật ngữ.
+- 24 Business Rules.
+- 5 Main Flow Steps.
+- 12 Alternative Flows.
+- 8 thành phần bộ chứng cứ.
+- 10 tiêu chí kiểm tra bộ chứng cứ.
+- 12 Functional Requirements.
+- 23 Acceptance Criteria.
+- 16 kịch bản dữ liệu kiểm thử đề xuất.
+- Requirements Traceability Matrix.
+- 12 nội dung Pending G0.
+- 12 rủi ro nghiệp vụ và kỹ thuật.
+- Main Flow Diagram.
+- Review Checklist.
+- Version Control và Change Log.
+
+### 19.3. Phạm vi nghiệm thu
+
+PMP-36 bàn giao tài liệu phân tích và đặc tả yêu cầu
+cho nghiệp vụ hoàn thành tuyến ký và lưu bộ chứng cứ.
+
+Nhiệm vụ không bao gồm:
+
+- Lập trình chức năng SIG-FR-04.
+- Triển khai model hoặc cơ sở dữ liệu.
+- Kiểm thử chức năng thực tế.
+- Xác nhận giá trị pháp lý của chữ ký.
+- Phê duyệt toàn bộ chính sách Gate G0.
+
+Các nội dung trên sẽ được thực hiện trong các nhiệm vụ
+và giai đoạn tương ứng của dự án.
+
+## 20. Self-Review Checklist
+
+### 20.1. Kiểm tra yêu cầu nguồn
+
+- [x] Đã đối chiếu SIG-BR-03.
+- [x] Đã đối chiếu SIG-UR-04.
+- [x] Đã đối chiếu SIG-FR-04.
+- [x] Đã đối chiếu SIG-MF-04.
+- [x] Đã đối chiếu SIG-AC-04.
+- [x] Đã đối chiếu SIG-RQ-CORE-04.
+
+### 20.2. Kiểm tra nội dung nghiệp vụ
+
+- [x] Xác định đầy đủ phạm vi và tác nhân.
+- [x] Business Rules có mã định danh và nguồn tham chiếu.
+- [x] Không hoàn thành hồ sơ khi thiếu lượt ký bắt buộc.
+- [x] Không hoàn thành hồ sơ khi có người ký từ chối.
+- [x] Kiểm soát đúng người ký, lượt ký và phiên bản.
+- [x] Phân biệt ký tuần tự và ký song song.
+- [x] Không thay đổi tài liệu gốc.
+- [x] Kiểm soát callback lặp.
+- [x] Kiểm soát xung đột và lỗi xử lý.
+
+### 20.3. Kiểm tra bộ chứng cứ
+
+- [x] Xác định đầy đủ thành phần chứng cứ bắt buộc.
+- [x] Truy vết được toàn bộ quyết định ký.
+- [x] Có thông tin người ký, thời điểm và kết quả xác minh.
+- [x] Có tham chiếu phiên bản tài liệu.
+- [x] Có hash tài liệu kết quả và điều kiện kiểm tra.
+- [x] Có yêu cầu ghi nhận Audit Trail.
+- [x] Có yêu cầu phân quyền tra cứu và tải chứng cứ.
+- [x] Không tự tuyên bố tính bất biến tuyệt đối.
+- [x] Không tự tuyên bố giá trị pháp lý chưa được xác minh.
+
+### 20.4. Kiểm tra đặc tả chức năng
+
+- [x] Functional Requirements có mã định danh.
+- [x] Functional Requirements có Input và Output.
+- [x] Functional Requirements có tham số và ràng buộc.
+- [x] Acceptance Criteria có kết quả mong đợi rõ ràng.
+- [x] Acceptance Criteria bao phủ các trường hợp ngoại lệ chính.
+- [x] Không ghi nhận kết quả kiểm thử chưa thực hiện.
+
+### 20.5. Kiểm tra Requirements Traceability Matrix
+
+- [x] Các Business Rules có liên kết truy vết.
+- [x] Các Functional Requirements có Acceptance Criteria.
+- [x] Main Flow và Alternative Flow có liên kết truy vết.
+- [x] Các thành phần chứng cứ có liên kết truy vết.
+- [ ] Các mã tham chiếu tồn tại trong tài liệu.
+- [ ] Các liên kết FR và AC nhất quán hai chiều.
+- [x] Đã đối chiếu Business Rules và Decision Log của PMP-56.
+
+### 20.6. Kiểm tra Main Flow Diagram
+
+- [x] Sơ đồ có đầy đủ S01 đến S05.
+- [x] Các điều kiện rẽ nhánh rõ ràng.
+- [x] Thiếu lượt ký bắt buộc không dẫn đến Completed.
+- [x] Từ chối hoặc mất hiệu lực không dẫn đến Completed.
+- [x] Lỗi tạo file hoặc lưu chứng cứ được xử lý.
+- [x] Có nhánh xử lý lỗi tích hợp.
+- [x] File Draw.io có cấu trúc hợp lệ.
+- [x] File SVG hiển thị đúng trong Markdown.
+
+### 20.7. Kiểm tra quản lý tài liệu
+
+- [x] Tên file và đường dẫn tham chiếu đúng quy định.
+- [x] Các chính sách chưa xác nhận giữ Pending G0.
+- [x] Có danh sách sản phẩm bàn giao.
+- [ ] Có Reviewer Checklist.
+- [ ] Có Version Control.
+- [ ] Có Change Log.
+- [ ] Không chứa mật khẩu, token hoặc dữ liệu nhạy cảm.
+
+## 21. Reviewer Checklist
+
+### 21.1. Thông tin review
+
+| Thuộc tính | Nội dung |
+| --- | --- |
+| Nhiệm vụ | PMP-36 |
+| Người thực hiện | Trần Đình Thành |
+| Reviewer | Nguyễn Huỳnh Thiên Phúc |
+| Phiên bản review | v0.1 |
+| Ngày review | Pending |
+| Kết quả review | Pending |
+
+### 21.2. Nội dung nghiệm thu
+
+| STT | Tiêu chí nghiệm thu | Kết quả |
+| --- | --- | --- |
+| 1 | Đối chiếu đúng các yêu cầu nguồn | Pending |
+| 2 | Phạm vi và tác nhân được xác định rõ | Pending |
+| 3 | Business Rules đầy đủ và có nguồn tham chiếu | Pending |
+| 4 | Main Flow đúng nghiệp vụ SIG-MF-04 | Pending |
+| 5 | Alternative Flow xử lý các ngoại lệ cần thiết | Pending |
+| 6 | Điều kiện hoàn thành tuyến ký rõ ràng | Pending |
+| 7 | Thành phần bộ chứng cứ đầy đủ | Pending |
+| 8 | Yêu cầu hash và tính toàn vẹn rõ ràng | Pending |
+| 9 | Yêu cầu phân quyền và Audit Trail phù hợp | Pending |
+| 10 | Functional Requirements có Input, Output và ràng buộc | Pending |
+| 11 | Acceptance Criteria có thể sử dụng để xây dựng Test Case | Pending |
+| 12 | Requirements Traceability Matrix nhất quán | Pending |
+| 13 | Sơ đồ Draw.io phù hợp với đặc tả | Pending |
+| 14 | Các chính sách chưa xác nhận được ghi nhận Pending G0 | Pending |
+| 15 | Không có tuyên bố pháp lý hoặc kết quả kiểm thử thiếu căn cứ | Pending |
+| 16 | Sản phẩm bàn giao, phiên bản và Change Log đầy đủ | Pending |
+
+### 21.3. Review Feedback
+
+| Mã Feedback | Nội dung | Mục liên quan | Hướng xử lý | Trạng thái |
+| --- | --- | --- | --- | --- |
+| - | Chưa có feedback chính thức | - | - | Pending |
+
+### 21.4. Kết luận review
+
+Kết quả review: Pending.
+
+Reviewer thực hiện đối chiếu tài liệu với yêu cầu Jira,
+tài liệu nguồn và sản phẩm bàn giao trên Pull Request.
+
+Nếu đạt yêu cầu, reviewer thực hiện Approve.
+
+Nếu chưa đạt yêu cầu, reviewer ghi nhận nội dung cần
+chỉnh sửa và thực hiện Request Changes.
+
+Việc nghiệm thu tài liệu không đồng nghĩa với xác nhận
+Gate G0 hoặc nghiệm thu chức năng đã triển khai.
+
+## 22. Version Control
+
+### 22.1. Thông tin quản lý phiên bản
+
+| Thuộc tính | Nội dung |
+| --- | --- |
+| Document ID | PMP-36-SIG-UR-04 |
+| Document Type | Software Requirements Specification |
+| Current Version | v0.1 |
+| Author | Trần Đình Thành |
+| Reviewer | Nguyễn Huỳnh Thiên Phúc |
+| Created Date | 2026-12-20 |
+| Last Updated | 2026-12-20 |
+| Document Status | Draft |
+| Review Status | Pending |
+| Gate G0 | Pending |
+| Testing Status | Not Executed |
+
+### 22.2. Quản lý mã nguồn và tài liệu
+
+| Thuộc tính | Nội dung |
+| --- | --- |
+| Jira Issue | PMP-36 |
+| Repository | project_management_plan_cnpm_2026 |
+| Branch | PMP-36-signing-completion-evidence |
+| Target Branch | main |
+| Pull Request | Pending |
+| Merge Status | Not Merged |
+
+Jira:
+
+https://dinhthanh413.atlassian.net/browse/PMP-36
+
+GitHub Repository:
+
+https://github.com/dinhthanh413-sys/project_management_plan_cnpm_2026
+
+### 22.3. Quy tắc quản lý thay đổi
+
+- Mọi thay đổi tài liệu phải được quản lý bằng Git.
+- Commit message phải chứa mã nhiệm vụ PMP-36.
+- Không chỉnh sửa trực tiếp trên nhánh main.
+- Thay đổi nội dung nghiệp vụ phải cập nhật RTM.
+- Thay đổi Main Flow phải cập nhật sơ đồ tương ứng.
+- Các nội dung chỉnh sửa theo feedback phải cập nhật Change Log.
+- Tài liệu chỉ được xác nhận Approved sau khi reviewer nghiệm thu.
+
+### 22.4. Quy ước phiên bản
+
+| Phiên bản | Ý nghĩa |
+| --- | --- |
+| v0.1 | Bản đặc tả đầu tiên gửi review |
+| v0.2 | Bản chỉnh sửa sau feedback lần thứ nhất |
+| v0.3 | Bản chỉnh sửa tiếp theo nếu cần |
+| v1.0 | Phiên bản baseline chính thức khi được xác nhận |
+
+Không tự nâng phiên bản hoặc thay đổi trạng thái phê duyệt
+khi chưa có nội dung thay đổi hoặc căn cứ tương ứng.
+
+## 23. Change Log
+
+| Version | Date | Author | Description | Review Status |
+| --- | --- | --- | --- | --- |
+| v0.1 | 2026-12-20 | Trần Đình Thành | Initial specification of SIG-UR-04, including business rules, main flow, alternative flows, evidence package, functional requirements, acceptance criteria, RTM, G0 policy mapping and business process diagram. | Pending |
+
+### 23.1. Nội dung phiên bản v0.1
+
+Phiên bản v0.1 bao gồm:
+
+- Phân tích yêu cầu SIG-UR-04.
+- Xây dựng Business Rules Register.
+- Đặc tả Main Flow và Alternative Flow.
+- Xác định dữ liệu nghiệp vụ và bộ chứng cứ.
+- Đặc tả Functional Requirements và Acceptance Criteria.
+- Xây dựng Requirements Traceability Matrix.
+- Đối chiếu Business Policy và Decision Log của PMP-56.
+- Xác định các nội dung Pending G0.
+- Phân tích phụ thuộc và rủi ro.
+- Xây dựng sơ đồ SIG-MF-04 bằng Draw.io.
+- Hoàn thiện các nội dung phục vụ review và quản lý phiên bản.
+
+### 23.2. Trạng thái phiên bản
+
+Phiên bản v0.1 là bản đặc tả yêu cầu đầu tiên
+được chuẩn bị để gửi reviewer nghiệm thu.
+
+Các chính sách chưa được xác nhận tiếp tục giữ Pending G0.
+
+Kết quả triển khai và kiểm thử thực tế sẽ được ghi nhận
+trong các nhiệm vụ tương ứng của dự án.
+
 ---
