@@ -548,16 +548,16 @@ Chỉ nêu bằng chứng, **không chốt quyết định**. Việc dùng `sign
 
 **Nguyên tắc:** AC có phụ thuộc Pending G0 vẫn là yêu cầu được đặc tả, nhưng không được đánh dấu nghiệm thu hoàn tất cho phần phụ thuộc khi quyết định G0 chưa được phê duyệt. Trạng thái kiểm thử của toàn bộ AC trong tài liệu vẫn là **Chưa kiểm thử**.
 
-## 15. Lịch sử phiên bản
+## 15. Version và Change Log
 
-| Phiên bản | Nội dung |
-|---|---|
+| Phiên bản | Ngày | Người thực hiện | Nội dung thay đổi | Trạng thái |
+|---|---|---|---|---|
 | v0.1 | 21/12/2026 | Nguyễn Quốc Tuấn | Tạo cấu trúc tài liệu và xác định phạm vi SIG-UR-03. | Draft |
-| v0.2 | 21/12/2026 | Nguyễn Quốc Tuấn | Bổ sung tác nhân, Business Rules, Main Flow, Exception Flow, Functional Requirements, Input/Output, AC, RTM và giới hạn nghiệp vụ. | 
-| v0.3 | Đổi tên file, mã SIG-BRR-03, trạng thái lượt, sơ đồ | Bản nháp |
-| v0.4 | Ánh xạ PMP-56, cột Specified/Derived | Bản nháp |
-| v0.5 | Khôi phục trạng thái lượt, RTM nguồn, AC lỗi lưu. Sửa sơ đồ chống trùng | Bản nháp |
-| v0.6 | Thêm SIG-BRR-03-11 (token), EX-13, mục 5.3 (idempotency/đồng thời), mục 10.6 (đối soát), viết lại AC dạng Cho trước/Khi/Thì (31 AC), thêm BRR-11, DEC-04, DEC-05 vào 5.2, tách EX-04, thêm RTM 12.3, cập nhật 13.1 theo PMP-40 | Bản nháp |
-| v0.7 | Bản nháp nội bộ: phân biệt gửi lại request với dùng lại token; làm rõ lý do từ chối theo PENDING-02; chỉnh giới hạn pháp lý; làm rõ trạng thái xử lý giao dịch và lỗi lưu; thêm quy tắc nhật ký truy vết; hoàn thiện RTM |  Bản nháp |
-| v0.8 | Bản nháp nội bộ: thêm điểm chưa chốt về quyền xem trước lượt ký và thuật toán checksum; thêm AC cho callback lặp và tính độc lập giữa các phiên bản tài liệu; thêm nhánh lỗi lưu cho Từ chối; làm rõ PENDING_VERIFICATION; phân định trách nhiệm với PMP-37 |  Bản nháp |
-| v0.9 | Rà soát theo `REQUIREMENTS.md` và Jira PMP-35: bổ sung kiểm soát quyền đa kênh; thêm FR/BRR/AC cho URL trực tiếp, tải tệp, xuất báo cáo và tác vụ nền; mở rộng RTM nguồn; bổ sung bảng phân biệt quy trình ký nội bộ với chữ ký số có chứng thư; bổ sung bảng AC phụ thuộc Pending G0. Thêm AC-03-36 (callback lặp) và AC-03-37 (quyết định không áp sang phiên bản khác). |
+| v0.2 | 21/12/2026 | Nguyễn Quốc Tuấn | Bổ sung tác nhân, Business Rules, Main Flow, Exception Flow, Functional Requirements, Input/Output, AC, RTM và giới hạn nghiệp vụ. | Chờ review |
+| v0.3 | 21/12/2026 | Nguyễn Quốc Tuấn | Đổi tên file theo quy ước, chuẩn hóa mã SIG-BRR-03, trạng thái lượt ký và sơ đồ nghiệp vụ. | Bản nháp |
+| v0.4 | 21/12/2026 | Nguyễn Quốc Tuấn | Bổ sung ánh xạ PMP-56 và cột trạng thái Specified/Derived cho quy tắc nghiệp vụ. | Bản nháp |
+| v0.5 | 21/12/2026 | Nguyễn Quốc Tuấn | Khôi phục trạng thái lượt ký, RTM nguồn và AC lỗi lưu; sửa sơ đồ chống trùng. | Bản nháp |
+| v0.6 | 21/12/2026 | Nguyễn Quốc Tuấn | Thêm SIG-BRR-03-11 (token), EX-13, mục 5.3 (idempotency/đồng thời), mục 10.6 (đối soát); viết lại AC dạng Cho trước/Khi/Thì (31 AC); thêm BRR-11, DEC-04, DEC-05 vào mục 5.2; tách EX-04; thêm RTM ngoại lệ; cập nhật mục 13.1 theo PMP-40. | Bản nháp |
+| v0.7 | 21/12/2026 | Nguyễn Quốc Tuấn | Phân biệt gửi lại request với dùng lại token; làm rõ lý do từ chối theo PENDING-02; chỉnh giới hạn pháp lý; làm rõ trạng thái xử lý giao dịch và lỗi lưu; thêm quy tắc nhật ký truy vết; hoàn thiện RTM. | Bản nháp |
+| v0.8 | 21/12/2026 | Nguyễn Quốc Tuấn | Thêm điểm chưa chốt về quyền xem trước lượt ký và thuật toán checksum; thêm AC cho callback lặp và tính độc lập giữa các phiên bản tài liệu; thêm nhánh lỗi lưu cho Từ chối; làm rõ PENDING_VERIFICATION; phân định trách nhiệm với PMP-37. | Bản nháp |
+| v0.9 | 21/12/2026 | Nguyễn Quốc Tuấn | Rà soát theo `REQUIREMENTS.md` và Jira PMP-35. Thêm kiểm soát quyền đa kênh (SIG-BRR-03-12, FR-03-12, AC-03-32 đến 35); bảng phân biệt ký nội bộ với chữ ký số có chứng thư; ma trận AC phụ thuộc Pending G0; AC-03-36 (AC mở rộng, callback lặp) và AC-03-37 (quyết định không áp sang phiên bản khác). Viết lại RTM theo nhóm yêu cầu nguồn; thống nhất lý do từ chối theo PENDING-02; bổ sung căn cứ cho SIG-BRR-03-02, 04, 06, 07, 08; SIG-BRR-03-09 chuyển Derived; làm rõ AC-03-14 và AC-03-27 phụ thuộc PENDING-09. | Chờ review |
