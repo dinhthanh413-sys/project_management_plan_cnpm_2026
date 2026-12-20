@@ -34,7 +34,7 @@ Dự án được tổ chức thành các thư mục và tệp phục vụ việ
 
 **Hình 01. Cấu trúc dự án**
 
-![Cấu trúc dự án](evidence/<img width="2072" height="1300" alt="01-project-structure" src="https://github.com/user-attachments/assets/14567000-de31-4edd-8217-152e3d6cdfe9" />
+![Minh chứng 01 - Cấu trúc dự án](evidence/<img width="2072" height="1300" alt="01-project-structure" src="https://github.com/user-attachments/assets/14567000-de31-4edd-8217-152e3d6cdfe9" />
 )
 
 ## 3. Cấu hình Docker Compose
@@ -69,7 +69,7 @@ Network `odoo_network` sử dụng driver `bridge`, cho phép các dịch vụ g
 
 **Hình 02. Cấu hình Docker Compose**
 
-![Cấu hình Docker Compose](evidence/<img width="2876" height="1752" alt="02-compose-yaml" src="https://github.com/user-attachments/assets/d01e7a22-4d40-4cb2-b885-8991231021c4" />
+![Minh chứng 02 - Cấu hình Docker Compose](evidence/<img width="2876" height="1752" alt="02-compose-yaml" src="https://github.com/user-attachments/assets/d01e7a22-4d40-4cb2-b885-8991231021c4" />
 )
 
 ## 4. Quản lý biến môi trường
@@ -85,7 +85,7 @@ Tệp `.env` thực tế được sử dụng ở máy triển khai và không �
 
 **Hình 03. Tệp biến môi trường mẫu**
 
-![Tệp env example](evidence/<img width="2880" height="774" alt="03-env-example" src="https://github.com/user-attachments/assets/48afc5e3-27a4-4c6b-8a78-8453f4c81a30" />
+![Minh chứng 03 - Tệp env example](evidence/<img width="2880" height="774" alt="03-env-example" src="https://github.com/user-attachments/assets/48afc5e3-27a4-4c6b-8a78-8453f4c81a30" />
 )
 
 ## 5. Cấu hình Odoo
@@ -105,7 +105,7 @@ Tệp `config/odoo.conf` được sử dụng tại môi trường triển khai 
 
 **Hình 04. Cấu hình Odoo mẫu**
 
-![Cấu hình Odoo](evidence/<img width="1724" height="786" alt="04-odoo-config-example" src="https://github.com/user-attachments/assets/d1461167-f72a-48c3-be73-c8429c55799c" />
+![Minh chứng 04 - Cấu hình Odoo](evidence/<img width="1724" height="786" alt="04-odoo-config-example" src="https://github.com/user-attachments/assets/d1461167-f72a-48c3-be73-c8429c55799c" />
 )
 
 ## 6. Bảo vệ thông tin và quản lý Git
@@ -123,7 +123,7 @@ Cách tổ chức này giúp hạn chế việc đưa mật khẩu và cấu hì
 
 **Hình 05. Quy tắc Git Ignore**
 
-![Gitignore](evidence/<img width="1720" height="1558" alt="05-gitignore" src="https://github.com/user-attachments/assets/4370a540-a78d-4a2e-b73f-5c3c7f763a4d" />
+![Minh chứng 05 - Gitignore](evidence/<img width="1720" height="1558" alt="05-gitignore" src="https://github.com/user-attachments/assets/4370a540-a78d-4a2e-b73f-5c3c7f763a4d" />
 )
 
 ## 7. Triển khai và kiểm thử
@@ -137,7 +137,7 @@ Môi trường sử dụng hai Docker image:
 
 **Hình 06. Docker Images**
 
-![Docker images](evidence/<img width="1200" height="548" alt="06-docker-images" src="https://github.com/user-attachments/assets/4f194197-feca-42cc-be2f-b227b16c7674" />
+![Minh chứng 06 - Docker images](evidence/<img width="1200" height="548" alt="06-docker-images" src="https://github.com/user-attachments/assets/4f194197-feca-42cc-be2f-b227b16c7674" />
 )
 
 ### 7.2. Kiểm tra trạng thái Container
@@ -156,7 +156,7 @@ Kết quả kiểm tra ghi nhận:
 
 **Hình 07. Trạng thái Container**
 
-![Container status](evidence/<img width="1186" height="1200" alt="07-container-status" src="https://github.com/user-attachments/assets/5570f207-b76c-41e9-b8db-60b7d2e89813" />
+![Minh chứng 07 - Container status](evidence/<img width="1186" height="1200" alt="07-container-status" src="https://github.com/user-attachments/assets/5570f207-b76c-41e9-b8db-60b7d2e89813" />
 )
 
 ### 7.3. Kiểm tra Database
@@ -167,13 +167,13 @@ Kết quả kiểm tra thực tế ghi nhận các bảng dữ liệu của Odoo
 
 **Hình 08. Các bảng trong Database**
 
-![Database tables](evidence/<img width="2880" height="1754" alt="08-database-tables" src="https://github.com/user-attachments/assets/6c18f5a0-3515-431b-84c6-01f871d88f41" />
+![Minh chứng 8.1 - Database tables](evidence/<img width="2880" height="1754" alt="08-database-tables" src="https://github.com/user-attachments/assets/6c18f5a0-3515-431b-84c6-01f871d88f41" />
 )
-![Database tables - Phần 2](evidence/<img width="2880" height="1746" alt="08a-database-tables" src="https://github.com/user-attachments/assets/da4ee16c-208a-4012-88f4-60539bf6ab4b" />
+![Minh chứng 8.2 - Database tables - Phần 2](evidence/<img width="2880" height="1746" alt="08a-database-tables" src="https://github.com/user-attachments/assets/da4ee16c-208a-4012-88f4-60539bf6ab4b" />
 )
-![Database tables - Phần 3](evidence/<img width="2880" height="1752" alt="08b-database-tables" src="https://github.com/user-attachments/assets/d03323c9-781a-4749-826f-de6921266072" />
+![Minh chứng 8.3 - Database tables - Phần 3](evidence/<img width="2880" height="1752" alt="08b-database-tables" src="https://github.com/user-attachments/assets/d03323c9-781a-4749-826f-de6921266072" />
 )
-![Database tables - Phần 4](evidence/<img width="2880" height="1744" alt="08c-database-tables" src="https://github.com/user-attachments/assets/c27bd71f-7e02-4106-947b-da6a18e0b476" />
+![Minh chứng 8.4 - Database tables - Phần 4](evidence/<img width="2880" height="1744" alt="08c-database-tables" src="https://github.com/user-attachments/assets/c27bd71f-7e02-4106-947b-da6a18e0b476" />
 )
 
 
@@ -187,7 +187,7 @@ Kiểm tra khả năng đăng nhập và truy cập giao diện hệ thống.
 
 **Hình 09. Giao diện Odoo**
 
-![Odoo browser](evidence/<img width="2866" height="1676" alt="09-odoo-browser" src="https://github.com/user-attachments/assets/332405de-13a7-4325-b348-241db4d813a7" />
+![Minh chứng 09 - Odoo browser](evidence/<img width="2866" height="1676" alt="09-odoo-browser" src="https://github.com/user-attachments/assets/332405de-13a7-4325-b348-241db4d813a7" />
 )
 
 ## 8. Kiểm thử khả năng duy trì dữ liệu
@@ -206,12 +206,12 @@ Việc sử dụng volume `postgres_data` giúp dữ liệu PostgreSQL được 
 
 **Hình 10. Dữ liệu trước khi khởi động lại**
 
-![Persistence before restart](evidence/<img width="2872" height="1674" alt="10-persistence-before" src="https://github.com/user-attachments/assets/e5ec6140-74eb-4ad4-9000-1550a89fb15c" />
+![Minh chứng 10 - Persistence before restart](evidence/<img width="2872" height="1674" alt="10-persistence-before" src="https://github.com/user-attachments/assets/e5ec6140-74eb-4ad4-9000-1550a89fb15c" />
 )
 
 **Hình 11. Dữ liệu sau khi khởi động lại**
 
-![Persistence after restart](evidence/<img width="2878" height="1670" alt="11-persistence-after" src="https://github.com/user-attachments/assets/d39d06a0-21cb-479a-8d15-43a440f752a9" />
+![Minh chứng 11 - Persistence after restart](evidence/<img width="2878" height="1670" alt="11-persistence-after" src="https://github.com/user-attachments/assets/d39d06a0-21cb-479a-8d15-43a440f752a9" />
 )
 
 ## 9. Kết quả thực hiện
