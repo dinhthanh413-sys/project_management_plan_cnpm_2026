@@ -19,8 +19,8 @@
 | Sprint | Sprint 2 |
 | Deadline | 20/12/2026 |
 | Ngày lập bản nháp | 18/12/2026 |
-| Phiên bản | v0.2 |
-| Ngày cập nhật | 19/12/2026 |
+| Phiên bản | v0.3 |
+| Ngày cập nhật | 20/12/2026 |
 | Trạng thái | Draft |
 | Baseline kỹ thuật | Odoo 19.0 Community |
 | Gate | G0 — Pending |
@@ -732,7 +732,7 @@ Nguồn: Sign/REQUIREMENTS.md, mục 5.
 | FR-02-06 | Dữ liệu xác minh | identity_ref, auth_policy, verification_input | Xác minh và đối chiếu đúng danh tính | Kết quả xác minh | AC-02-09, 13, 20 |
 | FR-02-07 | Kết quả xác minh lỗi | attempt_state, retry_policy, invitation_ref | Không cấp quyền ký khi xác minh thất bại; kiểm tra hiệu lực lời mời, giới hạn số lần thử và điều kiện thử lại theo chính sách G0 | Kết quả hạn chế hoặc cho phép thử lại | AC-02-07, 10 |
 | FR-02-08 | Danh tính, hồ sơ, lời mời, lượt ký | actor_ref, invitation_ref, verification_result, order, state, version_ref | Kiểm tra quyền tại máy chủ, phân biệt quyền xem và quyền ký; kiểm tra lại hiệu lực lời mời, kết quả xác minh, phiên bản, trạng thái và lượt ký trước khi ghi nhận quyết định theo SIG-MF-03 | Quyết định cấp quyền hoặc từ chối thao tác | AC-02-07, 10, 11, 12, 13, 14, 20 |
-| FR-02-09 | Yêu cầu cấp lại | invitation_ref, issuer_ref, request_ref, signer_ref, version_ref, reissue_policy | Kiểm tra quyền, hồ sơ, phiên bản và người ký hiện có; xử lý hiệu lực lời mời cũ và thời hạn lời mời mới theo chính sách G0; không tạo người ký trùng hoặc làm thay đổi trái phép tuyến ký | Kết quả cấp lại hoặc từ chối | AC-02-14, 15, 16, 17 |
+| FR-02-09 | Yêu cầu cấp lại | invitation_ref, issuer_ref, request_ref, signer_ref, version_ref, reissue_policy | Kiểm tra quyền, hồ sơ, phiên bản và người ký hiện có; xử lý hiệu lực lời mời cũ và thời hạn lời mời mới theo chính sách G0; không tạo người ký trùng hoặc làm thay đổi trái phép tuyến ký | Kết quả cấp lại hoặc từ chối | AC-02-15, 16, 17 |
 | FR-02-10 | Yêu cầu lặp hoặc token đã dùng | request_key, token_state, invitation_ref, signer_ref | Kiểm soát yêu cầu phát hành và phát hành lại được gửi lặp; ngăn tạo người ký trùng, quyết định ký trùng và sử dụng lại token trái quy định | Kết quả xử lý nhất quán, không phát sinh tác động nghiệp vụ trùng | AC-02-08, 16, 17 |
 | FR-02-11 | Sự kiện nghiệp vụ | actor_ref, event_time, result | Truy vết theo policy, không ghi secret | Audit Information | AC-02-18, 19 |
 
@@ -971,7 +971,7 @@ Tất cả các dòng thuộc phạm vi SIG-BR-02 và SIG-UR-02.
 | BRR-02-13 | FR-02-03, 06, 11 | S03, S04 | CORE-02, mục 8 | AC-02-18 |
 | BRR-02-14 | FR-02-08 | S05, AF-02-11 | Mục 5 | AC-02-11, 13 |
 | BRR-02-15 | FR-02-01, 08 | S01, S05 | Mục 3, 8 | AC-02-01, 12 |
-| BRR-02-16 | FR-02-02, 03, 05, 08, 09 | S02–S05, AF-02-14 | CORE-01 | AC-02-14 |
+| BRR-02-16 | FR-02-02, 03, 05, 08, 09 | S02–S05, AF-02-14 | CORE-01 | AC-02-14, 16 |
 | BRR-02-17 | FR-02-04, 10 | S03, AF-02-14 | Mục 8 | AC-02-05, 17 |
 | BRR-02-18 | FR-02-11 | S01–S05, AF-02-07, AF-02-09, AF-02-14 | Mục 8 | AC-02-19 |
 | BRR-02-19 | FR-02-06, 08 | S04, S05 | Mục 5, 9 | AC-02-20 |
@@ -996,7 +996,7 @@ Căn cứ feedback review PMP-34 ngày 19/12/2026, tài liệu tập trung rà s
 
 | Nội dung rà soát | Business Rules | Functional Requirements | Luồng nghiệp vụ | Acceptance Criteria | Chính sách liên quan |
 |---|---|---|---|---|---|
-| Phát hành lại lời mời | BRR-02-11, 12, 16, 17 | FR-02-09, 10 | AF-02-14 | AC-02-14, 15, 16, 17 | Quyền cấp lại, hiệu lực lời mời cũ, thời hạn lời mời mới |
+| Phát hành lại lời mời | BRR-02-11, 12, 16, 17 | FR-02-09, 10 | AF-02-14 | AC-02-15, 16, 17 | Quyền cấp lại, hiệu lực lời mời cũ, thời hạn lời mời mới và kiểm soát trùng lặp |
 | Xác minh danh tính thất bại | BRR-02-06, 07, 08 | FR-02-06, 07, 08 | S04, S05, AF-02-09 | AC-02-09, 10, 13 | Phương thức xác minh, giới hạn thử, thời gian hạn chế |
 | Kiểm soát lời mời hết hạn | BRR-02-05, 09 | FR-02-05, 07, 08 | S04, S05, AF-02-07 | AC-02-07, 13 | Thời hạn lời mời, điều kiện cấp lại |
 
@@ -1144,7 +1144,8 @@ Chưa xác nhận khả năng triển khai đầy đủ của từng thành ph�
 | Kiểm soát lời mời hết hạn | Đã rà soát và cập nhật |
 | Đối chiếu mã chi tiết PMP-56 | Pending |
 | Người thực hiện tự đọc và hiệu chỉnh | Đang thực hiện |
-| Reviewer xác nhận bản v0.2 | Pending |
+| Reviewer xác nhận bản v0.3 | Pending |
+| Rà soát liên kết FR-02-09 và Acceptance Criteria theo feedback lần 2 | Đã cập nhật |
 | Runtime Odoo | Ngoài phạm vi |
 | Gate G0 Passed | Chưa xác nhận |
 
@@ -1153,7 +1154,7 @@ Tài liệu được cập nhật lên Draft v0.2 để xử lý feedback review
 Việc hoàn thành các nội dung chỉnh sửa không đồng nghĩa với việc tài liệu đã được nghiệm thu, hệ thống đã được kiểm thử hoặc Gate G0 đã được xác nhận.
 
 Các chính sách chưa được phê duyệt tiếp tục giữ trạng thái Pending G0.
-
+Ngày 20/12/2026, bản Draft v0.3 tiếp tục rà soát và hiệu chỉnh liên kết giữa FR-02-09, Acceptance Criteria và Requirements Traceability Matrix theo feedback review lần 2. Các chính sách Pending G0 tiếp tục được giữ nguyên.
 ---
 
 ## 22. Kết luận
@@ -1202,5 +1203,5 @@ Bản Draft v0.2 được chuẩn bị để reviewer kiểm tra lại tính ch�
 | v0.2 | 19/12/2026 | Trần Đình Thành | Đồng bộ Functional Requirements, Acceptance Criteria và Requirements Traceability Matrix | Draft |
 | v0.2 | 19/12/2026 | Trần Đình Thành | Hiệu chỉnh Main Flow Diagram, cập nhật Draw.io và SVG | Draft |
 | v0.2 | 19/12/2026 | Trần Đình Thành | Cập nhật phiên bản, checklist nghiệm thu và kết luận; giữ Pending G0 và chuẩn bị nghiệm thu lại | Draft |
-
+| v0.3 | 20/12/2026 | Trần Đình Thành | Hiệu chỉnh liên kết FR-02-09, Acceptance Criteria và RTM theo feedback review lần 2; giữ nguyên Pending G0 | Draft |
 ---
