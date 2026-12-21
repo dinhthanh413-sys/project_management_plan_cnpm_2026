@@ -267,14 +267,19 @@ User Story trên được giữ theo Jira PMP-22 – SIG-UR-01. Các chi tiết 
 | Kết quả | Tuyến ký được liên kết với phiên bản và checksum xác định. |
 | Business Rule | SIG-G0-BRR-02, SIG-G0-BRR-03 |
 
+
 ### 6.4. Ngoại lệ bổ sung
 
 | Mã | Điều kiện | Xử lý đề xuất | Nguồn |
 |---|---|---|---|
-| SIG-EX-01-01 | Người khởi tạo không có quyền sử dụng tài liệu. | Từ chối thao tác chuẩn bị hồ sơ đối với tài liệu đó. | Mục 3, tiền điều kiện SIG-MF-01 |
-| SIG-EX-01-02 | Dữ liệu cần thiết chưa đầy đủ hoặc không hợp lệ. | Thông báo chính xác trường thiếu/sai; không lưu cấu hình không hợp lệ, không chuyển hồ sơ sang `Chờ ký` và không tạo lời mời. | Bước S05, SIG-FR-01, SIG-AC-01-09 |
+| SIG-EX-01-01 | Người khởi tạo không có quyền sử dụng tài liệu hoặc phiên bản được chọn. | Từ chối thao tác tại máy chủ; thông báo người dùng không có quyền truy cập tài liệu. Không tạo hồ sơ ký. | SIG-G0-BRR-01, SIG-G0-BRR-30, SIG-FR-01-01, SIG-AC-01-02 |
+| SIG-EX-01-02 | Một hoặc nhiều trường dữ liệu bắt buộc còn thiếu. | Thông báo chính xác trường thiếu; không lưu cấu hình không hợp lệ, không chuyển hồ sơ sang Chờ ký và không tạo lời mời. | SIG-MF-01/S05, SIG-FR-01-06, SIG-AC-01-09 |
+| SIG-EX-01-03 | Người ký thiếu vai trò hoặc thứ tự ký không đầy đủ, không hợp lệ theo chính sách đã xác nhận. | Yêu cầu người khởi tạo chỉnh sửa thông tin người ký, vai trò và thứ tự. Không lưu cấu hình tuyến ký không hợp lệ. | SIG-MF-01/S02, SIG-G0-BRR-04, SIG-G0-BRR-05, SIG-AC-01-10 |
+| SIG-EX-01-04 | Vị trí hoặc phần cần xác nhận nằm ngoài trang, ngoài vùng tài liệu hoặc không đáp ứng điều kiện cấu hình. | Từ chối vị trí không hợp lệ; thông báo vị trí cần điều chỉnh và yêu cầu người khởi tạo chọn lại. | SIG-MF-01/S03, SIG-G0-BRR-04, SIG-AC-01-11 |
+| SIG-EX-01-05 | Phương thức xác minh được lựa chọn chưa được xác nhận tại G0 hoặc không phù hợp chính sách đã duyệt. | Không chấp nhận phương thức chưa được phê duyệt; không tự thay thế bằng phương thức khác. | SIG-MF-01/S04, SIG-G0-BRR-06, SIG-AC-01-12 |
+| SIG-EX-01-06 | Hạn ký bị thiếu, không hợp lệ hoặc trái với chính sách đã xác nhận. | Thông báo lỗi và yêu cầu chỉnh sửa; không tự đặt hạn mặc định và không chuyển hồ sơ sang Chờ ký. | SIG-MF-01/S04, SIG-G0-BRR-06, SIG-AC-01-13 |
 
-Các mã AF và EX là mã phân rã đề xuất. Hai nhánh người ký không hợp lệ và file đang thay đổi được lấy trực tiếp từ SIG-MF-01.
+Các ngoại lệ trên mô tả cách hệ thống xử lý khi dữ liệu hoặc điều kiện chuẩn bị hồ sơ không đáp ứng yêu cầu. Những tham số phụ thuộc chính sách G0 chỉ được áp dụng sau khi có xác nhận của người có thẩm quyền.
 
 ## 7. Main Flow Diagram
 
@@ -484,17 +489,18 @@ PMP-33 thuộc giai đoạn phân tích yêu cầu. Các kết quả mong đợi
 
 ### 10.2. Ma trận truy vết chi tiết
 
-| Business Rule | User Requirement | Main Flow/Step | Functional Requirement | Acceptance Criteria |
+| Business Rule / Điều kiện | User Requirement | Main Flow/Step | Functional Requirement | Acceptance Criteria |
 |---|---|---|---|---|
 | SIG-G0-BRR-01 | SIG-UR-01 | SIG-MF-01/S01, S05 | SIG-FR-01-01, SIG-FR-01-06 | SIG-AC-01-01, SIG-AC-01-02 |
 | SIG-G0-BRR-02 | SIG-UR-01 | SIG-MF-01/S01, S05 | SIG-FR-01-01, SIG-FR-01-02, SIG-FR-01-06 | SIG-AC-01-03, SIG-AC-01-06 |
 | SIG-G0-BRR-03 | SIG-UR-01 | SIG-MF-01/S01, S05 | SIG-FR-01-02, SIG-FR-01-06 | SIG-AC-01-03, SIG-AC-01-07 |
 | SIG-G0-BRR-05 | SIG-UR-01 | SIG-MF-01/S02 | SIG-FR-01-03 | SIG-AC-01-04 |
-| SIG-G0-BRR-04 | SIG-UR-01 | SIG-MF-01/S02 | SIG-FR-01-03 | SIG-AC-01-05 |
-| SIG-G0-BRR-04 | SIG-UR-01 | SIG-MF-01/S03 | SIG-FR-01-04 | SIG-AC-01-05, SIG-AC-01-06 |
-| SIG-G0-BRR-06 | SIG-UR-01 | SIG-MF-01/S04 | SIG-FR-01-05 | SIG-AC-01-05 |
-| SIG-G0-BRR-06 | SIG-UR-01 | SIG-MF-01/S04 | SIG-FR-01-05 | SIG-AC-01-05 |
-| SIG-FR-01-06 | SIG-UR-01 | SIG-MF-01/S05 | SIG-FR-01-06 | SIG-AC-01-05, SIG-AC-01-06 |
+| SIG-G0-BRR-04 | SIG-UR-01 | SIG-MF-01/S02 | SIG-FR-01-03 | SIG-AC-01-05, SIG-AC-01-10 |
+| SIG-G0-BRR-04 | SIG-UR-01 | SIG-MF-01/S03 | SIG-FR-01-04 | SIG-AC-01-05, SIG-AC-01-06, SIG-AC-01-11 |
+| SIG-G0-BRR-06 | SIG-UR-01 | SIG-MF-01/S04 | SIG-FR-01-05 | SIG-AC-01-05, SIG-AC-01-12, SIG-AC-01-13 |
+| SIG-MF-01/S05 (điều kiện luồng, không phải BRR G0 riêng) | SIG-UR-01 | SIG-MF-01/S05 | SIG-FR-01-06 | SIG-AC-01-05, SIG-AC-01-06, SIG-AC-01-09 |
+| SIG-G0-BRR-30 | SIG-UR-01 | SIG-MF-01/S01, S05 và các đường truy cập | SIG-FR-01-01, SIG-FR-01-06 | SIG-AC-01-02 |
+| SIG-G0-BRR-34 | SIG-UR-01 | SIG-MF-01 / giới hạn phạm vi | SIG-FR-01 | SIG-AC-01-05 |
 | SIG-G0-BRR-40 | SIG-UR-01 | SIG-MF-01/S02 | SIG-FR-01-03 | SIG-AC-01-08 |
 
 Toàn bộ các dòng trong ma trận thuộc phạm vi phân rã SIG-BR-01 và được đối chiếu với SIG-FR-01, SIG-MF-01, SIG-AC-01 và SIG-RQ-CORE-01.
@@ -507,6 +513,10 @@ Toàn bộ các dòng trong ma trận thuộc phạm vi phân rã SIG-BR-01 và 
 | SIG-AF-01-02 | SIG-MF-01/S01, S05 | SIG-FR-01-01, SIG-FR-01-02, SIG-FR-01-06 | SIG-AC-01-03 |
 | SIG-EX-01-01 | SIG-MF-01/S01 | SIG-FR-01-01 | SIG-AC-01-02 |
 | SIG-EX-01-02 | SIG-MF-01/S05 | SIG-FR-01-06 | SIG-AC-01-09 |
+| SIG-EX-01-03 | SIG-MF-01/S02, S05 | SIG-FR-01-03 | SIG-AC-01-10 |
+| SIG-EX-01-04 | SIG-MF-01/S03, S05 | SIG-FR-01-04 | SIG-AC-01-11 |
+| SIG-EX-01-05 | SIG-MF-01/S04, S05 | SIG-FR-01-05 | SIG-AC-01-12 |
+| SIG-EX-01-06 | SIG-MF-01/S04, S05 | SIG-FR-01-05 | SIG-AC-01-13 |
 
 ### 10.4. Thống kê yêu cầu
 
@@ -518,7 +528,7 @@ Toàn bộ các dòng trong ma trận thuộc phạm vi phân rã SIG-BR-01 và 
 | Main Flow | 1 |
 | Bước trong Main Flow | 5 |
 | Alternative Flow | 2 |
-| Ngoại lệ bổ sung | 2 |
+| Ngoại lệ bổ sung | 6 |
 | Functional Requirement tổng quát | 1 |
 | Functional Requirements phân rã | 6 |
 | Acceptance Criteria tổng quát | 1 |
