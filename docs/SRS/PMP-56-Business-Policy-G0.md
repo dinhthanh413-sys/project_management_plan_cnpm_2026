@@ -1432,8 +1432,8 @@ Không tạo biên bản giả, không ghi nhận quyết định chưa được
 - [x] Có liên kết repository GitHub.
 - [x] Có branch và Pull Request chứa mã PMP-56.
 - [x] Có liên kết các nhiệm vụ phụ thuộc.
-- [ ] Hoàn thành commit cập nhật phiên bản v0.3.
-- [ ] Kiểm tra nội dung phiên bản v0.3 trên branch GitHub.
+- [x] Hoàn thành commit cập nhật phiên bản v0.3.
+- [x] Kiểm tra nội dung phiên bản v0.3 trên branch GitHub.
 - [ ] Gửi lại sản phẩm bàn giao sau chỉnh sửa trên Jira.
 - [ ] Reviewer xác nhận nội dung tài liệu.
 
