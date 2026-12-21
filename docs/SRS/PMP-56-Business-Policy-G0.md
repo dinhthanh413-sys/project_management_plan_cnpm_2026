@@ -11,10 +11,10 @@
 | Tên nhiệm vụ | SIG-G0 – Xác nhận chính sách nghiệp vụ và phạm vi triển khai |
 | Sprint | Sprint 2 |
 | Người thực hiện | Trần Đình Thành |
-| Reviewer | Nguyễn Huỳnh Thiên Phúc |
+| Reviewer | Nguyễn Quốc  |
 | Ngày lập | 18/12/2026 |
-| Ngày cập nhật | 19/12/2026 |
-| Phiên bản | v0.2 |
+| Ngày cập nhật | 21/12/2026 |
+| Phiên bản | v0.3 |
 | Trạng thái tài liệu | Draft |
 | Trạng thái Gate G0 | Pending |
 | Baseline kỹ thuật | Odoo 19.0 Community |
@@ -1271,7 +1271,7 @@ Các trạng thái trên không được sử dụng thay thế cho nhau. Ví d�
 
 Việc hoàn thành bản Draft hoặc merge PR không đủ để tuyên bố Gate G0 đã đạt.
 
-## 13. Tổng hợp trạng thái tại phiên bản v0.2
+## 13. Tổng hợp trạng thái tại phiên bản v0.3
 
 Hai bộ trạng thái được dùng trong mục này: quy tắc nghiệp vụ (BRR) đi từ
 Specified đến Confirmed; quyết định chính sách (DEC) đi từ Pending đến Confirmed.
