@@ -1,6 +1,6 @@
 <mxfile host="app.diagrams.net">
   <diagram name="SIG-MF-04" id="mf04">
-    <mxGraphModel dx="2328" dy="1808" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1200" pageHeight="2040" math="0" shadow="0">
+    <mxGraphModel dx="1150" dy="971" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1200" pageHeight="2040" math="0" shadow="0">
       <root>
         <mxCell id="0" />
         <mxCell id="1" parent="0" />
@@ -51,6 +51,9 @@
         </mxCell>
         <mxCell id="s3" parent="1" style="whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;fontColor=#000000;fontSize=17;rounded=1;arcSize=12;" value="S03. Điều phối hoặc chờ&#xa;nếu còn lượt ký&#xa;AF-04, 05" vertex="1">
           <mxGeometry height="90" width="250" x="920" y="595" as="geometry" />
+        </mxCell>
+        <mxCell id="5uJX7eo17gwEAR8qg2Sm-1" edge="1" parent="1" source="wait" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;fontSize=12;defaultLabelBackgroundColor=page;labelPadding=0 4;startSize=8;endSize=8;" target="s1">
+          <mxGeometry relative="1" as="geometry" />
         </mxCell>
         <mxCell id="wait" parent="1" style="whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;fontColor=#000000;fontSize=17;rounded=1;arcSize=50;" value="Chờ sự kiện mới&#xa;Chưa Completed" vertex="1">
           <mxGeometry height="70" width="250" x="920" y="750" as="geometry" />
@@ -124,6 +127,9 @@
               <mxPoint x="1030" y="1605" />
             </Array>
           </mxGeometry>
+        </mxCell>
+        <mxCell id="5uJX7eo17gwEAR8qg2Sm-2" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;fontSize=16;" value="Có kết quả lượt ký mới&lt;div&gt;&lt;br&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="55" width="170" x="920" y="180" as="geometry" />
         </mxCell>
       </root>
     </mxGraphModel>
