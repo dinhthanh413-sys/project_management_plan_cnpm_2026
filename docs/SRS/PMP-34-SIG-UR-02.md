@@ -20,7 +20,7 @@
 | Deadline | 20/12/2026 |
 | Ngày lập bản nháp | 18/12/2026 |
 | Phiên bản | v0.3 |
-| Ngày cập nhật | 20/12/2026 |
+| Ngày cập nhật | 21/12/2026 |
 | Trạng thái | Draft |
 | Baseline kỹ thuật | Odoo 19.0 Community |
 | Gate | G0 — Pending |
@@ -1135,7 +1135,7 @@ Chưa xác nhận khả năng triển khai đầy đủ của từng thành ph�
 | Input, Output và tham số | Đã cập nhật bản Draft |
 | Acceptance Criteria | Đã cập nhật theo feedback review |
 | Requirements Traceability Matrix | Đã cập nhật theo feedback review |
-| Chính sách Pending G0 | Pending G0 |
+| Chính sách Pending G0 | Tiếp tục chờ xác nhận |
 | Main Flow Diagram Draw.io | Đã hiệu chỉnh bản Draft |
 | Main Flow Diagram SVG | Đã xuất lại từ sơ đồ hiệu chỉnh |
 | Liên kết sơ đồ trong Markdown | Đã bổ sung |
@@ -1143,30 +1143,23 @@ Chưa xác nhận khả năng triển khai đầy đủ của từng thành ph�
 | Kiểm soát xác minh danh tính thất bại | Đã rà soát và cập nhật |
 | Kiểm soát lời mời hết hạn | Đã rà soát và cập nhật |
 | Đối chiếu mã chi tiết PMP-56 | Pending |
-| Người thực hiện tự đọc và hiệu chỉnh | Đang thực hiện |
+| Người thực hiện tự rà soát | Đang thực hiện |
 | Reviewer xác nhận bản v0.3 | Pending |
-| Rà soát liên kết FR-02-09 và Acceptance Criteria theo feedback lần 2 | Đã cập nhật |
+| Rà soát liên kết FR-02-09 và Acceptance Criteria | Đã cập nhật |
 | Runtime Odoo | Ngoài phạm vi |
 | Gate G0 Passed | Chưa xác nhận |
 
-Tài liệu hiện ở phiên bản Draft v0.3, cập nhật ngày 20/12/2026 sau hai lần tiếp nhận và xử lý feedback review.
+Tài liệu hiện ở phiên bản Draft v0.3, cập nhật ngày 21/12/2026. Các nội dung đặc tả đã được cập nhật theo feedback review; việc hoàn thiện bản Draft không đồng nghĩa với nghiệm thu cuối cùng hoặc xác nhận Gate G0.
 
-Bản v0.2 ngày 19/12/2026 đã bổ sung các yêu cầu về phát hành lại lời mời, xác minh danh tính thất bại và kiểm soát lời mời hết hạn.
+Reviewer chưa xác nhận nghiệm thu cuối cùng. Các chính sách Pending G0 tiếp tục chờ phê duyệt, không tự chuyển thành Confirmed.
 
-Bản v0.3 ngày 20/12/2026 đã hiệu chỉnh liên kết FR-02-09 với AC-02-15, AC-02-16, AC-02-17; đồng bộ Requirements Traceability Matrix và giữ nguyên các chính sách Pending G0.
-
-
-Các chính sách chưa được phê duyệt tiếp tục giữ trạng thái Pending G0.
-Ngày 20/12/2026, bản Draft v0.3 tiếp tục rà soát và hiệu chỉnh liên kết giữa FR-02-09, Acceptance Criteria và Requirements Traceability Matrix theo feedback review lần 2. Các chính sách Pending G0 tiếp tục được giữ nguyên.
 ---
 
 ## 22. Kết luận
 
-Tài liệu xây dựng bản đặc tả yêu cầu SIG-UR-02 về phát hành lời mời và xác minh danh tính người ký.
+Tài liệu SIG-UR-02 đặc tả yêu cầu phát hành lời mời và xác minh danh tính người ký trong phân hệ Sign.
 
-Phạm vi phân tích bao gồm kiểm tra điều kiện phát hành, chuyển trạng thái hồ sơ, tạo lời mời có thời hạn, xác minh danh tính, kiểm soát quyền và xử lý ngoại lệ.
-
-Tài liệu bao gồm:
+Phạm vi tài liệu bao gồm:
 
 - 19 Business Rules.
 - 5 bước Main Flow.
@@ -1175,29 +1168,13 @@ Tài liệu bao gồm:
 - 20 Acceptance Criteria.
 - 19 dòng Requirements Traceability Matrix.
 
-Qua hai lần rà soát theo feedback ngày 19/12/2026 và 20/12/2026, tài liệu Draft v0.3 đã tập trung hoàn thiện các nhóm yêu cầu:
+Bản Draft v0.3 đã tiếp thu feedback review ngày 19/12, 20/12 và 21/12/2026, tập trung vào kiểm soát phát hành lại lời mời, xác minh danh tính thất bại, hiệu lực lời mời hết hạn và tính nhất quán giữa Functional Requirements, Acceptance Criteria và Requirements Traceability Matrix.
 
-1. Phát hành lại lời mời đúng quyền, đúng hồ sơ, đúng phiên bản, không tạo người ký hoặc quyết định ký trùng.
-2. Kiểm soát xác minh danh tính thất bại, giới hạn thử và điều kiện cho phép thử lại theo chính sách.
-3. Kiểm tra hiệu lực lời mời tại máy chủ, bao gồm trường hợp lời mời hết hạn sau khi người ký đã xác minh thành công.
-4. Hiệu chỉnh liên kết FR-02-09 với AC-02-15, AC-02-16, AC-02-17; đồng bộ các ma trận truy vết liên quan theo feedback lần 2.
+Main Flow Diagram được lưu dưới hai định dạng Draw.io và SVG, liên kết tại Mục 10.3.
 
-Các nội dung đã chỉnh sửa ở mức đặc tả yêu cầu, chưa phải kết quả triển khai hoặc kiểm thử thực tế.
-Business Rules, Functional Requirements, Main Flow, Alternative Flow, Acceptance Criteria và Requirements Traceability Matrix đã được cập nhật theo các nội dung rà soát trên.
+Các nội dung trên thuộc phạm vi đặc tả yêu cầu, chưa phải kết quả triển khai hoặc kiểm thử thực tế. Các chính sách chưa được xác nhận tiếp tục giữ trạng thái Pending G0.
 
-Main Flow Diagram được hiệu chỉnh để phản ánh điều kiện kiểm tra hiệu lực lời mời, xử lý xác minh thất bại và luồng thử lại.
-
-Sơ đồ được lưu dưới hai định dạng Draw.io và SVG, đồng thời được liên kết tại Mục 10.3 của tài liệu.
-
-Nguyên tắc trọng tâm là việc biết URL hoặc sở hữu token lời mời không đủ để thực hiện ký trái danh tính, trái quyền hoặc sai lượt ký.
-
-Các chính sách chưa được xác nhận tiếp tục giữ trạng thái Pending G0. Tài liệu chưa xác nhận việc triển khai runtime, kết quả kiểm thử, hiệu lực pháp lý hoặc khả năng tích hợp nhà cung cấp.
-
-Bản Draft v0.3 đã được cập nhật theo hai lần feedback review và đang chờ Nguyễn Huỳnh Thiên Phúc xác nhận nghiệm thu cuối cùng.
-
-Các chính sách chưa được xác nhận tiếp tục giữ Pending G0. Chưa xác nhận triển khai runtime, kết quả kiểm thử, hiệu lực pháp lý hoặc khả năng tích hợp nhà cung cấp.
-
----
+Tài liệu Draft v0.3 đang chờ reviewer xác nhận nghiệm thu cuối cùng. Chưa xác nhận Gate G0 Passed, triển khai runtime, kết quả kiểm thử, hiệu lực pháp lý hoặc khả năng tích hợp nhà cung cấp.
 
 ## 23. Change Log
 
