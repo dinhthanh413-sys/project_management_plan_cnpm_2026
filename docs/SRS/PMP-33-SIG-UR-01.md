@@ -9,7 +9,7 @@
 | Sprint | Sprint 2 |
 | Người thực hiện | Trần Đình Thành |
 | Reviewer | Nguyễn Quốc Tuấn |
-| Phiên bản | v0.1 |
+| Phiên bản | v0.2 |
 | Trạng thái | Draft |
 | Baseline kỹ thuật | Odoo 19.0 Community |
 
@@ -85,9 +85,10 @@ Checksum là dữ liệu được tạo trong quá trình xử lý tài liệu, 
 
 | STT | Dữ liệu | Mô tả |
 |---|---|---|
-| 1 | Hồ sơ ký Draft | Hồ sơ đã được kiểm tra và lưu nháp. |
+| 1 | Hồ sơ ký Draft | Hồ sơ đã được kiểm tra và lưu nháp; trạng thái hồ sơ là `Draft`. |
 | 2 | Tuyến ký | Thông tin người ký, vai trò, thứ tự và vị trí ký đã thiết lập. |
 | 3 | Phiên bản và checksum | Thông tin liên kết tuyến ký với bản tài liệu xác định. |
+| 4 | Trạng thái lượt ký | Ở giai đoạn hồ sơ Draft, lượt ký ở trạng thái `Chưa đến lượt`; chưa được mở để người ký thực hiện. |
 
 ### 3.4. Điều kiện trước (Preconditions)
 
@@ -97,11 +98,12 @@ Checksum là dữ liệu được tạo trong quá trình xử lý tài liệu, 
 ### 3.5. Điều kiện sau (Postconditions)
 
 - Hồ sơ ghi rõ nội dung và trách nhiệm ký.
-- Hồ sơ được kiểm tra và lưu ở trạng thái Draft.
+- Hồ sơ được kiểm tra và lưu ở trạng thái `Draft`.
 - Tuyến ký gắn với phiên bản và checksum xác định.
-- Chưa phát hành lời mời và chưa phát sinh quyết định ký.
+- Theo vòng đời tại `REQUIREMENTS.md` mục 4, lượt ký ở trạng thái ban đầu `Chưa đến lượt`; chưa được chuyển sang `Sẵn sàng`.
+- Chưa chuyển hồ sơ sang `Chờ ký`, chưa phát hành lời mời và chưa phát sinh quyết định ký.
 
-**Nguồn tham chiếu:** REQUIREMENTS.md – Phân hệ Sign, bản chuyển thể ngày 16/12/2026, mục 3, mục 4, SIG-MF-01, SIG-AC-01 và SIG-RQ-CORE-01.
+**Nguồn tham chiếu:** `REQUIREMENTS.md` – Phân hệ Sign (chuyển thể ngày 16/12/2026), mục 3, mục 4, mục 5, SIG-MF-01, SIG-AC-01 và SIG-RQ-CORE-01; Jira PMP-17 (Epic SIG-BR-01) và PMP-22 (Story SIG-UR-01).
 
 ## 4. Business Requirements và Business Rules
 
@@ -123,43 +125,59 @@ Hệ thống cần hỗ trợ người có thẩm quyền chuẩn bị hồ sơ 
 
 **Truy vết:** SIG-BR-01 → SIG-UR-01 → SIG-MF-01 → SIG-FR-01 → SIG-AC-01.
 
-Nội dung SIG-BR-01 được diễn giải từ yêu cầu nguồn và cần đối chiếu với Business Requirement tại PMP-17 trước khi xác nhận.
+PMP-17 là Epic SIG-BR-01, xác định mục tiêu chuẩn hóa quá trình chuẩn bị và luân chuyển hồ sơ cần ký. PMP-33 phân rã yêu cầu này thành các quy tắc, luồng và tiêu chí có thể truy vết; nội dung phân rã không thay thế việc phê duyệt chính sách tại G0.
 
 ### 4.2. Business Rules Register
 
-Quy ước trạng thái:
+Quy ước trạng thái theo PMP-56:
 
-- Specified: Quy tắc đã được nêu trong tài liệu nguồn.
-- Pending G0: Nội dung hoặc chính sách chi tiết chưa được xác nhận.
-- Confirmed: Quy tắc đã được người có thẩm quyền xác nhận.
+- `Specified`: Quy tắc đã được nêu trong tài liệu nguồn; không đồng nghĩa đã được người có thẩm quyền phê duyệt.
+- `Pending G0`: Quyết định hoặc tham số chính sách liên quan chưa được xác nhận.
+- `Confirmed`: Đã được người có thẩm quyền xác nhận và có minh chứng.
 
-| Mã BRR | Tên quy tắc | Nội dung quy tắc | Nguồn tham chiếu | Trạng thái xác nhận |
+| Mã Business Rule | Nội dung quy tắc | Nguồn PMP-56 / REQUIREMENTS | Decision liên quan | Trạng thái quy tắc |
 |---|---|---|---|---|
-| SIG-BRR-01-01 | Quyền chuẩn bị hồ sơ | Người khởi tạo phải có quyền sử dụng đúng phiên bản tài liệu. Việc kiểm tra quyền phải được thực hiện tại máy chủ. | Mục 3, SIG-MF-01 | Specified |
-| SIG-BRR-01-02 | Phiên bản và checksum | Tuyến ký phải gắn với một phiên bản tài liệu và checksum xác định. | SIG-MF-01, SIG-AC-01 | Specified |
-| SIG-BRR-01-03 | Tính toàn vẹn tài liệu | Không thay đổi file gốc của hồ sơ đang ký. Khi thay đổi nội dung phải tạo hồ sơ hoặc phiên bản mới. Yêu cầu ký cũ không áp dụng cho phiên bản mới. | Mục 5, SIG-RQ-CORE-01 | Specified |
-| SIG-BRR-01-04 | Người ký hợp lệ | Người ký không hợp lệ phải được yêu cầu chỉnh sửa trước khi hoàn tất việc chuẩn bị hồ sơ. Tiêu chí hợp lệ cụ thể cần xác nhận. | SIG-MF-01 | Pending G0 |
-| SIG-BRR-01-05 | Vai trò và thứ tự ký | Tuyến ký phải xác định người ký, vai trò và thứ tự ký. Chính sách tuần tự hoặc song song cần xác nhận. | Mục 4, SIG-MF-01 | Pending G0 |
-| SIG-BRR-01-06 | Vị trí xác nhận | Hồ sơ phải xác định vị trí hoặc phần tài liệu cần xác nhận. | SIG-MF-01, SIG-RQ-CORE-01 | Specified |
-| SIG-BRR-01-07 | Phương thức xác minh | Phương thức và mức xác minh phải được lựa chọn theo chính sách nghiệp vụ được xác nhận. | SIG-MF-01, Mục 11 | Pending G0 |
-| SIG-BRR-01-08 | Hạn ký | Hồ sơ phải xác định hạn ký. Giá trị và chính sách thời hạn cụ thể cần được xác nhận. | SIG-MF-01, SIG-RQ-CORE-01 | Pending G0 |
-| SIG-BRR-01-09 | Kiểm tra và lưu nháp | Hồ sơ phải được kiểm tra trước khi hoàn thành bước chuẩn bị và lưu ở trạng thái Draft. | SIG-MF-01 | Specified |
-| SIG-BRR-01-10 | Kiểm soát AI | Model AI không được tự động bổ sung người ký vào tuyến ký. | SIG-RQ-CORE-01 | Specified |
+| SIG-G0-BRR-01 | Người khởi tạo phải có quyền sử dụng tài liệu và phiên bản được chọn. | PMP-56 BRR-01; REQUIREMENTS mục 3 | SIG-G0-DEC-08 | Specified |
+| SIG-G0-BRR-02 | Hồ sơ ký phải gắn với phiên bản và checksum xác định. | PMP-56 BRR-02; REQUIREMENTS mục 4, RQ-CORE-01 | SIG-G0-DEC-05 | Specified |
+| SIG-G0-BRR-03 | Không thay đổi file gốc của hồ sơ đang ký; thay nội dung phải tạo hồ sơ hoặc phiên bản mới. | PMP-56 BRR-03; REQUIREMENTS mục 5, RQ-CORE-01 | SIG-G0-DEC-05 | Specified |
+| SIG-G0-BRR-04 | Tuyến ký phải xác định người ký, vai trò, thứ tự và vị trí hoặc phần cần xác nhận. | PMP-56 BRR-04; REQUIREMENTS mục 4, MF-01 | SIG-G0-DEC-03 | Specified |
+| SIG-G0-BRR-05 | Người ký không hợp lệ phải được yêu cầu chỉnh sửa trước khi lưu hồ sơ hợp lệ. | PMP-56 BRR-05; REQUIREMENTS MF-01 | SIG-G0-DEC-02, SIG-G0-DEC-08 | Specified |
+| SIG-G0-BRR-06 | Hồ sơ phải có phương thức xác minh và hạn ký theo chính sách được chốt. | PMP-56 BRR-06; REQUIREMENTS MF-01, mục 9 | SIG-G0-DEC-02, SIG-G0-DEC-04 | Specified |
+| SIG-G0-BRR-30 | Mọi thao tác phải được kiểm tra quyền tại máy chủ, bao gồm URL trực tiếp, tải file, export và tác vụ nền. | PMP-56 BRR-30; REQUIREMENTS mục 3, 8 | SIG-G0-DEC-08 | Specified |
+| SIG-G0-BRR-34 | Không tuyên bố quy trình review hoặc ảnh chữ ký là chữ ký số có chứng thư khi chưa có căn cứ xác nhận. | PMP-56 BRR-34; REQUIREMENTS mục 9, 11 | SIG-G0-DEC-01, SIG-G0-DEC-10 | Specified |
+| SIG-G0-BRR-40 | AI chỉ tạo đề nghị; không tự ký, tự thêm người ký, tự từ chối hợp đồng hoặc kết luận pháp lý. | PMP-56 BRR-40; REQUIREMENTS RQ-CORE-01, RQ-CORE-03, AI-RQ-08 | SIG-G0-DEC-12, SIG-G0-DEC-13 | Specified |
 
-Các mã SIG-BRR-01-01 đến SIG-BRR-01-10 là mã phân rã đề xuất, cần đồng bộ với Business Rules Register chung của dự án.
+Các mã cũ trong bản nháp PMP-33 được chuẩn hóa theo bảng ánh xạ tại Mục 4.3. Yêu cầu lưu hồ sơ Draft là điều kiện luồng và yêu cầu chức năng tại SIG-MF-01/S05, SIG-FR-01-06; không tạo một Business Rule G0 riêng khi PMP-56 không có quy tắc tương ứng.
 
-### 4.3. Chính sách nghiệp vụ cần xác nhận tại G0
+### 4.3. Bảng ánh xạ mã BRR và quyết định G0
 
-| Mã | Chính sách | Nội dung cần xác nhận | Trạng thái |
+| Mã cũ trong PMP-33 | Mã chuẩn hóa / nơi truy vết | Nội dung | Nguồn tham chiếu |
 |---|---|---|---|
-| G0-SIG-01 | Người ký hợp lệ | Điều kiện lựa chọn người ký, người duyệt và phạm vi quyền. | Pending |
-| G0-SIG-02 | Thứ tự ký | Cho phép ký tuần tự, song song hoặc kết hợp. | Pending |
-| G0-SIG-03 | Phương thức xác minh | Các phương thức được phép sử dụng và mức xác minh tương ứng. | Pending |
-| G0-SIG-04 | Hạn ký | Quy định thời hạn, giá trị mặc định và điều kiện hết hạn. | Pending |
-| G0-SIG-05 | Thay đổi tài liệu | Quy trình tạo phiên bản mới và phát hành lại khi thay đổi nội dung. | Pending |
-| G0-SIG-06 | Loại ký và pháp lý | Phạm vi ký nội bộ, ký điện tử, chữ ký số và yêu cầu nhà cung cấp. | Pending |
+| SIG-BRR-01-01 | SIG-G0-BRR-01; SIG-G0-BRR-30 | Quyền sử dụng tài liệu và kiểm tra quyền trên mọi đường truy cập. | PMP-56 BRR-01, BRR-30; REQUIREMENTS mục 3 |
+| SIG-BRR-01-02 | SIG-G0-BRR-02 | Phiên bản và checksum của tài liệu. | PMP-56 BRR-02; REQUIREMENTS mục 4, RQ-CORE-01 |
+| SIG-BRR-01-03 | SIG-G0-BRR-03 | Bảo toàn file gốc; thay đổi nội dung phải tạo hồ sơ/phiên bản mới. | PMP-56 BRR-03; REQUIREMENTS mục 5, RQ-CORE-01 |
+| SIG-BRR-01-04 | SIG-G0-BRR-05 | Điều kiện người ký hợp lệ; tham số cụ thể phụ thuộc DEC-02. | PMP-56 BRR-05; DEC-02, DEC-08 |
+| SIG-BRR-01-05 | SIG-G0-BRR-04 | Người ký, vai trò, thứ tự và vị trí xác nhận. | PMP-56 BRR-04; DEC-03 |
+| SIG-BRR-01-06 | SIG-G0-BRR-04 | Vị trí hoặc phần tài liệu cần xác nhận thuộc cấu hình tuyến ký. | PMP-56 BRR-04; REQUIREMENTS MF-01 |
+| SIG-BRR-01-07 | SIG-G0-BRR-06 | Phương thức và mức xác minh người ký. | PMP-56 BRR-06; DEC-02 |
+| SIG-BRR-01-08 | SIG-G0-BRR-06 | Hạn ký theo chính sách được xác nhận. | PMP-56 BRR-06; DEC-04 |
+| SIG-BRR-01-09 | SIG-MF-01/S05 và SIG-FR-01-06 | Kiểm tra và lưu hồ sơ Draft; không có BRR G0 độc lập tương ứng trong PMP-56. | REQUIREMENTS mục 4, MF-01, FR-01 |
+| SIG-BRR-01-10 | SIG-G0-BRR-40 | AI không tự động bổ sung người ký hoặc thực hiện quyết định thay người dùng. | PMP-56 BRR-40; RQ-CORE-01, AI-RQ-08 |
 
-Các chính sách trên cần được đối chiếu và thống nhất với PMP-56. Không tự đặt giá trị mặc định hoặc xem các chính sách đề xuất là đã được phê duyệt.
+### 4.4. Quyết định chính sách G0 liên quan
+
+Các mã G0-SIG-01..06 trong bản nháp được thay bằng mã Decision chuẩn của PMP-56. Trạng thái dưới đây là trạng thái quyết định, độc lập với trạng thái Specified của Business Rule.
+
+| Mã cũ | Mã Decision chuẩn | Nội dung cần xác nhận | Trạng thái |
+|---|---|---|---|
+| G0-SIG-01 | SIG-G0-DEC-02 | Tiêu chí người ký hợp lệ và mức xác minh danh tính. | Pending G0 |
+| G0-SIG-02 | SIG-G0-DEC-03 | Thứ tự ký tuần tự, song song hoặc kết hợp. | Pending G0 |
+| G0-SIG-03 | SIG-G0-DEC-02 | Phương thức xác minh và giới hạn thử lại. | Pending G0 |
+| G0-SIG-04 | SIG-G0-DEC-04 | Hạn ký, thời hạn lời mời và điều kiện gia hạn. | Pending G0 |
+| G0-SIG-05 | SIG-G0-DEC-05 | Thay đổi tài liệu, phát hành lại và vô hiệu hóa token cũ. | Pending G0 |
+| G0-SIG-06 | SIG-G0-DEC-01, SIG-G0-DEC-10 | Loại ký, phạm vi pháp lý, chứng thư và nhà cung cấp. | Pending G0 |
+
+Không tự chọn phương án, giá trị mặc định hoặc tuyên bố một quyết định đã được phê duyệt khi chưa có biên bản/xác nhận của người có thẩm quyền.
 
 ## 5. User Requirements
 
@@ -197,7 +215,7 @@ Người khởi tạo cần có khả năng:
 
 Hồ sơ ký được chuẩn bị đầy đủ, có thể truy vết đến phiên bản tài liệu xác định và thể hiện rõ trách nhiệm của từng người tham gia tuyến ký.
 
-User Story và nội dung SIG-UR-01 là bản diễn giải đề xuất, cần đối chiếu với PMP-22.
+User Story trên được giữ theo Jira PMP-22 – SIG-UR-01. Các chi tiết phân rã trong PMP-33 phải truy vết về Story này và `REQUIREMENTS.md`.
 
 ## 6. Main Flow và Alternative Flow
 
@@ -235,7 +253,7 @@ User Story và nội dung SIG-UR-01 là bản diễn giải đề xuất, cần 
 | Xử lý người dùng | Lựa chọn hoặc điều chỉnh người ký. |
 | Điểm quay lại | S02 |
 | Kết quả | Chỉ tiếp tục khi thông tin người ký đáp ứng điều kiện hợp lệ. |
-| Business Rule | SIG-BRR-01-04 |
+| Business Rule | SIG-G0-BRR-05 |
 
 #### SIG-AF-01-02 – File đang thay đổi
 
@@ -247,14 +265,14 @@ User Story và nội dung SIG-UR-01 là bản diễn giải đề xuất, cần 
 | Xử lý người dùng | Lựa chọn lại phiên bản tài liệu ổn định. |
 | Điểm quay lại | S01 |
 | Kết quả | Tuyến ký được liên kết với phiên bản và checksum xác định. |
-| Business Rule | SIG-BRR-01-02, SIG-BRR-01-03 |
+| Business Rule | SIG-G0-BRR-02, SIG-G0-BRR-03 |
 
 ### 6.4. Ngoại lệ bổ sung
 
 | Mã | Điều kiện | Xử lý đề xuất | Nguồn |
 |---|---|---|---|
 | SIG-EX-01-01 | Người khởi tạo không có quyền sử dụng tài liệu. | Từ chối thao tác chuẩn bị hồ sơ đối với tài liệu đó. | Mục 3, tiền điều kiện SIG-MF-01 |
-| SIG-EX-01-02 | Dữ liệu cần thiết chưa đầy đủ hoặc không hợp lệ. | Thông báo nội dung cần chỉnh sửa, không xác nhận hoàn thành bước chuẩn bị. | Bước S05, SIG-FR-01 |
+| SIG-EX-01-02 | Dữ liệu cần thiết chưa đầy đủ hoặc không hợp lệ. | Thông báo chính xác trường thiếu/sai; không lưu cấu hình không hợp lệ, không chuyển hồ sơ sang `Chờ ký` và không tạo lời mời. | Bước S05, SIG-FR-01, SIG-AC-01-09 |
 
 Các mã AF và EX là mã phân rã đề xuất. Hai nhánh người ký không hợp lệ và file đang thay đổi được lấy trực tiếp từ SIG-MF-01.
 
@@ -263,9 +281,6 @@ Các mã AF và EX là mã phân rã đề xuất. Hai nhánh người ký khôn
 Sơ đồ thể hiện năm bước chính của SIG-MF-01 và các nhánh xử lý khi không có quyền sử dụng tài liệu, người ký không hợp lệ hoặc file đang thay đổi.
 
 ![Main Flow Diagram - SIG-MF-01](diagrams/PMP-33-SIG-MF-01.svg)
-
-**Hình 1. Main Flow Diagram – SIG-MF-01: Chuẩn bị hồ sơ và tuyến ký.**
-```
 
 **Hình 1. Main Flow Diagram – SIG-MF-01: Chuẩn bị hồ sơ và tuyến ký.**
 
@@ -285,12 +300,12 @@ Nguồn: REQUIREMENTS.md, mục 5.
 
 | Mã FR | Tên chức năng | Main Flow | Business Rules |
 |---|---|---|---|
-| SIG-FR-01-01 | Lựa chọn tài liệu và phiên bản | S01 | SIG-BRR-01-01, 01-02 |
-| SIG-FR-01-02 | Xác định checksum tài liệu | S01 | SIG-BRR-01-02, 01-03 |
-| SIG-FR-01-03 | Thiết lập người ký, vai trò và thứ tự | S02 | SIG-BRR-01-04, 01-05, 01-10 |
-| SIG-FR-01-04 | Xác định vị trí hoặc phần cần xác nhận | S03 | SIG-BRR-01-06 |
-| SIG-FR-01-05 | Thiết lập phương thức xác minh và hạn ký | S04 | SIG-BRR-01-07, 01-08 |
-| SIG-FR-01-06 | Kiểm tra và lưu hồ sơ nháp | S05 | SIG-BRR-01-01 đến SIG-BRR-01-10 |
+| SIG-FR-01-01 | Lựa chọn tài liệu và phiên bản | S01 | SIG-G0-BRR-01, 01-02 |
+| SIG-FR-01-02 | Xác định checksum tài liệu | S01 | SIG-G0-BRR-02, 01-03 |
+| SIG-FR-01-03 | Thiết lập người ký, vai trò và thứ tự | S02 | SIG-G0-BRR-05, 01-05, 01-10 |
+| SIG-FR-01-04 | Xác định vị trí hoặc phần cần xác nhận | S03 | SIG-G0-BRR-04 |
+| SIG-FR-01-05 | Thiết lập phương thức xác minh và hạn ký | S04 | SIG-G0-BRR-06, 01-08 |
+| SIG-FR-01-06 | Kiểm tra và lưu hồ sơ nháp | S05 | SIG-G0-BRR-01 đến SIG-G0-BRR-40 |
 
 ### 8.3. SIG-FR-01-01 – Lựa chọn tài liệu và phiên bản
 
@@ -430,13 +445,18 @@ Nguồn: REQUIREMENTS.md, SIG-MF-01.
 | SIG-AC-01-03 | File đang thay đổi hoặc không còn khớp với phiên bản đã xác định. | Người khởi tạo lựa chọn hoặc kiểm tra hồ sơ. | Hệ thống yêu cầu lựa chọn phiên bản ổn định trước khi tiếp tục. |
 | SIG-AC-01-04 | Tuyến ký có người ký không hợp lệ theo chính sách được xác nhận. | Người khởi tạo thiết lập hoặc kiểm tra tuyến ký. | Hệ thống thông báo và yêu cầu chỉnh sửa người ký. |
 | SIG-AC-01-05 | Hồ sơ có đầy đủ thông tin hợp lệ theo chính sách nghiệp vụ. | Người khởi tạo kiểm tra và lưu hồ sơ. | Hồ sơ được lưu ở trạng thái Draft, ghi rõ nội dung và trách nhiệm ký. |
-| SIG-AC-01-06 | Hồ sơ Draft đã được chuẩn bị. | Kiểm tra thông tin hồ sơ và tuyến ký. | Truy vết được phiên bản tài liệu và checksum xác định; thông tin xác nhận gắn với phiên bản tương ứng. |
+| SIG-AC-01-06 | Hồ sơ ở trạng thái `Draft` đã được lưu. | Kiểm tra bản ghi hồ sơ, tài liệu/phiên bản, checksum, danh sách người ký, vai trò, thứ tự và vị trí xác nhận. | Truy vấn được các trường dữ liệu đã nêu; checksum gắn với đúng phiên bản; lượt ký ở `Chưa đến lượt`; hồ sơ vẫn là `Draft`; chưa có lời mời hoặc quyết định ký. |
 | SIG-AC-01-07 | Tài liệu đã được phát hành lời mời ký trên một phiên bản xác định. | Nội dung tài liệu được thay đổi và hình thành phiên bản mới. | Yêu cầu ký cũ không còn áp dụng cho phiên bản mới. |
 | SIG-AC-01-08 | Hồ sơ có sử dụng kết quả hỗ trợ từ model AI. | Model đưa ra thông tin hoặc đề xuất liên quan đến người ký. | Model không tự động bổ sung người ký vào tuyến ký. |
+| SIG-AC-01-09 | Người khởi tạo thiếu một hoặc nhiều trường bắt buộc theo đặc tả. | Người khởi tạo yêu cầu lưu hồ sơ tại S05. | Hệ thống chỉ rõ trường thiếu; không lưu cấu hình không hợp lệ, không chuyển hồ sơ sang `Chờ ký`, không phát hành lời mời và không ghi nhận quyết định ký. |
+| SIG-AC-01-10 | Một người ký thiếu vai trò hoặc cấu hình thứ tự không hợp lệ/không đầy đủ. | Người khởi tạo lưu cấu hình tuyến ký. | Hệ thống từ chối lưu cấu hình; chỉ rõ người ký/vai trò/thứ tự cần sửa; hồ sơ không chuyển sang `Chờ ký` và không tạo lời mời. |
+| SIG-AC-01-11 | Vị trí xác nhận nằm ngoài trang/vùng tài liệu hoặc không đáp ứng ràng buộc cấu hình. | Người khởi tạo kiểm tra và lưu vị trí xác nhận. | Hệ thống từ chối vị trí không hợp lệ, chỉ rõ vị trí cần chỉnh; không ghi nhận cấu hình đó là hợp lệ và không phát hành lời mời. |
+| SIG-AC-01-12 | Phương thức xác minh được chọn chưa nằm trong chính sách đã được xác nhận tại G0. | Người khởi tạo lưu cấu hình xác minh. | Hệ thống không chấp nhận phương thức chưa được phê duyệt; không tự thay bằng phương thức khác và không chuyển hồ sơ sang `Chờ ký`. |
+| SIG-AC-01-13 | Hạn ký thiếu, không hợp lệ hoặc trái với chính sách đã được xác nhận tại G0. | Người khởi tạo lưu cấu hình hạn ký. | Hệ thống từ chối giá trị không hợp lệ, chỉ rõ lỗi; không tự đặt hạn mặc định và không chuyển hồ sơ sang `Chờ ký`. |
 
 ### 9.3. Phạm vi nghiệm thu
 
-SIG-AC-01-01 đến SIG-AC-01-06 là các tiêu chí phân rã phục vụ kiểm thử chức năng chuẩn bị hồ sơ và tuyến ký.
+SIG-AC-01-01 đến SIG-AC-01-06 và SIG-AC-01-09 đến SIG-AC-01-13 là các tiêu chí phân rã phục vụ kiểm thử chức năng chuẩn bị hồ sơ và tuyến ký.
 
 SIG-AC-01-07 và SIG-AC-01-08 được ghi nhận từ SIG-RQ-CORE-01 để bảo đảm truy vết xuyên suốt các giai đoạn triển khai, không đồng nghĩa PMP-33 phải thực hiện chức năng phát hành lời mời hoặc tích hợp AI.
 
@@ -466,16 +486,16 @@ PMP-33 thuộc giai đoạn phân tích yêu cầu. Các kết quả mong đợi
 
 | Business Rule | User Requirement | Main Flow/Step | Functional Requirement | Acceptance Criteria |
 |---|---|---|---|---|
-| SIG-BRR-01-01 | SIG-UR-01 | SIG-MF-01/S01, S05 | SIG-FR-01-01, SIG-FR-01-06 | SIG-AC-01-01, SIG-AC-01-02 |
-| SIG-BRR-01-02 | SIG-UR-01 | SIG-MF-01/S01, S05 | SIG-FR-01-01, SIG-FR-01-02, SIG-FR-01-06 | SIG-AC-01-03, SIG-AC-01-06 |
-| SIG-BRR-01-03 | SIG-UR-01 | SIG-MF-01/S01, S05 | SIG-FR-01-02, SIG-FR-01-06 | SIG-AC-01-03, SIG-AC-01-07 |
-| SIG-BRR-01-04 | SIG-UR-01 | SIG-MF-01/S02 | SIG-FR-01-03 | SIG-AC-01-04 |
-| SIG-BRR-01-05 | SIG-UR-01 | SIG-MF-01/S02 | SIG-FR-01-03 | SIG-AC-01-05 |
-| SIG-BRR-01-06 | SIG-UR-01 | SIG-MF-01/S03 | SIG-FR-01-04 | SIG-AC-01-05, SIG-AC-01-06 |
-| SIG-BRR-01-07 | SIG-UR-01 | SIG-MF-01/S04 | SIG-FR-01-05 | SIG-AC-01-05 |
-| SIG-BRR-01-08 | SIG-UR-01 | SIG-MF-01/S04 | SIG-FR-01-05 | SIG-AC-01-05 |
-| SIG-BRR-01-09 | SIG-UR-01 | SIG-MF-01/S05 | SIG-FR-01-06 | SIG-AC-01-05, SIG-AC-01-06 |
-| SIG-BRR-01-10 | SIG-UR-01 | SIG-MF-01/S02 | SIG-FR-01-03 | SIG-AC-01-08 |
+| SIG-G0-BRR-01 | SIG-UR-01 | SIG-MF-01/S01, S05 | SIG-FR-01-01, SIG-FR-01-06 | SIG-AC-01-01, SIG-AC-01-02 |
+| SIG-G0-BRR-02 | SIG-UR-01 | SIG-MF-01/S01, S05 | SIG-FR-01-01, SIG-FR-01-02, SIG-FR-01-06 | SIG-AC-01-03, SIG-AC-01-06 |
+| SIG-G0-BRR-03 | SIG-UR-01 | SIG-MF-01/S01, S05 | SIG-FR-01-02, SIG-FR-01-06 | SIG-AC-01-03, SIG-AC-01-07 |
+| SIG-G0-BRR-05 | SIG-UR-01 | SIG-MF-01/S02 | SIG-FR-01-03 | SIG-AC-01-04 |
+| SIG-G0-BRR-04 | SIG-UR-01 | SIG-MF-01/S02 | SIG-FR-01-03 | SIG-AC-01-05 |
+| SIG-G0-BRR-04 | SIG-UR-01 | SIG-MF-01/S03 | SIG-FR-01-04 | SIG-AC-01-05, SIG-AC-01-06 |
+| SIG-G0-BRR-06 | SIG-UR-01 | SIG-MF-01/S04 | SIG-FR-01-05 | SIG-AC-01-05 |
+| SIG-G0-BRR-06 | SIG-UR-01 | SIG-MF-01/S04 | SIG-FR-01-05 | SIG-AC-01-05 |
+| SIG-FR-01-06 | SIG-UR-01 | SIG-MF-01/S05 | SIG-FR-01-06 | SIG-AC-01-05, SIG-AC-01-06 |
+| SIG-G0-BRR-40 | SIG-UR-01 | SIG-MF-01/S02 | SIG-FR-01-03 | SIG-AC-01-08 |
 
 Toàn bộ các dòng trong ma trận thuộc phạm vi phân rã SIG-BR-01 và được đối chiếu với SIG-FR-01, SIG-MF-01, SIG-AC-01 và SIG-RQ-CORE-01.
 
@@ -486,14 +506,14 @@ Toàn bộ các dòng trong ma trận thuộc phạm vi phân rã SIG-BR-01 và 
 | SIG-AF-01-01 | SIG-MF-01/S02 | SIG-FR-01-03 | SIG-AC-01-04 |
 | SIG-AF-01-02 | SIG-MF-01/S01, S05 | SIG-FR-01-01, SIG-FR-01-02, SIG-FR-01-06 | SIG-AC-01-03 |
 | SIG-EX-01-01 | SIG-MF-01/S01 | SIG-FR-01-01 | SIG-AC-01-02 |
-| SIG-EX-01-02 | SIG-MF-01/S05 | SIG-FR-01-06 | SIG-AC-01-05 |
+| SIG-EX-01-02 | SIG-MF-01/S05 | SIG-FR-01-06 | SIG-AC-01-09 |
 
 ### 10.4. Thống kê yêu cầu
 
 | Thành phần | Số lượng |
 |---|---:|
 | Business Requirement | 1 |
-| Business Rules phân rã | 10 |
+| Business Rules phân rã | 9 |
 | User Requirement | 1 |
 | Main Flow | 1 |
 | Bước trong Main Flow | 5 |
@@ -502,7 +522,7 @@ Toàn bộ các dòng trong ma trận thuộc phạm vi phân rã SIG-BR-01 và 
 | Functional Requirement tổng quát | 1 |
 | Functional Requirements phân rã | 6 |
 | Acceptance Criteria tổng quát | 1 |
-| Acceptance Criteria phân rã | 8 |
+| Acceptance Criteria phân rã | 13 |
 | Chính sách cần xác nhận G0 | 6 |
 
 ### 10.5. Đánh giá khả năng truy vết
@@ -524,8 +544,8 @@ Khả năng truy vết ở giai đoạn này mới được thể hiện trong t
 | 5 | REQUIREMENTS.md – Mục 6 | SIG-MF-01, Main Flow, Alternative Flow và SIG-AC-01. |
 | 6 | REQUIREMENTS.md – Mục 11 | Căn cứ phần mềm và các chính sách cần xác nhận G0. |
 | 7 | REQUIREMENTS.md – Mục 12 | SIG-RQ-CORE-01 và ràng buộc triển khai. |
-| 8 | PMP-17 | Business Requirement SIG-BR-01, cần đối chiếu. |
-| 9 | PMP-22 | User Requirement SIG-UR-01, cần đối chiếu. |
+| 8 | Jira PMP-17 – SIG-BR-01 | Epic xác định mục tiêu chuẩn hóa quá trình chuẩn bị và luân chuyển hồ sơ cần ký. |
+| 9 | Jira PMP-22 – SIG-UR-01 | User Story về chọn tài liệu, người ký, vai trò và thứ tự ký. |
 | 10 | PMP-33 | Phạm vi nhiệm vụ phân tích và đặc tả yêu cầu. |
 | 11 | PMP-56 | Business Rules Register và chính sách G0, cần đồng bộ. |
 | 12 | Odoo 18 – Sign Documentation | Nguồn tham khảo hành vi nghiệp vụ được dẫn trong REQUIREMENTS.md. |
@@ -545,7 +565,8 @@ Tài liệu Odoo 18 được sử dụng làm nguồn tham khảo hành vi theo 
 
 | Phiên bản | Ngày | Người thực hiện | Nội dung thay đổi | Trạng thái |
 |---|---|---|---|---|
-| v0.1 | 18/12/2026 | Trần Đình Thành | Khởi tạo tài liệu và xây dựng bản nháp phân tích yêu cầu chuẩn bị hồ sơ và tuyến ký với sự hỗ trợ của AI. | Draft |
+| v0.1 | 18/12/2026 | Trần Đình Thành | Khởi tạo tài liệu và xây dựng bản nháp phân tích yêu cầu chuẩn bị hồ sơ và tuyến ký. | Draft |
+| v0.2 | 21/12/2026 | Trần Đình Thành | Sửa lỗi Markdown; đồng bộ Business Rules/Decision với PMP-56; tách trạng thái Specified và Pending G0; bổ sung AC ngoại lệ; làm rõ vòng đời Draft; bổ sung kiểm soát truy cập và giới hạn tuyên bố pháp lý; cập nhật truy vết PMP-17/PMP-22. | Draft |
 
 ### 12.1. Nội dung cần xác nhận trước khi phát hành
 
