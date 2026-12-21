@@ -12,14 +12,14 @@
 | Liên quan | SIG-FR-06, SIG-MF-06, SIG-AC-06, SIG-AI-01-RQ-01 đến RQ-10 |
 | Người thực hiện | Nguyễn Huỳnh Thiên Phúc |
 | Reviewer | Trần Đình Thành |
-| Hạn theo kế hoạch | 20/12/2026 (nộp trễ, đã báo Leader ngày 20/12/2026) |
+| Hạn theo kế hoạch | 20/12/2026 (nộp trễ; đã báo Leader ngày 20/12/2026) |
 | Ngày khảo sát | 21/12/2026 |
 | Phiên bản | v0.1 |
 | Trạng thái | Draft |
 | Gate | G0 – Pending |
 | Phụ thuộc | PMP-39 (đặc tả AI-01), PMP-56 (chính sách G0); là đầu vào cho PMP-49 |
 
-> **Quy ước trạng thái nguồn tin trong tài liệu này.** *Đã kiểm chứng*: thông tin đọc trực tiếp từ trang nguồn công khai tại ngày khảo sát. *Đã kiểm chứng*: chưa mở được trang gốc hoặc chưa xác minh. *Đang kiểm tra*: thông tin chỉ nhóm hoặc Leader mới cung cấp được. Tài liệu không chứa số liệu thực nghiệm vì chưa huấn luyện model nào.
+> **Quy ước trạng thái nguồn tin trong tài liệu này.** *Đã kiểm chứng*: thông tin đọc trực tiếp từ trang nguồn công khai tại ngày khảo sát. *Chưa kiểm chứng*: chưa mở được trang gốc hoặc chưa xác minh. *Cần nhóm xác nhận*: thông tin chỉ nhóm hoặc Leader mới cung cấp được. Tài liệu không chứa số liệu thực nghiệm vì chưa huấn luyện model nào.
 
 ## 2. Mục tiêu và phạm vi
 
@@ -71,6 +71,14 @@
 | RQ-09 Chạy nội bộ và vận hành | Không API ngoài; idempotency, retry, registry. | Thuộc giai đoạn thiết kế; ràng buộc đã ghi nhận. | Ghi nhận |
 | RQ-10 Bằng chứng nghiệm thu | ≥ 30 ca tích hợp, ≥ 20 lỗi phân tích, chạy lại được từ checkout sạch. | Thuộc G3–G4. | Chưa thực hiện |
 
+### 4.1. Đối chiếu SIG-FR-06, SIG-MF-06 và SIG-AC-06
+
+| Mã | Nội dung theo SRC-01 | Đánh giá khả thi hiện tại |
+|---|---|---|
+| SIG-FR-06 | Hỗ trợ trích điều khoản và thông tin quan trọng trước ký bằng model sinh viên tự huấn luyện, có nguồn, đánh giá và kiểm tra quyền. | Phần chức năng và quyền đã đặc tả (PMP-39); phần model phụ thuộc dữ liệu và phần cứng, chưa đủ căn cứ. |
+| SIG-MF-06 | Luồng 8 bước từ chọn hồ sơ và chốt snapshot đến lưu quyết định, chạy nội bộ, có queue, retry và abstain. | Luồng nghiệp vụ khả thi ở mức đặc tả; bước chạy checkpoint chưa có model. |
+| SIG-AC-06 | Đáp ứng mười RQ, ngưỡng Extraction đã khóa, ca khó, 30 ca tích hợp, checkpoint học được, baseline và ablation. | Chưa đạt; chỉ kết luận được sau các gate G1 đến G4. |
+
 ## 5. Khảo sát nguồn dữ liệu
 
 ### 5.1. Phạm vi ngôn ngữ và loại hợp đồng
@@ -93,11 +101,22 @@ Ngày khảo sát: 21/12/2026. Kết quả dưới đây không chứng minh cá
 | 1 | CUAD v1 (The Atticus Project) | Hợp đồng thương mại có nhãn 41 loại điều khoản, gán bởi chuyên gia pháp lý. | Tiếng Anh | 510 hợp đồng, hơn 13.000 nhãn, 25 loại hợp đồng | CC BY 4.0 | Một phần: không phải tiếng Việt; bộ nhãn là loại điều khoản, không trùng hoàn toàn với schema bên ký/ngày/giá trị/nghĩa vụ; hợp đồng từ nguồn Hoa Kỳ. | Đã kiểm chứng (Zenodo, arXiv 2103.06268) |
 | 2 | VLSP 2016 và 2018 (NER tiếng Việt) | Nhận dạng tên người, tổ chức, địa điểm trong bài báo. | Tiếng Việt | Chưa xác minh | Chưa xác minh | Thấp: không phải hợp đồng; chỉ tham khảo cho thực thể chung. | Đã kiểm chứng mô tả (arXiv 2104.03879); số lượng và giấy phép chưa kiểm chứng |
 | 3 | VLQA (hỏi đáp pháp luật tiếng Việt) | 3.129 câu hỏi pháp lý, tham chiếu khoảng 59.000 điều luật. | Tiếng Việt | 3.129 câu hỏi | Chưa xác minh; bài báo ghi dữ liệu sẽ được công bố sau | Không dùng cho trích xuất hợp đồng; tham khảo ngữ cảnh pháp lý. | Đã kiểm chứng mô tả (arXiv 2507.19995); phát hành và giấy phép chưa kiểm chứng |
-| 4 | Hợp đồng tiếng Việt từ nhóm, giảng viên hoặc doanh nghiệp | [Đã xác nhận] | Tiếng Việt | [Đã xác nhận] | [Đã xác nhận: giấy phép hoặc consent] | Phù hợp nhất nếu có và hợp pháp. | Chưa có thông tin |
+| 4 | Hợp đồng tiếng Việt từ nhóm, giảng viên hoặc doanh nghiệp | Chưa có nguồn nào được xác nhận | Tiếng Việt | 0 (chưa có nguồn nào được xác nhận) | Chưa có | Phù hợp nhất nếu có và hợp pháp. | Chưa có nguồn tại ngày khảo sát 21/12/2026 |
 | 5 | Mẫu hợp đồng công khai của cơ quan nhà nước hoặc cổng pháp luật | Các mẫu hợp đồng phổ biến. | Tiếng Việt | Chưa khảo sát | Chưa xác minh | Thấp về độ đa dạng: nhiều bản cùng khuôn mẫu không phải tài liệu độc lập; cần xác minh quyền sử dụng. | Chưa kiểm chứng |
 | 6 | Dữ liệu tổng hợp tự sinh | Hợp đồng sinh từ mẫu và quy tắc. | Tiếng Việt | Tùy nhóm | Thuộc nhóm | Chỉ bổ sung train, stress test và fixture. Không dùng làm tập test chính (DATA-01). | Ghi nhận ràng buộc |
 
 **Kết quả tìm kiếm:** trong lần khảo sát này chưa tìm thấy bộ dữ liệu công khai về hợp đồng tiếng Việt có nhãn trường hoặc span phù hợp với SIG-AI-01. Bài báo COVID-19 NER cho tiếng Việt (arXiv 2104.03879) ghi nhận tài nguyên NER tiếng Việt công khai khi đó chỉ gồm hai bộ VLSP 2016 và 2018, tập trung vào thực thể chung trong tin tức. Đây là bằng chứng gián tiếp về độ khan hiếm tài nguyên, không phải kết luận rằng không tồn tại bộ dữ liệu nào.
+
+#### Định dạng và điều kiện sử dụng
+
+| Nguồn | Định dạng | Điều kiện sử dụng | Trạng thái |
+|---|---|---|---|
+| CUAD v1 | Gói CUAD_v1.zip trên Zenodo (105,9 MB); bản phân phối lại trên IEEE DataPort ghi gồm PDF gốc, văn bản TXT và chú thích JSON kiểu SQuAD 2.0. | CC BY 4.0: được dùng và chia sẻ khi ghi công tác giả (The Atticus Project, Hendrycks và cộng sự). | Đã kiểm chứng (Zenodo, IEEE DataPort, Hugging Face) |
+| Hợp đồng tiếng Việt của nhóm | Yêu cầu theo RQ-01: PDF hoặc DOCX đúng phiên bản. | Chưa có nguồn nào được xác nhận | Chưa có thông tin |
+| VLSP 2016, 2018 | Chưa xác minh | Chưa xác minh | Chưa kiểm chứng |
+| VLQA | Chưa xác minh | Chưa xác minh | Chưa kiểm chứng |
+
+CUAD có 25 loại hợp đồng, nhưng "biến thể layout, schema hoặc context" theo chỉ tiêu của đề chưa được kiểm chứng; không tự quy đổi 25 loại hợp đồng thành 20 biến thể.
 
 ### 5.3. Đối chiếu chỉ tiêu với số lượng hiện có
 
@@ -113,6 +132,19 @@ Ngày khảo sát: 21/12/2026. Kết quả dưới đây không chứng minh cá
 Số "hiện có" bằng 0 nghĩa là chưa có nguồn nào đã xác minh đủ ba điều kiện (tiếng Việt, có nhãn, hợp pháp). Nếu nhóm bổ sung dữ liệu tại dòng 4 của bảng 5.2, cập nhật lại bảng này theo số lượng thật.
 
 CUAD (tiếng Anh) có 510 hợp đồng nên về số lượng vượt ngưỡng 500, nhưng chỉ đáp ứng chỉ tiêu nếu người có thẩm quyền chấp thuận đổi ngôn ngữ mục tiêu và nếu schema được ánh xạ hợp lý; cả hai điều kiện chưa được xác nhận.
+
+#### Khoảng thiếu về model và metric
+
+| Hạng mục | Yêu cầu | Hiện tại | Khoảng thiếu |
+|---|---|---|---|
+| Checkpoint tự huấn luyện | Có, kèm mã train, cấu hình, seed, checksum (RQ-02) | Chưa có | Toàn bộ |
+| Baseline | 2 | Chưa triển khai | 2 |
+| Ablation | 2 | Chưa triển khai | 2 |
+| Macro field/span F1 | ≥ 0,85 | Chưa đo | Chưa có số liệu |
+| Cải thiện so với baseline mạnh nhất | ≥ 5 điểm phần trăm | Chưa đo | Chưa có số liệu |
+| Ca tích hợp | ≥ 30 | 0 | 30 |
+| Lỗi model được phân tích | ≥ 20 | 0 | 20 |
+| Protocol thực nghiệm được duyệt | Có (EXP-01) | Bản đề xuất tại mục 10 | Cần Leader duyệt |
 
 ### 5.4. Các phương án xử lý khoảng thiếu dữ liệu
 
@@ -176,10 +208,10 @@ Bài toán: trích xuất span và trường có cấu trúc từ văn bản dà
 
 | Backbone | Thông tin đã kiểm chứng | Lưu ý |
 |---|---|---|
-| vinai/phobert-base-v2 | 135 triệu tham số; huấn luyện trên 20GB Wikipedia và tin tức cộng 120GB văn bản OSCAR-2301; độ dài tối đa 256; đầu vào phải được tách từ trước; tệp trọng số khoảng 540 MB; giấy phép AGPL-3.0 (trang model trên Hugging Face). | Giấy phép AGPL-3.0 cần được xem xét tính tương thích với giấy phép của add-on (manifest nêu LGPL-3); cần Leader xác nhận trước khi chọn. Giới hạn 256 token buộc phải cắt đoạn. |
-| Các backbone đa ngôn ngữ khác | Chưa kiểm chứng trong tài liệu này. | Cần kiểm tra giấy phép, kích thước và độ dài tối đa trước khi đề xuất. |
+| vinai/phobert-base-v2 | 135 triệu tham số; huấn luyện trên 20GB Wikipedia và tin tức cộng 120GB văn bản OSCAR-2301; độ dài tối đa 256; đầu vào phải được tách từ trước; tệp trọng số khoảng 540 MB; giấy phép AGPL-3.0 (trang model trên Hugging Face). | Chuyên cho tiếng Việt. Giấy phép AGPL-3.0 cần xem tính tương thích với giấy phép add-on (manifest nêu LGPL-3); Leader xác nhận. Giới hạn 256 token buộc phải cắt đoạn. |
+| FacebookAI/xlm-roberta-base | Giấy phép MIT; huấn luyện trên 2,5TB CommonCrawl đã lọc, 100 ngôn ngữ, danh sách ngôn ngữ có tiếng Việt; tệp trọng số khoảng 1,12 GB (trang model trên Hugging Face). | Đa ngôn ngữ nên có thể dùng khi dữ liệu gồm cả tiếng Anh và tiếng Việt. Số tham số và độ dài tối đa chưa kiểm chứng trong tài liệu này. |
 
-Việc chọn backbone cuối cùng thuộc G0 và PMP-49, sau khi biết phần cứng và giấy phép.
+So sánh sơ bộ: PhoBERT gọn hơn và chuyên tiếng Việt nhưng có ràng buộc giấy phép và độ dài; XLM-RoBERTa có giấy phép MIT và hỗ trợ đa ngôn ngữ nhưng tệp lớn hơn gấp đôi. Có thể dùng một backbone làm model đề xuất và backbone còn lại làm đối chứng khi so sánh. Quyết định cuối cùng thuộc G0 và PMP-49, sau khi biết phần cứng và giấy phép được xác nhận.
 
 ### 8.3. Baseline và ablation (đề xuất)
 
@@ -212,14 +244,29 @@ Chưa thể đánh giá bằng số vì chưa có dữ liệu và chưa huấn l
 
 | Hạng mục | Thông tin | Trạng thái |
 |---|---|---|
-| CPU |  | 11th Gen Intel(R) Core(TM)i3- 1125G4 (4 nhân, 8 luồng) | Đã kiểm tra ngày 21/12/2026 |
-| RAM | 12GB | Chưa có |
-| GPU và VRAM | GPU tích hợp có bộ nhớ dùng chung 5,9GB, không có VRAM  | Chưa có |
-| Dung lượng đĩa | ổ E: còn trống 89GB | Chưa có |
+| CPU | 11th Gen Intel Core i3-1125G4 (4 nhân, 8 luồng) | Đã kiểm tra ngày 21/12/2026 |
+| RAM | 12 GB | Đã kiểm tra ngày 21/12/2026 |
+| GPU và VRAM | GPU tích hợp, bộ nhớ dùng chung 5,9 GB; không có VRAM riêng (không có GPU rời) | Đã kiểm tra ngày 21/12/2026 |
+| Dung lượng đĩa | Ổ E: còn trống 89 GB | Đã kiểm tra ngày 21/12/2026 |
 | Kích thước tệp trọng số backbone ứng viên | Khoảng 540 MB (phobert-base-v2, theo trang model) | Đã kiểm chứng |
-| VRAM và thời gian huấn luyện thực tế | Cần đo trên máy của nhóm sẽ được chọn lại sau | Chưa đo |
+| Thời gian và bộ nhớ huấn luyện thực tế | Cần đo; máy chạy huấn luyện chưa được chốt | Chưa đo |
 
 Vận hành theo chuẩn AI: chạy nội bộ, không API ngoài, train và infer tách biệt, registry có version và checksum, queue có timeout và retry chống trùng (SYS-04, LOCAL-01..03). Ngân sách thời gian và phần cứng chốt tại G0 và PMP-49.
+
+Cấu hình trên là của máy Phúc. Máy chạy huấn luyện chính thức chưa được chốt (PMP-49).
+
+**Nhận xét sơ bộ (chưa đo):** máy không có GPU rời, nên huấn luyện encoder cỡ trăm triệu tham số hoàn toàn trên CPU nhiều khả năng chậm và bị giới hạn bởi RAM 12 GB. Các phương án cần thử đo trước khi kết luận: giảm độ dài đầu vào và kích thước batch, đóng băng phần lớn encoder (Ablation 1), dùng máy khác có GPU, hoặc điều chỉnh phạm vi tại G0. Đây là nhận định rủi ro, không phải kết quả đo.
+
+### 9.1. Ước lượng thời gian và khả năng chạy nội bộ
+
+Chưa có số đo thực tế. Cách ước lượng đề xuất:
+
+| Công việc | Cách ước lượng | Trạng thái |
+|---|---|---|
+| Gán nhãn | Gán thử 10 hợp đồng, đo số giờ trên mỗi hợp đồng, nhân với số hợp đồng cần. | Chưa đo |
+| Huấn luyện | Chạy thử một epoch trên mẫu nhỏ để đo thời gian mỗi epoch và mức dùng VRAM. | Chưa đo |
+| Suy luận nội bộ | Đo thời gian xử lý một hợp đồng nhiều trang trên máy của nhóm, chạy ngoại tuyến. | Chưa đo |
+| Khả năng triển khai nội bộ | Chạy được không cần API ngoài, theo LOCAL-01..03; lưu bằng chứng mạng. | Đánh giá sau khi có số đo |
 
 ## 10. Protocol thực nghiệm ban đầu (EXP-01)
 
@@ -249,9 +296,11 @@ Vận hành theo chuẩn AI: chạy nội bộ, không API ngoài, train và inf
 | 5 | Rò rỉ giữa train và test. | Kết quả đánh giá sai lệch. | Chia theo tài liệu gốc trước augmentation; audit hash. |
 | 6 | Dữ liệu tổng hợp bị dùng làm test chính. | Không hợp lệ theo DATA-01. | Giới hạn dữ liệu tổng hợp ở train và stress test. |
 | 7 | Giấy phép backbone không tương thích. | Không dùng được model. | Kiểm tra giấy phép trước khi chọn; Leader xác nhận. |
-| 8 | Phần cứng không đủ. | Không huấn luyện được. | Cập nhật mục 9; đánh giá tại PMP-49. |
+| 8 | Máy hiện có không có GPU rời (CPU i3-1125G4, RAM 12 GB). | Huấn luyện chậm hoặc không đủ bộ nhớ. | Đo thử như mục 9.1; cân nhắc máy khác hoặc điều chỉnh phạm vi tại G0 và PMP-49. |
 | 9 | Không đạt F1 ≥ 0,85. | Không nghiệm thu. | Tiêu chí thay thế được duyệt tại G0 trước huấn luyện. |
 | 10 | Schema chưa được duyệt. | Nhãn phải làm lại. | Chốt schema tại SIG-G0-DEC-12 trước khi gán nhãn. |
+| 11 | Hợp đồng thật chứa dữ liệu cá nhân hoặc thông tin mật. | Vi phạm quyền sử dụng; lộ dữ liệu. | Ẩn danh hóa trước khi gán nhãn; không đưa tài liệu hạn chế lên repo công khai (DATA-01); chỉ xử lý nội bộ. |
+| 12 | Thiếu thời gian gán nhãn và huấn luyện so với lịch sprint. | Không kịp các gate. | Đo thời gian bằng gán thử và chạy thử (mục 9.1); điều chỉnh phạm vi qua G0. |
 
 ## 12. Kết luận và đề xuất Go/No-Go
 
@@ -260,14 +309,14 @@ Vận hành theo chuẩn AI: chạy nội bộ, không API ngoài, train và inf
 Căn cứ:
 - Chưa xác minh được nguồn dữ liệu hợp đồng tiếng Việt có nhãn, đủ số lượng và có giấy phép (mục 5.3: hiện có đã xác minh bằng 0 so với chỉ tiêu 500).
 - Nguồn công khai duy nhất đã kiểm chứng phù hợp về loại tác vụ là CUAD, nhưng bằng tiếng Anh và schema khác, nên chỉ dùng được nếu phạm vi được điều chỉnh qua G0.
-- Chưa có số liệu phần cứng của nhóm.
+- Máy của Phúc không có GPU rời (CPU i3-1125G4, RAM 12 GB); khả năng huấn luyện chưa được đo và máy chạy huấn luyện chưa được chốt.
 - Loại hợp đồng và schema chính thức vẫn Pending (SIG-G0-DEC-12).
 
 Điều kiện cần bổ sung để chuyển sang Go:
 1. Người có thẩm quyền xác nhận ngôn ngữ, loại hợp đồng và phương án dữ liệu (mục 5.4).
 2. Có manifest dữ liệu với giấy phép hoặc consent từng nguồn.
 3. Schema được duyệt và hướng dẫn gán nhãn được chốt.
-4. Nhóm bổ sung cấu hình phần cứng (mục 9).
+4. Đo thực tế thời gian và bộ nhớ huấn luyện, và chốt máy chạy huấn luyện (mục 9).
 5. Ngưỡng và protocol được khóa tại G0 trước khi huấn luyện.
 
 Kết luận này chỉ là đề xuất của PMP-47 và là đầu vào cho PMP-49; Leader xác nhận Go/No-Go theo thẩm quyền.
@@ -290,19 +339,22 @@ Kết luận này chỉ là đề xuất của PMP-47 và là đầu vào cho PM
 | 3 | vinai/phobert-base-v2, Hugging Face | https://huggingface.co/vinai/phobert-base-v2 |
 | 4 | VLQA: Vietnamese Dataset for Legal Question Answering | https://arxiv.org/abs/2507.19995 |
 | 5 | COVID-19 Named Entity Recognition for Vietnamese | https://arxiv.org/abs/2104.03879 |
-| 6 | REQUIREMENTS.md, AI_REQUIREMENTS_STANDARD.md, CUSTOMIZATION.md của phân hệ Sign | Tài liệu của đề |
+| 6 | FacebookAI/xlm-roberta-base, Hugging Face | https://huggingface.co/FacebookAI/xlm-roberta-base |
+| 7 | REQUIREMENTS.md, AI_REQUIREMENTS_STANDARD.md, CUSTOMIZATION.md của phân hệ Sign | Tài liệu của đề |
 
 ## 15. Checklist nghiệm thu tài liệu
 
 | Nội dung | Trạng thái |
 |---|---|
 | Đối chiếu SIG-FR-06, MF-06, AC-06 và 10 RQ | Draft |
-| Khảo sát nguồn dữ liệu, giấy phép | Draft (còn chờ nhóm bổ sung nguồn nội bộ) |
+| Khảo sát nguồn dữ liệu, giấy phép | Draft (chưa có nguồn hợp đồng tiếng Việt nội bộ) |
 | Bảng chỉ tiêu và hiện có và khoảng thiếu | Draft |
 | Schema, nhãn, truy vết nguồn | Draft |
 | Phương án chia dữ liệu chống rò rỉ | Draft |
 | Phương án model, baseline, ablation, đánh giá | Draft |
-| Tài nguyên phần cứng | Pending (nhóm điền số liệu) |
+| Bảng khoảng thiếu về model và metric | Draft |
+| Tài nguyên phần cứng | Draft (đã có cấu hình máy của Phúc; cần đo thực tế) |
+| Ước lượng thời gian và chạy nội bộ | Pending (cần đo) |
 | Protocol thực nghiệm ban đầu | Draft |
 | Đề xuất Go/No-Go và điều kiện bổ sung | Draft |
 | Không bịa dữ liệu hoặc chỉ số | Đã tuân thủ |
@@ -319,7 +371,7 @@ Kết luận này chỉ là đề xuất của PMP-47 và là đầu vào cho PM
 ### 16.1. Nội dung cần xác nhận trước khi phát hành
 
 - Nhóm bổ sung nguồn hợp đồng tiếng Việt nội bộ (nếu có) và giấy phép tương ứng.
-- Nhóm bổ sung cấu hình phần cứng thực tế (mục 9).
+- Đo thực tế thời gian và bộ nhớ trên máy được chọn để huấn luyện (mục 9.1).
 - Xác nhận ngôn ngữ, loại hợp đồng và phương án dữ liệu với Leader (PMP-56).
 - Kiểm tra lại các liên kết nguồn tại thời điểm nộp.
 - Đồng bộ schema với bản PMP-39 sau khi được duyệt.
