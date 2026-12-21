@@ -937,26 +937,24 @@ Bảng dưới đây xác định vai trò dự kiến tham gia phân tích, đ�
 - Các quyết định chưa có căn cứ xác nhận chính thức tiếp tục giữ trạng thái Pending.
 - Chỉ chuyển quyết định sang Confirmed khi đã xác định được người có thẩm quyền và có minh chứng xác nhận thực tế.
 
----
 
 
-### 7.3. Nhật ký xác nhận
 
-| Mã quyết định | Ngày xác nhận | Người xác nhận thực tế | Kết quả | Minh chứng |
+### 7.3. Hồ sơ xác nhận và ảnh hưởng
+
+| Mã quyết định | Ảnh hưởng đến yêu cầu | Người xác nhận | Ngày xác nhận | Minh chứng |
 |---|---|---|---|---|
-| SIG-G0-DEC-01 | Chưa có | Chưa xác định | Pending | Chưa có |
-| SIG-G0-DEC-02 | Chưa có | Chưa xác định | Pending | Chưa có |
-| SIG-G0-DEC-03 | Chưa có | Chưa xác định | Pending | Chưa có |
-| SIG-G0-DEC-04 | Chưa có | Chưa xác định | Pending | Chưa có |
-| SIG-G0-DEC-05 | Chưa có | Chưa xác định | Pending | Chưa có |
-| SIG-G0-DEC-06 | Chưa có | Chưa xác định | Pending | Chưa có |
-| SIG-G0-DEC-07 | Chưa có | Chưa xác định | Pending | Chưa có |
-| SIG-G0-DEC-08 | Chưa có | Chưa xác định | Pending | Chưa có |
-| SIG-G0-DEC-09 | Chưa có | Chưa xác định | Pending | Chưa có |
-| SIG-G0-DEC-10 | Chưa có | Chưa xác định | Pending | Chưa có |
-| SIG-G0-DEC-11 | Chưa có | Chưa xác định | Pending | Chưa có |
-| SIG-G0-DEC-12 | Chưa có | Chưa xác định | Pending | Chưa có |
-| SIG-G0-DEC-13 | Chưa có | Chưa xác định | Pending | Chưa có |
+| SIG-G0-DEC-01 | SIG-FR-01..05; SIG-MF-01..05 | Chưa xác định | — | Chưa có |
+| SIG-G0-DEC-02 | SIG-FR-02; SIG-MF-02; SIG-AC-02; SIG-RQ-CORE-02 | Chưa xác định | — | Chưa có |
+| SIG-G0-DEC-03 | SIG-FR-01, SIG-FR-04; SIG-MF-01, SIG-MF-04 | Chưa xác định | — | Chưa có |
+| SIG-G0-DEC-04 | SIG-FR-01, SIG-FR-02; SIG-MF-01, SIG-MF-02, SIG-MF-05 | Chưa xác định | — | Chưa có |
+| SIG-G0-DEC-05 | SIG-FR-01, SIG-FR-02; SIG-RQ-CORE-01, SIG-RQ-CORE-02 | Chưa xác định | — | Chưa có |
+| SIG-G0-DEC-06 | SIG-FR-05; SIG-MF-05; SIG-AC-05; SIG-RQ-CORE-05 | Chưa xác định | — | Chưa có |
+| SIG-G0-DEC-07 | SIG-FR-04; SIG-MF-04; SIG-AC-04; SIG-RQ-CORE-04 | Chưa xác định | — | Chưa có |
+| SIG-G0-DEC-08 | SIG-FR-01..07 (kiểm tra quyền server-side) | Chưa xác định | — | Chưa có |
+| SIG-G0-DEC-09 | SIG-FR-03, SIG-FR-05; SIG-MF-03, SIG-MF-05; SIG-RQ-CORE-05 | Chưa xác định | — | Chưa có |
+| SIG-G0-DEC-10 | SIG-FR-04; REQUIREMENTS.md mục 9 và 11 | Chưa xác định | — | Chưa có |
+
 
 ## 8. Requirements Traceability Matrix
 
@@ -1092,20 +1090,27 @@ Mọi đề xuất điều chỉnh ngưỡng hoặc phạm vi phải được x�
 
 ### 9.3. Trạng thái thực tế của các nhiệm vụ phụ thuộc
 
-Cập nhật ngày 19/12/2026 theo trạng thái nhiệm vụ trên Jira.
+Cập nhật ngày 21/12/2026 theo trạng thái nhiệm vụ trên Jira.
 
-| Mã nhiệm vụ | Nội dung | Người phụ trách | Trạng thái Jira | Deadline | Trạng thái tích hợp vào G0 |
-| --- | --- | --- | --- | --- | --- |
-| [PMP-29](https://dinhthanh413.atlassian.net/browse/PMP-29) | Khảo sát khả năng custom Sign trên Odoo 19 Community | Nguyễn Quốc Tuấn | To Do | Chưa xác định | Pending |
-| [PMP-40](https://dinhthanh413.atlassian.net/browse/PMP-40) | Khảo sát Fit-Gap Odoo 19 Community | Nguyễn Quốc Tuấn | To Do | 19/12/2026 | Pending |
-| [PMP-32](https://dinhthanh413.atlassian.net/browse/PMP-32) | Đánh giá tính khả thi hai chức năng AI | Nguyễn Huỳnh Thiên Phúc | To Do | Chưa xác định | Pending |
-| [PMP-47](https://dinhthanh413.atlassian.net/browse/PMP-47) | Khảo sát nguồn dữ liệu và tính khả thi AI-01 | Nguyễn Huỳnh Thiên Phúc | To Do | 20/12/2026 | Pending |
-| [PMP-48](https://dinhthanh413.atlassian.net/browse/PMP-48) | Khảo sát nguồn dữ liệu và tính khả thi AI-02 | Nguyễn Huỳnh Thiên Phúc | To Do | 21/12/2026 | Pending |
-| [PMP-49](https://dinhthanh413.atlassian.net/browse/PMP-49) | Đánh giá tài nguyên, tích hợp AI và kết luận Go/No-Go G0 | Nguyễn Huỳnh Thiên Phúc | To Do | 23/12/2026 | Pending |
+| Mã nhiệm vụ | Nội dung | Người phụ trách | Trạng thái Jira | Trạng thái tích hợp vào G0 |
+|---|---|---|---|---|
+| PMP-29 | Khảo sát khả năng custom Sign trên Odoo 19 Community | Nguyễn Quốc Tuấn | To Do | Pending |
+| PMP-40 | Khảo sát Fit-Gap Odoo 19 Community | Nguyễn Quốc Tuấn | Done | Chờ đối chiếu và tích hợp kết quả nghiệm thu |
+| PMP-32 | Đánh giá tính khả thi hai chức năng AI | Nguyễn Huỳnh Thiên Phúc | To Do | Pending |
+| PMP-47 | Khảo sát nguồn dữ liệu và tính khả thi AI-01 | Nguyễn Huỳnh Thiên Phúc | In Review | Chờ nghiệm thu |
+| PMP-48 | Khảo sát nguồn dữ liệu và tính khả thi AI-02 | Nguyễn Huỳnh Thiên Phúc | In Review | Chờ nghiệm thu |
+| PMP-49 | Đánh giá tài nguyên, tích hợp AI và kết luận Go/No-Go G0 | Nguyễn Huỳnh Thiên Phúc | To Do | Pending |
 
-Tại thời điểm cập nhật phiên bản v0.2, chưa có kết quả nghiệm thu từ các nhiệm vụ trên được sử dụng làm căn cứ xác nhận chính sách G0.
+Trạng thái Jira phản ánh tiến độ thực hiện nhiệm vụ, trong khi trạng thái tích hợp G0 phản ánh mức độ kết quả đã được kiểm tra và sử dụng làm căn cứ xác nhận chính sách.
 
-Các quyết định liên quan tiếp tục giữ trạng thái Pending.
+PMP-40 đã hoàn thành trên Jira nhưng kết quả vẫn cần được đối chiếu với nội dung Decision Log trước khi cập nhật các quyết định liên quan.
+
+PMP-47 và PMP-48 đang ở trạng thái In Review, chưa được mặc định là đã nghiệm thu.
+
+Các nhiệm vụ chưa có kết quả nghiệm thu tiếp tục được quản lý ở trạng thái Pending.
+
+Việc hoàn thành nhiệm vụ khảo sát không mặc nhiên đồng nghĩa các chính sách G0 đã được xác nhận.
+
 
 ### 9.4. Kế hoạch tiếp nhận và tích hợp kết quả
 
@@ -1234,7 +1239,8 @@ Một quyết định chỉ được chuyển sang Confirmed khi:
 - Có căn cứ phù hợp.
 - Xác định được người có thẩm quyền.
 - Có ngày xác nhận.
-- Có minh chứng xác nhận.
+- Có minh chứng xác nhận: biên bản tại `docs/meetings/` và liên kết biên bản
+  tại Confluence (02. Meeting Minutes).
 - Xác định được yêu cầu chịu ảnh hưởng.
 - Không mâu thuẫn với các yêu cầu bắt buộc của đề bài.
 
@@ -1260,11 +1266,15 @@ Khi một chính sách đã xác nhận cần thay đổi:
 | Decision Confirmed | Chính sách cụ thể được người có thẩm quyền xác nhận |
 | Gate G0 Passed | Các điều kiện bắt buộc của G0 được đáp ứng và xác nhận |
 
-Các trạng thái trên không được sử dụng thay thế cho nhau.
+Các trạng thái trên không được sử dụng thay thế cho nhau. Ví dụ, một PR có thể
+đã Merged trong khi 13/13 quyết định vẫn Pending và Gate G0 chưa đạt.
 
 Việc hoàn thành bản Draft hoặc merge PR không đủ để tuyên bố Gate G0 đã đạt.
 
 ## 13. Tổng hợp trạng thái tại phiên bản v0.2
+
+Hai bộ trạng thái được dùng trong mục này: quy tắc nghiệp vụ (BRR) đi từ
+Specified đến Confirmed; quyết định chính sách (DEC) đi từ Pending đến Confirmed.
 
 ### 13.1. Business Rules Register
 
@@ -1280,20 +1290,37 @@ Việc hoàn thành bản Draft hoặc merge PR không đủ để tuyên bố G
 |---|---:|
 | Confirmed | 0 |
 | Pending | 13 |
-| Rejected | 0 |
-| Superseded | 0 |
-| Tổng số quyết định | 13 |
+| **Tổng số quyết định** | **13** |
 
-Các phương án đề xuất đã được ghi nhận trong 13 quyết định Pending.
+Chưa có quyết định nào được người có thẩm quyền xác nhận. Cả 13 quyết định
+(DEC-01 đến DEC-13) ở trạng thái Pending, kèm phương án đề xuất.
 
 ### 13.3. Chỉ số xác nhận chính sách
 
-Tỷ lệ xác nhận chính sách được tính như sau:
+Tỷ lệ xác nhận chính sách được tính theo công thức:
 
-Tỷ lệ xác nhận = Số quyết định Confirmed / Tổng số quyết định cần xác nhận × 100%.
+Tỷ lệ xác nhận chính sách = (Số quyết định có trạng thái Confirmed / Tổng số quyết định cần xác nhận) × 100%.
 
-Tại phiên bản v0.2
+Tại thời điểm cập nhật phiên bản v0.3 ngày 21/12/2026, Decision Log ghi nhận:
 
+| Chỉ số | Giá trị |
+|---|---:|
+| Tổng số quyết định | 13 |
+| Confirmed | 0 |
+| Pending | 13 |
+| Rejected | 0 |
+| Superseded | 0 |
+| Tỷ lệ xác nhận chính sách | 0% |
+
+Kết quả tính toán:
+
+(0 / 13) × 100% = 0%.
+
+Như vậy, tỷ lệ xác nhận chính sách hiện tại là 0%, với 13/13 quyết định vẫn ở trạng thái Pending.
+
+Chỉ số này phản ánh trạng thái xác nhận chính sách, không phản ánh tiến độ hoàn thành tài liệu hoặc trạng thái nghiệm thu Pull Request.
+
+Các quyết định chỉ được chuyển sang Confirmed khi có đầy đủ căn cứ, người có thẩm quyền, ngày xác nhận và minh chứng thực tế theo Mục 12.2.
 
 ### 13.4. Trạng thái Gate G0
 
@@ -1302,38 +1329,42 @@ Tại phiên bản v0.2
 | Xác định danh sách quy tắc nghiệp vụ | Đã ghi nhận trong Draft |
 | Xác định chính sách cần xác nhận | Đã ghi nhận trong Draft |
 | Xây dựng Decision Log | Đã ghi nhận trong Draft |
-| Truy vết yêu cầu | Đã xây dựng bản Draft |
+| Truy vết yêu cầu (RTM) | Đã xây dựng bản Draft |
+| Đồng bộ mã BRR/DEC với PMP-33, PMP-34, PMP-35 | Chưa hoàn thành |
 | Xác nhận chính sách nghiệp vụ | Pending |
-| Kết quả Fit-Gap | Chưa tích hợp kết quả nghiệm thu |
-| Kết quả đánh giá khả thi AI | Chưa tích hợp kết quả nghiệm thu |
 | Xác nhận thẩm quyền | Pending |
+| Biên bản xác nhận tại `docs/meetings/` | Chưa có |
+| Kết quả Fit-Gap (PMP-29, PMP-40) | Chưa tích hợp kết quả nghiệm thu |
+| Kết quả đánh giá khả thi AI (PMP-32, PMP-49) | Chưa tích hợp kết quả nghiệm thu |
 | Minh chứng phê duyệt | Chưa có |
 | Gate G0 | Pending |
 
 ## 14. Minh chứng và liên kết sản phẩm bàn giao
-
 ### 14.1. Thông tin bàn giao
 
 | Nội dung | Liên kết hoặc trạng thái |
-| --- | --- |
+|---|---|
 | Jira PMP-56 | [PMP-56](https://dinhthanh413.atlassian.net/browse/PMP-56) |
 | Repository | [GitHub Repository](https://github.com/dinhthanh413-sys/project_management_plan_cnpm_2026) |
 | Người thực hiện | Trần Đình Thành |
-| Reviewer | Nguyễn Huỳnh Thiên Phúc |
+| Reviewer | Nguyễn Quốc Tuấn |
 | Branch | `PMP-56-business-policy-g0` |
 | Tài liệu kỹ thuật | `docs/SRS/PMP-56-Business-Policy-G0.md` |
-| Phiên bản tài liệu | v0.2 - Draft |
+| Phiên bản tài liệu | v0.3 - Draft |
 | Commit bàn giao lần đầu | `ee24917` |
 | Pull Request | [PR #20](https://github.com/dinhthanh413-sys/project_management_plan_cnpm_2026/pull/20) |
 | Trạng thái Pull Request | Open - Chưa merge |
 | Bàn giao lần đầu | 18/12/2026 |
-| Feedback lần 1 | 19/12/2026 |
-| Trạng thái nghiệm thu | Đang chỉnh sửa theo feedback |
-| Kết quả Fit-Gap | Pending - Chờ PMP-29 và PMP-40 |
-| Kết quả đánh giá AI | Pending - Chờ PMP-32, PMP-47, PMP-48 và PMP-49 |
+| Cập nhật gần nhất | 21/12/2026 |
+| Trạng thái nghiệm thu | Chờ reviewer kiểm tra lại |
+| Kết quả Fit-Gap | PMP-40 Done; chờ đối chiếu và tích hợp kết quả |
+| Kết quả đánh giá AI | PMP-47 và PMP-48 In Review; PMP-49 và PMP-32 chưa hoàn thành |
 | Minh chứng xác nhận chính sách | Pending |
-| Biên bản họp xác nhận | Pending - Chưa tổ chức họp xác nhận |
+| Biên bản họp xác nhận | Pending - Chưa có biên bản xác nhận thực tế |
+| 13 quyết định chính sách | Pending |
 | Gate G0 | Pending |
+
+Thông tin bàn giao được cập nhật theo trạng thái Jira và GitHub tại ngày 21/12/2026. Các kết quả chưa được nghiệm thu hoặc chưa có minh chứng thực tế tiếp tục được ghi nhận là Pending.
 
 ### 14.2. Minh chứng nghiệm thu và phản hồi
 
@@ -1373,36 +1404,36 @@ Không tạo biên bản giả, không ghi nhận quyết định chưa được
 
 - [ ] Business Rules Register được đối chiếu đầy đủ với tài liệu nguồn.
 - [ ] Các mã quy tắc không trùng hoặc mâu thuẫn với tài liệu liên quan.
-- [x] Các chính sách chưa được duyệt được ghi Pending.
-- [x] Phương án đề xuất không bị mô tả thành quyết định chính thức.
-- [x] Có truy vết đến UR, FR, MF, RQ và AC.
-- [x] Có quy ước mã và nguồn tham chiếu trong RTM.
+- [x] Các chính sách chưa được xác nhận được ghi Pending.
+- [x] Phương án đề xuất được phân biệt với quyết định chính thức.
+- [x] Có cấu trúc truy vết đến UR, FR, MF, RQ và AC.
 - [ ] Hoàn tất kiểm tra tính chính xác của toàn bộ liên kết truy vết.
 - [x] Có phân biệt ký nội bộ, ký điện tử và chữ ký số.
 - [x] Không tuyên bố giá trị pháp lý thiếu căn cứ.
 - [x] Có ghi nhận giới hạn Odoo Community.
 - [x] Có ghi nhận điều kiện dữ liệu và playbook của AI.
 - [x] Có Business Rules Register, Decision Log và danh sách Pending.
-- [x] Có đề xuất phân định thẩm quyền xác nhận từng nhóm chính sách.
+- [x] Có phương án đề xuất phân định thẩm quyền xác nhận.
 - [x] Có quy trình cập nhật quyết định sau khảo sát.
 
 ### 15.2. Kiểm tra nội dung chỉnh sửa theo feedback
 
 - [x] Bổ sung phương án phân định thẩm quyền xác nhận tại Mục 7.
 - [x] Bổ sung quy ước và căn cứ truy vết tại Mục 8.
-- [x] Cập nhật trạng thái thực tế của các nhiệm vụ phụ thuộc tại Mục 9.
+- [x] Cập nhật trạng thái nhiệm vụ phụ thuộc tại Mục 9.
 - [x] Bổ sung kế hoạch tiếp nhận kết quả Fit-Gap và đánh giá khả thi AI.
-- [x] Cập nhật danh sách và nguyên tắc xử lý Pending G0 tại Mục 10.
-- [x] Cập nhật liên kết và trạng thái Pull Request tại Mục 14.
-- [ ] Reviewer kiểm tra lại nội dung sau chỉnh sửa.
+- [x] Cập nhật nguyên tắc quản lý Pending G0 tại Mục 10.
+- [x] Cập nhật thông tin bàn giao và Pull Request tại Mục 14.
+- [ ] Reviewer xác nhận nội dung sau chỉnh sửa.
 
 ### 15.3. Kiểm tra sản phẩm bàn giao
 
-- [x] Có liên kết PMP-29 và PMP-40.
-- [x] Có liên kết PMP-32, PMP-47, PMP-48 và PMP-49.
-- [x] Có branch, commit và Pull Request chứa mã PMP-56.
-- [x] Có liên kết Jira và GitHub trong tài liệu.
-- [ ] Hoàn thành commit cập nhật phiên bản v0.2.
+- [x] Có liên kết Jira PMP-56.
+- [x] Có liên kết repository GitHub.
+- [x] Có branch và Pull Request chứa mã PMP-56.
+- [x] Có liên kết các nhiệm vụ phụ thuộc.
+- [ ] Hoàn thành commit cập nhật phiên bản v0.3.
+- [ ] Kiểm tra nội dung phiên bản v0.3 trên branch GitHub.
 - [ ] Gửi lại sản phẩm bàn giao sau chỉnh sửa trên Jira.
 - [ ] Reviewer xác nhận nội dung tài liệu.
 
@@ -1418,21 +1449,20 @@ Không tạo biên bản giả, không ghi nhận quyết định chưa được
 
 ### 15.5. Nguyên tắc đánh giá checklist
 
-Các mục được đánh dấu hoàn thành thể hiện nội dung đã được ghi nhận hoặc bổ sung trong tài liệu.
+Các mục được đánh dấu hoàn thành phản ánh nội dung đã được thể hiện trong tài liệu hoặc đã có căn cứ kiểm tra tương ứng.
 
-Các mục chưa hoàn thành tiếp tục được theo dõi và cập nhật khi có đủ căn cứ thực tế.
+Các mục chưa hoàn thành tiếp tục được theo dõi cho đến khi có đủ sản phẩm, minh chứng và xác nhận cần thiết.
 
-Checklist nghiệm thu tài liệu và checklist xác nhận Gate G0 được quản lý riêng biệt.
+Checklist nghiệm thu chất lượng tài liệu được quản lý độc lập với checklist xác nhận chính sách và Gate G0.
 
-Việc hoàn thành checklist chỉnh sửa tài liệu không đồng nghĩa các chính sách nghiệp vụ đã được xác nhận hoặc Gate G0 đã đạt.
+Việc hoàn thành chỉnh sửa tài liệu, tạo commit hoặc được reviewer chấp thuận Pull Request không đồng nghĩa các chính sách nghiệp vụ đã được xác nhận hoặc Gate G0 đã đạt.
 
----
 
 ## 16. Kết luận
 
-Tài liệu PMP-56 phiên bản v0.2 - Draft được cập nhật trên cơ sở phiên bản v0.1 và feedback nghiệm thu ngày 19/12/2026 tại Jira PMP-56 và Pull Request #20.
+Tài liệu PMP-56 phiên bản v0.3 - Draft được cập nhật trên cơ sở phiên bản v0.2 và feedback review tại Jira PMP-56 và GitHub PR #20.
 
-### 16.1. Kết quả phân tích
+### 16.1. Nội dung được duy trì
 
 Tài liệu tiếp tục duy trì các nội dung:
 
@@ -1446,58 +1476,67 @@ Tài liệu tiếp tục duy trì các nội dung:
 
 ### 16.2. Kết quả chỉnh sửa sau feedback
 
-Phiên bản v0.2 bổ sung và cập nhật:
+Phiên bản v0.3 tập trung hoàn thiện khả năng quản lý, truy vết và đánh giá trạng thái chính sách:
 
-- Phương án phân định thẩm quyền xác nhận từng nhóm chính sách.
-- Quy ước mã định danh và căn cứ truy vết yêu cầu.
-- Trạng thái thực tế của các nhiệm vụ phụ thuộc trên Jira.
-- Kế hoạch tiếp nhận và tích hợp kết quả Fit-Gap, đánh giá khả thi AI.
-- Nguyên tắc quản lý và xử lý các nội dung Pending G0.
-- Liên kết sản phẩm bàn giao và trạng thái Pull Request.
-- Checklist nghiệm thu tài liệu và điều kiện xác nhận Gate G0.
+- Bổ sung phương án phân định thẩm quyền xác nhận từng nhóm chính sách.
+- Hoàn thiện quy ước mã định danh và căn cứ truy vết yêu cầu.
+- Cập nhật trạng thái nhiệm vụ phụ thuộc theo Jira tại ngày 21/12/2026.
+- Làm rõ cách tiếp nhận kết quả Fit-Gap và đánh giá khả thi AI.
+- Bổ sung công thức và chỉ số xác nhận chính sách tại Mục 13.
+- Bổ sung yêu cầu về biên bản họp và minh chứng thực tế tại Mục 12.2 và 14.3.
+- Bổ sung thông tin bàn giao, trạng thái Pull Request và reviewer tại Mục 14.1.
+- Rà soát checklist nghiệm thu tài liệu và điều kiện xác nhận Gate G0 tại Mục 15.
+
+Các nội dung trên là kết quả cập nhật tài liệu, không được hiểu là các chính sách đã được phê duyệt.
 
 ### 16.3. Nội dung tiếp tục theo dõi
 
 Các nội dung chưa đủ căn cứ xác nhận bao gồm:
 
 - Người có thẩm quyền xác nhận chính thức từng nhóm chính sách.
-- Biên bản họp xác nhận chính sách nghiệp vụ.
-- Kết quả nghiệm thu PMP-29 và PMP-40.
-- Kết quả nghiệm thu PMP-32, PMP-47, PMP-48 và PMP-49.
+- Biên bản họp xác nhận chính sách nghiệp vụ tại `docs/meetings/` và Confluence.
+- Đồng bộ mã BRR/DEC, nội dung và nguồn tham chiếu với PMP-33, PMP-34 và PMP-35.
+- Đối chiếu và tích hợp kết quả PMP-40.
+- Kết quả nghiệm thu PMP-29 và PMP-32.
+- Kết quả nghiệm thu PMP-47 và PMP-48.
+- Kết quả thực hiện PMP-49.
 - Tính nhất quán của toàn bộ liên kết truy vết với các tài liệu phân tích yêu cầu liên quan.
-- Minh chứng xác nhận các quyết định chính sách.
+- Minh chứng xác nhận cho từng quyết định chính sách.
 - Kết quả nghiệm thu lại tài liệu PMP-56.
 
-Các nội dung trên cần tiếp tục được cập nhật khi có đủ căn cứ và minh chứng thực tế.
+Các nội dung này chỉ được cập nhật khi có sản phẩm, dữ liệu và minh chứng thực tế.
 
 ### 16.4. Kết luận trạng thái G0
 
 | Nội dung | Trạng thái |
-| --- | --- |
-| Phiên bản tài liệu | v0.2 - Draft |
+|---|---|
+| Phiên bản tài liệu | v0.3 - Draft |
 | Phân tích quy tắc nghiệp vụ | Đã đặc tả |
 | Phân định thẩm quyền | Proposed |
-| 13 quyết định chính sách | Pending |
+| 13 quyết định chính sách | 0/13 Confirmed - 13/13 Pending |
 | 16 nội dung cần xác nhận | Pending |
-| Kết quả Fit-Gap | Pending |
-| Kết quả đánh giá khả thi AI | Pending |
+| Tỷ lệ xác nhận chính sách | 0% |
+| Kết quả Fit-Gap | PMP-40 Done, chờ đối chiếu và tích hợp |
+| Kết quả đánh giá khả thi AI | Chưa hoàn thành |
 | Biên bản xác nhận chính sách | Pending |
+| Đồng bộ mã BRR/DEC | Chưa hoàn thành |
 | Nghiệm thu tài liệu | Chờ reviewer kiểm tra lại |
 | Gate G0 | Pending |
 
 Tài liệu PMP-56 là cơ sở quản lý quy tắc nghiệp vụ, quyết định chính sách và các điều kiện phụ thuộc trong quá trình phát triển phân hệ Sign.
 
-Tài liệu được sử dụng làm đầu vào cho quá trình phân tích yêu cầu, thiết kế, lập trình và kiểm thử, với điều kiện các nội dung chưa được xác nhận phải tiếp tục được quản lý ở trạng thái Pending.
+Tài liệu được sử dụng làm đầu vào cho quá trình phân tích yêu cầu, thiết kế, lập trình và kiểm thử. Các nội dung chưa được xác nhận phải tiếp tục được quản lý ở trạng thái Pending.
 
 Việc hoàn thành chỉnh sửa tài liệu hoặc được reviewer chấp thuận Pull Request không đồng nghĩa toàn bộ chính sách đã được phê duyệt.
 
-Chỉ xác nhận Gate G0 đạt khi đáp ứng đầy đủ các điều kiện theo tài liệu nguồn và có xác nhận từ người có thẩm quyền.
-
----
+Gate G0 chỉ được xác nhận đạt khi đáp ứng đầy đủ các điều kiện theo tài liệu nguồn và có minh chứng xác nhận từ người có thẩm quyền.
 
 ## 17. Change Log
 
 | Phiên bản | Ngày | Người phụ trách | Nội dung |
-| --- | --- | --- | --- |
+|---|---|---|---|
 | v0.1 | 18/12/2026 | Trần Đình Thành | Khởi tạo bản Draft Business Rules Register, Decision Log, ma trận truy vết và danh sách Pending G0. |
-| v0.2 | 19/12/2026 | Trần Đình Thành | Cập nhật tài liệu theo feedback lần 1 tại PMP-56 và PR #20. Bổ sung phân định thẩm quyền, quy ước truy vết, trạng thái nhiệm vụ phụ thuộc, kế hoạch tích hợp kết quả khảo sát, quản lý Pending G0, minh chứng bàn giao và checklist nghiệm thu. Giữ nguyên trạng thái Pending của Gate G0. |
+| v0.2 | 19/12/2026 | Trần Đình Thành | Cập nhật tài liệu theo feedback lần 1 tại PMP-56 và PR #20. Bổ sung phân định thẩm quyền, quy ước truy vết, trạng thái nhiệm vụ phụ thuộc, kế hoạch tích hợp kết quả khảo sát, quản lý Pending G0, thông tin bàn giao và checklist nghiệm thu. |
+| v0.3 | 21/12/2026 | Trần Đình Thành | Cập nhật theo feedback review PR #20. Hoàn thiện mục 9.3 về trạng thái nhiệm vụ phụ thuộc; cập nhật thông tin bàn giao tại mục 14.1; rà soát checklist nghiệm thu tại mục 15; bổ sung chỉ số xác nhận chính sách tại mục 13; cập nhật kết luận trạng thái G0 tại mục 16. Giữ nguyên 13 quyết định ở trạng thái Pending do chưa có minh chứng xác nhận thực tế. |
+
+**Nguyên tắc quản lý phiên bản:** Các phiên bản tài liệu chỉ phản ánh lịch sử chỉnh sửa và cập nhật nội dung. Việc tăng phiên bản không đồng nghĩa các quyết định chính sách hoặc Gate G0 đã được phê duyệt.
