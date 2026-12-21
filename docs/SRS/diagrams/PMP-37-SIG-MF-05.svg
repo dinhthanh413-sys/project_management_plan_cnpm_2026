@@ -1,0 +1,337 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="940" height="2528" viewBox="0 0 940 2528">
+<defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#333"/></marker></defs>
+<rect width="100%" height="100%" fill="#fff"/>
+<g stroke="#eeeeee" stroke-width="1">
+<path d="M0 0V2528"/>
+<path d="M20 0V2528"/>
+<path d="M40 0V2528"/>
+<path d="M60 0V2528"/>
+<path d="M80 0V2528"/>
+<path d="M100 0V2528"/>
+<path d="M120 0V2528"/>
+<path d="M140 0V2528"/>
+<path d="M160 0V2528"/>
+<path d="M180 0V2528"/>
+<path d="M200 0V2528"/>
+<path d="M220 0V2528"/>
+<path d="M240 0V2528"/>
+<path d="M260 0V2528"/>
+<path d="M280 0V2528"/>
+<path d="M300 0V2528"/>
+<path d="M320 0V2528"/>
+<path d="M340 0V2528"/>
+<path d="M360 0V2528"/>
+<path d="M380 0V2528"/>
+<path d="M400 0V2528"/>
+<path d="M420 0V2528"/>
+<path d="M440 0V2528"/>
+<path d="M460 0V2528"/>
+<path d="M480 0V2528"/>
+<path d="M500 0V2528"/>
+<path d="M520 0V2528"/>
+<path d="M540 0V2528"/>
+<path d="M560 0V2528"/>
+<path d="M580 0V2528"/>
+<path d="M600 0V2528"/>
+<path d="M620 0V2528"/>
+<path d="M640 0V2528"/>
+<path d="M660 0V2528"/>
+<path d="M680 0V2528"/>
+<path d="M700 0V2528"/>
+<path d="M720 0V2528"/>
+<path d="M740 0V2528"/>
+<path d="M760 0V2528"/>
+<path d="M780 0V2528"/>
+<path d="M800 0V2528"/>
+<path d="M820 0V2528"/>
+<path d="M840 0V2528"/>
+<path d="M860 0V2528"/>
+<path d="M880 0V2528"/>
+<path d="M900 0V2528"/>
+<path d="M920 0V2528"/>
+<path d="M0 0H940"/>
+<path d="M0 20H940"/>
+<path d="M0 40H940"/>
+<path d="M0 60H940"/>
+<path d="M0 80H940"/>
+<path d="M0 100H940"/>
+<path d="M0 120H940"/>
+<path d="M0 140H940"/>
+<path d="M0 160H940"/>
+<path d="M0 180H940"/>
+<path d="M0 200H940"/>
+<path d="M0 220H940"/>
+<path d="M0 240H940"/>
+<path d="M0 260H940"/>
+<path d="M0 280H940"/>
+<path d="M0 300H940"/>
+<path d="M0 320H940"/>
+<path d="M0 340H940"/>
+<path d="M0 360H940"/>
+<path d="M0 380H940"/>
+<path d="M0 400H940"/>
+<path d="M0 420H940"/>
+<path d="M0 440H940"/>
+<path d="M0 460H940"/>
+<path d="M0 480H940"/>
+<path d="M0 500H940"/>
+<path d="M0 520H940"/>
+<path d="M0 540H940"/>
+<path d="M0 560H940"/>
+<path d="M0 580H940"/>
+<path d="M0 600H940"/>
+<path d="M0 620H940"/>
+<path d="M0 640H940"/>
+<path d="M0 660H940"/>
+<path d="M0 680H940"/>
+<path d="M0 700H940"/>
+<path d="M0 720H940"/>
+<path d="M0 740H940"/>
+<path d="M0 760H940"/>
+<path d="M0 780H940"/>
+<path d="M0 800H940"/>
+<path d="M0 820H940"/>
+<path d="M0 840H940"/>
+<path d="M0 860H940"/>
+<path d="M0 880H940"/>
+<path d="M0 900H940"/>
+<path d="M0 920H940"/>
+<path d="M0 940H940"/>
+<path d="M0 960H940"/>
+<path d="M0 980H940"/>
+<path d="M0 1000H940"/>
+<path d="M0 1020H940"/>
+<path d="M0 1040H940"/>
+<path d="M0 1060H940"/>
+<path d="M0 1080H940"/>
+<path d="M0 1100H940"/>
+<path d="M0 1120H940"/>
+<path d="M0 1140H940"/>
+<path d="M0 1160H940"/>
+<path d="M0 1180H940"/>
+<path d="M0 1200H940"/>
+<path d="M0 1220H940"/>
+<path d="M0 1240H940"/>
+<path d="M0 1260H940"/>
+<path d="M0 1280H940"/>
+<path d="M0 1300H940"/>
+<path d="M0 1320H940"/>
+<path d="M0 1340H940"/>
+<path d="M0 1360H940"/>
+<path d="M0 1380H940"/>
+<path d="M0 1400H940"/>
+<path d="M0 1420H940"/>
+<path d="M0 1440H940"/>
+<path d="M0 1460H940"/>
+<path d="M0 1480H940"/>
+<path d="M0 1500H940"/>
+<path d="M0 1520H940"/>
+<path d="M0 1540H940"/>
+<path d="M0 1560H940"/>
+<path d="M0 1580H940"/>
+<path d="M0 1600H940"/>
+<path d="M0 1620H940"/>
+<path d="M0 1640H940"/>
+<path d="M0 1660H940"/>
+<path d="M0 1680H940"/>
+<path d="M0 1700H940"/>
+<path d="M0 1720H940"/>
+<path d="M0 1740H940"/>
+<path d="M0 1760H940"/>
+<path d="M0 1780H940"/>
+<path d="M0 1800H940"/>
+<path d="M0 1820H940"/>
+<path d="M0 1840H940"/>
+<path d="M0 1860H940"/>
+<path d="M0 1880H940"/>
+<path d="M0 1900H940"/>
+<path d="M0 1920H940"/>
+<path d="M0 1940H940"/>
+<path d="M0 1960H940"/>
+<path d="M0 1980H940"/>
+<path d="M0 2000H940"/>
+<path d="M0 2020H940"/>
+<path d="M0 2040H940"/>
+<path d="M0 2060H940"/>
+<path d="M0 2080H940"/>
+<path d="M0 2100H940"/>
+<path d="M0 2120H940"/>
+<path d="M0 2140H940"/>
+<path d="M0 2160H940"/>
+<path d="M0 2180H940"/>
+<path d="M0 2200H940"/>
+<path d="M0 2220H940"/>
+<path d="M0 2240H940"/>
+<path d="M0 2260H940"/>
+<path d="M0 2280H940"/>
+<path d="M0 2300H940"/>
+<path d="M0 2320H940"/>
+<path d="M0 2340H940"/>
+<path d="M0 2360H940"/>
+<path d="M0 2380H940"/>
+<path d="M0 2400H940"/>
+<path d="M0 2420H940"/>
+<path d="M0 2440H940"/>
+<path d="M0 2460H940"/>
+<path d="M0 2480H940"/>
+<path d="M0 2500H940"/>
+<path d="M0 2520H940"/>
+</g>
+<path d="M310.0,64.0 V84.0 H310.0 V104.0" fill="none" stroke="#333" stroke-width="1.6" marker-end="url(#arrow)"/>
+<path d="M310.0,176.0 V196.0 H310.0 V216.0" fill="none" stroke="#333" stroke-width="1.6" marker-end="url(#arrow)"/>
+<path d="M310.0,288.0 V308.0 H310.0 V328.0" fill="none" stroke="#333" stroke-width="1.6" marker-end="url(#arrow)"/>
+<path d="M470.0,374.0 H515.0 V374.0 H560.0" fill="none" stroke="#333" stroke-width="1.6" marker-end="url(#arrow)"/>
+<text x="515.0" y="367.0" font-family="Arial,sans-serif" font-size="13" fill="#222">Không</text>
+<path d="M720.0,410.0 V423.0 H720.0 V436.0" fill="none" stroke="#333" stroke-width="1.6" marker-end="url(#arrow)"/>
+<path d="M310.0,420.0 V450.0 H310.0 V480.0" fill="none" stroke="#333" stroke-width="1.6" marker-end="url(#arrow)"/>
+<text x="320.0" y="447.0" font-family="Arial,sans-serif" font-size="13" fill="#222">Có</text>
+<path d="M310.0,536.0 V556.0 H310.0 V576.0" fill="none" stroke="#333" stroke-width="1.6" marker-end="url(#arrow)"/>
+<path d="M470.0,622.0 H515.0 V622.0 H560.0" fill="none" stroke="#333" stroke-width="1.6" marker-end="url(#arrow)"/>
+<text x="515.0" y="615.0" font-family="Arial,sans-serif" font-size="13" fill="#222">Không</text>
+<path d="M720.0,650.0 V663.0 H720.0 V676.0" fill="none" stroke="#333" stroke-width="1.6" marker-end="url(#arrow)"/>
+<path d="M310.0,668.0 V694.0 H310.0 V720.0" fill="none" stroke="#333" stroke-width="1.6" marker-end="url(#arrow)"/>
+<text x="320.0" y="691.0" font-family="Arial,sans-serif" font-size="13" fill="#222">Có</text>
+<path d="M310.0,792.0 V812.0 H310.0 V832.0" fill="none" stroke="#333" stroke-width="1.6" marker-end="url(#arrow)"/>
+<path d="M470.0,878.0 H515.0 V878.0 H560.0" fill="none" stroke="#333" stroke-width="1.6" marker-end="url(#arrow)"/>
+<text x="515.0" y="871.0" font-family="Arial,sans-serif" font-size="13" fill="#222">Không</text>
+<path d="M720.0,922.0 V935.0 H720.0 V948.0" fill="none" stroke="#333" stroke-width="1.6" marker-end="url(#arrow)"/>
+<path d="M310.0,924.0 V958.0 H310.0 V992.0" fill="none" stroke="#333" stroke-width="1.6" marker-end="url(#arrow)"/>
+<text x="320.0" y="955.0" font-family="Arial,sans-serif" font-size="13" fill="#222">Có</text>
+<path d="M310.0,1064.0 V1084.0 H310.0 V1104.0" fill="none" stroke="#333" stroke-width="1.6" marker-end="url(#arrow)"/>
+<path d="M470.0,1150.0 H515.0 V1150.0 H560.0" fill="none" stroke="#333" stroke-width="1.6" marker-end="url(#arrow)"/>
+<text x="515.0" y="1143.0" font-family="Arial,sans-serif" font-size="13" fill="#222">Không</text>
+<path d="M720.0,1178.0 V1191.0 H720.0 V1204.0" fill="none" stroke="#333" stroke-width="1.6" marker-end="url(#arrow)"/>
+<path d="M310.0,1196.0 V1222.0 H310.0 V1248.0" fill="none" stroke="#333" stroke-width="1.6" marker-end="url(#arrow)"/>
+<text x="320.0" y="1219.0" font-family="Arial,sans-serif" font-size="13" fill="#222">Có</text>
+<path d="M310.0,1336.0 V1356.0 H310.0 V1376.0" fill="none" stroke="#333" stroke-width="1.6" marker-end="url(#arrow)"/>
+<path d="M470.0,1422.0 H515.0 V1422.0 H560.0" fill="none" stroke="#333" stroke-width="1.6" marker-end="url(#arrow)"/>
+<text x="515.0" y="1415.0" font-family="Arial,sans-serif" font-size="13" fill="#222">Không</text>
+<path d="M720.0,1458.0 V1471.0 H720.0 V1484.0" fill="none" stroke="#333" stroke-width="1.6" marker-end="url(#arrow)"/>
+<path d="M310.0,1468.0 V1498.0 H310.0 V1528.0" fill="none" stroke="#333" stroke-width="1.6" marker-end="url(#arrow)"/>
+<text x="320.0" y="1495.0" font-family="Arial,sans-serif" font-size="13" fill="#222">Có</text>
+<path d="M310.0,1600.0 V1620.0 H310.0 V1640.0" fill="none" stroke="#333" stroke-width="1.6" marker-end="url(#arrow)"/>
+<path d="M310.0,1696.0 V1716.0 H310.0 V1736.0" fill="none" stroke="#333" stroke-width="1.6" marker-end="url(#arrow)"/>
+<path d="M310.0,1792.0 V1812.0 H310.0 V1832.0" fill="none" stroke="#333" stroke-width="1.6" marker-end="url(#arrow)"/>
+<path d="M470.0,1878.0 H515.0 V1878.0 H560.0" fill="none" stroke="#333" stroke-width="1.6" marker-end="url(#arrow)"/>
+<text x="515.0" y="1871.0" font-family="Arial,sans-serif" font-size="13" fill="#222">Không</text>
+<path d="M720.0,1906.0 V1919.0 H720.0 V1932.0" fill="none" stroke="#333" stroke-width="1.6" marker-end="url(#arrow)"/>
+<path d="M310.0,1924.0 V1950.0 H310.0 V1976.0" fill="none" stroke="#333" stroke-width="1.6" marker-end="url(#arrow)"/>
+<text x="320.0" y="1947.0" font-family="Arial,sans-serif" font-size="13" fill="#222">Có</text>
+<path d="M310.0,2048.0 V2068.0 H310.0 V2088.0" fill="none" stroke="#333" stroke-width="1.6" marker-end="url(#arrow)"/>
+<path d="M310.0,2144.0 V2164.0 H310.0 V2184.0" fill="none" stroke="#333" stroke-width="1.6" marker-end="url(#arrow)"/>
+<path d="M470.0,2230.0 H515.0 V2230.0 H560.0" fill="none" stroke="#333" stroke-width="1.6" marker-end="url(#arrow)"/>
+<text x="515.0" y="2223.0" font-family="Arial,sans-serif" font-size="13" fill="#222">Không</text>
+<path d="M720.0,2258.0 V2271.0 H720.0 V2284.0" fill="none" stroke="#333" stroke-width="1.6" marker-end="url(#arrow)"/>
+<path d="M310.0,2276.0 V2302.0 H310.0 V2328.0" fill="none" stroke="#333" stroke-width="1.6" marker-end="url(#arrow)"/>
+<text x="320.0" y="2299.0" font-family="Arial,sans-serif" font-size="13" fill="#222">Có</text>
+<path d="M310.0,2384.0 V2404.0 H310.0 V2424.0" fill="none" stroke="#333" stroke-width="1.6" marker-end="url(#arrow)"/>
+<ellipse cx="310.0" cy="42.0" rx="70.0" ry="22.0" fill="#b3ff66" stroke="#2e8b57" stroke-width="1.5"/>
+<text x="310.0" y="46.0" text-anchor="middle" font-family="Arial,sans-serif" font-size="13" fill="#111">Bắt đầu</text>
+<rect x="150.0" y="104.0" width="320.0" height="72.0" rx="8" fill="#fff" stroke="#333" stroke-width="1.5"/>
+<text x="310.0" y="121.5" text-anchor="middle" font-family="Arial,sans-serif" font-size="13" fill="#111">Có sự kiện Reject / Expire / yêu cầu</text>
+<text x="310.0" y="136.5" text-anchor="middle" font-family="Arial,sans-serif" font-size="13" fill="#111">Revoke: người ký từ chối, hồ sơ vượt hạn</text>
+<text x="310.0" y="151.5" text-anchor="middle" font-family="Arial,sans-serif" font-size="13" fill="#111">ký (MF-01), yêu cầu thu hồi hoặc cần sửa</text>
+<text x="310.0" y="166.5" text-anchor="middle" font-family="Arial,sans-serif" font-size="13" fill="#111">nội dung</text>
+<rect x="150.0" y="216.0" width="320.0" height="72.0" rx="8" fill="#fff" stroke="#333" stroke-width="1.5"/>
+<text x="310.0" y="241.0" text-anchor="middle" font-family="Arial,sans-serif" font-size="13" fill="#111">S01. Tiếp nhận sự kiện; kiểm tra hồ sơ,</text>
+<text x="310.0" y="256.0" text-anchor="middle" font-family="Arial,sans-serif" font-size="13" fill="#111">snapshot/version/checksum, các lượt đã</text>
+<text x="310.0" y="271.0" text-anchor="middle" font-family="Arial,sans-serif" font-size="13" fill="#111">ký và chưa hoàn thành</text>
+<polygon points="310.0,328.0 470.0,374.0 310.0,420.0 150.0,374.0" fill="#ffe599" stroke="#333" stroke-width="1.5"/>
+<text x="310.0" y="378.0" text-anchor="middle" font-family="Arial,sans-serif" font-size="13" fill="#111">Hồ sơ chưa ở trạng thái kết thúc?</text>
+<rect x="560.0" y="338.0" width="320.0" height="72.0" rx="8" fill="#ffce9f" stroke="#c0701a" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text x="720.0" y="363.0" text-anchor="middle" font-family="Arial,sans-serif" font-size="13" fill="#111">AF-05-02 / 03 / 04: Hồ sơ đã Rejected,</text>
+<text x="720.0" y="378.0" text-anchor="middle" font-family="Arial,sans-serif" font-size="13" fill="#111">Expired hoặc Revoked, từ chối xử lý,</text>
+<text x="720.0" y="393.0" text-anchor="middle" font-family="Arial,sans-serif" font-size="13" fill="#111">không đổi trạng thái, không cho ký thêm</text>
+<ellipse cx="720.0" cy="454.0" rx="60.0" ry="18.0" fill="#b3ff66" stroke="#2e8b57" stroke-width="1.5"/>
+<text x="720.0" y="458.0" text-anchor="middle" font-family="Arial,sans-serif" font-size="13" fill="#111">Kết thúc</text>
+<rect x="150.0" y="480.0" width="320.0" height="56.0" rx="8" fill="#fff" stroke="#333" stroke-width="1.5"/>
+<text x="310.0" y="504.5" text-anchor="middle" font-family="Arial,sans-serif" font-size="13" fill="#111">S02. Kiểm tra tác nhân và quyền tại máy</text>
+<text x="310.0" y="519.5" text-anchor="middle" font-family="Arial,sans-serif" font-size="13" fill="#111">chủ (giao diện, URL, RPC, job)</text>
+<polygon points="310.0,576.0 470.0,622.0 310.0,668.0 150.0,622.0" fill="#ffe599" stroke="#333" stroke-width="1.5"/>
+<text x="310.0" y="626.0" text-anchor="middle" font-family="Arial,sans-serif" font-size="13" fill="#111">Đủ quyền?</text>
+<rect x="560.0" y="594.0" width="320.0" height="56.0" rx="8" fill="#ffce9f" stroke="#c0701a" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text x="720.0" y="618.5" text-anchor="middle" font-family="Arial,sans-serif" font-size="13" fill="#111">EX-05-02: Từ chối thao tác, không đổi dữ</text>
+<text x="720.0" y="633.5" text-anchor="middle" font-family="Arial,sans-serif" font-size="13" fill="#111">liệu</text>
+<ellipse cx="720.0" cy="694.0" rx="60.0" ry="18.0" fill="#b3ff66" stroke="#2e8b57" stroke-width="1.5"/>
+<text x="720.0" y="698.0" text-anchor="middle" font-family="Arial,sans-serif" font-size="13" fill="#111">Kết thúc</text>
+<rect x="150.0" y="720.0" width="320.0" height="72.0" rx="8" fill="#fff" stroke="#333" stroke-width="1.5"/>
+<text x="310.0" y="737.5" text-anchor="middle" font-family="Arial,sans-serif" font-size="13" fill="#111">S03. Kiểm tra điều kiện theo loại sự</text>
+<text x="310.0" y="752.5" text-anchor="middle" font-family="Arial,sans-serif" font-size="13" fill="#111">kiện: Reject (đúng người, đúng lượt, lý</text>
+<text x="310.0" y="767.5" text-anchor="middle" font-family="Arial,sans-serif" font-size="13" fill="#111">do); Expire (hạn ký MF-01); Revoke</text>
+<text x="310.0" y="782.5" text-anchor="middle" font-family="Arial,sans-serif" font-size="13" fill="#111">(quyền, điều kiện)</text>
+<polygon points="310.0,832.0 470.0,878.0 310.0,924.0 150.0,878.0" fill="#ffe599" stroke="#333" stroke-width="1.5"/>
+<text x="310.0" y="882.0" text-anchor="middle" font-family="Arial,sans-serif" font-size="13" fill="#111">Điều kiện theo loại sự kiện hợp lệ?</text>
+<rect x="560.0" y="834.0" width="320.0" height="88.0" rx="8" fill="#ffce9f" stroke="#c0701a" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text x="720.0" y="859.5" text-anchor="middle" font-family="Arial,sans-serif" font-size="13" fill="#111">AF-05-01 / EX-05-01 / 03 / 04 / 05: Sai</text>
+<text x="720.0" y="874.5" text-anchor="middle" font-family="Arial,sans-serif" font-size="13" fill="#111">người hoặc sai lượt, thiếu lý do, chưa</text>
+<text x="720.0" y="889.5" text-anchor="middle" font-family="Arial,sans-serif" font-size="13" fill="#111">đến hạn hoặc không có căn cứ hạn, hồ sơ</text>
+<text x="720.0" y="904.5" text-anchor="middle" font-family="Arial,sans-serif" font-size="13" fill="#111">Completed (Revoke theo G0-37-09)</text>
+<ellipse cx="720.0" cy="966.0" rx="60.0" ry="18.0" fill="#b3ff66" stroke="#2e8b57" stroke-width="1.5"/>
+<text x="720.0" y="970.0" text-anchor="middle" font-family="Arial,sans-serif" font-size="13" fill="#111">Kết thúc</text>
+<rect x="150.0" y="992.0" width="320.0" height="72.0" rx="8" fill="#fff" stroke="#333" stroke-width="1.5"/>
+<text x="310.0" y="1017.0" text-anchor="middle" font-family="Arial,sans-serif" font-size="13" fill="#111">S04. Nếu là Revoke và cần phê duyệt</text>
+<text x="310.0" y="1032.0" text-anchor="middle" font-family="Arial,sans-serif" font-size="13" fill="#111">(G0-37-05): tạo yêu cầu, chờ phê duyệt;</text>
+<text x="310.0" y="1047.0" text-anchor="middle" font-family="Arial,sans-serif" font-size="13" fill="#111">hồ sơ chưa đổi trạng thái</text>
+<polygon points="310.0,1104.0 470.0,1150.0 310.0,1196.0 150.0,1150.0" fill="#ffe599" stroke="#333" stroke-width="1.5"/>
+<text x="310.0" y="1154.0" text-anchor="middle" font-family="Arial,sans-serif" font-size="13" fill="#111">Được duyệt hoặc không cần duyệt?</text>
+<rect x="560.0" y="1122.0" width="320.0" height="56.0" rx="8" fill="#ffce9f" stroke="#c0701a" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text x="720.0" y="1139.0" text-anchor="middle" font-family="Arial,sans-serif" font-size="13" fill="#111">AF-05-08 / 09: Đang chờ hoặc bị từ chối</text>
+<text x="720.0" y="1154.0" text-anchor="middle" font-family="Arial,sans-serif" font-size="13" fill="#111">phê duyệt, giữ hồ sơ hiện tại, ghi kết</text>
+<text x="720.0" y="1169.0" text-anchor="middle" font-family="Arial,sans-serif" font-size="13" fill="#111">quả phê duyệt</text>
+<ellipse cx="720.0" cy="1222.0" rx="60.0" ry="18.0" fill="#b3ff66" stroke="#2e8b57" stroke-width="1.5"/>
+<text x="720.0" y="1226.0" text-anchor="middle" font-family="Arial,sans-serif" font-size="13" fill="#111">Kết thúc</text>
+<rect x="150.0" y="1248.0" width="320.0" height="88.0" rx="8" fill="#fff" stroke="#333" stroke-width="1.5"/>
+<text x="310.0" y="1273.5" text-anchor="middle" font-family="Arial,sans-serif" font-size="13" fill="#111">S05. Kiểm tra lại trạng thái, quyền,</text>
+<text x="310.0" y="1288.5" text-anchor="middle" font-family="Arial,sans-serif" font-size="13" fill="#111">version trong transaction; xác định xung</text>
+<text x="310.0" y="1303.5" text-anchor="middle" font-family="Arial,sans-serif" font-size="13" fill="#111">đột Sign / Expire / Revoke; một business</text>
+<text x="310.0" y="1318.5" text-anchor="middle" font-family="Arial,sans-serif" font-size="13" fill="#111">key chỉ một hiệu ứng</text>
+<polygon points="310.0,1376.0 470.0,1422.0 310.0,1468.0 150.0,1422.0" fill="#ffe599" stroke="#333" stroke-width="1.5"/>
+<text x="310.0" y="1426.0" text-anchor="middle" font-family="Arial,sans-serif" font-size="13" fill="#111">Còn hợp lệ, không xung đột?</text>
+<rect x="560.0" y="1386.0" width="320.0" height="72.0" rx="8" fill="#ffce9f" stroke="#c0701a" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text x="720.0" y="1403.5" text-anchor="middle" font-family="Arial,sans-serif" font-size="13" fill="#111">AF-05-07 / 14 / 15 / 16, EX-05-06 / 08 /</text>
+<text x="720.0" y="1418.5" text-anchor="middle" font-family="Arial,sans-serif" font-size="13" fill="#111">10: Phân xử theo G0-37-07; version đổi,</text>
+<text x="720.0" y="1433.5" text-anchor="middle" font-family="Arial,sans-serif" font-size="13" fill="#111">quyền mất hoặc không nhất quán thì không</text>
+<text x="720.0" y="1448.5" text-anchor="middle" font-family="Arial,sans-serif" font-size="13" fill="#111">áp kết quả, rollback</text>
+<ellipse cx="720.0" cy="1502.0" rx="60.0" ry="18.0" fill="#b3ff66" stroke="#2e8b57" stroke-width="1.5"/>
+<text x="720.0" y="1506.0" text-anchor="middle" font-family="Arial,sans-serif" font-size="13" fill="#111">Kết thúc</text>
+<rect x="150.0" y="1528.0" width="320.0" height="72.0" rx="8" fill="#fff" stroke="#333" stroke-width="1.5"/>
+<text x="310.0" y="1553.0" text-anchor="middle" font-family="Arial,sans-serif" font-size="13" fill="#111">S06. Ghi sự kiện: tác nhân, thời điểm,</text>
+<text x="310.0" y="1568.0" text-anchor="middle" font-family="Arial,sans-serif" font-size="13" fill="#111">trạng thái trước/sau, lý do/căn cứ; hồ</text>
+<text x="310.0" y="1583.0" text-anchor="middle" font-family="Arial,sans-serif" font-size="13" fill="#111">sơ → Rejected / Expired / Revoked</text>
+<rect x="150.0" y="1640.0" width="320.0" height="56.0" rx="8" fill="#fff" stroke="#333" stroke-width="1.5"/>
+<text x="310.0" y="1657.0" text-anchor="middle" font-family="Arial,sans-serif" font-size="13" fill="#111">S07. Bảo toàn quyết định đã ký; chặn</text>
+<text x="310.0" y="1672.0" text-anchor="middle" font-family="Arial,sans-serif" font-size="13" fill="#111">lượt chưa hoàn thành; vô hiệu lời</text>
+<text x="310.0" y="1687.0" text-anchor="middle" font-family="Arial,sans-serif" font-size="13" fill="#111">mời/token chưa dùng</text>
+<rect x="150.0" y="1736.0" width="320.0" height="56.0" rx="8" fill="#fff" stroke="#333" stroke-width="1.5"/>
+<text x="310.0" y="1760.5" text-anchor="middle" font-family="Arial,sans-serif" font-size="13" fill="#111">S08. Lưu bộ chứng cứ (ghi nối tiếp, bất</text>
+<text x="310.0" y="1775.5" text-anchor="middle" font-family="Arial,sans-serif" font-size="13" fill="#111">biến)</text>
+<polygon points="310.0,1832.0 470.0,1878.0 310.0,1924.0 150.0,1878.0" fill="#ffe599" stroke="#333" stroke-width="1.5"/>
+<text x="310.0" y="1882.0" text-anchor="middle" font-family="Arial,sans-serif" font-size="13" fill="#111">Lưu chứng cứ thành công?</text>
+<rect x="560.0" y="1850.0" width="320.0" height="56.0" rx="8" fill="#ffce9f" stroke="#c0701a" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text x="720.0" y="1874.5" text-anchor="middle" font-family="Arial,sans-serif" font-size="13" fill="#111">EX-05-07: Rollback, không báo hoàn tất</text>
+<text x="720.0" y="1889.5" text-anchor="middle" font-family="Arial,sans-serif" font-size="13" fill="#111">giả, giữ trạng thái đối soát được</text>
+<ellipse cx="720.0" cy="1950.0" rx="60.0" ry="18.0" fill="#b3ff66" stroke="#2e8b57" stroke-width="1.5"/>
+<text x="720.0" y="1954.0" text-anchor="middle" font-family="Arial,sans-serif" font-size="13" fill="#111">Kết thúc</text>
+<rect x="150.0" y="1976.0" width="320.0" height="72.0" rx="8" fill="#fff" stroke="#333" stroke-width="1.5"/>
+<text x="310.0" y="1993.5" text-anchor="middle" font-family="Arial,sans-serif" font-size="13" fill="#111">S09. Nếu cần sửa nội dung: tạo hồ</text>
+<text x="310.0" y="2008.5" text-anchor="middle" font-family="Arial,sans-serif" font-size="13" fill="#111">sơ/phiên bản mới, liên kết hồ sơ gốc;</text>
+<text x="310.0" y="2023.5" text-anchor="middle" font-family="Arial,sans-serif" font-size="13" fill="#111">lượt ký muộn của hồ sơ cũ không áp lên</text>
+<text x="310.0" y="2038.5" text-anchor="middle" font-family="Arial,sans-serif" font-size="13" fill="#111">bản mới (AF-05-11 / 12)</text>
+<rect x="150.0" y="2088.0" width="320.0" height="56.0" rx="8" fill="#fff" stroke="#333" stroke-width="1.5"/>
+<text x="310.0" y="2112.5" text-anchor="middle" font-family="Arial,sans-serif" font-size="13" fill="#111">S10. Đồng bộ trạng thái về hồ sơ nguồn</text>
+<text x="310.0" y="2127.5" text-anchor="middle" font-family="Arial,sans-serif" font-size="13" fill="#111">qua source_document_ref</text>
+<polygon points="310.0,2184.0 470.0,2230.0 310.0,2276.0 150.0,2230.0" fill="#ffe599" stroke="#333" stroke-width="1.5"/>
+<text x="310.0" y="2234.0" text-anchor="middle" font-family="Arial,sans-serif" font-size="13" fill="#111">Đồng bộ thành công?</text>
+<rect x="560.0" y="2202.0" width="320.0" height="56.0" rx="8" fill="#ffce9f" stroke="#c0701a" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text x="720.0" y="2219.0" text-anchor="middle" font-family="Arial,sans-serif" font-size="13" fill="#111">AF-05-13 / EX-05-09: Lưu lỗi và trạng</text>
+<text x="720.0" y="2234.0" text-anchor="middle" font-family="Arial,sans-serif" font-size="13" fill="#111">thái đối soát, không báo đồng bộ thành</text>
+<text x="720.0" y="2249.0" text-anchor="middle" font-family="Arial,sans-serif" font-size="13" fill="#111">công</text>
+<ellipse cx="720.0" cy="2302.0" rx="60.0" ry="18.0" fill="#b3ff66" stroke="#2e8b57" stroke-width="1.5"/>
+<text x="720.0" y="2306.0" text-anchor="middle" font-family="Arial,sans-serif" font-size="13" fill="#111">Kết thúc</text>
+<rect x="150.0" y="2328.0" width="320.0" height="56.0" rx="8" fill="#fff" stroke="#333" stroke-width="1.5"/>
+<text x="310.0" y="2345.0" text-anchor="middle" font-family="Arial,sans-serif" font-size="13" fill="#111">S11. Trả kết quả thành công; gửi lặp</text>
+<text x="310.0" y="2360.0" text-anchor="middle" font-family="Arial,sans-serif" font-size="13" fill="#111">cùng business key không tạo tác động</text>
+<text x="310.0" y="2375.0" text-anchor="middle" font-family="Arial,sans-serif" font-size="13" fill="#111">trùng</text>
+<ellipse cx="310.0" cy="2446.0" rx="70.0" ry="22.0" fill="#b3ff66" stroke="#2e8b57" stroke-width="1.5"/>
+<text x="310.0" y="2450.0" text-anchor="middle" font-family="Arial,sans-serif" font-size="13" fill="#111">Kết thúc</text>
+</svg>
