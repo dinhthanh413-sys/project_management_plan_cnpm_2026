@@ -11,7 +11,7 @@
 | Tên nhiệm vụ | SIG-G0 – Xác nhận chính sách nghiệp vụ và phạm vi triển khai |
 | Sprint | Sprint 2 |
 | Người thực hiện | Trần Đình Thành |
-| Reviewer | Nguyễn Quốc   |
+| Reviewer | Nguyễn Quốc Tuấn  |
 | Ngày lập | 18/12/2026 |
 | Ngày cập nhật | 21/12/2026 |
 | Phiên bản | v0.3 |
