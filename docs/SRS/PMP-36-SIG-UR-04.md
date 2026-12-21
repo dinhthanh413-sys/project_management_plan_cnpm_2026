@@ -518,7 +518,7 @@ File nguồn sơ đồ:
 
 [Draw.io - SIG-MF-04](diagrams/PMP-36-SIG-MF-04.drawio)
 
-Sơ đồ sẽ được hoàn thiện và đồng bộ với đặc tả trước khi bàn giao Pull Request.
+Sơ đồ SIG-MF-04 đã được xây dựng bằng Draw.io và xuất SVG. Các bước S01–S05 và các nhánh xử lý được mô tả chi tiết tại Mục 10 và Mục 11. Sơ đồ đang chờ reviewer xác nhận tính nhất quán với đặc tả.
 
 ### 10.4. Đặc tả Main Flow
 
@@ -2352,7 +2352,7 @@ và giai đoạn tương ứng của dự án.
 
 | Mã Feedback | Nội dung | Mục liên quan | Hướng xử lý | Trạng thái |
 | --- | --- | --- | --- | --- |
-| - | Chưa có feedback chính thức | - | - | Pending |
+| FB-04-01 | Reviewer yêu cầu rà soát 7 nhóm nội dung: sơ đồ, FR, bộ chứng cứ, AF, AC, RTM và Change Log | Mục 10–15, 18, 22–23 | Đối chiếu các mục đã có, đồng bộ thông tin bàn giao và yêu cầu reviewer xác nhận nội dung còn thiếu cụ thể | In Progress |
 
 ### 21.4. Kết luận review
 
@@ -2393,9 +2393,9 @@ Gate G0 hoặc nghiệm thu chức năng đã triển khai.
 | --- | --- |
 | Jira Issue | PMP-36 |
 | Repository | project_management_plan_cnpm_2026 |
-| Branch | PMP-36-signing-completion-evidence |
+| Branch | PMP-36-signing-completion-final |
 | Target Branch | main |
-| Pull Request | Pending |
+| Pull Request | https://github.com/dinhthanh413-sys/project_management_plan_cnpm_2026/pull/26 |
 | Merge Status | Not Merged |
 
 Jira:
