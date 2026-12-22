@@ -13,7 +13,7 @@
 | Người thực hiện | Trần Đình Thành |
 | Reviewer | Nguyễn Quốc Tuấn  |
 | Ngày lập | 18/12/2026 |
-| Ngày cập nhật | 21/12/2026 |
+| Ngày cập nhật | 22/12/2026 |
 | Phiên bản | v0.3 |
 | Trạng thái tài liệu | Draft |
 | Trạng thái Gate G0 | Pending |
@@ -1311,7 +1311,7 @@ Tỷ lệ xác nhận chính sách được tính theo công thức:
 
 Tỷ lệ xác nhận chính sách = (Số quyết định có trạng thái Confirmed / Tổng số quyết định cần xác nhận) × 100%.
 
-Tại thời điểm cập nhật phiên bản v0.3 ngày 21/12/2026, Decision Log ghi nhận:
+Tại thời điểm cập nhật phiên bản v0.3 ngày 22/12/2026, Decision Log ghi nhận:
 
 | Chỉ số | Giá trị |
 |---|---:|
@@ -1367,7 +1367,7 @@ Các quyết định chỉ được chuyển sang Confirmed khi có đầy đủ
 | Bàn giao lần đầu | 18/12/2026 |
 | Cập nhật gần nhất | 22/12/2026 |
 | Trạng thái nghiệm thu | Chờ reviewer kiểm tra lại |
-| Kết quả Fit-Gap | PMP-40 Done; đã tích hợp kết quả E1–E10 trong phạm vi đã kiểm chứng |
+| Kết quả Fit-Gap (PMP-29, PMP-40) | PMP-40 đã nghiệm thu và được tích hợp làm căn cứ kỹ thuật trong phạm vi E1–E10; PMP-29 đang In Review |
 | Kết quả đánh giá khả thi AI (PMP-32, PMP-49) | PMP-47 và PMP-48 In Review; PMP-49 In Progress; PMP-32 To Do |
 | Minh chứng xác nhận chính sách | Pending |
 | Biên bản họp xác nhận | Pending - Chưa có biên bản xác nhận thực tế |
@@ -1490,10 +1490,10 @@ Phiên bản v0.3 tập trung hoàn thiện khả năng quản lý, truy vết v
 
 - Bổ sung phương án phân định thẩm quyền xác nhận từng nhóm chính sách.
 - Hoàn thiện quy ước mã định danh và căn cứ truy vết yêu cầu.
-- Cập nhật trạng thái nhiệm vụ phụ thuộc theo Jira tại ngày 21/12/2026.
+- Cập nhật trạng thái nhiệm vụ phụ thuộc theo Jira tại ngày /12/2026.
 - Làm rõ cách tiếp nhận kết quả Fit-Gap và đánh giá khả thi AI.
 - Bổ sung công thức và chỉ số xác nhận chính sách tại Mục 13.
-- Bổ sung yêu cầu về biên bản họp và minh chứng thực tế tại Mục 12.2 và 14.3.
+- Bổ sung yêu cầu về biên bản họp và minh chứng thực tế tại Mục 12.2 và 14.3. 
 - Bổ sung thông tin bàn giao, trạng thái Pull Request và reviewer tại Mục 14.1.
 - Rà soát checklist nghiệm thu tài liệu và điều kiện xác nhận Gate G0 tại Mục 15.
 
