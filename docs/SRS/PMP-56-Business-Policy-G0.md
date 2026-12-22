@@ -1344,8 +1344,8 @@ Các quyết định chỉ được chuyển sang Confirmed khi có đầy đủ
 | Xác nhận chính sách nghiệp vụ | Pending |
 | Xác nhận thẩm quyền | Pending |
 | Biên bản xác nhận tại `docs/meetings/` | Chưa có |
-| Kết quả Fit-Gap (PMP-29, PMP-40) | Chưa tích hợp kết quả nghiệm thu |
-| Kết quả đánh giá khả thi AI (PMP-32, PMP-49) | Chưa tích hợp kết quả nghiệm thu |
+| Kết quả Fit-Gap (PMP-29, PMP-40) | PMP-40 đã nghiệm thu và tích hợp kết quả E1–E10 trong giới hạn báo cáo; PMP-29 đang In Review, chờ reviewer |
+| Kết quả đánh giá khả thi AI (PMP-32, PMP-49) | PMP-47/PMP-48 In Review; PMP-49 In Progress; PMP-32 To Do; chưa có kết luận Go/No-Go được nghiệm thu |
 | Minh chứng phê duyệt | Chưa có |
 | Gate G0 | Pending |
 
@@ -1451,8 +1451,10 @@ Không tạo biên bản giả, không ghi nhận quyết định chưa được
 
 - [ ] Xác định chính thức người có thẩm quyền xác nhận từng nhóm chính sách.
 - [ ] Có biên bản họp xác nhận chính sách thực tế.
-- [ ] Tích hợp kết quả nghiệm thu PMP-29 và PMP-40.
-- [ ] Tích hợp kết quả nghiệm thu PMP-32, PMP-47, PMP-48 và PMP-49.
+- [x] Tích hợp kết quả PMP-40 đã nghiệm thu trong phạm vi E1–E10.
+- [ ] Tích hợp kết quả PMP-29 sau khi PR #33 được reviewer nghiệm thu.
+- [ ] Tích hợp kết quả PMP-47 và PMP-48 sau khi hoàn tất review nghiệm thu.
+- [ ] Tích hợp kết quả PMP-49 sau khi hoàn thành và được kiểm tra; PMP-32 hiện vẫn To Do.
 - [ ] Có minh chứng xác nhận cho từng quyết định đủ điều kiện.
 - [ ] Cập nhật trạng thái các nội dung Pending theo kết quả thực tế.
 - [ ] Có kết luận Gate G0 được xác nhận theo đúng thẩm quyền.
