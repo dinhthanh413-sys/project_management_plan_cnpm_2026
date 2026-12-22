@@ -4,13 +4,14 @@
 |---|---|
 | Mã nhiệm vụ | PMP-29 (SIG-POC-01) |
 | Dự án | Sign ERP – CNPM 2026 |
+| Sprint | Sprint 2 |
 | Người thực hiện | Nguyễn Quốc Tuấn |
 | Reviewer | Trần Đình Thành |
 | Nhiệm vụ liên quan | PMP-40 (Fit-Gap); PMP-50 (Docker Compose); PMP-41 (khởi tạo addon, Sprint 3); PMP-56 (Business Policy G0) |
 | Nền tảng | Odoo 19.0 Community, PostgreSQL 15, Docker Compose |
 | Nguồn khảo sát chính | PMP-40 v0.4 – Preliminary, branch `PMP-40-fit-gap` |
 | Nguồn chính sách | PMP-56 v0.3 – Draft, PR #20 |
-| Tài liệu | `docs/SRS/PMP-29-SIG-POC-01.md` |
+| Tài liệu | `docs/SRS/PMP-29-SIG-POC-01-Fit-Gap-Report.md` |
 | Phiên bản tài liệu | v0.5 – Draft for Review (các bản v0.1–v0.4 là bản nháp nội bộ) |
 | Ngày cập nhật | 22/12/2026 |
 | Trạng thái G0 | Pending |
@@ -72,7 +73,9 @@ PMP-29 tập trung vào khảo sát, tổng hợp và đề xuất phương án 
 
 PMP-29 không thay thế PMP-40 và không thực hiện lại các thí nghiệm đã có trong PMP-40. PMP-29 không tạo hoặc commit mã nguồn addon; việc khởi tạo và triển khai addon thuộc PMP-41 và các nhiệm vụ Sprint 3 liên quan.
 
-Theo tài liệu bàn giao Sprint 2, Description của PMP-29 còn nhắc cài addon trong khi PMP-41 đã chuyển sang Sprint 3. Cần Leader đồng bộ Description mục cha hoặc ghi rõ nghiệm thu phần addon ở Sprint 3. Báo cáo này nghiệm thu phần khảo sát Fit-Gap, không bao gồm phần cài addon.
+Theo Description hiện tại của Jira PMP-29, nhiệm vụ tập trung vào khảo sát khả năng custom Sign trên Odoo 19 Community, tổng hợp kết quả Fit-Gap và đề xuất phương án kỹ thuật. PMP-29 không bao gồm việc khởi tạo hoặc triển khai addon hoàn chỉnh.
+
+Việc khởi tạo addon `custom_addons/erp_sign_student`, xây dựng model, menu, view, ACL và kiểm tra cài đặt thuộc phạm vi PMP-41 trong Sprint 3. PMP-29 cung cấp kết quả khảo sát và căn cứ kỹ thuật để PMP-41 cùng các nhiệm vụ triển khai liên quan sử dụng. Hai nhiệm vụ có liên quan về đầu vào và đầu ra nhưng không trùng phạm vi thực hiện.
 
 ## 3. Nguồn thông tin và mức độ tin cậy
 
@@ -572,4 +575,5 @@ Các phiên bản v0.1–v0.4 là **bản nháp nội bộ** của người th�
 | v0.3 | 22/12/2026 | Nguyễn Quốc Tuấn | Bổ sung đường dẫn minh chứng PMP-40; đồng bộ mô tả và trạng thái E7–E10; làm rõ phát hiện source và giao diện `sign_oca`; bổ sung mã nhiệm vụ Sprint 3, ghi chú vận hành, điều chỉnh kết luận theo mức độ xác minh | Bản nháp nội bộ |
 | v0.4 | 22/12/2026 | Nguyễn Quốc Tuấn | Bổ sung model, field, action và thành phần kỹ thuật đã xác minh; làm rõ Community là kết luận gián tiếp; đồng bộ DEC/PEN theo PMP-56 v0.3; cập nhật nhiệm vụ Sprint 3 theo bàn giao; làm rõ phương án PoC tạm thời và giới hạn bằng chứng | Bản nháp nội bộ |
 | v0.5 | 22/12/2026 | Nguyễn Quốc Tuấn | Đồng bộ ánh xạ DEC/PEN ở bảng FR với PMP-40 mục 11; dùng tên kỹ thuật nhóm quyền, liệt kê đủ 10 model `sign.oca.*`, sequence `SECUR_SIGN` ghi nhãn `[RUN]`, tách giá trị trạng thái nội bộ (source) khỏi nhãn hiển thị (giao diện); viết lại mục Sprint 3 theo đúng bàn giao ("thử nghiệm", PMP-44 đầy đủ, chưa đặt deadline, PMP-30/31 là mục cha); thêm mục kiểm chứng bổ sung 10.4, rủi ro R9, checklist PR; sửa lỗi vặt (nhãn nguồn, tên file Compose, header, license phương án B) | Bản đề nghị review |
+| v0.6 | 22/12/2026 | Nguyễn Quốc Tuấn | Cập nhật Sprint 2, đồng bộ đường dẫn tài liệu với tên file thực tế trong PR và điều chỉnh mô tả ranh giới PMP-29/PMP-41 theo Description Jira | Sửa theo feedback review PR #33 |
 
