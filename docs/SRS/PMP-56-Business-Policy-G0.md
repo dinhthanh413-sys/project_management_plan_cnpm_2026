@@ -954,6 +954,10 @@ Bảng dưới đây xác định vai trò dự kiến tham gia phân tích, đ�
 | SIG-G0-DEC-08 | SIG-FR-01..07 (kiểm tra quyền server-side) | Chưa xác định | — | Chưa có |
 | SIG-G0-DEC-09 | SIG-FR-03, SIG-FR-05; SIG-MF-03, SIG-MF-05; SIG-RQ-CORE-05 | Chưa xác định | — | Chưa có |
 | SIG-G0-DEC-10 | SIG-FR-04; REQUIREMENTS.md mục 9 và 11 | Chưa xác định | — | Chưa có |
+| SIG-G0-DEC-11 | SIG-FR-01..07; SIG-MF-01..07; SIG-RQ-CORE-01..05 | Chưa xác định | — | Chưa có |
+| SIG-G0-DEC-12 | SIG-FR-01, 03, 06; SIG-MF-01, 03, 06; SIG-AI-01-RQ-01..10; SIG-AC-01, 03, 06 | Chưa xác định | — | Chưa có |
+| SIG-G0-DEC-13 | SIG-FR-01, 03, 07; SIG-MF-01, 03, 07; SIG-AI-02-RQ-01..10; SIG-AC-01, 03, 07 | Chưa xác định | — | Chưa có |
+
 
 
 ## 8. Requirements Traceability Matrix
@@ -1036,26 +1040,32 @@ Các tiêu chí AC-06 và AC-07 được trình bày tóm tắt. Nội dung đ�
 
 ### 9.1. PMP-29 và PMP-40 – Fit-Gap Odoo Community
 
-Kết quả Fit-Gap cần cung cấp căn cứ để xác định:
+PMP-40 đã hoàn thành khảo sát Fit-Gap Odoo 19 Community và được reviewer xác nhận đạt yêu cầu nghiệm thu tài liệu ngày 21/12/2026.
 
-- Tính năng có sẵn trong Odoo 19 Community.
-- Tính năng chưa có hoặc chưa đáp ứng nghiệp vụ.
-- Tính năng cần custom.
-- Dependencies và giới hạn edition.
-- Khả năng tích hợp liên phân hệ.
-- Phạm vi có thể thực hiện PoC.
+Pull Request #24 đã được Approve và Merge.
 
-Các quyết định chịu ảnh hưởng trực tiếp:
+Báo cáo PMP-40 phiên bản v0.4 tổng hợp kết quả kiểm chứng E1–E10, bao gồm:
 
-- SIG-G0-DEC-01.
-- SIG-G0-DEC-02.
-- SIG-G0-DEC-07.
-- SIG-G0-DEC-08.
-- SIG-G0-DEC-10.
-- SIG-G0-DEC-11.
+- Xác minh phiên bản Odoo Server 19.0-20261203.
+- Kiểm tra trạng thái module Sign native và các module liên quan.
+- Khảo sát module OCA sign_oca phiên bản 19.0.1.0.1, license AGPL-3 và dependency portal.
+- Kiểm tra ir.attachment và checksum SHA-1.
+- Khảo sát mail tracking, ACL và quyền truy cập trong phạm vi thử nghiệm.
+- Kiểm tra Scheduled Actions.
+- Tạo Sign Request Draft và kiểm tra khả năng duy trì dữ liệu sau khi khởi động lại Docker.
+- Thực hiện kiểm tra BEGIN/ROLLBACK trên database thử nghiệm riêng.
 
-Tại phiên bản v0.2, chưa có kết quả Fit-Gap đã được nghiệm thu được sử dụng để xác nhận các quyết định trên.
-Sau khi PMP-29 và PMP-40 có sản phẩm bàn giao, cần đối chiếu từng kết luận với Decision Log.
+Các kết quả có giới hạn cần được giữ nguyên khi sử dụng làm căn cứ. Chưa có kết luận rằng toàn bộ luồng ký, phân quyền hồ sơ, concurrency, idempotency và tích hợp đã được kiểm chứng đầy đủ.
+
+Đối với PMP-29, Nguyễn Quốc Tuấn đã tổng hợp kết quả E1–E10 từ PMP-40, xây dựng báo cáo SIG-POC-01, FR Traceability và Fit-Gap Matrix, đồng thời đối chiếu các quan hệ FR–DEC–PEN–BRR.
+
+Pull Request #33 đã được tạo và nhiệm vụ PMP-29 đang ở trạng thái In Review. Sản phẩm này chưa được reviewer xác nhận nghiệm thu.
+
+Kết quả PMP-40 và PMP-29 cung cấp căn cứ kỹ thuật để rà soát các quyết định SIG-G0-DEC-01, DEC-02, DEC-07, DEC-08, DEC-10 và DEC-11.
+
+Các kết quả khảo sát chỉ phục vụ phân tích khả năng đáp ứng và đề xuất phạm vi kỹ thuật. Không được tự chuyển các quyết định chính sách sang Confirmed khi chưa có người có thẩm quyền xác nhận và minh chứng thực tế.
+
+PMP-29 không thay thế PMP-40 và không đồng nghĩa với việc đã triển khai hoàn chỉnh phân hệ Sign. Phạm vi phát triển add-on thuộc các nhiệm vụ triển khai tương ứng.
 
 ### 9.2. PMP-32, PMP-47, PMP-48 và PMP-49 – Đánh giá khả thi AI
 
@@ -1090,26 +1100,26 @@ Mọi đề xuất điều chỉnh ngưỡng hoặc phạm vi phải được x�
 
 ### 9.3. Trạng thái thực tế của các nhiệm vụ phụ thuộc
 
-Cập nhật ngày 21/12/2026 theo trạng thái nhiệm vụ trên Jira.
+Cập nhật ngày 22/12/2026 theo trạng thái nhiệm vụ trên Jira.
 
 | Mã nhiệm vụ | Nội dung | Người phụ trách | Trạng thái Jira | Trạng thái tích hợp vào G0 |
 |---|---|---|---|---|
-| PMP-29 | Khảo sát khả năng custom Sign trên Odoo 19 Community | Nguyễn Quốc Tuấn | To Do | Pending |
-| PMP-40 | Khảo sát Fit-Gap Odoo 19 Community | Nguyễn Quốc Tuấn | Done | Chờ đối chiếu và tích hợp kết quả nghiệm thu |
-| PMP-32 | Đánh giá tính khả thi hai chức năng AI | Nguyễn Huỳnh Thiên Phúc | To Do | Pending |
-| PMP-47 | Khảo sát nguồn dữ liệu và tính khả thi AI-01 | Nguyễn Huỳnh Thiên Phúc | In Review | Chờ nghiệm thu |
-| PMP-48 | Khảo sát nguồn dữ liệu và tính khả thi AI-02 | Nguyễn Huỳnh Thiên Phúc | In Review | Chờ nghiệm thu |
-| PMP-49 | Đánh giá tài nguyên, tích hợp AI và kết luận Go/No-Go G0 | Nguyễn Huỳnh Thiên Phúc | To Do | Pending |
+| PMP-29 | Khảo sát khả năng custom Sign trên Odoo 19 Community | Nguyễn Quốc Tuấn | In Review | Đã gửi PR #33, chờ reviewer nghiệm thu |
+| PMP-40 | Khảo sát Fit-Gap Odoo 19 Community | Nguyễn Quốc Tuấn | Done | Đã nghiệm thu tài liệu, PR #24 đã merge; kết quả được sử dụng làm căn cứ kỹ thuật |
+| PMP-32 | Đánh giá tính khả thi hai chức năng AI | Nguyễn Thiên Phúc | To Do | Pending |
+| PMP-47 | Khảo sát nguồn dữ liệu và tính khả thi AI-01 | Nguyễn Thiên Phúc | In Review | Chờ nghiệm thu |
+| PMP-48 | Khảo sát nguồn dữ liệu và tính khả thi AI-02 | Nguyễn Thiên Phúc | In Review | Chờ nghiệm thu |
+| PMP-49 | Đánh giá tài nguyên, tích hợp AI và kết luận Go/No-Go G0 | Nguyễn Thiên Phúc | In Progress | Đang thực hiện, chưa có kết luận cuối cùng |
 
-Trạng thái Jira phản ánh tiến độ thực hiện nhiệm vụ, trong khi trạng thái tích hợp G0 phản ánh mức độ kết quả đã được kiểm tra và sử dụng làm căn cứ xác nhận chính sách.
+Trạng thái Jira phản ánh tiến độ thực hiện nhiệm vụ. Trạng thái tích hợp G0 phản ánh mức độ kết quả đã được kiểm tra và sử dụng làm căn cứ xác nhận chính sách.
 
-PMP-40 đã hoàn thành trên Jira nhưng kết quả vẫn cần được đối chiếu với nội dung Decision Log trước khi cập nhật các quyết định liên quan.
+PMP-40 đã được nghiệm thu tài liệu và Pull Request #24 đã merge. Các kết quả E1–E10 được sử dụng làm căn cứ kỹ thuật trong phạm vi đã kiểm chứng.
 
-PMP-47 và PMP-48 đang ở trạng thái In Review, chưa được mặc định là đã nghiệm thu.
+PMP-29 đã hoàn thiện báo cáo tổng hợp và gửi Pull Request #33. Kết quả đang chờ reviewer kiểm tra, chưa được ghi nhận là nghiệm thu cuối cùng.
 
-Các nhiệm vụ chưa có kết quả nghiệm thu tiếp tục được quản lý ở trạng thái Pending.
+PMP-47 và PMP-48 đang ở In Review, chưa mặc định là đã nghiệm thu. PMP-49 đang tiếp tục tổng hợp kết quả đánh giá AI. PMP-32 chưa bắt đầu theo trạng thái Jira hiện tại.
 
-Việc hoàn thành nhiệm vụ khảo sát không mặc nhiên đồng nghĩa các chính sách G0 đã được xác nhận.
+Các nhiệm vụ chưa có kết quả nghiệm thu tiếp tục được theo dõi. Những quyết định chưa đủ căn cứ xác nhận vẫn giữ trạng thái Pending.
 
 
 ### 9.4. Kế hoạch tiếp nhận và tích hợp kết quả
