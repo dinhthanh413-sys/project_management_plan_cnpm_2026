@@ -1490,7 +1490,7 @@ Phiên bản v0.3 tập trung hoàn thiện khả năng quản lý, truy vết v
 
 - Bổ sung phương án phân định thẩm quyền xác nhận từng nhóm chính sách.
 - Hoàn thiện quy ước mã định danh và căn cứ truy vết yêu cầu.
-- Cập nhật trạng thái nhiệm vụ phụ thuộc theo Jira tại ngày /12/2026.
+Cập nhật trạng thái nhiệm vụ phụ thuộc theo Jira tại ngày 22/12/2026.
 - Làm rõ cách tiếp nhận kết quả Fit-Gap và đánh giá khả thi AI.
 - Bổ sung công thức và chỉ số xác nhận chính sách tại Mục 13.
 - Bổ sung yêu cầu về biên bản họp và minh chứng thực tế tại Mục 12.2 và 14.3. 
@@ -1508,7 +1508,7 @@ Các nội dung chưa đủ căn cứ xác nhận bao gồm:
 - Đồng bộ mã BRR/DEC, nội dung và nguồn tham chiếu với PMP-33, PMP-34 và PMP-35.
 - Tiếp tục khai thác kết quả PMP-40 đã nghiệm thu trong phạm vi E1–E10; không suy rộng kết quả kiểm chứng ngoài phạm vi báo cáo.
 - Theo dõi nghiệm thu PMP-29 (PR #33), hiện đang In Review.
-- Kết quả nghiệm thu PMP-29 và PMP-32.
+- Theo dõi PMP-32, hiện ở trạng thái To Do và chưa có kết quả đánh giá khả thi AI để tích hợp.
 - Kết quả nghiệm thu PMP-47 và PMP-48.
 - Kết quả thực hiện PMP-49.
 - Tính nhất quán của toàn bộ liên kết truy vết với các tài liệu phân tích yêu cầu liên quan.
@@ -1548,6 +1548,6 @@ Gate G0 chỉ được xác nhận đạt khi đáp ứng đầy đủ các đi�
 |---|---|---|---|
 | v0.1 | 18/12/2026 | Trần Đình Thành | Khởi tạo bản Draft Business Rules Register, Decision Log, ma trận truy vết và danh sách Pending G0. |
 | v0.2 | 19/12/2026 | Trần Đình Thành | Cập nhật tài liệu theo feedback lần 1 tại PMP-56 và PR #20. Bổ sung phân định thẩm quyền, quy ước truy vết, trạng thái nhiệm vụ phụ thuộc, kế hoạch tích hợp kết quả khảo sát, quản lý Pending G0, thông tin bàn giao và checklist nghiệm thu. |
-| v0.3 | 21/12/2026 | Trần Đình Thành | Cập nhật theo feedback review PR #20. Hoàn thiện mục 9.3 về trạng thái nhiệm vụ phụ thuộc; cập nhật thông tin bàn giao tại mục 14.1; rà soát checklist nghiệm thu tại mục 15; bổ sung chỉ số xác nhận chính sách tại mục 13; cập nhật kết luận trạng thái G0 tại mục 16. Giữ nguyên 13 quyết định ở trạng thái Pending do chưa có minh chứng xác nhận thực tế. |
+| v0.3 | 22/12/2026 | Trần Đình Thành | Cập nhật theo feedback review PR #20. Hoàn thiện mục 9.3 về trạng thái nhiệm vụ phụ thuộc; cập nhật thông tin bàn giao tại mục 14.1; rà soát checklist nghiệm thu tại mục 15; bổ sung chỉ số xác nhận chính sách tại mục 13; cập nhật kết luận trạng thái G0 tại mục 16. Giữ nguyên 13 quyết định ở trạng thái Pending do chưa có minh chứng xác nhận thực tế. |
 
 **Nguyên tắc quản lý phiên bản:** Các phiên bản tài liệu chỉ phản ánh lịch sử chỉnh sửa và cập nhật nội dung. Việc tăng phiên bản không đồng nghĩa các quyết định chính sách hoặc Gate G0 đã được phê duyệt.
