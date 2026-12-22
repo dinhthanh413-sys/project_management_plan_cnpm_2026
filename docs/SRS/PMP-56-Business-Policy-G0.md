@@ -1365,16 +1365,16 @@ Các quyết định chỉ được chuyển sang Confirmed khi có đầy đủ
 | Pull Request | [PR #20](https://github.com/dinhthanh413-sys/project_management_plan_cnpm_2026/pull/20) |
 | Trạng thái Pull Request | Open - Chưa merge |
 | Bàn giao lần đầu | 18/12/2026 |
-| Cập nhật gần nhất | 21/12/2026 |
+| Cập nhật gần nhất | 22/12/2026 |
 | Trạng thái nghiệm thu | Chờ reviewer kiểm tra lại |
-| Kết quả Fit-Gap | PMP-40 Done; chờ đối chiếu và tích hợp kết quả |
-| Kết quả đánh giá AI | PMP-47 và PMP-48 In Review; PMP-49 và PMP-32 chưa hoàn thành |
+| Kết quả Fit-Gap | PMP-40 Done; đã tích hợp kết quả E1–E10 trong phạm vi đã kiểm chứng |
+| Kết quả đánh giá khả thi AI (PMP-32, PMP-49) | PMP-47 và PMP-48 In Review; PMP-49 In Progress; PMP-32 To Do |
 | Minh chứng xác nhận chính sách | Pending |
 | Biên bản họp xác nhận | Pending - Chưa có biên bản xác nhận thực tế |
 | 13 quyết định chính sách | Pending |
 | Gate G0 | Pending |
 
-Thông tin bàn giao được cập nhật theo trạng thái Jira và GitHub tại ngày 21/12/2026. Các kết quả chưa được nghiệm thu hoặc chưa có minh chứng thực tế tiếp tục được ghi nhận là Pending.
+Thông tin bàn giao được cập nhật theo trạng thái Jira và GitHub tại ngày 22/12/2026. Các kết quả chưa được nghiệm thu hoặc chưa có minh chứng thực tế tiếp tục được ghi nhận là Pending.
 
 ### 14.2. Minh chứng nghiệm thu và phản hồi
 
@@ -1506,7 +1506,8 @@ Các nội dung chưa đủ căn cứ xác nhận bao gồm:
 - Người có thẩm quyền xác nhận chính thức từng nhóm chính sách.
 - Biên bản họp xác nhận chính sách nghiệp vụ tại `docs/meetings/` và Confluence.
 - Đồng bộ mã BRR/DEC, nội dung và nguồn tham chiếu với PMP-33, PMP-34 và PMP-35.
-- Đối chiếu và tích hợp kết quả PMP-40.
+- Tiếp tục khai thác kết quả PMP-40 đã nghiệm thu trong phạm vi E1–E10; không suy rộng kết quả kiểm chứng ngoài phạm vi báo cáo.
+- Theo dõi nghiệm thu PMP-29 (PR #33), hiện đang In Review.
 - Kết quả nghiệm thu PMP-29 và PMP-32.
 - Kết quả nghiệm thu PMP-47 và PMP-48.
 - Kết quả thực hiện PMP-49.
@@ -1526,8 +1527,8 @@ Các nội dung này chỉ được cập nhật khi có sản phẩm, dữ li�
 | 13 quyết định chính sách | 0/13 Confirmed - 13/13 Pending |
 | 16 nội dung cần xác nhận | Pending |
 | Tỷ lệ xác nhận chính sách | 0% |
-| Kết quả Fit-Gap | PMP-40 Done, chờ đối chiếu và tích hợp |
-| Kết quả đánh giá khả thi AI | Chưa hoàn thành |
+| Kết quả Fit-Gap | PMP-40 Done; kết quả E1–E10 đã được tích hợp làm căn cứ kỹ thuật có giới hạn |
+| Kết quả đánh giá khả thi AI | PMP-47/PMP-48 In Review; PMP-49 In Progress; PMP-32 To Do |
 | Biên bản xác nhận chính sách | Pending |
 | Đồng bộ mã BRR/DEC | Chưa hoàn thành |
 | Nghiệm thu tài liệu | Chờ reviewer kiểm tra lại |
