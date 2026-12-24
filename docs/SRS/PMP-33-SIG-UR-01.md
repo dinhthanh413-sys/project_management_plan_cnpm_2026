@@ -531,9 +531,6 @@ Trạng thái quy tắc: Specified theo PMP-56. Các quyết định chính sác
 |---|---:|
 | Business Requirement | 1 |
 | Business Rules được truy vết trong PMP-33 | 9 mã |
-Số lượng 9 mã là số Business Rules được sử dụng trong phạm vi truy vết của PMP-33, không phải tổng số Business Rules của toàn phân hệ Sign.
-
-PMP-56 quản lý tổng cộng 45 Business Rules. Các quy tắc được lựa chọn trong PMP-33 phải tiếp tục đối chiếu với Business Rules Register và Decision Log của PMP-56.
 | User Requirement | 1 |
 | Main Flow | 1 |
 | Bước trong Main Flow | 5 |
@@ -544,6 +541,15 @@ PMP-56 quản lý tổng cộng 45 Business Rules. Các quy tắc được lựa
 | Acceptance Criteria tổng quát | 1 |
 | Acceptance Criteria phân rã | 13 |
 | Chính sách cần xác nhận G0 | 6 |
+
+Số lượng 9 mã là số Business Rules được sử dụng
+trong phạm vi truy vết của PMP-33, không phải tổng số
+Business Rules của toàn phân hệ Sign.
+
+PMP-56 quản lý tổng cộng 45 Business Rules.
+Các quy tắc được lựa chọn trong PMP-33 phải tiếp tục
+đối chiếu với Business Rules Register và Decision Log
+của PMP-56.
 
 ### 10.5. Đánh giá khả năng truy vết
 
