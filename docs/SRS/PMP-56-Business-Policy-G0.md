@@ -13,8 +13,8 @@
 | Người thực hiện | Trần Đình Thành |
 | Reviewer | Nguyễn Quốc Tuấn  |
 | Ngày lập | 18/12/2026 |
-| Ngày cập nhật | 22/12/2026 |
-| Phiên bản | v0.3 |
+| Ngày cập nhật | 25/12/2026 |
+| Phiên bản | v0.4 |
 | Trạng thái tài liệu | Draft |
 | Trạng thái Gate G0 | Pending |
 | Baseline kỹ thuật | Odoo 19.0 Community |
@@ -84,6 +84,9 @@ Các nội dung trên được thực hiện tại những nhiệm vụ và giai
 | SRC-08 | Jira PMP-29 và PMP-40 | Khảo sát Fit-Gap |
 | SRC-09 | Jira PMP-32 và PMP-49 | Đánh giá khả thi AI tại G0 |
 | SRC-10 | Jira PMP-33 đến PMP-39 | Phân tích chi tiết các User Requirements |
+| SRC-11 | FPT.eContract – Hướng dẫn ký tài liệu | Phương thức ký ảnh có xác thực OTP qua SMS hoặc email; phân biệt với ký số |
+| SRC-12 | FPT.eContract – Chính sách xử lý dữ liệu cá nhân, mục 3.2 | Điều kiện sử dụng SMS OTP và Email OTP |
+| SRC-13 | Nestlé Việt Nam – FPT.eContract: Xem xét/Ký/Điều phối luồng ký | Minh chứng hướng dẫn người dùng và thao tác OTP trong quy trình triển khai thực tế |
 
 SRC-01 là căn cứ trực tiếp để xây dựng Business Rules Register trong phiên bản v0.1.
 
@@ -119,6 +122,18 @@ Nguồn tham khảo Docusign không đồng nghĩa nhóm được phép sử d�
 | PMP-47 | Khả thi SIG-AI-01 | [Jira](https://dinhthanh413.atlassian.net/browse/PMP-47) |
 | PMP-48 | Khả thi SIG-AI-02 | [Jira](https://dinhthanh413.atlassian.net/browse/PMP-48) |
 | PMP-49 | Tổng hợp đánh giá AI tại G0 | [Jira](https://dinhthanh413.atlassian.net/browse/PMP-49) |
+
+### 3.4. Nguồn tham khảo bổ sung cho DEC-01
+
+| Mã nguồn | Tài liệu | Nội dung có thể đối chiếu | Giới hạn sử dụng |
+|---|---|---|---|
+| SRC-11 | [FPT.eContract – Ký tài liệu](https://econtract.fpt.com/bai-huong-dan/ky-tai-lieu/) | Mô tả ký ảnh có xác thực OTP qua SMS hoặc email; đồng thời liệt kê riêng USB Token, ký số từ xa và chứng thư số một lần. | Chứng minh hành vi và phương thức được sản phẩm FPT công bố, không chứng minh mọi phương thức có giá trị pháp lý như nhau. |
+| SRC-12 | [FPT.eContract – Chính sách xử lý dữ liệu cá nhân, mục 3.2](https://econtract.fpt.com/chinh-sach-xu-ly-du-lieu-ca-nhan/) | Nêu điều kiện sử dụng SMS OTP và Email OTP; SMS gắn với số điện thoại của người ký trong luồng, Email OTP gắn với email của người ký trong luồng. | Là điều kiện dịch vụ của FPT.eContract, không mặc nhiên là chính sách bắt buộc của dự án. |
+| SRC-13 | [Nestlé Việt Nam – FPT.eContract: Xem xét/Ký/Điều phối luồng ký (PDF)](https://www.nestle.com.vn/sites/g/files/pydnoa216/files/2022-07/3-FPT.eContract-Xem-xet-Ky-va-%C4%90ieu-phoi-luong-ky-tai-lieu.pdf) | Hướng dẫn thao tác ký có OTP qua email/SMS và phân biệt quy trình ký ảnh với ký số USB Token/FPT.eSignCloud. | Là tài liệu hướng dẫn sử dụng được công khai trên website Nestlé; không coi là toàn bộ quy chế nội bộ hoặc căn cứ pháp lý độc lập. |
+
+**Ghi nhận trải nghiệm sử dụng:** Người phụ trách PMP-56 cho biết đã từng sử dụng eContract với xác thực OTP qua SMS/Email. Thông tin này được dùng làm đầu vào tham khảo trải nghiệm người dùng và định hướng lựa chọn phương thức PoC; không thay thế tài liệu sản phẩm, xác nhận của chủ nghiệp vụ hoặc đánh giá pháp lý.
+
+**Nguyên tắc đối chiếu:** OTP SMS/Email trong luồng ký ảnh phải được phân biệt với OTP dùng để đăng nhập/xác thực tài khoản và với OTP được sử dụng trong quy trình ký số bằng chứng thư số. Việc một thao tác có OTP không tự động biến chữ ký ảnh thành chữ ký số.
 
 ## 4. Quy ước quản lý quy tắc và quyết định
 
@@ -277,35 +292,57 @@ Toàn bộ 45 quy tắc được ghi nhận ở trạng thái Specified trong b�
 #### Căn cứ
 
 - SRC-01, mục 1, mục 5, mục 9 và mục 11.
-- SIG-FR-03, SIG-MF-03.
-- SIG-RQ-CORE-03.
+- SRC-11 – FPT.eContract, hướng dẫn ký tài liệu.
+- SRC-12 – FPT.eContract, điều kiện sử dụng SMS OTP và Email OTP.
+- SRC-13 – Nestlé Việt Nam, hướng dẫn xem xét/ký/điều phối luồng ký.
+- SIG-FR-03, SIG-MF-03 và SIG-RQ-CORE-03.
 
 #### Vấn đề cần xác nhận
 
-Hệ thống cần xác định rõ phương thức thực hiện quyết định ký và giới hạn của từng phương thức.
+Hệ thống cần xác định rõ phương thức thể hiện quyết định ký, phương thức xác thực người ký và phạm vi giá trị của từng phương thức.
 
-Các phương án có thể xem xét:
+Tài liệu FPT.eContract công khai phân biệt ký ảnh thông thường, ký ảnh có xác thực OTP qua SMS/email, ký số USB Token, ký số từ xa và ký số sử dụng chứng thư số một lần. Vì vậy, không được gom các phương thức này thành một loại duy nhất chỉ vì đều xuất hiện trong quy trình eContract.
 
-1. Xác nhận đồng ý hoặc từ chối trong hệ thống bằng tài khoản đã xác thực.
-2. Ký điện tử bằng cơ chế ghi nhận ý chí và bộ chứng cứ phù hợp.
-3. Tích hợp dịch vụ chữ ký số hoặc chứng thư số từ nhà cung cấp được xác nhận.
+Người phụ trách PMP-56 đã có trải nghiệm sử dụng eContract với xác thực OTP SMS/Email. Trải nghiệm này phù hợp để tham khảo luồng thao tác người dùng, nhưng không được xem là bằng chứng độc lập về danh tính pháp lý, tính toàn vẹn hoặc giá trị pháp lý của mọi giao dịch.
 
-Các phương án trên không mặc nhiên có giá trị pháp lý tương đương.
+#### Phân biệt phương thức
+
+| Phương thức | Cách hiểu trong PMP-56 | Giới hạn cần lưu ý |
+|---|---|---|
+| Ký ảnh thông thường | Người ký chọn chữ ký ảnh đã lưu, tải ảnh hoặc vẽ chữ ký lên tài liệu. | Không mặc nhiên có bước xác thực OTP và không được gọi là chữ ký số. |
+| Ký ảnh có xác thực SMS OTP | Người ký xác nhận thao tác ký bằng mã OTP gửi đến số điện thoại đã khai báo trong luồng ký. | OTP hỗ trợ xác thực quyền kiểm soát kênh SMS tại thời điểm giao dịch; không tự chứng minh đầy đủ danh tính pháp lý. |
+| Ký ảnh có xác thực Email OTP | Người ký xác nhận thao tác ký bằng mã OTP gửi đến email đã khai báo trong luồng ký. | OTP hỗ trợ xác thực quyền kiểm soát hộp thư tại thời điểm giao dịch; không tự chứng minh đầy đủ danh tính pháp lý. |
+| Ký số USB Token/Remote CA/Cloud CA | Sử dụng chứng thư và dịch vụ ký số phù hợp với phương thức được cung cấp. | Là phạm vi khác với ký ảnh có OTP; cần xác minh chứng thư, nhà cung cấp và điều kiện pháp lý tương ứng. |
 
 #### Phương án đề xuất
 
-Ưu tiên xây dựng quy trình review và tuyến ký nội bộ trên Odoo Community để kiểm chứng nghiệp vụ cốt lõi.
+Đối với PoC eContract của nhóm, chọn **ký ảnh có xác thực OTP SMS hoặc Email** làm phương thức ký cần ưu tiên khảo sát và triển khai.
 
-Chỉ mở rộng sang cơ chế ký điện tử hoặc tích hợp chữ ký số khi có đủ căn cứ kỹ thuật, pháp lý và chính sách được phê duyệt.
+Định hướng nghiệp vụ:
+
+1. Người khởi tạo chọn phương thức xác thực cho từng người ký theo thông tin liên hệ đã được xác nhận.
+2. Hệ thống phải hỗ trợ cấu hình SMS OTP hoặc Email OTP; không tự chuyển kênh nếu chưa có quy tắc và sự đồng ý phù hợp.
+3. Mã OTP phải gắn với đúng hồ sơ, phiên bản tài liệu, người ký và hành động ký.
+4. Chỉ ghi nhận quyết định ký sau khi OTP hợp lệ và các điều kiện quyền/trạng thái được kiểm tra.
+5. OTP phải có thời hạn, chỉ sử dụng một lần, giới hạn số lần thử và có cơ chế gửi lại an toàn.
+6. Không lưu OTP dạng rõ trong log hoặc bộ chứng cứ; chỉ lưu dữ liệu sự kiện cần thiết để truy vết.
+7. Giao diện và bộ chứng cứ phải thể hiện rõ đây là ký ảnh có xác thực OTP, không hiển thị hoặc quảng bá thành ký số nếu chưa có chứng thư số và cơ chế ký số tương ứng.
+8. Nếu môi trường PoC chưa có SMS gateway hoặc thông tin tích hợp hợp lệ, nhóm chỉ được nghiệm thu kênh SMS sau khi có kiểm thử thật; không khai báo SMS đã hoạt động dựa trên mock hoặc ảnh giao diện. Email OTP và SMS OTP phải có kết quả kiểm chứng riêng.
+
+Việc lựa chọn OTP SMS/Email cho PoC là **phương án đề xuất của nhóm**, chưa phải chính sách đã được chủ nghiệp vụ hoặc giảng viên xác nhận. Chi tiết số lần thử, thời hạn OTP, thời gian chờ gửi lại, nhà cung cấp SMS và điều kiện xác minh người ký được quản lý liên kết với DEC-02 và các yêu cầu bảo mật tương ứng.
 
 #### Nội dung còn Pending
 
-- Loại ký chính thức được sử dụng.
-- Phạm vi hồ sơ được áp dụng.
-- Điều kiện xác nhận ý chí người ký.
-- Yêu cầu chứng thư và nhà cung cấp nếu có.
+- Xác nhận chính thức ký ảnh có OTP SMS/Email là phương thức PoC được chấp nhận.
+- Xác định loại hồ sơ và đối tượng ký được phép sử dụng từng kênh.
+- Chọn kênh mặc định hay cho phép người khởi tạo lựa chọn theo từng người ký.
+- Xác định chính sách thời hạn OTP, số lần thử, thời gian khóa và gửi lại; không tự sao chép thông số của nhà cung cấp.
+- Xác định nhà cung cấp SMS, chi phí, sender ID, giới hạn gửi và điều kiện tích hợp.
+- Xác định yêu cầu đối với email gửi OTP và khả năng kiểm soát gửi thư trong môi trường triển khai.
+- Xác nhận ranh giới giữa xác thực OTP, ký ảnh điện tử và chữ ký số trong phạm vi báo cáo.
+- Xác định phương thức ký số/chứng thư số nếu có yêu cầu mở rộng ngoài PoC.
 
-Trạng thái: Pending G0.
+Trạng thái: Proposed; Pending G0.
 
 ### 6.2. Mức xác minh người ký – SIG-G0-DEC-02
 
@@ -885,7 +922,7 @@ Việc reviewer chấp thuận Pull Request không mặc nhiên đồng nghĩa c
 
 | Mã quyết định | Vấn đề | Phương án đề xuất | Vai trò cần xác nhận | Căn cứ | Trạng thái |
 |---|---|---|---|---|---|
-| SIG-G0-DEC-01 | Phương thức ký | Ưu tiên review/tuyến ký nội bộ; mở rộng khi đủ căn cứ | Chủ nghiệp vụ; người phụ trách phạm vi đồ án | SRC-01, mục 9, 11 | Pending |
+| SIG-G0-DEC-01 | Phương thức ký | Ưu tiên ký ảnh có xác thực OTP SMS/Email cho PoC; phân biệt với chữ ký số và chỉ mở rộng khi đủ căn cứ | Chủ nghiệp vụ; người phụ trách phạm vi đồ án | SRC-01, SRC-11, SRC-12, SRC-13; SIG-FR-03 | Pending |
 | SIG-G0-DEC-02 | Mức xác minh | Xác thực tài khoản và kiểm tra quyền theo hồ sơ cho PoC nội bộ | Chủ nghiệp vụ; người phụ trách bảo mật | SRC-01, MF-02, CORE-02 | Pending |
 | SIG-G0-DEC-03 | Thứ tự ký | Xem xét tuần tự, song song và kết hợp | Chủ nghiệp vụ | SRC-01, MF-01, MF-04 | Pending |
 | SIG-G0-DEC-04 | Thời hạn | Quản lý theo chính sách cấu hình, không tự đặt số ngày | Chủ nghiệp vụ | SRC-01, MF-01, MF-02 | Pending |
@@ -912,7 +949,7 @@ Bảng dưới đây xác định vai trò dự kiến tham gia phân tích, đ�
 
 | Mã quyết định | Nhóm chính sách | Người phụ trách đề xuất dự kiến | Vai trò có thẩm quyền xác nhận dự kiến | Trạng thái |
 | --- | --- | --- | --- | --- |
-| SIG-G0-DEC-01 | Phương thức ký | Trần Đình Thành | Chủ nghiệp vụ hoặc người được ủy quyền | Pending |
+| SIG-G0-DEC-01 | Phương thức ký (ký ảnh OTP SMS/Email cho PoC) | Trần Đình Thành | Chủ nghiệp vụ hoặc người được ủy quyền | Pending |
 | SIG-G0-DEC-02 | Mức xác minh người ký | Trần Đình Thành | Chủ nghiệp vụ và người phụ trách an toàn thông tin | Pending |
 | SIG-G0-DEC-03 | Thứ tự ký và ký song song | Trần Đình Thành | Chủ nghiệp vụ | Pending |
 | SIG-G0-DEC-04 | Thời hạn ký và lời mời | Trần Đình Thành | Chủ nghiệp vụ | Pending |
@@ -1281,7 +1318,7 @@ Các trạng thái trên không được sử dụng thay thế cho nhau. Ví d�
 
 Việc hoàn thành bản Draft hoặc merge PR không đủ để tuyên bố Gate G0 đã đạt.
 
-## 13. Tổng hợp trạng thái tại phiên bản v0.3
+## 13. Tổng hợp trạng thái tại phiên bản v0.4
 
 Hai bộ trạng thái được dùng trong mục này: quy tắc nghiệp vụ (BRR) đi từ
 Specified đến Confirmed; quyết định chính sách (DEC) đi từ Pending đến Confirmed.
@@ -1311,7 +1348,7 @@ Tỷ lệ xác nhận chính sách được tính theo công thức:
 
 Tỷ lệ xác nhận chính sách = (Số quyết định có trạng thái Confirmed / Tổng số quyết định cần xác nhận) × 100%.
 
-Tại thời điểm cập nhật phiên bản v0.3 ngày 22/12/2026, Decision Log ghi nhận:
+Tại thời điểm cập nhật phiên bản v0.4 ngày 25/12/2026, Decision Log ghi nhận:
 
 | Chỉ số | Giá trị |
 |---|---:|
@@ -1360,7 +1397,7 @@ Các quyết định chỉ được chuyển sang Confirmed khi có đầy đủ
 | Reviewer | Nguyễn Quốc Tuấn |
 | Branch | `PMP-56-business-policy-g0` |
 | Tài liệu kỹ thuật | `docs/SRS/PMP-56-Business-Policy-G0.md` |
-| Phiên bản tài liệu | v0.3 - Draft |
+| Phiên bản tài liệu | v0.4 - Draft |
 | Commit bàn giao lần đầu | `ee24917` |
 | Pull Request | [PR #20](https://github.com/dinhthanh413-sys/project_management_plan_cnpm_2026/pull/20) |
 | Trạng thái Pull Request | Open - Chưa merge |
@@ -1523,7 +1560,7 @@ Các nội dung này chỉ được cập nhật khi có sản phẩm, dữ li�
 
 | Nội dung | Trạng thái |
 |---|---|
-| Phiên bản tài liệu | v0.3 - Draft |
+| Phiên bản tài liệu | v0.4 - Draft |
 | Phân tích quy tắc nghiệp vụ | Đã đặc tả |
 | Phân định thẩm quyền | Proposed |
 | 13 quyết định chính sách | 0/13 Confirmed - 13/13 Pending |
@@ -1551,5 +1588,6 @@ Gate G0 chỉ được xác nhận đạt khi đáp ứng đầy đủ các đi�
 | v0.1 | 18/12/2026 | Trần Đình Thành | Khởi tạo bản Draft Business Rules Register, Decision Log, ma trận truy vết và danh sách Pending G0. |
 | v0.2 | 19/12/2026 | Trần Đình Thành | Cập nhật tài liệu theo feedback lần 1 tại PMP-56 và PR #20. Bổ sung phân định thẩm quyền, quy ước truy vết, trạng thái nhiệm vụ phụ thuộc, kế hoạch tích hợp kết quả khảo sát, quản lý Pending G0, thông tin bàn giao và checklist nghiệm thu. |
 | v0.3 | 22/12/2026 | Trần Đình Thành | Cập nhật theo feedback review PR #20. Hoàn thiện mục 9.3 về trạng thái nhiệm vụ phụ thuộc; cập nhật thông tin bàn giao tại mục 14.1; rà soát checklist nghiệm thu tại mục 15; bổ sung chỉ số xác nhận chính sách tại mục 13; cập nhật kết luận trạng thái G0 tại mục 16. Giữ nguyên 13 quyết định ở trạng thái Pending do chưa có minh chứng xác nhận thực tế. |
+| v0.4 | 25/12/2026 | Trần Đình Thành | Bổ sung nguồn FPT.eContract và hướng dẫn sử dụng công khai tại Nestlé Việt Nam; cập nhật SIG-G0-DEC-01 theo phương án ký ảnh có xác thực OTP SMS/Email cho PoC; phân biệt ký ảnh OTP với ký số; bổ sung điều kiện, giới hạn và các nội dung Pending; đồng bộ Decision Log và cập nhật trạng thái tài liệu. Không chuyển quyết định nào sang Confirmed. |
 
 **Nguyên tắc quản lý phiên bản:** Các phiên bản tài liệu chỉ phản ánh lịch sử chỉnh sửa và cập nhật nội dung. Việc tăng phiên bản không đồng nghĩa các quyết định chính sách hoặc Gate G0 đã được phê duyệt.
