@@ -305,12 +305,12 @@ Nguồn: REQUIREMENTS.md, mục 5.
 
 | Mã FR | Tên chức năng | Main Flow | Business Rules |
 |---|---|---|---|
-| SIG-FR-01-01 | Lựa chọn tài liệu và phiên bản | S01 | SIG-G0-BRR-01, 01-02 |
-| SIG-FR-01-02 | Xác định checksum tài liệu | S01 | SIG-G0-BRR-02, 01-03 |
-| SIG-FR-01-03 | Thiết lập người ký, vai trò và thứ tự | S02 | SIG-G0-BRR-05, 01-05, 01-10 |
+| SIG-FR-01-01 | Lựa chọn tài liệu và phiên bản | S01 | SIG-G0-BRR-01, SIG-G0-BRR-30 |
+| SIG-FR-01-02 | Xác định checksum tài liệu | S01 | SIG-G0-BRR-02, SIG-G0-BRR-03 |
+| SIG-FR-01-03 | Thiết lập người ký, vai trò và thứ tự | S02 | SIG-G0-BRR-04, SIG-G0-BRR-05, SIG-G0-BRR-40 |
 | SIG-FR-01-04 | Xác định vị trí hoặc phần cần xác nhận | S03 | SIG-G0-BRR-04 |
-| SIG-FR-01-05 | Thiết lập phương thức xác minh và hạn ký | S04 | SIG-G0-BRR-06, 01-08 |
-| SIG-FR-01-06 | Kiểm tra và lưu hồ sơ nháp | S05 | SIG-G0-BRR-01 đến SIG-G0-BRR-40 |
+| SIG-FR-01-05 | Thiết lập phương thức xác minh và hạn ký | S04 | SIG-G0-BRR-06 |
+| SIG-FR-01-06 | Kiểm tra và lưu hồ sơ nháp | S05 | SIG-G0-BRR-01, SIG-G0-BRR-02, SIG-G0-BRR-03, SIG-G0-BRR-04, SIG-G0-BRR-05, SIG-G0-BRR-06, SIG-G0-BRR-30 |
 
 ### 8.3. SIG-FR-01-01 – Lựa chọn tài liệu và phiên bản
 
@@ -362,7 +362,7 @@ Thuật toán checksum và phương thức lưu trữ được xác định tron
 | Hậu điều kiện | Tuyến ký xác định được người tham gia, trách nhiệm và thứ tự tương ứng. |
 | Ngoại lệ | Người ký không hợp lệ hoặc thông tin tuyến ký không đáp ứng chính sách. |
 | Xử lý ngoại lệ | Thông báo và yêu cầu người khởi tạo chỉnh sửa. |
-| Acceptance Criteria | SIG-AC-01-04, SIG-AC-01-05, SIG-AC-01-08 |
+| Acceptance Criteria | SIG-AC-01-04, SIG-AC-01-05, SIG-AC-01-08, SIG-AC-01-10 |
 | Nguồn | Mục 4, SIG-MF-01, SIG-RQ-CORE-01 |
 
 Chính sách người ký hợp lệ và ký tuần tự/song song đang ở trạng thái Pending G0.
@@ -381,7 +381,7 @@ Chính sách người ký hợp lệ và ký tuần tự/song song đang ở tr�
 | Hậu điều kiện | Xác định được phần nội dung cần xác nhận trong hồ sơ. |
 | Ngoại lệ | Thông tin vị trí hoặc phần cần xác nhận không hợp lệ. |
 | Xử lý ngoại lệ | Yêu cầu chỉnh sửa thông tin trước khi hoàn thành việc chuẩn bị hồ sơ. |
-| Acceptance Criteria | SIG-AC-01-05, SIG-AC-01-06 |
+| Acceptance Criteria | SIG-AC-01-05, SIG-AC-01-06, SIG-AC-01-11 |
 | Nguồn | Mục 4, SIG-MF-01, SIG-RQ-CORE-01 |
 
 Cấu trúc tọa độ, loại trường ký và định dạng lưu trữ thuộc giai đoạn thiết kế.
@@ -400,7 +400,7 @@ Cấu trúc tọa độ, loại trường ký và định dạng lưu trữ thu�
 | Hậu điều kiện | Hồ sơ xác định được phương thức xác minh và hạn ký. |
 | Ngoại lệ | Phương thức xác minh hoặc hạn ký không đáp ứng chính sách. |
 | Xử lý ngoại lệ | Yêu cầu chỉnh sửa thông tin theo chính sách đã xác nhận. |
-| Acceptance Criteria | SIG-AC-01-05 |
+| Acceptance Criteria | SIG-AC-01-05, SIG-AC-01-12, SIG-AC-01-13 |
 | Nguồn | SIG-MF-01, SIG-RQ-CORE-01, Mục 11 |
 
 Không thực hiện xác minh danh tính hoặc xử lý hồ sơ hết hạn trong chức năng này.
@@ -419,7 +419,7 @@ Không thực hiện xác minh danh tính hoặc xử lý hồ sơ hết hạn t
 | Hậu điều kiện | Hồ sơ được lưu ở trạng thái Draft và ghi rõ nội dung, trách nhiệm ký. |
 | Ngoại lệ | Thiếu dữ liệu, người ký không hợp lệ hoặc phiên bản tài liệu thay đổi. |
 | Xử lý ngoại lệ | Thông báo và yêu cầu chỉnh sửa; không xác nhận hoàn thành bước chuẩn bị khi dữ liệu chưa hợp lệ. |
-| Acceptance Criteria | SIG-AC-01-02, SIG-AC-01-03, SIG-AC-01-04, SIG-AC-01-05, SIG-AC-01-06 |
+| Acceptance Criteria | SIG-AC-01-02, SIG-AC-01-03, SIG-AC-01-04, SIG-AC-01-05, SIG-AC-01-06, SIG-AC-01-09, SIG-AC-01-10, SIG-AC-01-11, SIG-AC-01-12, SIG-AC-01-13 |
 | Nguồn | SIG-FR-01, SIG-MF-01, SIG-AC-01, SIG-RQ-CORE-01 |
 
 ### 8.9. Ràng buộc triển khai
