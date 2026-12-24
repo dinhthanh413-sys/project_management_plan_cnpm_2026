@@ -502,8 +502,15 @@ PMP-33 thuộc giai đoạn phân tích yêu cầu. Các kết quả mong đợi
 | SIG-G0-BRR-30 | SIG-UR-01 | SIG-MF-01/S01, S05 và các đường truy cập | SIG-FR-01-01, SIG-FR-01-06 | SIG-AC-01-02 |
 | SIG-G0-BRR-34 | SIG-UR-01 | SIG-MF-01 / giới hạn phạm vi | SIG-FR-01 | SIG-AC-01-05 |
 | SIG-G0-BRR-40 | SIG-UR-01 | SIG-MF-01/S02 | SIG-FR-01-03 | SIG-AC-01-08 |
-
 Toàn bộ các dòng trong ma trận thuộc phạm vi phân rã SIG-BR-01 và được đối chiếu với SIG-FR-01, SIG-MF-01, SIG-AC-01 và SIG-RQ-CORE-01.
+**Lưu ý về SIG-G0-BRR-34:**
+
+Đây là quy tắc giới hạn tuyên bố pháp lý của phân hệ Sign. Quy tắc được ghi nhận như một ràng buộc xuyên suốt phạm vi SIG-BR-01, không phải một chức năng độc lập của SIG-FR-01-06.
+
+Việc chuẩn bị hồ sơ, lưu checksum hoặc ghi nhận lịch sử không đồng nghĩa hệ thống đã được xác nhận đáp ứng đầy đủ điều kiện pháp lý của chữ ký số.
+
+Trạng thái quy tắc: Specified theo PMP-56. Các quyết định chính sách liên quan đến giới hạn pháp lý tiếp tục Pending G0.
+
 
 ### 10.3. Truy vết Alternative Flow và ngoại lệ
 
@@ -523,7 +530,10 @@ Toàn bộ các dòng trong ma trận thuộc phạm vi phân rã SIG-BR-01 và 
 | Thành phần | Số lượng |
 |---|---:|
 | Business Requirement | 1 |
-| Business Rules phân rã | 9 |
+| Business Rules được truy vết trong PMP-33 | 9 mã |
+Số lượng 9 mã là số Business Rules được sử dụng trong phạm vi truy vết của PMP-33, không phải tổng số Business Rules của toàn phân hệ Sign.
+
+PMP-56 quản lý tổng cộng 45 Business Rules. Các quy tắc được lựa chọn trong PMP-33 phải tiếp tục đối chiếu với Business Rules Register và Decision Log của PMP-56.
 | User Requirement | 1 |
 | Main Flow | 1 |
 | Bước trong Main Flow | 5 |
@@ -577,6 +587,7 @@ Tài liệu Odoo 18 được sử dụng làm nguồn tham khảo hành vi theo 
 |---|---|---|---|---|
 | v0.1 | 18/12/2026 | Trần Đình Thành | Khởi tạo tài liệu và xây dựng bản nháp phân tích yêu cầu chuẩn bị hồ sơ và tuyến ký. | Draft |
 | v0.2 | 21/12/2026 | Trần Đình Thành | Sửa lỗi Markdown; đồng bộ Business Rules/Decision với PMP-56; tách trạng thái Specified và Pending G0; bổ sung AC ngoại lệ; làm rõ vòng đời Draft; bổ sung kiểm soát truy cập và giới hạn tuyên bố pháp lý; cập nhật truy vết PMP-17/PMP-22. | Draft |
+| v0.3 | 24/12/2026 | Trần Đình Thành | Hoàn thiện ánh xạ BRR-40 vào RTM; làm rõ ràng buộc BRR-34; rà soát thống kê và đồng bộ truy vết với PMP-56 v0.3. | Draft |
 
 ### 12.1. Nội dung cần xác nhận trước khi phát hành
 
