@@ -1,0 +1,953 @@
+# PMP-37 – SIG-UR-05: Đặc tả yêu cầu từ chối, hết hạn và thu hồi hồ sơ ký
+
+| Thuộc tính | Nội dung |
+|---|---|
+| Mã nhiệm vụ | PMP-37 |
+| Tên nhiệm vụ | Đặc tả yêu cầu từ chối, hết hạn và thu hồi hồ sơ ký |
+| Dự án | Odoo 19 – Sign ERP – CNPM 2026 |
+| Sprint | Sprint 2 |
+| Người thực hiện | Nguyễn Quốc Tuấn |
+| Reviewer | Trần Đình Thành |
+| Jira | https://dinhthanh413.atlassian.net/browse/PMP-37 |
+| User Requirement | SIG-UR-05 |
+| Business Requirement | SIG-BR-04 |
+| Functional Requirement | SIG-FR-05 |
+| Main Flow | SIG-MF-05 |
+| Detailed Requirements | SIG-RQ-CORE-05 |
+| Acceptance Criteria | SIG-AC-05 |
+| Baseline nghiệp vụ | PMP-56 v0.5 – Decision Log DEC-01 đến DEC-13 |
+| Nền tảng kỹ thuật | Odoo 19 Community |
+| Add-on dự kiến | `erp_sign_student` |
+| Phiên bản tài liệu | v0.6 – Revised after review |
+| Ngày cập nhật | 25/12/2026 |
+| Trạng thái | Revised Draft for Review |
+| Phạm vi | Đặc tả yêu cầu; không xác nhận chức năng đã triển khai hoặc kiểm thử runtime |
+
+---
+
+## 1. Mục tiêu
+
+Tài liệu mô tả các yêu cầu nghiệp vụ và chức năng liên quan đến ba tình huống kết thúc hoặc dừng luồng ký:
+
+- **Reject – Từ chối:** Người ký thực hiện quyền từ chối hồ sơ hoặc lượt ký được giao.
+- **Expire – Hết hạn:** Lời mời hoặc hồ sơ ký hết thời hạn hiệu lực theo chính sách.
+- **Revoke – Thu hồi:** Người có quyền chủ động hủy hồ sơ ký chưa hoàn tất.
+
+Mục tiêu là bảo đảm hệ thống xử lý nhất quán ba tình huống trên, bảo toàn lịch sử, ngăn các lượt ký không còn hợp lệ và duy trì khả năng truy vết.
+
+Tài liệu được cập nhật theo baseline PMP-56 v0.5. Các chính sách đã được Adopted for PoC được áp dụng trong phạm vi PoC, không tiếp tục ghi Pending như phiên bản trước.
+
+## 2. Phạm vi và ranh giới
+
+### 2.1. Trong phạm vi
+
+1. Xử lý từ chối của người ký.
+2. Xử lý hết hạn lời mời và hết hạn hồ sơ ký.
+3. Xử lý thu hồi hồ sơ Draft/Sent chưa hoàn tất.
+4. Kiểm tra quyền của Requester, Signer, Manager và Administrator.
+5. Bảo toàn các lượt đã ký và chặn các lượt chưa hoàn thành khi thu hồi.
+6. Quản lý token, lời mời, phiên bản và snapshot tài liệu.
+7. Ghi nhận lý do, tác nhân, thời điểm và sự kiện nghiệp vụ.
+8. Xử lý yêu cầu đồng thời giữa ký, từ chối, hết hạn và thu hồi.
+9. Xác định các điều kiện để hồ sơ được chuyển trạng thái kết thúc.
+10. Xây dựng Acceptance Criteria và RTM phục vụ kiểm thử ở giai đoạn triển khai.
+
+### 2.2. Ngoài phạm vi
+
+- Chỉnh sửa hoặc xóa hồ sơ đã Completed.
+- Thu hồi hồ sơ Completed.
+- Quy trình phê duyệt Revoke nhiều cấp như một bước mặc định.
+- Ký song song trong PoC.
+- Tích hợp thực tế nhà cung cấp chữ ký số hoặc xác nhận giá trị pháp lý.
+- Kiểm thử runtime Odoo trong nhiệm vụ đặc tả này.
+- Chính sách lưu trữ chứng cứ dài hạn theo pháp luật.
+- Tự động đưa ra quyết định nghiệp vụ bằng AI.
+
+### 2.3. Quan hệ với các luồng khác
+
+| Mã | Nội dung | Quan hệ |
+|---|---|---|
+| SIG-UR-01 | Chuẩn bị hồ sơ và tuyến ký | Cung cấp hồ sơ, phiên bản và tuyến ký |
+| SIG-UR-02 | Phát hành lời mời và xác minh | Cung cấp lời mời, token và kết quả xác minh |
+| SIG-UR-03 | Xem và thực hiện quyết định ký | Phát sinh quyết định ký hoặc từ chối |
+| SIG-UR-04 | Hoàn thành tuyến và lưu chứng cứ | Nhận kết quả khi tuyến ký kết thúc |
+| SIG-UR-05 | Từ chối, hết hạn và thu hồi | Phạm vi của tài liệu này |
+
+## 3. Tác nhân và quyền hạn
+
+### 3.1. Tác nhân
+
+| Tác nhân | Vai trò |
+|---|---|
+| Requester | Người tạo hồ sơ, quản lý hồ sơ do mình tạo |
+| Signer | Người được phân công một lượt ký cụ thể |
+| Manager | Người quản lý trong phạm vi công ty hoặc hồ sơ được phân công |
+| Administrator | Quản trị cấu hình kỹ thuật và hệ thống |
+| System | Xử lý hết hạn, vô hiệu token, cập nhật trạng thái và ghi sự kiện |
+
+PoC không có bước phê duyệt Revoke mặc định.
+
+### 3.2. Ma trận quyền theo DEC-08
+
+| Hành động | Requester | Signer | Manager | Administrator |
+|---|---|---|---|---|
+| Xem hồ sơ do mình tạo | Có | Không mặc nhiên | Trong phạm vi công ty hoặc được phân công | Theo quyền quản trị kỹ thuật; không mặc nhiên có quyền nghiệp vụ |
+| Xem lượt ký được giao | Theo quyền quản lý hồ sơ | Có | Trong phạm vi công ty hoặc được phân công | Không mặc nhiên có quyền ký |
+| Từ chối lượt ký của mình | Không | Có | Không ký thay người khác | Không |
+| Thu hồi hồ sơ Draft/Sent chưa hoàn tất | Có, nếu là người khởi tạo | Không | Có, nếu được phân quyền | Không mặc nhiên |
+| Xem lịch sử hồ sơ | Theo quyền quản lý | Phạm vi được giao | Trong phạm vi công ty hoặc được phân công | Theo quyền quản trị được cấp |
+| Sửa cấu hình kỹ thuật | Không | Không | Theo phân quyền riêng | Có |
+| Ký thay người khác | Không | Không | Không | Không |
+
+Mọi quyền truy cập phải được kiểm tra phía máy chủ thông qua ACL, record rules và kiểm tra nghiệp vụ. Việc ẩn nút trên giao diện không thay thế kiểm soát quyền.
+
+### 3.3. Nguyên tắc quyền
+
+- Requester chỉ quản lý hồ sơ do mình tạo trong phạm vi được cấp quyền.
+- Signer chỉ xem và thao tác lượt ký được giao.
+- Manager chỉ quản lý hồ sơ trong phạm vi công ty hoặc được phân công.
+- Administrator quản trị kỹ thuật nhưng không mặc nhiên có quyền ký thay.
+- Không tác nhân nào được phép sửa hoặc xóa lịch sử quyết định đã ghi nhận.
+- Không được sử dụng quyền quản trị kỹ thuật để vượt qua điều kiện ký thay người ký.
+
+## 4. Điều kiện nghiệp vụ và quy tắc nền
+
+### 4.1. Điều kiện chung
+
+Một hồ sơ được xử lý từ chối, hết hạn hoặc thu hồi phải xác định được:
+
+- Mã hồ sơ.
+- Người khởi tạo.
+- Danh sách người ký và thứ tự ký.
+- Trạng thái hồ sơ.
+- Trạng thái từng lượt ký.
+- Phiên bản và checksum tài liệu.
+- Thời hạn lời mời.
+- Thời hạn hồ sơ ký.
+- Token và trạng thái hiệu lực.
+- Lịch sử quyết định đã phát sinh.
+
+### 4.2. Thời hạn theo DEC-04
+
+PoC áp dụng các giá trị mặc định:
+
+| Loại thời hạn | Giá trị mặc định | Ý nghĩa |
+|---|---:|---|
+| Lời mời ký | 7 ngày | Thời gian hiệu lực của lời mời gửi cho người ký |
+| Hồ sơ ký | 30 ngày kể từ khi phát hành | Thời gian hiệu lực của toàn bộ hồ sơ ký |
+| OTP | 5 phút | Thời gian hiệu lực của một mã OTP |
+
+Các giá trị cấu hình và việc gia hạn phải tuân thủ baseline PMP-56. Không tự ý kéo dài thời hạn vượt chính sách.
+
+Ba loại thời hạn phải được quản lý độc lập:
+
+- Lời mời hết hạn không đồng nghĩa hồ sơ đã hết hạn.
+- OTP hết hạn không đồng nghĩa lời mời hoặc hồ sơ đã hết hạn.
+- Hồ sơ hết hạn là điều kiện kết thúc hiệu lực của hồ sơ theo chính sách.
+- Việc gia hạn chỉ thực hiện bởi tác nhân có quyền và phải ghi nhận lịch sử.
+
+### 4.3. Quy tắc Revoke theo DEC-06
+
+Requester là người khởi tạo hoặc Manager được phân quyền có thể thu hồi hồ sơ ở trạng thái Draft/Sent chưa hoàn tất (gồm cả Signing, xem 5.5).
+
+Điều kiện:
+
+1. Hồ sơ chưa Completed.
+2. Người thực hiện có quyền thu hồi.
+3. Người thực hiện nhập lý do thu hồi.
+4. Hệ thống kiểm tra lại trạng thái và quyền trước khi xử lý.
+5. Các lượt đã ký được bảo toàn.
+6. Các lượt chưa hoàn thành bị chặn và không thể tiếp tục ký.
+7. Token và lời mời liên quan bị vô hiệu theo chính sách.
+8. Hệ thống ghi nhận tác nhân, lý do và thời điểm thu hồi.
+
+Hồ sơ Completed không được sửa hoặc xóa. Nếu cần thay đổi nội dung, người dùng phải tạo hồ sơ mới và duy trì liên kết tham chiếu tới hồ sơ cũ.
+
+### 4.4. Phân biệt Reject, Expire và Revoke
+
+| Tình huống | Nguyên nhân | Tác nhân khởi phát | Kết quả |
+|---|---|---|---|
+| Reject | Người ký chủ động từ chối | Signer | Ghi nhận từ chối và kết thúc theo chính sách |
+| Expire | Hết thời hạn lời mời hoặc hồ sơ | System | Chặn thao tác không còn hiệu lực và ghi nhận hết hạn |
+| Revoke | Người có quyền chủ động hủy hồ sơ chưa hoàn tất | Requester hoặc Manager được phân quyền | Bảo toàn lượt đã ký, chặn lượt chưa hoàn thành |
+
+Không được sử dụng ba trạng thái này thay thế cho nhau.
+
+## 5. Mô hình trạng thái
+
+### 5.1. Trạng thái hồ sơ
+
+| Trạng thái | Ý nghĩa |
+|---|---|
+| Draft | Hồ sơ đang được chuẩn bị |
+| Sent | Hồ sơ đã phát hành và đang chờ xử lý |
+| Signing | Hồ sơ đang trong quá trình ký |
+| Completed | Tất cả lượt ký bắt buộc đã hoàn thành |
+| Rejected | Có quyết định từ chối làm kết thúc luồng theo quy tắc |
+| Expired | Hồ sơ hết thời hạn hiệu lực |
+| Revoked | Hồ sơ được người có quyền thu hồi khi chưa hoàn tất |
+
+Tên trạng thái là mô hình nghiệp vụ đề xuất cho PoC. Tên kỹ thuật cuối cùng cần được đối chiếu khi triển khai addon.
+
+### 5.2. Trạng thái lượt ký
+
+| Trạng thái | Ý nghĩa |
+|---|---|
+| Waiting | Chưa đến lượt xử lý |
+| Ready | Đã đến lượt và đủ điều kiện thực hiện |
+| Signed | Người ký đã hoàn thành lượt |
+| Rejected | Người ký từ chối |
+| Expired | Lượt ký hết hiệu lực |
+| Revoked | Lượt chưa hoàn thành bị chặn do hồ sơ thu hồi |
+
+PoC chỉ hỗ trợ tuyến ký tuần tự theo DEC-03. Không sử dụng nhánh song song hoặc nhiều người ký cùng lượt trong phạm vi PoC.
+
+### 5.3. Quy tắc chuyển trạng thái
+
+| Trạng thái hiện tại | Sự kiện | Điều kiện | Trạng thái đích |
+|---|---|---|---|
+| Draft | Phát hành | Hồ sơ hợp lệ | Sent |
+| Sent | Bắt đầu ký | Đến lượt đầu tiên | Signing |
+| Signing | Ký thành công | Lượt hợp lệ, đủ xác minh | Signing hoặc Completed |
+| Sent/Signing | Từ chối | Người ký đúng lượt | Rejected |
+| Sent/Signing | Hết hạn hồ sơ | Đã vượt thời hạn 30 ngày | Expired |
+| Draft/Sent/Signing | Thu hồi | Requester hoặc Manager đủ quyền, chưa Completed | Revoked |
+| Completed | Yêu cầu Revoke | Không hợp lệ | Giữ nguyên Completed |
+| Rejected/Expired/Revoked | Yêu cầu ký tiếp | Không hợp lệ | Giữ nguyên trạng thái kết thúc |
+
+Khi thu hồi, trạng thái các lượt đã Signed không bị thay đổi. Các lượt Waiting hoặc Ready chưa hoàn thành được chuyển sang trạng thái không còn khả năng thực hiện theo mô hình triển khai.
+
+### 5.4. Sơ đồ trạng thái hồ sơ
+
+```mermaid
+stateDiagram-v2
+    [*] --> Draft
+    Draft --> Sent: Phát hành
+    Sent --> Signing: Bắt đầu ký
+    Signing --> Completed: Đủ lượt bắt buộc
+    Sent --> Rejected: Từ chối
+    Signing --> Rejected: Từ chối
+    Sent --> Expired: Quá hạn hồ sơ
+    Signing --> Expired: Quá hạn hồ sơ
+    Draft --> Revoked: Thu hồi
+    Sent --> Revoked: Thu hồi
+    Signing --> Revoked: Thu hồi
+    Completed --> [*]
+    Rejected --> [*]
+    Expired --> [*]
+    Revoked --> [*]
+```
+
+Hồ sơ chỉ rời Draft, Sent, Signing sang trạng thái kết thúc; bốn trạng thái kết thúc không chuyển tiếp.
+
+### 5.5. Ánh xạ tên trạng thái
+
+| PMP-37 | PMP-34, PMP-35 |
+|---|---|
+| Hồ sơ Sent | Waiting |
+| Hồ sơ Signing | Signing |
+| Lượt Waiting | Not Ready |
+| Lượt Ready, Signed, Rejected | Giữ nguyên |
+
+"Sent" trong DEC-06 được hiểu là hồ sơ đã phát hành và chưa Completed, gồm cả Signing. Đây là diễn giải của PMP-37, cần reviewer xác nhận.
+
+## 6. Business Rules
+
+| Mã | Quy tắc |
+|---|---|
+| SIG-BRR-05-01 | Chỉ người ký được phân công mới có quyền từ chối lượt ký của mình. |
+| SIG-BRR-05-02 | Quyết định từ chối phải gắn với hồ sơ, lượt ký, người thực hiện và thời điểm. |
+| SIG-BRR-05-03 | Lời mời mặc định có hiệu lực 7 ngày theo DEC-04. |
+| SIG-BRR-05-04 | Hồ sơ ký mặc định có hiệu lực 30 ngày kể từ khi phát hành theo DEC-04. |
+| SIG-BRR-05-05 | OTP có hiệu lực 5 phút, tối đa 5 lần nhập sai và gửi lại cách nhau tối thiểu 60 giây. |
+| SIG-BRR-05-06 | Lời mời, hồ sơ và OTP phải có thời hạn độc lập. |
+| SIG-BRR-05-07 | Token cũ bị vô hiệu khi cấp token mới theo DEC-05. |
+| SIG-BRR-05-08 | Chỉ Requester hoặc Manager được phân quyền mới được Revoke hồ sơ chưa hoàn tất. |
+| SIG-BRR-05-09 | Revoke chỉ áp dụng với hồ sơ Draft/Sent chưa hoàn tất theo DEC-06. |
+| SIG-BRR-05-10 | Người thực hiện Revoke bắt buộc nhập lý do. |
+| SIG-BRR-05-11 | Revoke phải bảo toàn các lượt đã ký và chặn các lượt chưa hoàn thành. |
+| SIG-BRR-05-12 | Hồ sơ Completed không được sửa hoặc xóa; thay đổi phải tạo hồ sơ mới. |
+| SIG-BRR-05-13 | PoC chỉ hỗ trợ tuyến ký tuần tự theo DEC-03. |
+| SIG-BRR-05-14 | Mọi thao tác phải kiểm tra quyền ở máy chủ theo DEC-08. |
+| SIG-BRR-05-15 | Giao dịch hợp lệ commit đầu tiên quyết định trạng thái cuối cùng theo DEC-09. |
+| SIG-BRR-05-16 | Hệ thống phải sử dụng transaction, khóa bản ghi hoặc version check và idempotency để bảo đảm nhất quán. |
+| SIG-BRR-05-17 | Sự kiện Reject, Expire và Revoke phải được ghi nối tiếp vào lịch sử theo DEC-07. |
+| SIG-BRR-05-18 | Ký ảnh OTP SMS/Email không được mô tả là chữ ký số theo DEC-01 và DEC-10. |
+| SIG-BRR-05-19 | Thời hạn lưu chứng cứ pháp lý dài hạn nằm ngoài phạm vi PoC. |
+| SIG-BRR-05-20 | AI không được tự thực hiện Reject, Expire hoặc Revoke thay người có thẩm quyền. |
+| SIG-BRR-05-21 | Gia hạn chỉ do Requester hoặc Manager được phân quyền thực hiện trước khi hết hạn và phải ghi audit (DEC-04). |
+| SIG-BRR-05-22 | Từ chối, hết hạn, thu hồi phải ghi nhận lý do; hết hạn do System ghi nguyên nhân (PMP-56 BRR-25). |
+| SIG-BRR-05-23 | Kết quả từ chối, hết hạn, thu hồi phải được thông báo cho các bên liên quan. |
+
+## 7. Main Flow – SIG-MF-05
+
+### 7.1. Luồng chính Reject
+
+**Tiền điều kiện**
+
+- Hồ sơ ở trạng thái Sent hoặc Signing.
+- Người ký đã xác minh theo chính sách.
+- Người ký đang ở đúng lượt Ready.
+- Token và lời mời còn hiệu lực.
+- Hồ sơ chưa Completed, Expired hoặc Revoked.
+
+**Luồng xử lý**
+
+1. Signer mở hồ sơ được giao.
+2. Hệ thống xác minh danh tính và quyền truy cập.
+3. Hệ thống kiểm tra trạng thái hồ sơ và lượt ký.
+4. Hệ thống hiển thị đúng tài liệu và phiên bản đã phát hành.
+5. Signer chọn hành động từ chối.
+6. Hệ thống bắt buộc người ký nhập lý do từ chối.
+7. Signer xác nhận từ chối.
+8. Hệ thống khóa hoặc kiểm tra lại bản ghi để tránh xung đột.
+9. Hệ thống kiểm tra quyền, trạng thái, token và phiên bản.
+10. Hệ thống ghi nhận quyết định Reject, người thực hiện, thời điểm và thông tin liên quan.
+11. Hệ thống cập nhật trạng thái hồ sơ/lượt ký theo quy tắc.
+12. Hệ thống vô hiệu token không còn hợp lệ và ghi lịch sử.
+13. Hệ thống thông báo kết quả.
+
+**Hậu điều kiện**
+
+- Quyết định từ chối được ghi nhận.
+- Lịch sử không bị ghi đè.
+- Không cho phép gửi lại quyết định để tạo kết quả trùng.
+- Các lượt tiếp theo không được tự động thực hiện khi hồ sơ đã kết thúc do từ chối.
+
+### 7.2. Luồng chính Expire
+
+**Tiền điều kiện**
+
+- Lời mời hoặc hồ sơ đã được phát hành.
+- Có thời điểm hết hạn được xác định theo baseline.
+- Hệ thống có cơ chế kiểm tra thời hạn.
+
+**Luồng xử lý**
+
+1. System kiểm tra thời hạn lời mời và thời hạn hồ sơ.
+2. System phân biệt thời hạn lời mời 7 ngày với thời hạn hồ sơ 30 ngày.
+3. Nếu chỉ lời mời hết hạn, hệ thống chặn token/lời mời đó.
+4. Nếu hồ sơ chưa hết hạn, việc hết hạn lời mời không tự động làm hồ sơ chuyển Expired.
+5. Nếu hồ sơ vượt thời hạn 30 ngày, hệ thống kiểm tra lại trạng thái hồ sơ.
+6. Hệ thống kiểm tra hồ sơ chưa Completed, Rejected hoặc Revoked.
+7. Hệ thống ghi nhận sự kiện hết hạn.
+8. Hệ thống cập nhật trạng thái Expired nếu điều kiện hợp lệ.
+9. Hệ thống vô hiệu các token và lời mời liên quan.
+10. Hệ thống chặn các lượt ký chưa hoàn thành.
+11. Hệ thống ghi lịch sử và thông báo cho các bên liên quan.
+
+**Hậu điều kiện**
+
+- Lời mời hết hạn không thể tiếp tục được sử dụng.
+- Hồ sơ hết hạn không thể tiếp tục ký.
+- Các quyết định đã ghi nhận trước đó được bảo toàn.
+- Hệ thống không tự chuyển hồ sơ Completed sang Expired.
+
+### 7.3. Luồng chính Revoke
+
+**Tiền điều kiện**
+
+- Hồ sơ ở trạng thái Draft, Sent hoặc Signing và chưa Completed.
+- Người thực hiện là Requester hoặc Manager được phân quyền.
+- Hồ sơ chưa Completed.
+- Người thực hiện có lý do thu hồi.
+
+**Luồng xử lý**
+
+1. Requester hoặc Manager mở hồ sơ cần thu hồi.
+2. Hệ thống kiểm tra quyền quản lý hồ sơ theo DEC-08.
+3. Hệ thống kiểm tra trạng thái hồ sơ.
+4. Hệ thống chỉ cho phép thu hồi nếu hồ sơ Draft/Sent chưa hoàn tất.
+5. Người thực hiện chọn Revoke.
+6. Hệ thống yêu cầu nhập lý do thu hồi.
+7. Người thực hiện xác nhận thao tác.
+8. Hệ thống khóa hoặc kiểm tra lại bản ghi để tránh xung đột.
+9. Hệ thống kiểm tra lại quyền và trạng thái hiện tại.
+10. Hệ thống ghi nhận tác nhân, lý do và thời điểm thu hồi.
+11. Hệ thống chuyển hồ sơ sang Revoked.
+12. Hệ thống bảo toàn tất cả lượt đã Signed.
+13. Hệ thống chặn các lượt chưa hoàn thành.
+14. Hệ thống vô hiệu lời mời và token liên quan.
+15. Hệ thống ghi nối tiếp sự kiện vào lịch sử.
+16. Hệ thống thông báo kết quả cho các bên liên quan.
+
+**Hậu điều kiện**
+
+- Hồ sơ chuyển Revoked.
+- Lượt đã ký được giữ nguyên.
+- Lượt chưa hoàn thành không thể tiếp tục.
+- Hồ sơ Completed không bị sửa hoặc xóa.
+
+### 7.4. Activity Diagram (swimlane)
+
+```mermaid
+flowchart TD
+    subgraph LU["Người dùng"]
+        a["Signer đến lượt Ready từ chối, hoặc Requester, Manager có quyền thu hồi; nhập lý do"]
+        x["Báo lỗi, không đổi dữ liệu"]
+    end
+    subgraph LS["Odoo (erp_sign_student)"]
+        t["Tác vụ nền: hồ sơ quá hạn"]
+        b["Khóa bản ghi; kiểm tra quyền, đúng lượt tuần tự, hồ sơ chưa Completed, phiên bản"]
+        c{"Hợp lệ?"}
+        g["Thông báo các bên"]
+    end
+    subgraph LD["Cơ sở dữ liệu"]
+        d["Ghi Rejected, Expired hoặc Revoked; giữ lượt đã ký, chặn lượt chưa ký; vô hiệu token; ghi lịch sử"]
+        e{"Ghi thành công?"}
+        r["Rollback"]
+        f["Commit"]
+    end
+    a --> b
+    t --> b
+    b --> c
+    c -->|Không| x
+    c -->|Có| d
+    d --> e
+    e -->|Không| r
+    r --> x
+    e -->|Có| f
+    f --> g
+```
+
+Người dùng gửi yêu cầu; hệ thống khóa hồ sơ, kiểm tra quyền, trạng thái, phiên bản rồi ghi quyết định, lịch sử và vô hiệu token trong một giao dịch. Lỗi ghi thì rollback. Thông báo chỉ gửi sau khi commit. Hết hạn riêng lời mời không đổi trạng thái hồ sơ.
+
+![Activity PMP-37](diagrams/PMP-37-SIG-UR-05.svg)
+
+[File draw.io](diagrams/PMP-37-SIG-UR-05.drawio)
+
+## 8. Alternative Flow và Exception Flow
+
+### 8.1. Alternative Flow
+
+| Mã | Tình huống | Xử lý |
+|---|---|---|
+| AF-05-01 | Người ký từ chối nhưng không nhập lý do | Yêu cầu bổ sung lý do; không ghi nhận quyết định |
+| AF-05-02 | Lời mời hết hạn nhưng hồ sơ vẫn còn thời hạn | Chặn lời mời cũ; không tự động chuyển hồ sơ Expired |
+| AF-05-03 | Requester thu hồi hồ sơ chưa phát hành | Cho phép nếu hồ sơ ở Draft và đủ quyền |
+| AF-05-04 | Manager thu hồi hồ sơ trong phạm vi được phân công | Cho phép nếu hồ sơ Draft/Sent chưa hoàn tất và có lý do |
+| AF-05-05 | Hồ sơ có lượt đã ký trước khi Revoke | Giữ nguyên lượt đã ký, chặn lượt chưa hoàn thành |
+| AF-05-06 | Cần thay đổi hồ sơ đã Completed | Không cho sửa; yêu cầu tạo hồ sơ mới và liên kết hồ sơ cũ |
+| AF-05-07 | Cấp lại lời mời cho người ký | Vô hiệu token cũ và phát hành token mới theo DEC-05 |
+| AF-05-08 | Người ký gửi lại cùng yêu cầu | Trả kết quả đã ghi nhận, không tạo quyết định mới |
+| AF-05-09 | Gia hạn trước khi hết hạn | Kiểm tra quyền, cập nhật hạn, ghi audit; đã hết hạn thì từ chối gia hạn |
+
+### 8.2. Exception Flow
+
+| Mã | Tình huống | Xử lý |
+|---|---|---|
+| EX-05-01 | Người không có quyền yêu cầu Revoke | Từ chối thao tác và ghi nhận sự kiện truy cập không hợp lệ |
+| EX-05-02 | Hồ sơ đã Completed | Chặn Revoke; giữ nguyên hồ sơ |
+| EX-05-03 | Token không hợp lệ hoặc đã bị vô hiệu | Chặn thao tác |
+| EX-05-04 | Hồ sơ đã hết hạn | Không cho tiếp tục ký hoặc Revoke như hồ sơ còn hiệu lực; xử lý theo trạng thái hiện tại |
+| EX-05-05 | Hồ sơ đã Rejected hoặc Revoked | Không cho thực hiện quyết định mới |
+| EX-05-06 | Hai yêu cầu ký và Revoke xảy ra đồng thời | Giao dịch hợp lệ commit đầu tiên quyết định trạng thái |
+| EX-05-07 | Lỗi khi ghi lịch sử | Rollback giao dịch nghiệp vụ liên quan; không báo thành công |
+| EX-05-08 | Không xác định được kết quả giao dịch | Giữ trạng thái chờ đối soát; không tự ý thực hiện lại gây trùng |
+| EX-05-09 | Người dùng không cung cấp lý do Revoke | Không cho xác nhận thao tác |
+| EX-05-10 | Token cũ được sử dụng sau khi cấp token mới | Chặn token cũ |
+| EX-05-11 | Callback hoặc yêu cầu lặp | Xử lý idempotency, không tạo sự kiện nghiệp vụ trùng |
+| EX-05-12 | Hồ sơ thay đổi phiên bản trong khi đang xử lý | Kiểm tra version/checksum và chặn thao tác không còn khớp |
+| EX-05-13 | Nhập OTP sai đủ 5 lần hoặc OTP quá 5 phút | Không ghi nhận quyết định; yêu cầu xác minh lại theo chính sách |
+| EX-05-14 | Yêu cầu gửi lại OTP trước 60 giây | Từ chối gửi lại, không tạo OTP mới |
+
+Không đưa quy trình phê duyệt Revoke hoặc nhánh Revoke Completed vào luồng ngoại lệ của PoC.
+
+## 9. Functional Requirements
+
+| Mã | Functional Requirement | Mô tả |
+|---|---|---|
+| SIG-FR-05-01 | Xử lý Reject | Cho phép người ký đúng lượt thực hiện từ chối |
+| SIG-FR-05-02 | Ghi nhận lý do | Lưu lý do từ chối hoặc thu hồi theo chính sách |
+| SIG-FR-05-03 | Kiểm tra thời hạn lời mời | Xác định lời mời còn hiệu lực trong 7 ngày mặc định |
+| SIG-FR-05-04 | Kiểm tra thời hạn hồ sơ | Xác định hồ sơ còn hiệu lực trong 30 ngày mặc định |
+| SIG-FR-05-05 | Kiểm tra thời hạn OTP | OTP có hiệu lực 5 phút |
+| SIG-FR-05-06 | Giới hạn thử OTP | Tối đa 5 lần nhập sai; gửi lại cách nhau tối thiểu 60 giây |
+| SIG-FR-05-07 | Vô hiệu token cũ | Token cũ không còn sử dụng được khi cấp token mới |
+| SIG-FR-05-08 | Kiểm tra quyền Revoke | Chỉ Requester hoặc Manager được phân quyền mới được thu hồi |
+| SIG-FR-05-09 | Kiểm tra trạng thái Revoke | Chỉ cho phép thu hồi hồ sơ Draft/Sent chưa hoàn tất |
+| SIG-FR-05-10 | Bắt buộc lý do Revoke | Yêu cầu lý do trước khi xác nhận |
+| SIG-FR-05-11 | Bảo toàn lượt đã ký | Không sửa hoặc xóa lượt Signed |
+| SIG-FR-05-12 | Chặn lượt chưa hoàn thành | Không cho các lượt chưa hoàn thành tiếp tục ký sau Revoke |
+| SIG-FR-05-13 | Bảo vệ hồ sơ Completed | Không cho sửa hoặc xóa hồ sơ Completed |
+| SIG-FR-05-14 | Ghi lịch sử | Lưu tác nhân, hành động, lý do và thời điểm |
+| SIG-FR-05-15 | Vô hiệu lời mời và token | Chặn sử dụng lời mời/token sau khi hồ sơ kết thúc hoặc bị thu hồi |
+| SIG-FR-05-16 | Xử lý đồng thời | Giao dịch commit đầu tiên hợp lệ quyết định trạng thái |
+| SIG-FR-05-17 | Idempotency | Ngăn yêu cầu hoặc callback lặp tạo kết quả trùng |
+| SIG-FR-05-18 | Kiểm soát quyền server-side | Kiểm tra ACL, record rules và quyền nghiệp vụ |
+| SIG-FR-05-19 | Hỗ trợ ký tuần tự | Chỉ mở lượt kế tiếp khi lượt trước hoàn thành hợp lệ |
+| SIG-FR-05-20 | Thông báo kết quả | Thông báo Reject, Expire và Revoke cho các bên liên quan |
+| SIG-FR-05-21 | Liên kết hồ sơ thay thế | Hồ sơ mới có thể tham chiếu hồ sơ cũ nhưng không ghi đè lịch sử |
+| SIG-FR-05-22 | Phân biệt phương thức ký | Hiển thị rõ ký ảnh OTP, không gọi là chữ ký số |
+| SIG-FR-05-23 | Gia hạn | Người có quyền gia hạn lời mời hoặc hồ sơ trước khi hết hạn, có audit |
+| SIG-FR-05-24 | Chặn AI quyết định | Tác vụ AI không được từ chối, thu hồi, làm hết hạn hoặc đổi trạng thái |
+
+## 10. Lời mời, token và OTP
+
+### 10.1. Thời hạn lời mời
+
+- Lời mời mặc định có hiệu lực 7 ngày.
+- Thời điểm hết hạn được tính từ thời điểm phát hành lời mời.
+- Lời mời hết hạn không được dùng để tiếp tục xác minh hoặc ký.
+- Việc cấp lại lời mời phải kiểm tra quyền và ghi lịch sử.
+- Khi cấp token mới, token cũ phải bị vô hiệu.
+
+### 10.2. Quy tắc token
+
+Mỗi token phải gắn với đúng hồ sơ, người ký và lời mời tương ứng.
+
+Token phải được kiểm tra:
+
+- Tính hợp lệ.
+- Thời hạn.
+- Trạng thái sử dụng.
+- Trạng thái vô hiệu.
+- Quan hệ với người ký.
+- Quan hệ với hồ sơ và phiên bản.
+
+Không ghi giá trị secret của token vào log hoặc bộ chứng cứ hiển thị cho người dùng.
+
+### 10.3. Chính sách OTP theo DEC-02 và DEC-04
+
+| Thuộc tính | Chính sách PoC |
+|---|---|
+| Phương thức | OTP qua SMS hoặc Email |
+| Thời hạn OTP | 5 phút |
+| Số lần nhập sai tối đa | 5 lần |
+| Khoảng cách gửi lại | Tối thiểu 60 giây |
+| Khi vượt số lần sai | Khóa hoặc yêu cầu quy trình xác minh lại theo chính sách triển khai |
+| Khi gửi OTP mới | Mã OTP cũ không còn được sử dụng theo cơ chế triển khai |
+
+OTP SMS và OTP Email phải được kiểm thử riêng ở giai đoạn triển khai. Không gộp hai kênh thành một trường hợp kiểm thử duy nhất.
+
+### 10.4. Phân biệt thời hạn
+
+| Loại | Giá trị | Phạm vi |
+|---|---:|---|
+| Lời mời | 7 ngày | Liên kết mời người ký |
+| Hồ sơ | 30 ngày | Toàn bộ hồ sơ kể từ khi phát hành |
+| OTP | 5 phút | Một mã xác minh |
+
+Không dùng thời hạn OTP để kết luận lời mời hoặc hồ sơ đã hết hạn.
+
+## 11. Phương thức ký và ranh giới pháp lý
+
+### 11.1. Phương thức PoC
+
+Theo DEC-01 và DEC-10 của PMP-56 v0.5, PoC sử dụng phương thức ký ảnh có xác thực OTP qua:
+
+- SMS OTP.
+- Email OTP.
+
+Hai kênh phải được kiểm thử riêng trong giai đoạn triển khai.
+
+### 11.2. Phân biệt với chữ ký số
+
+Ký ảnh có xác thực OTP không được gọi là chữ ký số nếu không có căn cứ về chứng thư số và quy trình ký số tương ứng.
+
+Tài liệu không tuyên bố:
+
+- Chữ ký ảnh OTP là chữ ký số.
+- Hệ thống đã được chứng nhận.
+- Chữ ký có giá trị pháp lý trong mọi trường hợp.
+- Hệ thống đã tích hợp nhà cung cấp chữ ký số.
+
+Việc xác nhận giá trị pháp lý, loại hồ sơ được phép sử dụng và trách nhiệm của nhà cung cấp nằm ngoài phạm vi PoC.
+
+### 11.3. Ranh giới xử lý
+
+- Người ký chịu trách nhiệm quyết định ký hoặc từ chối.
+- Hệ thống ghi nhận quyết định và thông tin xác minh.
+- AI không tự ký hoặc từ chối.
+- Administrator không mặc nhiên ký thay.
+- Nhà cung cấp bên ngoài chỉ được tích hợp khi có quyết định và căn cứ phù hợp.
+
+## 12. Phiên bản, snapshot và quyền truy cập
+
+### 12.1. Phiên bản và snapshot
+
+Hồ sơ ký phải gắn với phiên bản tài liệu tại thời điểm phát hành.
+
+Thông tin cần quản lý:
+
+- Mã hồ sơ.
+- Mã tài liệu nguồn.
+- Phiên bản tài liệu.
+- Snapshot phát hành.
+- Checksum.
+- Danh sách người ký.
+- Thời điểm phát hành.
+- Thời điểm hết hạn.
+- Lịch sử thay đổi trạng thái.
+
+Không thay thế file gốc hoặc ghi đè phiên bản đã phát hành.
+
+Nếu cần thay đổi tài liệu sau khi phát hành, phải thực hiện theo quy tắc tạo hồ sơ mới và duy trì liên kết với hồ sơ trước.
+
+### 12.2. Quyền Requester và Signer
+
+- Requester quản lý hồ sơ do mình tạo trong phạm vi được cấp.
+- Signer chỉ xem tài liệu và thao tác lượt được giao.
+- Signer không được xem hoặc thao tác lượt của người khác nếu không có quyền riêng.
+- Người ký không thể ký thay hoặc từ chối thay người khác.
+
+### 12.3. Quyền Manager và Administrator
+
+- Manager được quản lý hồ sơ trong phạm vi công ty hoặc được phân công.
+- Manager được Revoke hồ sơ Draft/Sent chưa hoàn tất nếu có quyền.
+- Administrator quản trị cấu hình kỹ thuật.
+- Administrator không mặc nhiên có quyền ký thay, từ chối thay hoặc thu hồi hồ sơ ngoài phạm vi được cấp.
+
+### 12.4. Kiểm soát ở máy chủ
+
+Các thao tác truy cập và thay đổi phải được kiểm tra ở server-side, bao gồm:
+
+- Giao diện.
+- API/RPC.
+- URL trực tiếp.
+- Tải xuống và xuất dữ liệu.
+- Tác vụ nền.
+- Callback tích hợp.
+
+Yêu cầu kiểm thử ACL/record rules là điều kiện kỹ thuật ở nhiệm vụ triển khai, không phải kết quả đã được kiểm chứng trong tài liệu này.
+
+## 13. Lịch sử và xử lý đồng thời
+
+### 13.1. Lịch sử nghiệp vụ
+
+Các sự kiện cần ghi nhận:
+
+| Sự kiện | Thông tin tối thiểu |
+|---|---|
+| Reject | Người từ chối, lượt ký, lý do, thời điểm |
+| Expire | Đối tượng hết hạn, thời điểm hết hạn, thời điểm xử lý |
+| Revoke | Người thu hồi, lý do, thời điểm, trạng thái trước và sau |
+| Token Reissue | Người yêu cầu, thời điểm, token cũ bị vô hiệu và token mới |
+| OTP | Kênh gửi, thời điểm, kết quả xác minh; không ghi mã OTP rõ |
+| Conflict | Các giao dịch liên quan và kết quả xử lý |
+
+Lịch sử phải ghi nối tiếp, không sửa hoặc xóa sự kiện đã ghi nhận.
+
+### 13.2. Quy tắc đồng thời theo DEC-09
+
+Giao dịch hợp lệ commit đầu tiên quyết định trạng thái cuối cùng.
+
+Ví dụ:
+
+- Nếu ký commit trước và hồ sơ chưa Completed, Revoke đến sau vẫn hợp lệ, lượt đã ký được giữ nguyên.
+- Nếu lượt ký đó làm hồ sơ Completed, Revoke đến sau bị chặn.
+- Nếu Revoke hợp lệ commit trước, yêu cầu ký đến sau phải bị chặn.
+- Nếu Expire được ghi nhận trước, thao tác ký không còn hợp lệ phải bị từ chối.
+- Hai yêu cầu Reject giống nhau không được tạo hai quyết định độc lập.
+
+### 13.3. Yêu cầu thiết kế kỹ thuật
+
+Thiết kế triển khai phải xem xét:
+
+- Database transaction.
+- Khóa bản ghi hoặc cơ chế version check.
+- Kiểm tra trạng thái trước khi ghi.
+- Idempotency key.
+- Ràng buộc duy nhất cho quyết định trên một lượt ký.
+- Cơ chế đối soát khi kết quả giao dịch chưa xác định.
+
+Chính sách xử lý đồng thời đã được Adopted for PoC. Tuy nhiên, race condition thực tế chưa được kiểm chứng trong tài liệu đặc tả này và phải được kiểm thử ở giai đoạn triển khai.
+
+## 14. Lưu trữ chứng cứ và ranh giới Native/Custom/AI
+
+### 14.1. Bộ chứng cứ
+
+Bộ chứng cứ PoC cần có khả năng truy vết:
+
+- Hồ sơ và phiên bản tài liệu.
+- Snapshot/checksum.
+- Người khởi tạo và người ký.
+- Lượt ký.
+- Phương thức ký.
+- Kênh xác minh OTP.
+- Kết quả xác minh.
+- Quyết định Reject, Expire hoặc Revoke.
+- Lý do và thời điểm.
+- Lịch sử thay đổi trạng thái.
+
+Theo DEC-07, chứng cứ được ghi nối tiếp. Không ghi đè hoặc xóa các sự kiện đã phát sinh.
+
+Checksum tài liệu dùng SHA-256 và thời điểm ghi theo UTC (DEC-07, DEC-11).
+
+### 14.2. Thời hạn lưu trữ
+
+Thời hạn lưu trữ pháp lý dài hạn nằm ngoài phạm vi PoC. Tài liệu không tự đặt thời hạn lưu pháp lý khi chưa có căn cứ.
+
+Trong PoC, cần bảo đảm dữ liệu và lịch sử đủ phục vụ kiểm tra, truy vết và kiểm thử trong phạm vi đồ án.
+
+### 14.3. Phân loại Native/Custom/AI
+
+| Thành phần | Phân loại | Ghi chú |
+|---|---|---|
+| Odoo ORM, transaction | Native framework | Tận dụng nền tảng Odoo |
+| User, group, ACL, record rules | Native framework | Phải cấu hình và kiểm thử |
+| Attachment | Native framework | Cần kiểm tra quyền và liên kết file |
+| Hồ sơ ký | Custom | Dự kiến trong `erp_sign_student` |
+| Trạng thái Reject/Expire/Revoke | Custom | Quy tắc nghiệp vụ riêng |
+| Quản lý lượt ký tuần tự | Custom | Theo DEC-03 |
+| Token và lời mời | Custom/tích hợp | Theo DEC-02, DEC-04, DEC-05 |
+| OTP SMS/Email | Tích hợp hoặc mô phỏng theo phạm vi PoC | Phải phân biệt hai kênh |
+| Bộ chứng cứ nghiệp vụ | Custom | Ghi nối tiếp |
+| AI | Không có quyền quyết định | Chỉ hỗ trợ trong ranh giới AI đã được duyệt |
+
+Không kết luận một chức năng Native đã có sẵn trong Odoo 19 Community nếu chưa có bằng chứng Fit-Gap tương ứng.
+
+## 15. Đối chiếu chính sách G0 theo PMP-56 v0.5
+
+### 15.1. Nguyên tắc trạng thái
+
+PMP-56 v0.5 đã chốt baseline PoC với 13 quyết định DEC-01 đến DEC-13 ở trạng thái Adopted for PoC.
+
+Cần phân biệt:
+
+- **Adopted for PoC:** Quyết định được áp dụng làm baseline trong phạm vi PoC của đồ án.
+- **Confirmed:** Chỉ sử dụng khi có xác nhận của chủ nghiệp vụ, pháp lý hoặc người có thẩm quyền tương ứng kèm minh chứng.
+- **Technical verification pending:** Chính sách đã chốt nhưng chưa có kiểm chứng runtime hoặc kiểm thử kỹ thuật.
+
+Vì vậy, không tiếp tục ghi các chính sách đã được Adopted for PoC là Pending. Đồng thời, không đổi Adopted for PoC thành Confirmed.
+
+### 15.2. Đối chiếu DEC-01 đến DEC-13
+
+| DEC | Nội dung theo PMP-56 v0.5 | Áp dụng trong PMP-37 | Trạng thái PoC |
+|---|---|---|---|
+| DEC-01 | Phương thức ký ảnh có xác thực OTP SMS hoặc Email; phân biệt với chữ ký số | Reject/Expire/Revoke không làm thay đổi bản chất phương thức ký; ghi rõ phương thức trong lịch sử | Adopted for PoC |
+| DEC-02 | Mức xác minh người ký theo chính sách PoC | Chỉ người ký đủ điều kiện xác minh mới được thao tác lượt ký; OTP có giới hạn | Adopted for PoC |
+| DEC-03 | PoC chỉ hỗ trợ ký tuần tự | Loại bỏ nhánh ký song song và giả định nhiều người ký cùng lượt | Adopted for PoC |
+| DEC-04 | Lời mời mặc định 7 ngày; hồ sơ ký 30 ngày từ khi phát hành; OTP 5 phút | Phân biệt ba thời hạn; cập nhật Main Flow, AF/EX và AC | Adopted for PoC |
+| DEC-05 | Cấp lại lời mời/token phải vô hiệu token cũ; hồ sơ thay đổi phải theo quy tắc phiên bản mới | Không cho token cũ tiếp tục sử dụng; không ghi đè hồ sơ gốc | Adopted for PoC |
+| DEC-06 | Revoke hồ sơ Draft/Sent chưa hoàn tất; người khởi tạo hoặc Manager được phân quyền; bắt buộc lý do; bảo toàn lượt đã ký và chặn lượt chưa hoàn thành | Bỏ Revoke Completed và bỏ phê duyệt Revoke mặc định | Adopted for PoC |
+| DEC-07 | Bộ chứng cứ ghi nối tiếp; thời hạn lưu pháp lý dài hạn ngoài PoC | Ghi sự kiện Reject/Expire/Revoke và bảo toàn lịch sử | Adopted for PoC |
+| DEC-08 | Ma trận quyền Requester, Signer, Manager, Administrator | Thay owner-only bằng ma trận quyền tại Mục 3 và Mục 12 | Adopted for PoC |
+| DEC-09 | Giao dịch hợp lệ commit đầu tiên quyết định trạng thái; thiết kế transaction/lock/version check/idempotency | Đồng bộ xử lý race giữa ký, Reject, Expire và Revoke | Adopted for PoC |
+| DEC-10 | Giới hạn pháp lý và nhà cung cấp; không tuyên bố chứng nhận khi chưa có căn cứ | Không gọi ký ảnh OTP là chữ ký số; không tuyên bố giá trị pháp lý | Adopted for PoC |
+| DEC-11 | Phạm vi Odoo Community và phân loại Native/Custom theo Fit-Gap | Giữ ranh giới đặc tả và triển khai; không khẳng định module hoặc chức năng runtime chưa kiểm chứng | Adopted for PoC |
+| DEC-12 | Chính sách AI-01 | AI không tự thực hiện quyết định nghiệp vụ trong luồng UR-05 | Adopted for PoC |
+| DEC-13 | Chính sách AI-02 và playbook | AI không tự từ chối, thu hồi hoặc thay đổi trạng thái hồ sơ | Adopted for PoC |
+
+Lưu ý: DEC-11 chọn custom addon, không dùng OCA sign_oca làm dependency baseline. DEC-12 và DEC-13 hiện No-Go cho huấn luyện model.
+
+### 15.3. Điều kiện chưa được xem là hoàn tất
+
+Dù các quyết định đã Adopted for PoC, những nội dung sau vẫn cần thực hiện ở nhiệm vụ triển khai:
+
+- Kiểm thử OTP SMS và Email riêng.
+- Kiểm thử thời hạn lời mời, hồ sơ và OTP.
+- Kiểm thử vô hiệu token cũ.
+- Kiểm thử ACL/record rules ở máy chủ.
+- Kiểm thử giao dịch ký và Revoke đồng thời.
+- Kiểm thử idempotency và callback lặp.
+- Kiểm thử bảo toàn lịch sử và chứng cứ.
+- Kiểm thử các chuyển trạng thái thực tế trên Odoo.
+
+Các nội dung này là điều kiện kiểm chứng kỹ thuật, không phải lý do để tiếp tục giữ chính sách PoC ở trạng thái Pending.
+
+## 16. Acceptance Criteria – SIG-AC-05
+
+Các tiêu chí dưới đây là nội dung chấp nhận nghiệp vụ cho UR-05. Việc có tiêu chí không đồng nghĩa đã thực hiện kiểm thử.
+
+### 16.1. Reject
+
+| Mã | Tiêu chí chấp nhận |
+|---|---|
+| AC-05-01 | Chỉ Signer được phân công mới được từ chối lượt ký của mình. |
+| AC-05-02 | Người không có quyền không thể từ chối thay người ký. |
+| AC-05-03 | Người ký chỉ được từ chối khi hồ sơ và lượt ký còn hợp lệ. |
+| AC-05-04 | Hệ thống ghi nhận người từ chối và thời điểm từ chối. |
+| AC-05-05 | Không có lý do thì không ghi nhận từ chối; có lý do thì lý do được lưu. |
+| AC-05-06 | Hồ sơ được cập nhật trạng thái phù hợp sau khi từ chối. |
+| AC-05-07 | Các lượt ký tiếp theo không được tiếp tục khi luồng đã kết thúc do từ chối. |
+| AC-05-08 | Yêu cầu từ chối lặp không tạo nhiều quyết định nghiệp vụ. |
+
+### 16.2. Expire
+
+| Mã | Tiêu chí chấp nhận |
+|---|---|
+| AC-05-09 | Lời mời có thời hạn mặc định 7 ngày theo DEC-04. |
+| AC-05-10 | Hồ sơ ký có thời hạn mặc định 30 ngày kể từ khi phát hành. |
+| AC-05-11 | OTP có hiệu lực 5 phút. |
+| AC-05-12 | Hệ thống giới hạn tối đa 5 lần nhập OTP sai. |
+| AC-05-13 | Hệ thống giới hạn gửi lại OTP tối thiểu 60 giây giữa hai lần gửi. |
+| AC-05-14 | Hệ thống phân biệt thời hạn lời mời, hồ sơ và OTP. |
+| AC-05-15 | Lời mời hết hạn không tự động làm hồ sơ hết hạn nếu hồ sơ còn hiệu lực. |
+| AC-05-16 | Hồ sơ hết hạn không thể tiếp tục ký. |
+| AC-05-17 | Hồ sơ Completed không bị chuyển thành Expired. |
+| AC-05-18 | Hệ thống ghi nhận thời điểm và nguyên nhân hết hạn. |
+
+### 16.3. Tuyến ký tuần tự
+
+| Mã | Tiêu chí chấp nhận |
+|---|---|
+| AC-05-19 | PoC chỉ hỗ trợ tuyến ký tuần tự; lượt tiếp theo chỉ được mở khi lượt trước hoàn thành hợp lệ. |
+
+### 16.4. Revoke
+
+| Mã | Tiêu chí chấp nhận |
+|---|---|
+| AC-05-20 | Requester được thu hồi hồ sơ do mình tạo khi hồ sơ Draft/Sent chưa hoàn tất. |
+| AC-05-21 | Manager được thu hồi hồ sơ trong phạm vi công ty hoặc được phân công khi có quyền. |
+| AC-05-22 | Signer không được tự thu hồi hồ sơ nếu không có quyền quản lý tương ứng. |
+| AC-05-23 | Administrator không mặc nhiên có quyền Revoke thay Requester hoặc Manager. |
+| AC-05-24 | Hệ thống yêu cầu nhập lý do trước khi xác nhận Revoke. |
+| AC-05-25 | Hệ thống chặn Revoke nếu hồ sơ đã Completed. |
+| AC-05-26 | Khi Revoke, các lượt đã Signed được bảo toàn. |
+| AC-05-27 | Khi Revoke, các lượt chưa hoàn thành bị chặn và không thể tiếp tục ký. |
+| AC-05-28 | Token và lời mời liên quan bị vô hiệu theo chính sách. |
+| AC-05-29 | Hệ thống ghi nhận tác nhân, lý do và thời điểm Revoke. |
+| AC-05-30 | Revoke hợp lệ có hiệu lực ngay khi người có quyền xác nhận. |
+| AC-05-31 | Hồ sơ Completed không được sửa hoặc xóa; thay đổi phải tạo hồ sơ mới. |
+
+### 16.5. Token, phiên bản và quyền
+
+| Mã | Tiêu chí chấp nhận |
+|---|---|
+| AC-05-32 | Token cũ bị vô hiệu khi cấp token mới. |
+| AC-05-33 | Token hết hạn hoặc bị vô hiệu không thể thực hiện thao tác. |
+| AC-05-34 | Quyết định phải gắn với đúng hồ sơ và phiên bản tài liệu. |
+| AC-05-35 | Người dùng không có quyền bị chặn ở server-side, kể cả khi truy cập trực tiếp URL/API. |
+
+### 16.6. Đồng thời, lịch sử và chứng cứ
+
+| Mã | Tiêu chí chấp nhận |
+|---|---|
+| AC-05-36 | Khi ký và Revoke đồng thời, giao dịch hợp lệ commit đầu tiên quyết định trạng thái. |
+| AC-05-37 | Yêu cầu lặp không tạo quyết định hoặc sự kiện nghiệp vụ trùng. |
+| AC-05-38 | Sự kiện Reject, Expire và Revoke được ghi nối tiếp và không bị ghi đè. |
+| AC-05-39 | Khi giao dịch lỗi hoặc chưa xác định kết quả, hệ thống không báo thành công khi chưa có căn cứ xác nhận. |
+
+### 16.7. Gia hạn, ranh giới và thông báo
+
+| Mã | Tiêu chí chấp nhận |
+|---|---|
+| AC-05-40 | Người có quyền gia hạn trước hạn thì hạn mới được lưu kèm audit; sau hạn hoặc không có quyền thì bị chặn. |
+| AC-05-41 | Giao diện, lịch sử và bộ chứng cứ ghi là ký ảnh có xác thực OTP, không ghi là chữ ký số. |
+| AC-05-42 | Yêu cầu từ tác vụ AI để từ chối, thu hồi hoặc đổi trạng thái bị chặn; hồ sơ không đổi. |
+| AC-05-43 | Sau từ chối, hết hạn, thu hồi, các bên liên quan được thông báo đúng một lần cho mỗi sự kiện. |
+| AC-05-44 | Hồ sơ thay thế liên kết tới hồ sơ cũ và không ghi đè lịch sử hồ sơ cũ. |
+
+**Lưu ý về kiểm thử:** AC-05-01 đến AC-05-44 chưa được kiểm thử. Không đánh dấu Pass chỉ dựa trên đặc tả.
+
+---
+
+## 17. Requirements Traceability Matrix – RTM
+
+| Business Rule | FR | MF/AF/EX (mục) | AC | DEC | Kiểm soát |
+|---|---|---|---|---|---|
+| BRR-05-01, 02 | FR-05-01, 02 | 7.1, AF-05-01, AF-05-08, EX-05-05 | AC-05-01, 02, 03, 04, 05, 06, 07, 08 | DEC-02, DEC-07 | SEC-05-01 |
+| BRR-05-03, 04 | FR-05-03, 04 | 7.2, AF-05-02, EX-05-04 | AC-05-09, 10, 14, 15, 16, 17, 18 | DEC-04 | SEC-05-02 |
+| BRR-05-05, 06 | FR-05-05, 06 | 10.3, EX-05-13, EX-05-14 | AC-05-11, 12, 13, 14 | DEC-02, DEC-04 | SEC-05-03 |
+| BRR-05-07 | FR-05-07, 15 | AF-05-07, EX-05-03, EX-05-10 | AC-05-28, 32, 33 | DEC-05 | SEC-05-04 |
+| BRR-05-08, 09 | FR-05-08, 09 | 7.3, AF-05-03, AF-05-04, EX-05-01, EX-05-02 | AC-05-20, 21, 22, 23, 25, 30 | DEC-06, DEC-08 | SEC-05-05 |
+| BRR-05-10 | FR-05-10 | 7.3, EX-05-09 | AC-05-24, 29 | DEC-06 | SEC-05-06 |
+| BRR-05-11, 12 | FR-05-11, 12, 13, 21 | AF-05-05, AF-05-06 | AC-05-26, 27, 31, 44 | DEC-06, DEC-07 | SEC-05-07 |
+| BRR-05-13 | FR-05-19 | 5.3 | AC-05-19 | DEC-03 | SEC-05-08 |
+| BRR-05-14 | FR-05-18 | EX-05-01 | AC-05-34, 35 | DEC-08 | SEC-05-09 |
+| BRR-05-15, 16 | FR-05-16, 17 | EX-05-06, EX-05-08, EX-05-11, EX-05-12 | AC-05-36, 37, 39 | DEC-09 | SEC-05-10 |
+| BRR-05-17 | FR-05-14 | EX-05-07 | AC-05-38 | DEC-07 | SEC-05-11 |
+| BRR-05-18, 19 | FR-05-22 | 11.2 | AC-05-41 | DEC-01, DEC-07, DEC-10 | SEC-05-12 |
+| BRR-05-20 | FR-05-24 | 11.3 | AC-05-42 | DEC-12, DEC-13 | SEC-05-13 |
+| BRR-05-21 | FR-05-23 | AF-05-09 | AC-05-40 | DEC-04 | SEC-05-14 |
+
+### 17.2. Quy tắc RTM
+
+- Mỗi BRR truy vết được đến FR; mỗi FR có luồng và AC tương ứng.
+- Quyết định PoC liên quan được dẫn bằng DEC; kiểm soát bảo mật truy vết tới yêu cầu kiểm thử server-side.
+- RTM không dùng để khẳng định đã kiểm thử runtime.
+| BRR-05-22 | FR-05-02 | 7.1, 7.2, 7.3 | AC-05-05, 18, 29 | DEC-06 | SEC-05-06 |
+| BRR-05-23 | FR-05-20 | 7.1, 7.2, 7.3 | AC-05-43 | DEC-06 | SEC-05-07 |
+
+### 17.1. Danh mục kiểm soát
+
+| Mã | Kiểm soát (yêu cầu, chưa kiểm thử) |
+|---|---|
+| SEC-05-01 | Chỉ người ký được giao từ chối lượt của mình |
+| SEC-05-02 | Máy chủ kiểm tra hạn lời mời và hạn hồ sơ |
+| SEC-05-03 | OTP: hạn 5 phút, tối đa 5 lần sai, gửi lại sau 60 giây, không lưu dạng rõ |
+| SEC-05-04 | Vô hiệu token cũ; không ghi secret vào log |
+| SEC-05-05 | Kiểm tra quyền thu hồi và trạng thái ở máy chủ |
+| SEC-05-06 | Bắt buộc có lý do trước khi ghi nhận |
+| SEC-05-07 | Không sửa, xóa lượt đã ký và hồ sơ Completed |
+| SEC-05-08 | Chỉ mở lượt kế tiếp khi lượt trước hợp lệ |
+| SEC-05-09 | ACL, record rules cho giao diện, RPC, URL, tải file, export, tác vụ nền |
+| SEC-05-10 | Transaction, khóa bản ghi hoặc version check, idempotency |
+| SEC-05-11 | Lịch sử chỉ ghi nối tiếp; ghi lỗi thì rollback |
+| SEC-05-12 | Không gọi ký ảnh OTP là chữ ký số |
+| SEC-05-13 | Chặn tác vụ AI ghi quyết định hoặc đổi trạng thái |
+| SEC-05-14 | Chỉ người có quyền gia hạn, trước khi hết hạn, có audit |
+
+---
+
+## 18. Rủi ro, hạn chế và điều kiện triển khai
+
+| Mã | Rủi ro/hạn chế | Ảnh hưởng | Hướng xử lý |
+|---|---|---|---|
+| RSK-05-01 | Sai lệch thời gian hệ thống | Hết hạn sai thời điểm | Thống nhất timezone và nguồn thời gian |
+| RSK-05-02 | Token cũ vẫn còn hiệu lực | Người dùng truy cập không hợp lệ | Vô hiệu token cũ và kiểm thử |
+| RSK-05-03 | Quyền Manager cấu hình sai | Thu hồi trái phép | Kiểm thử ACL/record rules |
+| RSK-05-04 | Race condition giữa ký và Revoke | Trạng thái không nhất quán | Transaction, lock/version check và idempotency |
+| RSK-05-05 | Callback gửi lặp | Ghi nhận sự kiện trùng | Idempotency và ràng buộc duy nhất |
+| RSK-05-06 | Lịch sử bị sửa hoặc xóa | Mất khả năng truy vết | Ghi nối tiếp và kiểm soát quyền |
+| RSK-05-07 | Nhầm ký ảnh OTP với chữ ký số | Tuyên bố sai bản chất phương thức | Ghi rõ loại ký và giới hạn pháp lý |
+| RSK-05-08 | Chưa có xác nhận thời hạn lưu pháp lý dài hạn | Rủi ro tuân thủ | Để ngoài phạm vi PoC, chờ chủ thể có thẩm quyền |
+| RSK-05-09 | Odoo Community thiếu chức năng Sign native tương ứng | Cần custom | Đối chiếu PMP-29/PMP-40 và triển khai addon |
+| RSK-05-10 | Chưa kiểm thử runtime | Chưa có bằng chứng hoạt động thực tế | Kiểm thử tại nhiệm vụ triển khai |
+
+### 18.1. Giới hạn của tài liệu
+
+- Đây là tài liệu đặc tả, không phải báo cáo kiểm thử.
+- Chưa xác nhận addon đã triển khai đầy đủ.
+- Chưa xác nhận OTP SMS/Email hoạt động thực tế.
+- Chưa kiểm thử race condition.
+- Chưa kiểm thử ACL/record rules.
+- Chưa xác nhận giá trị pháp lý của phương thức ký.
+- Chưa xác nhận thời hạn lưu chứng cứ pháp lý dài hạn.
+
+### 18.2. Điều kiện chuyển sang triển khai
+
+Trước khi nghiệm thu chức năng, nhiệm vụ triển khai cần có:
+
+1. Model và trạng thái thực tế.
+2. ACL và record rules.
+3. Xử lý token và OTP.
+4. Cơ chế transaction/version check/idempotency.
+5. Kiểm thử riêng Reject, Expire, Revoke.
+6. Kiểm thử SMS OTP và Email OTP riêng.
+7. Kiểm thử các trường hợp đồng thời.
+8. Kiểm tra tính toàn vẹn lịch sử và chứng cứ.
+
+## 19. Change Log
+
+| Phiên bản | Ngày | Người cập nhật | Nội dung | Trạng thái |
+|---|---|---|---|---|
+| v0.1 | 20/12/2026 | Nguyễn Quốc Tuấn | Xây dựng đặc tả ban đầu SIG-UR-05 | Bản nháp nội bộ |
+| v0.2 | 21/12/2026 | Nguyễn Quốc Tuấn | Bổ sung Business Rules, trạng thái, Main Flow, AF/EX và FR | Bản nháp nội bộ |
+| v0.3 | 22/12/2026 | Nguyễn Quốc Tuấn | Bổ sung Acceptance Criteria, RTM, bảo mật và sơ đồ | Bản nháp nội bộ |
+| v0.4 | 23/12/2026 | Nguyễn Quốc Tuấn | Hoàn thiện bản gửi review lần đầu | Bản gửi review |
+| v0.5 | 25/12/2026 | Nguyễn Quốc Tuấn | Cập nhật theo feedback review và baseline PMP-56 v0.5: thời hạn 7/30 ngày, OTP, Revoke Draft/Sent, bỏ ACT-05 và Revoke Completed, ký tuần tự, ma trận quyền DEC-08, xử lý đồng thời DEC-09, phương thức ký ảnh OTP, chứng cứ và RTM | Bản nháp nội bộ |
+| v0.6 | 25/12/2026 | Nguyễn Quốc Tuấn | Sửa RTM và danh mục SEC; làm rõ Revoke khi Signing; bắt buộc lý do từ chối; bổ sung gia hạn, AC-05-40 đến AC-05-44; bổ sung sơ đồ và ánh xạ trạng thái | Bản cập nhật sau feedback review – chờ review lại |
+
+---
+
+## Kết luận
+
+Phiên bản v0.6 cập nhật đặc tả SIG-UR-05 theo baseline PMP-56 v0.5, áp dụng các quyết định Adopted for PoC vào phạm vi từ chối, hết hạn và thu hồi hồ sơ ký.
+
+Các thay đổi trọng yếu gồm:
+
+- Phân biệt thời hạn lời mời 7 ngày, hồ sơ 30 ngày và OTP 5 phút.
+- Chỉ cho phép Revoke hồ sơ Draft/Sent chưa hoàn tất bởi Requester hoặc Manager được phân quyền.
+- Bắt buộc nhập lý do Revoke.
+- Bảo toàn lượt đã ký và chặn lượt chưa hoàn thành.
+- Không Revoke, sửa hoặc xóa hồ sơ Completed.
+- Bỏ quy trình phê duyệt Revoke mặc định.
+- PoC chỉ hỗ trợ ký tuần tự.
+- Áp dụng ma trận quyền DEC-08 thay cho owner-only.
+- Áp dụng nguyên tắc giao dịch hợp lệ commit đầu tiên theo DEC-09.
+- Ghi nối tiếp bộ chứng cứ, không tuyên bố ký ảnh OTP là chữ ký số.
+- Phân biệt baseline PoC với xác nhận pháp lý và kiểm chứng kỹ thuật.
+
+Tài liệu này đủ làm bản đặc tả cập nhật để reviewer kiểm tra lại. Việc chấp thuận tài liệu không đồng nghĩa chức năng đã được triển khai hoặc kiểm thử thành công trên Odoo.
