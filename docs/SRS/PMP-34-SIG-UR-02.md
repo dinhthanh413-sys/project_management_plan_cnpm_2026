@@ -1018,48 +1018,174 @@ Các chính sách chưa được xác nhận tiếp tục giữ trạng thái Pe
 Kết quả chỉnh sửa cần được reviewer kiểm tra lại trước khi nghiệm thu PMP-34.
 
 
----
 
-## 17. Các chính sách Pending G0
+## 17. Chính sách và quyết định G0 áp dụng cho PoC
 
-| Mã | Nội dung cần xác nhận | Liên quan PMP-56 | Trạng thái |
-| --- | --- | --- | --- |
-| SIG-P34-P01 | Phương thức ký được hỗ trợ | DEC-01 | Pending |
-| SIG-P34-P02 | Phương thức và mức xác minh danh tính | DEC-02 | Pending |
-| SIG-P34-P03 | Ký tuần tự hoặc song song | DEC-03 | Pending |
-| SIG-P34-P04 | Thời hạn hiệu lực lời mời | DEC-04 | Pending |
-| SIG-P34-P05 | Điều kiện và quyền phát hành lại | DEC-05 | Pending |
-| SIG-P34-P06 | Hiệu lực lời mời cũ sau khi cấp lại | DEC-05 | Pending |
-| SIG-P34-P07 | Số lần xác minh thất bại và thời gian hạn chế | DEC-02 | Pending |
-| SIG-P34-P08 | Quyền xem tài liệu khi chưa đến lượt ký | DEC-08 | Pending |
-| SIG-P34-P09 | Phạm vi quyền phát hành, xem và thao tác | DEC-08 | Pending |
-| SIG-P34-P10 | Phương thức gửi hoặc cung cấp lời mời | DEC-11, cần đối chiếu | Pending |
-| SIG-P34-P11 | Nhà cung cấp xác minh hoặc chữ ký số | DEC-10 | Pending |
-| SIG-P34-P12 | Phân loại Native, Custom và Integration | DEC-11 | Pending |
-| SIG-P34-P13 | Phạm vi dữ liệu audit và thời gian lưu | DEC-07 | Pending |
+### 17.1. Căn cứ cập nhật
 
-Các mã DEC được tham chiếu từ bản Draft PMP-56 và cần kiểm tra lại sau khi tài liệu đó được nghiệm thu.
+Các chính sách tại mục này được đối chiếu và cập nhật theo tài liệu PMP-56 – Xác nhận chính sách nghiệp vụ và phạm vi triển khai G0, phiên bản v0.5, cập nhật ngày 25/12/2026.
 
-### 17.1. Nguyên tắc xử lý
+PMP-56 đã ghi nhận 13 quyết định SIG-G0-DEC-01 đến SIG-G0-DEC-13 ở trạng thái Adopted for PoC theo quyết định của Trưởng nhóm.
 
-- Không tự xác nhận chính sách OTP.
-- Không tự đặt thời hạn lời mời cố định.
-- Không tự xác định số lần thử xác minh.
-- Không tự lựa chọn nhà cung cấp.
-- Không tự phê duyệt ma trận phân quyền.
-- Không tuyên bố có giá trị chữ ký số pháp lý khi chưa đủ căn cứ.
+Việc Adopted for PoC xác lập baseline nghiệp vụ và phạm vi triển khai của nhóm, không đồng nghĩa với xác nhận pháp lý, phê duyệt của giảng viên hoặc kết quả kiểm chứng runtime.
 
-### 17.2. Quy trình cập nhật
+### 17.2. Bảng đối chiếu chính sách
 
-1. Tiếp nhận kết quả khảo sát và xác nhận chính sách.
-2. Cập nhật Decision Log của PMP-56.
-3. Xác định yêu cầu PMP-34 bị ảnh hưởng.
-4. Cập nhật Business Rules, FR, MF và AC.
-5. Cập nhật RTM.
-6. Ghi Change Log.
-7. Gửi reviewer kiểm tra lại.
+| Mã | Nội dung chính sách | Quyết định PMP-56 | Trạng thái áp dụng |
+|---|---|---|---|
+| SIG-P34-P01 | Phương thức ký | DEC-01 | Adopted for PoC |
+| SIG-P34-P02 | Phương thức và mức xác minh danh tính | DEC-02 | Adopted for PoC |
+| SIG-P34-P03 | Thứ tự ký | DEC-03 | Adopted for PoC |
+| SIG-P34-P04 | Thời hạn lời mời và hồ sơ | DEC-04 | Adopted for PoC |
+| SIG-P34-P05 | Điều kiện phát hành lại lời mời | DEC-05 | Adopted for PoC |
+| SIG-P34-P06 | Hiệu lực lời mời cũ sau khi cấp lại | DEC-05 | Adopted for PoC |
+| SIG-P34-P07 | Số lần xác minh thất bại và thời gian hạn chế | DEC-02 | Adopted for PoC |
+| SIG-P34-P08 | Quyền xem tài liệu khi chưa đến lượt ký | DEC-08 | Adopted for PoC |
+| SIG-P34-P09 | Phạm vi quyền phát hành, xem và thao tác | DEC-08 | Adopted for PoC |
+| SIG-P34-P10 | Phương thức gửi và cung cấp lời mời | DEC-01, DEC-02 | Adopted về nguyên tắc; kiểm chứng tích hợp riêng |
+| SIG-P34-P11 | Nhà cung cấp xác minh hoặc chữ ký số | DEC-10 | Không thuộc phạm vi tích hợp chữ ký số của PoC |
+| SIG-P34-P12 | Phân loại Native, Custom và Integration | DEC-11 | Adopted for PoC |
+| SIG-P34-P13 | Phạm vi dữ liệu audit và thời gian lưu | DEC-07 | Adopted for PoC; lưu trữ pháp lý dài hạn ngoài phạm vi |
 
----
+### 17.3. Chi tiết chính sách áp dụng
+
+**17.3.1. Phương thức ký – DEC-01**
+
+PoC sử dụng phương thức ký ảnh có xác thực OTP qua SMS hoặc Email.
+
+Người khởi tạo lựa chọn kênh theo thông tin liên hệ của người ký. Hai kênh phải được kiểm thử riêng và không tự động chuyển đổi kênh.
+
+Nếu chưa có SMS gateway thực tế, PoC sử dụng Email OTP để demo và ghi nhận rõ giới hạn. Chỉ xác nhận SMS hoạt động sau khi tích hợp và kiểm thử gateway thực tế.
+
+Phương thức này không được tuyên bố là chữ ký số.
+
+**17.3.2. Xác minh danh tính – DEC-02**
+
+Đối với người dùng nội bộ, hệ thống yêu cầu đăng nhập Odoo và kiểm tra quyền trên từng hồ sơ.
+
+Đối với người ký bên ngoài, hệ thống sử dụng lời mời gắn với hồ sơ và người ký, kết hợp OTP gửi đến kênh đã khai báo.
+
+OTP có các tham số mặc định cho PoC:
+
+- Thời hạn hiệu lực: 5 phút.
+- Số lần nhập sai tối đa: 5 lần.
+- Thời gian chờ tối thiểu giữa hai lần gửi lại: 60 giây.
+
+Các tham số phải cấu hình được và được kiểm thử.
+
+OTP phải gắn với người ký, hồ sơ, phiên bản tài liệu và hành động ký tương ứng.
+
+OTP chỉ chứng minh quyền kiểm soát kênh liên lạc tại thời điểm xác minh, không thay thế KYC hoặc xác nhận danh tính pháp lý.
+
+**17.3.3. Thứ tự ký – DEC-03**
+
+PoC chỉ hỗ trợ ký tuần tự theo thứ tự đã cấu hình.
+
+Lượt ký tiếp theo chỉ được mở sau khi lượt trước hoàn thành hợp lệ.
+
+Ký song song và tuyến ký kết hợp được hoãn ngoài phạm vi PoC. Hệ thống không tự bỏ qua người ký bắt buộc.
+
+**17.3.4. Thời hạn lời mời và hồ sơ – DEC-04**
+
+Thời hạn mặc định cho PoC:
+
+- Lời mời: 7 ngày kể từ khi phát hành.
+- Hồ sơ ký: 30 ngày kể từ khi phát hành.
+- OTP: 5 phút theo DEC-02.
+
+Các giá trị phải cấu hình được.
+
+Người khởi tạo hoặc quản lý được phân quyền có thể gia hạn trước khi hết hạn. Mọi thay đổi phải được ghi nhận trong audit.
+
+**17.3.5. Phát hành lại lời mời – DEC-05**
+
+Việc gửi lại lời mời cho cùng hồ sơ không được tạo người ký mới.
+
+Khi cấp token mới, token cũ phải bị vô hiệu hóa.
+
+Nếu nội dung tài liệu thay đổi, hệ thống phải tạo phiên bản hoặc hồ sơ mới và phát hành lại tuyến ký tương ứng.
+
+Chữ ký của phiên bản cũ không được chuyển sang phiên bản mới.
+
+Mọi thao tác phát hành lại phải kiểm tra quyền và ghi nhận lịch sử để truy vết.
+
+**17.3.6. Phân quyền – DEC-08**
+
+PoC áp dụng bốn vai trò:
+
+- Requester: quản lý hồ sơ do mình tạo.
+- Signer: chỉ xem và thao tác trên lượt ký được giao.
+- Manager: quản lý trong phạm vi công ty hoặc phạm vi được phân công.
+- Administrator: quản trị cấu hình kỹ thuật, không mặc nhiên có quyền ký thay.
+
+Mọi quyền phải được kiểm tra phía máy chủ thông qua ACL và Record Rules.
+
+Không chỉ dựa vào việc ẩn nút trên giao diện để bảo vệ dữ liệu.
+
+**17.3.7. Lời mời và tích hợp – DEC-01, DEC-02, DEC-10**
+
+Lời mời phải gắn với đúng hồ sơ và người ký.
+
+Kênh OTP thực hiện theo chính sách DEC-01 và DEC-02. Việc gửi thông báo thành công phải được phân biệt với việc tạo lời mời thành công.
+
+PoC không tích hợp nhà cung cấp chữ ký số bên ngoài.
+
+Không tuyên bố chữ ký có chứng thư số, giá trị pháp lý hoặc chứng nhận tuân thủ khi chưa có căn cứ xác nhận.
+
+**17.3.8. Phạm vi triển khai – DEC-11**
+
+Baseline triển khai:
+
+- Odoo 19.0 Community.
+- Addon custom: `erp_sign_student`.
+- Dependencies định hướng: `base`, `mail`.
+
+Không đưa OCA `sign_oca` vào dependency baseline do vấn đề giấy phép AGPL-3, phụ thuộc portal và luồng nghiệp vụ chưa được kiểm chứng đầy đủ.
+
+Việc phân loại Native, Custom và Integration phải phù hợp với kết quả Fit-Gap tại PMP-40.
+
+**17.3.9. Audit và lưu trữ chứng cứ – DEC-07**
+
+Bộ chứng cứ PoC được lưu theo hồ sơ và phiên bản, theo cơ chế append-only ở tầng nghiệp vụ.
+
+Thông tin cần ghi nhận:
+
+- Người thao tác và vai trò.
+- Sự kiện nghiệp vụ.
+- Thời điểm UTC.
+- Phiên bản tài liệu.
+- SHA-256 của file nguồn và file kết quả.
+- Phương thức và kết quả OTP.
+
+Không ghi OTP dạng rõ vào log.
+
+Thời hạn lưu trữ pháp lý dài hạn nằm ngoài phạm vi PoC. Dữ liệu thử nghiệm được lưu trong thời gian thực hiện đồ án và dọn dẹp theo quy trình bàn giao.
+
+### 17.4. Giới hạn và nguyên tắc áp dụng
+
+1. Các quyết định trên là baseline nghiệp vụ cho PoC, không phải bằng chứng hệ thống đã triển khai hoặc kiểm thử thành công.
+2. Các yêu cầu kỹ thuật về OTP, phân quyền, transaction, idempotency, audit và xử lý token phải được kiểm chứng trong các nhiệm vụ triển khai và kiểm thử tương ứng.
+3. Không tự tuyên bố chữ ký ảnh OTP có giá trị tương đương chữ ký số.
+4. Không coi việc tạo lời mời hoặc gửi thông báo thành công là bằng chứng người ký đã xác minh thành công.
+5. Không cho phép người ký thực hiện thao tác trái thứ tự, sai hồ sơ hoặc sai phiên bản.
+6. Những nội dung ngoài phạm vi PoC hoặc cần căn cứ pháp lý tiếp tục được quản lý như phạm vi mở rộng, không tự suy diễn thành chức năng đã được phê duyệt.
+
+### 17.5. Truy vết và cập nhật yêu cầu
+
+Sau khi cập nhật chính sách từ PMP-56, các thành phần liên quan của PMP-34 phải được đồng bộ:
+
+- Business Rules Register.
+- Main Flow và Alternative Flow.
+- Functional Requirements.
+- Input/Output và các tham số.
+- Acceptance Criteria.
+- Requirements Traceability Matrix.
+- Main Flow Diagram.
+- Checklist nghiệm thu và Change Log.
+
+Việc đồng bộ phải giữ nguyên mã định danh các yêu cầu hiện có để bảo đảm khả năng truy vết giữa các tài liệu.
+
+Các quyết định Adopted for PoC không đồng nghĩa với việc các Acceptance Criteria đã được kiểm thử đạt hoặc Gate G0 đã được xác nhận Passed.
 
 ## 18. Phụ thuộc và liên kết nhiệm vụ
 
