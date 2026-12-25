@@ -14,9 +14,9 @@
 | Reviewer | Nguyễn Quốc Tuấn  |
 | Ngày lập | 18/12/2026 |
 | Ngày cập nhật | 25/12/2026 |
-| Phiên bản | v0.4 |
-| Trạng thái tài liệu | Draft |
-| Trạng thái Gate G0 | Pending |
+| Phiên bản | v0.5 |
+| Trạng thái tài liệu | Updated Draft – PoC decision baseline adopted |
+| Trạng thái Gate G0 | Conditional Go – core Sign PoC; AI training No-Go pending eligible data |
 | Baseline kỹ thuật | Odoo 19.0 Community |
 | Add-on dự kiến | erp_sign_student |
 | Repository | project_management_plan_cnpm_2026 |
@@ -331,7 +331,7 @@ Người phụ trách PMP-56 đã có trải nghiệm sử dụng eContract vớ
 
 Việc lựa chọn OTP SMS/Email cho PoC là **phương án đề xuất của nhóm**, chưa phải chính sách đã được chủ nghiệp vụ hoặc giảng viên xác nhận. Chi tiết số lần thử, thời hạn OTP, thời gian chờ gửi lại, nhà cung cấp SMS và điều kiện xác minh người ký được quản lý liên kết với DEC-02 và các yêu cầu bảo mật tương ứng.
 
-#### Nội dung còn Pending
+#### Giới hạn ngoài phạm vi PoC hoặc điều kiện giai đoạn sau
 
 - Xác nhận chính thức ký ảnh có OTP SMS/Email là phương thức PoC được chấp nhận.
 - Xác định loại hồ sơ và đối tượng ký được phép sử dụng từng kênh.
@@ -342,7 +342,7 @@ Việc lựa chọn OTP SMS/Email cho PoC là **phương án đề xuất của 
 - Xác nhận ranh giới giữa xác thực OTP, ký ảnh điện tử và chữ ký số trong phạm vi báo cáo.
 - Xác định phương thức ký số/chứng thư số nếu có yêu cầu mở rộng ngoài PoC.
 
-Trạng thái: Proposed; Pending G0.
+Trạng thái: Adopted for PoC by project lead; formal legal confirmation is outside PoC.
 
 ### 6.2. Mức xác minh người ký – SIG-G0-DEC-02
 
@@ -369,7 +369,7 @@ Các phương án xác minh có thể xem xét:
 
 Không sử dụng việc sở hữu URL như điều kiện duy nhất để cho phép ký.
 
-#### Nội dung còn Pending
+#### Giới hạn ngoài phạm vi PoC hoặc điều kiện giai đoạn sau
 
 - Phương thức xác minh chính thức.
 - Tiêu chí xác định người ký hợp lệ.
@@ -378,7 +378,7 @@ Không sử dụng việc sở hữu URL như điều kiện duy nhất để ch
 - Thời gian khóa hoặc giới hạn thử.
 - Chính sách xác minh người dùng bên ngoài.
 
-Trạng thái: Pending G0.
+Trạng thái: Adopted for PoC by project lead; implementation verification is tracked in later tasks.
 
 ### 6.3. Thứ tự ký và ký song song – SIG-G0-DEC-03
 
@@ -418,7 +418,7 @@ Người ký A → Nhóm ký song song B và C → Người ký D → Hoàn tấ
 
 Các ví dụ chỉ minh họa phương án nghiệp vụ, chưa phải chính sách đã được phê duyệt.
 
-#### Nội dung còn Pending
+#### Giới hạn ngoài phạm vi PoC hoặc điều kiện giai đoạn sau
 
 - Trường hợp được phép ký song song.
 - Cách xác định lượt bắt buộc.
@@ -426,7 +426,7 @@ Các ví dụ chỉ minh họa phương án nghiệp vụ, chưa phải chính s
 - Xử lý khi một người trong nhóm từ chối.
 - Quyền thay đổi tuyến ký sau khi phát hành.
 
-Trạng thái: Pending G0.
+Trạng thái: Adopted for PoC by project lead; implementation verification is tracked in later tasks.
 
 ### 6.4. Thời hạn ký và lời mời – SIG-G0-DEC-04
 
@@ -451,7 +451,7 @@ Quản lý thời hạn dưới dạng chính sách có thể cấu hình và ki
 
 Không mặc định một số ngày cố định khi chưa có căn cứ nghiệp vụ.
 
-#### Nội dung còn Pending
+#### Giới hạn ngoài phạm vi PoC hoặc điều kiện giai đoạn sau
 
 - Thời hạn mặc định.
 - Thời hạn tối đa.
@@ -460,7 +460,7 @@ Không mặc định một số ngày cố định khi chưa có căn cứ nghi�
 - Quan hệ giữa hết hạn lời mời và hết hạn hồ sơ.
 - Chính sách thông báo trước khi hết hạn.
 
-Trạng thái: Pending G0.
+Trạng thái: Adopted for PoC by project lead; implementation verification is tracked in later tasks.
 
 ### 6.5. Phát hành lại lời mời và hồ sơ – SIG-G0-DEC-05
 
@@ -487,7 +487,7 @@ Khi tài liệu thay đổi, tạo hồ sơ hoặc phiên bản mới theo quy t
 
 Đề xuất vô hiệu hóa token cũ khi phát hành token thay thế, đồng thời giữ lịch sử phát hành để truy vết.
 
-#### Nội dung còn Pending
+#### Giới hạn ngoài phạm vi PoC hoặc điều kiện giai đoạn sau
 
 - Người có quyền cấp lại.
 - Điều kiện cấp lại lời mời.
@@ -496,7 +496,7 @@ Khi tài liệu thay đổi, tạo hồ sơ hoặc phiên bản mới theo quy t
 - Điều kiện tạo hồ sơ thay thế.
 - Cách xử lý các lượt đã ký của hồ sơ gốc.
 
-Trạng thái: Pending G0.
+Trạng thái: Adopted for PoC by project lead; implementation verification is tracked in later tasks.
 
 ### 6.6. Thu hồi hồ sơ – SIG-G0-DEC-06
 
@@ -520,7 +520,7 @@ Sau khi thu hồi có hiệu lực, các lượt chưa hoàn thành bị chặn.
 
 Đối với hồ sơ đã hoàn tất, không chỉnh sửa hoặc xóa lịch sử ký. Nếu có yêu cầu xử lý tiếp theo, cần sử dụng quy trình nghiệp vụ được xác nhận riêng.
 
-#### Nội dung còn Pending
+#### Giới hạn ngoài phạm vi PoC hoặc điều kiện giai đoạn sau
 
 - Người có quyền yêu cầu thu hồi.
 - Người có quyền phê duyệt.
@@ -529,7 +529,7 @@ Sau khi thu hồi có hiệu lực, các lượt chưa hoàn thành bị chặn.
 - Quy trình xử lý hồ sơ đã hoàn tất.
 - Điều kiện tạo hồ sơ thay thế.
 
-Trạng thái: Pending G0.
+Trạng thái: Adopted for PoC by project lead; implementation verification is tracked in later tasks.
 
 ### 6.7. Lưu trữ bộ chứng cứ – SIG-G0-DEC-07
 
@@ -561,7 +561,7 @@ Lưu các sự kiện theo cơ chế ghi nối tiếp, hạn chế sửa trực 
 
 Quyền tải hoặc xuất chứng cứ phải được kiểm tra tại máy chủ.
 
-#### Nội dung còn Pending
+#### Giới hạn ngoài phạm vi PoC hoặc điều kiện giai đoạn sau
 
 - Thời gian lưu trữ.
 - Định dạng bộ chứng cứ.
@@ -570,7 +570,7 @@ Quyền tải hoặc xuất chứng cứ phải được kiểm tra tại máy c
 - Quyền tải và xuất chứng cứ.
 - Yêu cầu chứng cứ bổ sung từ nhà cung cấp.
 
-Trạng thái: Pending G0.
+Trạng thái: Adopted for PoC by project lead; implementation verification is tracked in later tasks.
 
 ### 6.8. Phân quyền và truy cập – SIG-G0-DEC-08
 
@@ -613,7 +613,7 @@ Ma trận trên là phương án phân tích ban đầu, chưa phải ma trận 
 - Không cấp quyền ký chỉ vì người dùng có vai trò quản lý.
 - Không áp dụng kết quả AI khi người dùng không còn quyền.
 
-#### Nội dung còn Pending
+#### Giới hạn ngoài phạm vi PoC hoặc điều kiện giai đoạn sau
 
 - Danh sách nhóm quyền chính thức.
 - Phạm vi truy cập theo hồ sơ và công ty.
@@ -622,7 +622,7 @@ Ma trận trên là phương án phân tích ban đầu, chưa phải ma trận 
 - Quyền yêu cầu và phê duyệt thu hồi.
 - Quyền yêu cầu, xem và chấp nhận kết quả AI.
 
-Trạng thái: Pending G0.
+Trạng thái: Adopted for PoC by project lead; implementation verification is tracked in later tasks.
 
 ### 6.9. Xung đột ký và thu hồi – SIG-G0-DEC-09
 
@@ -657,7 +657,7 @@ Sử dụng nguyên tắc xử lý giao dịch nhất quán:
 | Gửi lại cùng yêu cầu ký | Không tạo quyết định trùng |
 | Callback đến sau khi hồ sơ bị thu hồi | Không áp dụng vào hồ sơ thay thế; xử lý đối soát theo chính sách |
 
-#### Nội dung còn Pending
+#### Giới hạn ngoài phạm vi PoC hoặc điều kiện giai đoạn sau
 
 - Quy tắc xác định thứ tự hiệu lực.
 - Điều kiện thu hồi sau khi đã ghi nhận một lượt ký.
@@ -666,7 +666,7 @@ Sử dụng nguyên tắc xử lý giao dịch nhất quán:
 
 Cơ chế transaction, khóa dữ liệu và kiểm tra phiên bản cụ thể được xác định trong giai đoạn thiết kế và lập trình.
 
-Trạng thái: Pending G0.
+Trạng thái: Adopted for PoC by project lead; implementation verification is tracked in later tasks.
 
 ### 6.10. Giới hạn pháp lý và nhà cung cấp – SIG-G0-DEC-10
 
@@ -693,7 +693,7 @@ Không tuyên bố hệ thống đã được chứng nhận pháp lý.
 
 Chỉ tích hợp nhà cung cấp chữ ký số khi phạm vi, điều kiện sử dụng, khả năng kỹ thuật và trách nhiệm được xác nhận.
 
-#### Nội dung còn Pending
+#### Giới hạn ngoài phạm vi PoC hoặc điều kiện giai đoạn sau
 
 - Phạm vi pháp lý áp dụng.
 - Loại hồ sơ được phép sử dụng.
@@ -704,7 +704,7 @@ Chỉ tích hợp nhà cung cấp chữ ký số khi phạm vi, điều kiện s
 - Chính sách xử lý dữ liệu gửi đến nhà cung cấp.
 - Quy trình đối soát và xử lý lỗi.
 
-Trạng thái: Pending G0.
+Trạng thái: Adopted for PoC by project lead; implementation verification is tracked in later tasks.
 
 ### 6.11. Giới hạn Odoo Community – SIG-G0-DEC-11
 
@@ -747,7 +747,7 @@ Không tuyên bố module Sign hoặc Documents đã cài đặt và hoạt đ�
 
 Không sử dụng việc cài app AI thương mại để thay thế yêu cầu tự huấn luyện model.
 
-#### Nội dung còn Pending
+#### Giới hạn ngoài phạm vi PoC hoặc điều kiện giai đoạn sau
 
 - Danh sách tính năng Native được xác minh.
 - Danh sách chức năng cần Custom.
@@ -756,7 +756,7 @@ Không sử dụng việc cài app AI thương mại để thay thế yêu cầu
 - Giới hạn edition và license.
 - Phạm vi PoC có thể kiểm chứng.
 
-Trạng thái: Pending G0.
+Trạng thái: Adopted for PoC by project lead; implementation verification is tracked in later tasks.
 
 ### 6.12. Chính sách AI-01 – SIG-G0-DEC-12
 
@@ -814,7 +814,7 @@ Các số liệu trên là yêu cầu đầu vào và nghiệm thu, không phả
 - Phải có khả năng abstain khi không đủ căn cứ.
 - Kết quả chỉ được áp dụng sau khi người có quyền xác nhận.
 
-#### Nội dung còn Pending
+#### Giới hạn ngoài phạm vi PoC hoặc điều kiện giai đoạn sau
 
 - Loại hợp đồng được hỗ trợ.
 - Schema trích xuất chính thức.
@@ -827,7 +827,7 @@ Các số liệu trên là yêu cầu đầu vào và nghiệm thu, không phả
 
 Kết quả đánh giá khả thi được bổ sung từ PMP-47 và PMP-49.
 
-Trạng thái: Pending G0.
+Trạng thái: Adopted for PoC by project lead; implementation verification is tracked in later tasks.
 
 ### 6.13. Chính sách AI-02 và playbook – SIG-G0-DEC-13
 
@@ -882,7 +882,7 @@ Playbook phải có phiên bản và được người có thẩm quyền xác n
 - Phải trả trạng thái abstained khi không đủ căn cứ.
 - Kết quả phải được người có quyền xem xét.
 
-#### Nội dung còn Pending
+#### Giới hạn ngoài phạm vi PoC hoặc điều kiện giai đoạn sau
 
 - Nguồn playbook.
 - Người có thẩm quyền phê duyệt playbook.
@@ -896,7 +896,15 @@ Playbook phải có phiên bản và được người có thẩm quyền xác n
 
 Kết quả đánh giá khả thi được bổ sung từ PMP-48 và PMP-49.
 
-Trạng thái: Pending G0.
+Trạng thái: Adopted for PoC by project lead; implementation verification is tracked in later tasks.
+
+### 6.14. Hiệu lực của quyết định PoC v0.5
+
+Các phương án tại Mục 6.1–6.13 được chốt thành baseline nghiệp vụ cho phạm vi PoC theo Decision Log tại Mục 7.4, do Trần Đình Thành – Trưởng nhóm dự án quyết định ngày 25/12/2026 theo chỉ đạo trực tiếp của trưởng nhóm.
+
+Trạng thái Adopted for PoC cho phép nhóm dùng các lựa chọn này làm đầu vào thống nhất để phân tích, thiết kế, lập trình và kiểm thử trong phạm vi đồ án. Trạng thái này không phải xác nhận pháp lý, phê duyệt chính sách của một doanh nghiệp bên ngoài hoặc xác nhận của giảng viên.
+
+Các giới hạn về dữ liệu AI, nhà cung cấp chữ ký số, thời hạn lưu trữ pháp lý và tích hợp thực tế vẫn được quản lý như điều kiện ngoài phạm vi PoC; chúng không chặn việc triển khai luồng Sign cốt lõi theo baseline đã chốt.
 
 ## 7. Decision Log
 
@@ -922,19 +930,19 @@ Việc reviewer chấp thuận Pull Request không mặc nhiên đồng nghĩa c
 
 | Mã quyết định | Vấn đề | Phương án đề xuất | Vai trò cần xác nhận | Căn cứ | Trạng thái |
 |---|---|---|---|---|---|
-| SIG-G0-DEC-01 | Phương thức ký | Ưu tiên ký ảnh có xác thực OTP SMS/Email cho PoC; phân biệt với chữ ký số và chỉ mở rộng khi đủ căn cứ | Chủ nghiệp vụ; người phụ trách phạm vi đồ án | SRC-01, SRC-11, SRC-12, SRC-13; SIG-FR-03 | Pending |
-| SIG-G0-DEC-02 | Mức xác minh | Xác thực tài khoản và kiểm tra quyền theo hồ sơ cho PoC nội bộ | Chủ nghiệp vụ; người phụ trách bảo mật | SRC-01, MF-02, CORE-02 | Pending |
-| SIG-G0-DEC-03 | Thứ tự ký | Xem xét tuần tự, song song và kết hợp | Chủ nghiệp vụ | SRC-01, MF-01, MF-04 | Pending |
-| SIG-G0-DEC-04 | Thời hạn | Quản lý theo chính sách cấu hình, không tự đặt số ngày | Chủ nghiệp vụ | SRC-01, MF-01, MF-02 | Pending |
-| SIG-G0-DEC-05 | Phát hành lại | Phân biệt cấp lại lời mời và tạo phiên bản/hồ sơ mới | Chủ nghiệp vụ; người phụ trách kỹ thuật | SRC-01, CORE-01, CORE-02 | Pending |
-| SIG-G0-DEC-06 | Thu hồi | Ghi lý do, kiểm tra quyền, giữ lịch sử và chặn lượt chưa hoàn thành | Chủ nghiệp vụ | SRC-01, MF-05, CORE-05 | Pending |
-| SIG-G0-DEC-07 | Lưu chứng cứ | Ghi nối tiếp, bảo toàn chứng cứ, xác định thời gian lưu theo chính sách | Chủ nghiệp vụ; người phụ trách dữ liệu | SRC-01, mục 4, CORE-04 | Pending |
-| SIG-G0-DEC-08 | Phân quyền | Kiểm tra quyền server-side và phạm vi từng hồ sơ | Chủ nghiệp vụ; người phụ trách bảo mật | SRC-01, mục 3, 8 | Pending |
-| SIG-G0-DEC-09 | Xung đột ký–thu hồi | Xử lý nguyên tử, kiểm tra trạng thái và phiên bản | Chủ nghiệp vụ; người phụ trách kỹ thuật | SRC-01, CORE-05 | Pending |
-| SIG-G0-DEC-10 | Pháp lý và nhà cung cấp | Không tuyên bố chứng nhận; chỉ tích hợp khi đủ căn cứ | Đơn vị có trách nhiệm; nhà cung cấp nếu áp dụng | SRC-01, mục 9, 11 | Pending |
-| SIG-G0-DEC-11 | Native/Custom Odoo | Odoo Community kết hợp add-on custom theo Fit-Gap | Trưởng nhóm về kỹ thuật; người có thẩm quyền xác nhận phạm vi | SRC-01, mục 14; PMP-29, PMP-40 | Pending |
-| SIG-G0-DEC-12 | Chính sách AI-01 | Trích xuất có nguồn, schema được duyệt, model nội bộ | Chủ nghiệp vụ; người phụ trách dữ liệu và AI | SRC-01, mục 13.1; PMP-47, PMP-49 | Pending |
-| SIG-G0-DEC-13 | Chính sách AI-02 | Đối chiếu playbook được duyệt, model nội bộ | Chủ nghiệp vụ; người phê duyệt playbook; người phụ trách AI | SRC-01, mục 13.2; PMP-48, PMP-49 | Pending |
+| SIG-G0-DEC-01 | Phương thức ký | Ưu tiên ký ảnh có xác thực OTP SMS/Email cho PoC; phân biệt với chữ ký số và chỉ mở rộng khi đủ căn cứ | Chủ nghiệp vụ; người phụ trách phạm vi đồ án | SRC-01, SRC-11, SRC-12, SRC-13; SIG-FR-03 | Adopted for PoC |
+| SIG-G0-DEC-02 | Mức xác minh | Xác thực tài khoản và kiểm tra quyền theo hồ sơ cho PoC nội bộ | Chủ nghiệp vụ; người phụ trách bảo mật | SRC-01, MF-02, CORE-02 | Adopted for PoC |
+| SIG-G0-DEC-03 | Thứ tự ký | Xem xét tuần tự, song song và kết hợp | Chủ nghiệp vụ | SRC-01, MF-01, MF-04 | Adopted for PoC |
+| SIG-G0-DEC-04 | Thời hạn | Quản lý theo chính sách cấu hình, không tự đặt số ngày | Chủ nghiệp vụ | SRC-01, MF-01, MF-02 | Adopted for PoC |
+| SIG-G0-DEC-05 | Phát hành lại | Phân biệt cấp lại lời mời và tạo phiên bản/hồ sơ mới | Chủ nghiệp vụ; người phụ trách kỹ thuật | SRC-01, CORE-01, CORE-02 | Adopted for PoC |
+| SIG-G0-DEC-06 | Thu hồi | Ghi lý do, kiểm tra quyền, giữ lịch sử và chặn lượt chưa hoàn thành | Chủ nghiệp vụ | SRC-01, MF-05, CORE-05 | Adopted for PoC |
+| SIG-G0-DEC-07 | Lưu chứng cứ | Ghi nối tiếp, bảo toàn chứng cứ, xác định thời gian lưu theo chính sách | Chủ nghiệp vụ; người phụ trách dữ liệu | SRC-01, mục 4, CORE-04 | Adopted for PoC |
+| SIG-G0-DEC-08 | Phân quyền | Kiểm tra quyền server-side và phạm vi từng hồ sơ | Chủ nghiệp vụ; người phụ trách bảo mật | SRC-01, mục 3, 8 | Adopted for PoC |
+| SIG-G0-DEC-09 | Xung đột ký–thu hồi | Xử lý nguyên tử, kiểm tra trạng thái và phiên bản | Chủ nghiệp vụ; người phụ trách kỹ thuật | SRC-01, CORE-05 | Adopted for PoC |
+| SIG-G0-DEC-10 | Pháp lý và nhà cung cấp | Không tuyên bố chứng nhận; chỉ tích hợp khi đủ căn cứ | Đơn vị có trách nhiệm; nhà cung cấp nếu áp dụng | SRC-01, mục 9, 11 | Adopted for PoC |
+| SIG-G0-DEC-11 | Native/Custom Odoo | Odoo Community kết hợp add-on custom theo Fit-Gap | Trưởng nhóm về kỹ thuật; người có thẩm quyền xác nhận phạm vi | SRC-01, mục 14; PMP-29, PMP-40 | Adopted for PoC |
+| SIG-G0-DEC-12 | Chính sách AI-01 | Trích xuất có nguồn, schema được duyệt, model nội bộ | Chủ nghiệp vụ; người phụ trách dữ liệu và AI | SRC-01, mục 13.1; PMP-47, PMP-49 | Adopted for PoC |
+| SIG-G0-DEC-13 | Chính sách AI-02 | Đối chiếu playbook được duyệt, model nội bộ | Chủ nghiệp vụ; người phê duyệt playbook; người phụ trách AI | SRC-01, mục 13.2; PMP-48, PMP-49 | Adopted for PoC |
 
 Các vai trò xác nhận trong bảng là đề xuất phân công thẩm quyền, chưa phải danh sách cá nhân đã được chỉ định chính thức.
 
@@ -945,57 +953,81 @@ Trưởng nhóm không tự phê duyệt các vấn đề pháp lý hoặc chín
 
 #### 7.2.1. Phân định thẩm quyền xác nhận chính sách
 
-Bảng dưới đây xác định vai trò dự kiến tham gia phân tích, đề xuất và xác nhận từng nhóm chính sách tại G0.
+Bảng dưới đây ghi nhận người đề xuất và phạm vi quyết định PoC đã được Trưởng nhóm chốt ngày 25/12/2026. Trưởng nhóm quyết định phạm vi kỹ thuật/nghiệp vụ của đồ án; không đại diện chủ doanh nghiệp, chuyên gia pháp lý hoặc giảng viên.
 
-| Mã quyết định | Nhóm chính sách | Người phụ trách đề xuất dự kiến | Vai trò có thẩm quyền xác nhận dự kiến | Trạng thái |
+| Mã quyết định | Nhóm chính sách | Người phụ trách đề xuất dự kiến | Vai trò / phạm vi xác nhận | Trạng thái quyết định PoC |
 | --- | --- | --- | --- | --- |
-| SIG-G0-DEC-01 | Phương thức ký (ký ảnh OTP SMS/Email cho PoC) | Trần Đình Thành | Chủ nghiệp vụ hoặc người được ủy quyền | Pending |
-| SIG-G0-DEC-02 | Mức xác minh người ký | Trần Đình Thành | Chủ nghiệp vụ và người phụ trách an toàn thông tin | Pending |
-| SIG-G0-DEC-03 | Thứ tự ký và ký song song | Trần Đình Thành | Chủ nghiệp vụ | Pending |
-| SIG-G0-DEC-04 | Thời hạn ký và lời mời | Trần Đình Thành | Chủ nghiệp vụ | Pending |
-| SIG-G0-DEC-05 | Phát hành lại lời mời và hồ sơ | Trần Đình Thành | Chủ nghiệp vụ | Pending |
-| SIG-G0-DEC-06 | Thu hồi hồ sơ | Trần Đình Thành | Chủ nghiệp vụ | Pending |
-| SIG-G0-DEC-07 | Lưu trữ bộ chứng cứ | Trần Đình Thành | Chủ nghiệp vụ và người phụ trách quản trị dữ liệu | Pending |
-| SIG-G0-DEC-08 | Phân quyền và truy cập | Trần Đình Thành, Nguyễn Quốc Tuấn | Chủ nghiệp vụ và người phụ trách an toàn thông tin | Pending |
-| SIG-G0-DEC-09 | Xung đột ký và thu hồi | Trần Đình Thành, Nguyễn Quốc Tuấn | Chủ nghiệp vụ xác nhận quy tắc; nhóm kỹ thuật đánh giá giải pháp | Pending |
-| SIG-G0-DEC-10 | Giới hạn pháp lý và nhà cung cấp | Trần Đình Thành | Người có thẩm quyền về pháp lý và chủ nghiệp vụ | Pending |
-| SIG-G0-DEC-11 | Phạm vi Native/Custom Odoo | Nguyễn Quốc Tuấn, Trần Đình Thành | Trưởng nhóm về kỹ thuật; người có thẩm quyền xác nhận phạm vi | Pending |
-| SIG-G0-DEC-12 | Chính sách AI-01 | Nguyễn Huỳnh Thiên Phúc | Chủ nghiệp vụ xác nhận schema; nhóm kỹ thuật đánh giá tính khả thi AI | Pending |
-| SIG-G0-DEC-13 | Chính sách AI-02 và playbook | Nguyễn Huỳnh Thiên Phúc | Chủ nghiệp vụ hoặc người được giao phê duyệt playbook; nhóm kỹ thuật đánh giá tính khả thi AI | Pending |
+| SIG-G0-DEC-01 | Phương thức ký (ký ảnh OTP SMS/Email cho PoC) | Trần Đình Thành | Chủ nghiệp vụ hoặc người được ủy quyền | Adopted for PoC |
+| SIG-G0-DEC-02 | Mức xác minh người ký | Trần Đình Thành | Chủ nghiệp vụ và người phụ trách an toàn thông tin | Adopted for PoC |
+| SIG-G0-DEC-03 | Thứ tự ký và ký song song | Trần Đình Thành | Chủ nghiệp vụ | Adopted for PoC |
+| SIG-G0-DEC-04 | Thời hạn ký và lời mời | Trần Đình Thành | Chủ nghiệp vụ | Adopted for PoC |
+| SIG-G0-DEC-05 | Phát hành lại lời mời và hồ sơ | Trần Đình Thành | Chủ nghiệp vụ | Adopted for PoC |
+| SIG-G0-DEC-06 | Thu hồi hồ sơ | Trần Đình Thành | Chủ nghiệp vụ | Adopted for PoC |
+| SIG-G0-DEC-07 | Lưu trữ bộ chứng cứ | Trần Đình Thành | Chủ nghiệp vụ và người phụ trách quản trị dữ liệu | Adopted for PoC |
+| SIG-G0-DEC-08 | Phân quyền và truy cập | Trần Đình Thành, Nguyễn Quốc Tuấn | Chủ nghiệp vụ và người phụ trách an toàn thông tin | Adopted for PoC |
+| SIG-G0-DEC-09 | Xung đột ký và thu hồi | Trần Đình Thành, Nguyễn Quốc Tuấn | Chủ nghiệp vụ xác nhận quy tắc; nhóm kỹ thuật đánh giá giải pháp | Adopted for PoC |
+| SIG-G0-DEC-10 | Giới hạn pháp lý và nhà cung cấp | Trần Đình Thành | Người có thẩm quyền về pháp lý và chủ nghiệp vụ | Adopted for PoC |
+| SIG-G0-DEC-11 | Phạm vi Native/Custom Odoo | Nguyễn Quốc Tuấn, Trần Đình Thành | Trưởng nhóm về kỹ thuật; người có thẩm quyền xác nhận phạm vi | Adopted for PoC |
+| SIG-G0-DEC-12 | Chính sách AI-01 | Nguyễn Huỳnh Thiên Phúc | Chủ nghiệp vụ xác nhận schema; nhóm kỹ thuật đánh giá tính khả thi AI | Adopted for PoC |
+| SIG-G0-DEC-13 | Chính sách AI-02 và playbook | Nguyễn Huỳnh Thiên Phúc | Chủ nghiệp vụ hoặc người được giao phê duyệt playbook; nhóm kỹ thuật đánh giá tính khả thi AI | Adopted for PoC |
 
-**Nguyên tắc phân định thẩm quyền:**
+**Nguyên tắc phân định thẩm quyền sau khi chốt PoC:**
 
-- Phân công thành viên trong bảng là phương án đề xuất dựa trên phạm vi nhiệm vụ hiện tại và cần được nhóm thống nhất.
+- Phân công thành viên trong bảng là đầu mối phân tích và triển khai theo phân công dự án.
 - Người phụ trách phân tích và đề xuất không mặc nhiên có quyền phê duyệt chính sách nghiệp vụ.
-- Các vai trò chủ nghiệp vụ, an toàn thông tin, quản trị dữ liệu và pháp lý chưa được chỉ định chính thức trong phạm vi dự án.
+- Các vai trò chủ nghiệp vụ doanh nghiệp, pháp lý và quản trị dữ liệu bên ngoài không thuộc phạm vi phê duyệt của trưởng nhóm đồ án.
 - Giảng viên chỉ xác nhận những nội dung thuộc thẩm quyền và phạm vi học phần.
-- Trưởng nhóm chịu trách nhiệm điều phối, tổng hợp quyết định và quản lý phạm vi kỹ thuật.
+- Trưởng nhóm Trần Đình Thành chốt baseline PoC và quản lý phạm vi kỹ thuật của đồ án.
 - Reviewer chịu trách nhiệm kiểm tra chất lượng tài liệu, không thay thế người có thẩm quyền phê duyệt chính sách.
-- Các quyết định chưa có căn cứ xác nhận chính thức tiếp tục giữ trạng thái Pending.
-- Chỉ chuyển quyết định sang Confirmed khi đã xác định được người có thẩm quyền và có minh chứng xác nhận thực tế.
+- Các vấn đề ngoài PoC được chuyển thành điều kiện/deferred item tại Mục 10, không giữ trạng thái Pending đối với baseline PoC.
+- Adopted for PoC không được đổi tên thành Confirmed; Confirmed chỉ dùng khi có xác nhận của chủ thể có thẩm quyền bên ngoài và minh chứng thực tế.
 
 
 
 
-### 7.3. Hồ sơ xác nhận và ảnh hưởng
+### 7.3. Hồ sơ quyết định phạm vi PoC
 
-| Mã quyết định | Ảnh hưởng đến yêu cầu | Người xác nhận | Ngày xác nhận | Minh chứng |
-|---|---|---|---|---|
-| SIG-G0-DEC-01 | SIG-FR-01..05; SIG-MF-01..05 | Chưa xác định | — | Chưa có |
-| SIG-G0-DEC-02 | SIG-FR-02; SIG-MF-02; SIG-AC-02; SIG-RQ-CORE-02 | Chưa xác định | — | Chưa có |
-| SIG-G0-DEC-03 | SIG-FR-01, SIG-FR-04; SIG-MF-01, SIG-MF-04 | Chưa xác định | — | Chưa có |
-| SIG-G0-DEC-04 | SIG-FR-01, SIG-FR-02; SIG-MF-01, SIG-MF-02, SIG-MF-05 | Chưa xác định | — | Chưa có |
-| SIG-G0-DEC-05 | SIG-FR-01, SIG-FR-02; SIG-RQ-CORE-01, SIG-RQ-CORE-02 | Chưa xác định | — | Chưa có |
-| SIG-G0-DEC-06 | SIG-FR-05; SIG-MF-05; SIG-AC-05; SIG-RQ-CORE-05 | Chưa xác định | — | Chưa có |
-| SIG-G0-DEC-07 | SIG-FR-04; SIG-MF-04; SIG-AC-04; SIG-RQ-CORE-04 | Chưa xác định | — | Chưa có |
-| SIG-G0-DEC-08 | SIG-FR-01..07 (kiểm tra quyền server-side) | Chưa xác định | — | Chưa có |
-| SIG-G0-DEC-09 | SIG-FR-03, SIG-FR-05; SIG-MF-03, SIG-MF-05; SIG-RQ-CORE-05 | Chưa xác định | — | Chưa có |
-| SIG-G0-DEC-10 | SIG-FR-04; REQUIREMENTS.md mục 9 và 11 | Chưa xác định | — | Chưa có |
-| SIG-G0-DEC-11 | SIG-FR-01..07; SIG-MF-01..07; SIG-RQ-CORE-01..05 | Chưa xác định | — | Chưa có |
-| SIG-G0-DEC-12 | SIG-FR-01, 03, 06; SIG-MF-01, 03, 06; SIG-AI-01-RQ-01..10; SIG-AC-01, 03, 06 | Chưa xác định | — | Chưa có |
-| SIG-G0-DEC-13 | SIG-FR-01, 03, 07; SIG-MF-01, 03, 07; SIG-AI-02-RQ-01..10; SIG-AC-01, 03, 07 | Chưa xác định | — | Chưa có |
+| Mã quyết định | Người quyết định trong phạm vi PoC | Ngày chốt | Minh chứng và giới hạn |
+|---|---|---|---|
+| SIG-G0-DEC-01 | Trần Đình Thành – Trưởng nhóm | 25/12/2026 | Baseline PoC tại Mục 7.4; không phải phê duyệt pháp lý |
+| SIG-G0-DEC-02 | Trần Đình Thành – Trưởng nhóm | 25/12/2026 | Baseline xác thực tại Mục 7.4; không khẳng định định danh pháp lý |
+| SIG-G0-DEC-03 | Trần Đình Thành – Trưởng nhóm | 25/12/2026 | Chỉ triển khai ký tuần tự trong PoC |
+| SIG-G0-DEC-04 | Trần Đình Thành – Trưởng nhóm | 25/12/2026 | Chốt mặc định cấu hình 7/30 ngày cho PoC |
+| SIG-G0-DEC-05 | Trần Đình Thành – Trưởng nhóm | 25/12/2026 | Chốt quy tắc gửi lại và tạo hồ sơ mới |
+| SIG-G0-DEC-06 | Trần Đình Thành – Trưởng nhóm | 25/12/2026 | Chốt quy tắc hủy hồ sơ chưa hoàn tất |
+| SIG-G0-DEC-07 | Trần Đình Thành – Trưởng nhóm | 25/12/2026 | Chốt cấu trúc chứng cứ PoC; thời hạn lưu pháp lý ngoài phạm vi |
+| SIG-G0-DEC-08 | Trần Đình Thành – Trưởng nhóm | 25/12/2026 | Chốt ma trận vai trò PoC; ACL cần được kiểm thử ở task triển khai |
+| SIG-G0-DEC-09 | Trần Đình Thành – Trưởng nhóm | 25/12/2026 | Chốt nguyên tắc transaction/idempotency; cần kiểm thử kỹ thuật |
+| SIG-G0-DEC-10 | Trần Đình Thành – Trưởng nhóm | 25/12/2026 | Chốt giới hạn tuyên bố pháp lý và không tích hợp nhà cung cấp ký số |
+| SIG-G0-DEC-11 | Trần Đình Thành – Trưởng nhóm | 25/12/2026 | Chọn Odoo 19 Community + custom addon; không đưa OCA AGPL vào baseline |
+| SIG-G0-DEC-12 | Trần Đình Thành – Trưởng nhóm | 25/12/2026 | Conditional Go cho thiết kế; No-Go cho huấn luyện khi dữ liệu 0/500 |
+| SIG-G0-DEC-13 | Trần Đình Thành – Trưởng nhóm | 25/12/2026 | Conditional Go cho thiết kế; No-Go cho huấn luyện khi dữ liệu 0/2.000 và chưa có playbook |
 
+Minh chứng quyết định nội bộ là nội dung baseline tại Mục 7.4 được ghi nhận trong phiên bản v0.5 và commit GitHub của PMP-56. Đây là quyết định của Trưởng nhóm đối với phạm vi đồ án/PoC, không phải biên bản họp doanh nghiệp, phê duyệt pháp lý hoặc xác nhận của giảng viên.
 
+### 7.4. Baseline quyết định nghiệp vụ được chốt cho PoC
+
+Ngày 25/12/2026, Trần Đình Thành – Trưởng nhóm dự án chốt các phương án sau để nhóm thống nhất triển khai. Các quyết định này có hiệu lực trong phạm vi đồ án và được ưu tiên hơn các phương án dự kiến trước đây trong tài liệu PMP-56.
+
+| Mã | Quyết định được chốt | Phạm vi áp dụng và điều kiện |
+|---|---|---|
+| DEC-01 | Chọn ký ảnh có xác thực OTP SMS hoặc Email làm phương thức ký của PoC. | Người khởi tạo chọn kênh theo thông tin liên hệ của người ký. Hai kênh phải được kiểm thử riêng. Không tự động chuyển kênh. SMS chỉ được báo hoạt động sau khi tích hợp và kiểm thử gateway thật; nếu chưa có gateway, demo kênh Email OTP và ghi rõ giới hạn SMS. Không gọi đây là chữ ký số. |
+| DEC-02 | Người dùng nội bộ phải đăng nhập Odoo và được kiểm tra quyền trên từng hồ sơ. Người ký bên ngoài dùng lời mời gắn với hồ sơ/người ký kết hợp OTP gửi đến kênh đã khai báo. | OTP mặc định PoC: hiệu lực 5 phút, tối đa 5 lần nhập sai, gửi lại cách nhau tối thiểu 60 giây; các giá trị cấu hình được và phải kiểm thử. OTP gắn với người ký, hồ sơ, phiên bản tài liệu và hành động ký. OTP chỉ chứng minh quyền kiểm soát kênh tại thời điểm xác minh, không thay thế KYC hoặc xác nhận danh tính pháp lý. |
+| DEC-03 | PoC chỉ hỗ trợ ký tuần tự theo thứ tự đã cấu hình. | Lượt sau chỉ mở khi lượt trước hoàn thành hợp lệ. Ký song song và tuyến kết hợp được hoãn ngoài PoC; không tự bỏ qua người ký bắt buộc. |
+| DEC-04 | Thời hạn mặc định PoC: lời mời 7 ngày và hồ sơ ký 30 ngày kể từ khi phát hành. | Giá trị cấu hình được. Người khởi tạo hoặc quản lý được phân quyền có thể gia hạn trước khi hết hạn; mọi thay đổi phải ghi audit. Token OTP có thời hạn riêng theo DEC-02. |
+| DEC-05 | Gửi lại lời mời trên cùng hồ sơ không tạo người ký mới; token cũ bị vô hiệu khi cấp token mới. | Nếu nội dung tài liệu thay đổi, tạo phiên bản/hồ sơ mới và phát hành lại tuyến ký. Chữ ký của phiên bản cũ không được chuyển sang phiên bản mới. |
+| DEC-06 | Người khởi tạo hoặc quản lý được phân quyền có thể hủy hồ sơ đang Draft/Sent nhưng chưa hoàn tất; bắt buộc nhập lý do. | Hủy sẽ chặn các lượt chưa hoàn thành, vô hiệu liên kết còn hiệu lực và thông báo người tham gia. Hồ sơ đã hoàn tất không bị sửa/xóa; cần lập hồ sơ mới nếu phát sinh thay đổi. |
+| DEC-07 | Bộ chứng cứ PoC được lưu theo hồ sơ và phiên bản, theo cơ chế append-only ở tầng nghiệp vụ. | Ghi người thao tác, vai trò, sự kiện, thời điểm UTC, phiên bản, SHA-256 của file nguồn/kết quả, phương thức và kết quả OTP; không ghi OTP dạng rõ. Dùng dữ liệu demo/tổng hợp hoặc dữ liệu có quyền sử dụng. Thời hạn lưu pháp lý dài hạn không thuộc PoC; dữ liệu thử nghiệm được giữ trong thời gian làm đồ án và dọn theo quy trình bàn giao. |
+| DEC-08 | Áp dụng bốn vai trò PoC: Requester, Signer, Manager và Administrator. | Requester quản lý hồ sơ do mình tạo; Signer chỉ xem và thao tác trên lượt được giao; Manager quản lý trong phạm vi công ty/được phân công; Administrator quản trị cấu hình kỹ thuật nhưng không mặc nhiên có quyền ký thay. Mọi quyền phải kiểm tra server-side bằng ACL/record rules. |
+| DEC-09 | Với thao tác ký, hủy và callback, giao dịch hợp lệ được commit đầu tiên quyết định trạng thái; thao tác cạnh tranh sau đó phải kiểm tra lại trạng thái và bị từ chối nếu không còn hợp lệ. | Thiết kế dùng transaction, khóa bản ghi/version check và idempotency key. Không tạo hiệu ứng trùng từ retry/callback. Đây là quy tắc thiết kế cần được kiểm thử race condition; chưa tuyên bố đã kiểm chứng runtime. |
+| DEC-10 | PoC chỉ chứng minh quy trình review/tuyến ký điện tử nội bộ bằng ảnh chữ ký và OTP. | Không tuyên bố chữ ký số, chứng thư số, tính hợp pháp hoặc chứng nhận tuân thủ. Không tích hợp nhà cung cấp chữ ký số bên ngoài trong PoC. Yêu cầu pháp lý/nhà cung cấp thực tế là phạm vi mở rộng riêng. |
+| DEC-11 | Dùng Odoo 19.0 Community làm nền tảng và phát triển addon erp_sign_student; ưu tiên dependency base và mail theo định hướng dự án. | Tận dụng framework Odoo đã được PMP-40 kiểm chứng trong giới hạn E1–E10. Không chọn OCA sign_oca làm dependency baseline vì module mang AGPL-3, phụ thuộc portal và luồng nghiệp vụ cốt lõi chưa được kiểm chứng đầy đủ; không suy rộng kết quả khảo sát thành chức năng đã triển khai. Custom checksum SHA-256 riêng; không coi SHA-1 của ir.attachment là bằng chứng toàn vẹn duy nhất. |
+| DEC-12 | AI-01 được phép tiếp tục thiết kế schema, pipeline và chuẩn bị dữ liệu; chưa được huấn luyện model hoặc tuyên bố đạt metric. | Quyết định hiện tại: No-Go cho huấn luyện tại G0 vì PMP-47 ghi nhận 0/500 tài liệu hợp đồng tiếng Việt có nhãn và quyền sử dụng đã xác minh. Chỉ xem xét Go khi có tối thiểu 500 tài liệu độc lập đủ quyền, 20 biến thể, 100 test độc lập, 5 biến thể chưa thấy trong train, schema/nhãn được duyệt, protocol và tài nguyên được kiểm chứng. Không hạ ngưỡng, không dùng API AI bên thứ ba. |
+| DEC-13 | AI-02 được phép tiếp tục thiết kế schema, pipeline và chuẩn bị playbook; chưa được huấn luyện model hoặc tự động đưa ra quyết định nghiệp vụ. | Quyết định hiện tại: No-Go cho huấn luyện tại G0 vì PMP-48/PMP-49 ghi nhận 0/2.000 cặp dữ liệu đủ điều kiện và chưa có playbook tiếng Việt được phê duyệt. Chỉ xem xét Go khi có tối thiểu 2.000 đối tượng độc lập có quyền sử dụng, playbook có phiên bản và người phê duyệt, nhãn bốn lớp, quy trình gán nhãn độc lập, split chống leakage, protocol và tài nguyên được kiểm chứng. AI chỉ gợi ý; người có quyền quyết định cuối cùng. |
+
+**Kết quả chốt:** 13/13 quyết định đã được Adopted for PoC. Không còn quyết định nghiệp vụ nào chưa có phương án trong phạm vi PoC đã xác định. Các điều kiện về dữ liệu AI, pháp lý, lưu trữ dài hạn và nhà cung cấp được phân loại thành điều kiện ngoài phạm vi hoặc điều kiện chuyển giai đoạn, không phải lý do giữ toàn bộ luồng Sign cốt lõi ở trạng thái Pending.
+
+**Giới hạn xác nhận:** Trạng thái Adopted for PoC là quyết định quản lý phạm vi đồ án của Trưởng nhóm. Không thay thế trạng thái Confirmed của chủ nghiệp vụ bên ngoài, không tạo biên bản họp chưa diễn ra và không xác nhận các kiểm thử kỹ thuật chưa chạy.
 
 ## 8. Requirements Traceability Matrix
 
@@ -1137,26 +1169,23 @@ Mọi đề xuất điều chỉnh ngưỡng hoặc phạm vi phải được x�
 
 ### 9.3. Trạng thái thực tế của các nhiệm vụ phụ thuộc
 
-Cập nhật ngày 22/12/2026 theo trạng thái nhiệm vụ trên Jira.
+Cập nhật ngày 25/12/2026 theo dữ liệu Jira và GitHub đã kiểm tra.
 
-| Mã nhiệm vụ | Nội dung | Người phụ trách | Trạng thái Jira | Trạng thái tích hợp vào G0 |
+| Mã nhiệm vụ | Nội dung | Người phụ trách | Trạng thái Jira | Trạng thái tích hợp vào PMP-56 |
 |---|---|---|---|---|
-| PMP-29 | Khảo sát khả năng custom Sign trên Odoo 19 Community | Nguyễn Quốc Tuấn | In Review | Đã gửi PR #33, chờ reviewer nghiệm thu |
-| PMP-40 | Khảo sát Fit-Gap Odoo 19 Community | Nguyễn Quốc Tuấn | Done | Đã nghiệm thu tài liệu, PR #24 đã merge; kết quả được sử dụng làm căn cứ kỹ thuật |
-| PMP-32 | Đánh giá tính khả thi hai chức năng AI | Nguyễn Thiên Phúc | To Do | Pending |
-| PMP-47 | Khảo sát nguồn dữ liệu và tính khả thi AI-01 | Nguyễn Thiên Phúc | In Review | Chờ nghiệm thu |
-| PMP-48 | Khảo sát nguồn dữ liệu và tính khả thi AI-02 | Nguyễn Thiên Phúc | In Review | Chờ nghiệm thu |
-| PMP-49 | Đánh giá tài nguyên, tích hợp AI và kết luận Go/No-Go G0 | Nguyễn Thiên Phúc | In Progress | Đang thực hiện, chưa có kết luận cuối cùng |
+| PMP-29 | Khảo sát khả năng custom Sign trên Odoo 19 Community | Nguyễn Quốc Tuấn | In Review | PR #33 đang mở; feedback review đã có, chưa xác nhận nghiệm thu cuối |
+| PMP-40 | Khảo sát Fit-Gap Odoo 19 Community | Nguyễn Quốc Tuấn | Done | PR #24 đã merge; báo cáo v0.4 được nghiệm thu; chỉ sử dụng kết quả E1–E10 trong phạm vi đã kiểm chứng |
+| PMP-32 | Đánh giá tính khả thi hai chức năng AI | Nguyễn Thiên Phúc | To Do | Chưa bắt đầu; không có kết luận tổng hợp độc lập được nghiệm thu |
+| PMP-47 | Khảo sát nguồn dữ liệu và tính khả thi AI-01 | Nguyễn Thiên Phúc | In Review | PR #30 đang mở; báo cáo nêu 0/500 tài liệu tiếng Việt đủ điều kiện đã xác minh |
+| PMP-48 | Khảo sát nguồn dữ liệu và tính khả thi AI-02 | Nguyễn Thiên Phúc | In Review | PR #32 đang mở; chưa có dữ liệu đủ điều kiện hoặc playbook tiếng Việt được duyệt |
+| PMP-49 | Đánh giá tài nguyên, tích hợp AI và kết luận Go/No-Go G0 | Nguyễn Thiên Phúc | In Review | PR #34 đang mở; báo cáo đề xuất Pending G0 cho cả hai chức năng, 0 dữ liệu đủ điều kiện |
 
-Trạng thái Jira phản ánh tiến độ thực hiện nhiệm vụ. Trạng thái tích hợp G0 phản ánh mức độ kết quả đã được kiểm tra và sử dụng làm căn cứ xác nhận chính sách.
+PMP-40 là căn cứ Fit-Gap đã nghiệm thu. Báo cáo ghi nhận E1–E4 có kết quả đầy đủ trong phạm vi đã nêu; E5–E10 mới kiểm chứng một phần. OCA sign_oca đã cài được trong môi trường khảo sát nhưng chưa kiểm chứng đầy đủ luồng ký, có license AGPL-3 và dependency portal. Vì vậy, DEC-11 chọn phương án custom addon làm baseline, không mặc định dùng OCA.
 
-PMP-40 đã được nghiệm thu tài liệu và Pull Request #24 đã merge. Các kết quả E1–E10 được sử dụng làm căn cứ kỹ thuật trong phạm vi đã kiểm chứng.
+PMP-29 đang In Review và PR #33 chưa merge. Kết quả này được theo dõi để bổ sung chi tiết Fit-Gap, nhưng không chặn quyết định kiến trúc PoC bảo thủ dựa trên PMP-40.
 
-PMP-29 đã hoàn thiện báo cáo tổng hợp và gửi Pull Request #33. Kết quả đang chờ reviewer kiểm tra, chưa được ghi nhận là nghiệm thu cuối cùng.
+PMP-47, PMP-48 và PMP-49 đang In Review; không xem các báo cáo Draft là kết quả nghiệm thu. Các số liệu 0/500 và 0/2.000 được dùng để quyết định No-Go cho huấn luyện AI tại thời điểm này, không được diễn giải thành kết quả huấn luyện hoặc kiểm thử model.
 
-PMP-47 và PMP-48 đang ở In Review, chưa mặc định là đã nghiệm thu. PMP-49 đang tiếp tục tổng hợp kết quả đánh giá AI. PMP-32 chưa bắt đầu theo trạng thái Jira hiện tại.
-
-Các nhiệm vụ chưa có kết quả nghiệm thu tiếp tục được theo dõi. Những quyết định chưa đủ căn cứ xác nhận vẫn giữ trạng thái Pending.
 
 
 ### 9.4. Kế hoạch tiếp nhận và tích hợp kết quả
@@ -1187,63 +1216,50 @@ Nếu chưa có đủ căn cứ, tiếp tục giữ trạng thái Pending và kh
 ---
 
 
-## 10. Danh sách nội dung Pending G0
+## 10. Điều kiện ngoài phạm vi PoC và theo dõi chuyển giai đoạn
 
-| Mã Pending | Nội dung chưa đủ căn cứ | Điều kiện cần bổ sung | Decision liên quan |
+Phiên bản v0.5 phân biệt quyết định đã chốt cho PoC với các điều kiện cần xử lý khi mở rộng. Mã PEN-01 đến PEN-16 được giữ lại để bảo toàn truy vết lịch sử, nhưng không còn được hiểu là 16 quyết định chưa được chốt trong phạm vi PoC.
+
+| Mã | Nội dung theo dõi | Quyết định PoC / cách xử lý | Trạng thái sau khi chốt |
 |---|---|---|---|
-| SIG-G0-PEN-01 | Phương thức ký chính thức | Xác nhận phạm vi nghiệp vụ | DEC-01 |
-| SIG-G0-PEN-02 | Mức xác minh và người ký hợp lệ | Chính sách xác thực được duyệt | DEC-02 |
-| SIG-G0-PEN-03 | Quy tắc ký song song | Điều kiện mở lượt và hoàn thành nhóm | DEC-03 |
-| SIG-G0-PEN-04 | Thời hạn hồ sơ và lời mời | Chính sách thời hạn, gia hạn | DEC-04 |
-| SIG-G0-PEN-05 | Cấp lại lời mời và hồ sơ | Quyền và điều kiện phát hành lại | DEC-05 |
-| SIG-G0-PEN-06 | Thu hồi hồ sơ | Thẩm quyền và điều kiện thu hồi | DEC-06 |
-| SIG-G0-PEN-07 | Lưu chứng cứ | Thời gian lưu và chính sách bảo toàn | DEC-07 |
-| SIG-G0-PEN-08 | Phân quyền chi tiết | Ma trận quyền được xác nhận | DEC-08 |
-| SIG-G0-PEN-09 | Xung đột ký–thu hồi | Quy tắc xác định hiệu lực và đối soát | DEC-09 |
-| SIG-G0-PEN-10 | Giới hạn pháp lý | Xác nhận từ đơn vị có trách nhiệm | DEC-10 |
-| SIG-G0-PEN-11 | Nhà cung cấp ký | Kết quả khảo sát và phạm vi được duyệt | DEC-10 |
-| SIG-G0-PEN-12 | Fit-Gap Odoo Community | Kết quả PMP-29 và PMP-40 | DEC-11 |
-| SIG-G0-PEN-13 | Dữ liệu và schema AI-01 | Kết quả PMP-47 và xác nhận nghiệp vụ | DEC-12 |
-| SIG-G0-PEN-14 | Dữ liệu và playbook AI-02 | Kết quả PMP-48 và playbook được duyệt | DEC-13 |
-| SIG-G0-PEN-15 | Ngưỡng, model và tài nguyên AI | Kết quả PMP-49 và xác nhận G0 | DEC-12, DEC-13 |
-| SIG-G0-PEN-16 | Thẩm quyền phê duyệt chính sách | Xác định cá nhân hoặc đơn vị chịu trách nhiệm | DEC-01..13 |
+| SIG-G0-PEN-01 | Phương thức ký chính thức | Chốt ký ảnh OTP SMS/Email cho PoC; chữ ký số/chứng thư số nằm ngoài phạm vi | Resolved for PoC; legal scope deferred |
+| SIG-G0-PEN-02 | Mức xác minh và người ký hợp lệ | Tài khoản Odoo + quyền hồ sơ cho nội bộ; lời mời + OTP cho người ký ngoài; không tuyên bố KYC | Resolved for PoC |
+| SIG-G0-PEN-03 | Quy tắc ký song song | Chọn ký tuần tự; ký song song hoãn ngoài PoC | Resolved for PoC |
+| SIG-G0-PEN-04 | Thời hạn hồ sơ và lời mời | Mặc định 7 ngày cho lời mời, 30 ngày cho hồ sơ; cấu hình được | Resolved for PoC |
+| SIG-G0-PEN-05 | Cấp lại lời mời và hồ sơ | Gửi lại cùng request với token mới; tài liệu đổi thì tạo version/request mới | Resolved for PoC |
+| SIG-G0-PEN-06 | Thu hồi hồ sơ | Cho phép hủy hồ sơ chưa hoàn tất theo quyền, bắt buộc lý do; giữ lịch sử | Resolved for PoC |
+| SIG-G0-PEN-07 | Lưu chứng cứ | Chốt append-only, metadata và SHA-256 cho PoC; thời hạn lưu pháp lý dài hạn để ngoài phạm vi | Resolved for PoC; retention policy deferred |
+| SIG-G0-PEN-08 | Phân quyền chi tiết | Chốt bốn vai trò Requester, Signer, Manager, Administrator; triển khai ACL/record rules ở task kỹ thuật | Resolved for PoC; implementation test tracked |
+| SIG-G0-PEN-09 | Xung đột ký–thu hồi | Chốt first-valid-commit, transaction, version check và idempotency; cần kiểm thử ở giai đoạn triển khai | Resolved for PoC; runtime verification tracked |
+| SIG-G0-PEN-10 | Giới hạn pháp lý | Không tuyên bố chữ ký số/giá trị pháp lý; không làm sản phẩm pháp lý trong PoC | Resolved for PoC; external legal review out of scope |
+| SIG-G0-PEN-11 | Nhà cung cấp ký | Không tích hợp nhà cung cấp chữ ký số trong PoC; SMS gateway chỉ báo hoạt động sau kiểm thử thật | Resolved for PoC; provider integration deferred |
+| SIG-G0-PEN-12 | Fit-Gap Odoo Community | PMP-40 Done/PR #24 merged; dùng kết quả có giới hạn. PMP-29/PR #33 đang In Review | Resolved for PoC baseline; detailed Fit-Gap follow-up |
+| SIG-G0-PEN-13 | Dữ liệu và schema AI-01 | No-Go huấn luyện do 0/500 dữ liệu đủ điều kiện; tiếp tục chuẩn bị schema/pipeline | Deferred; blocks AI training only |
+| SIG-G0-PEN-14 | Dữ liệu và playbook AI-02 | No-Go huấn luyện do 0/2.000 dữ liệu đủ điều kiện và chưa có playbook được duyệt | Deferred; blocks AI training only |
+| SIG-G0-PEN-15 | Ngưỡng, model và tài nguyên AI | Giữ nguyên ngưỡng; chưa benchmark/huấn luyện; chỉ khóa protocol khi dữ liệu và máy được xác minh | Deferred; blocks AI training only |
+| SIG-G0-PEN-16 | Thẩm quyền phê duyệt chính sách | Trưởng nhóm quyết định phạm vi PoC của đồ án; thẩm quyền doanh nghiệp/pháp lý bên ngoài không được giả định | Resolved for PoC; external authority out of scope |
 
-Tổng cộng: 16 nội dung Pending được ghi nhận tại phiên bản v0.1 và tiếp tục được duy trì tại phiên bản v0.2 do chưa có đủ căn cứ xác nhận.
-### 10.1. Cập nhật trạng thái Pending sau nghiệm thu lần 1
+**Tổng hợp:** 11/16 mục đã được xử lý ở cấp quyết định PoC; 5/16 mục được chuyển thành điều kiện ngoài phạm vi hoặc điều kiện chuyển giai đoạn (PEN-07, PEN-10, PEN-13, PEN-14, PEN-15). Các điều kiện này không chặn phát triển luồng Sign cốt lõi.
 
-Cập nhật ngày 19/12/2026 theo feedback của reviewer tại PMP-56 và Pull Request #20.
+### 10.1. Quy tắc đóng và theo dõi
 
-| Nhóm nội dung | Căn cứ còn thiếu | Hướng xử lý | Trạng thái |
-| --- | --- | --- | --- |
-| Chính sách nghiệp vụ | Xác nhận chính thức của chủ nghiệp vụ hoặc người được ủy quyền | Thảo luận và xác nhận từng quyết định tại Mục 7 | Pending |
-| Thẩm quyền xác nhận | Chưa xác định chính thức người có thẩm quyền đối với từng nhóm chính sách | Thống nhất phương án phân công tại Mục 7.2.1 | Pending |
-| Giới hạn pháp lý | Chưa có căn cứ xác nhận phạm vi pháp lý và nhà cung cấp chữ ký | Giữ giới hạn trong phạm vi học phần, không tự tuyên bố giá trị pháp lý | Pending |
-| Fit-Gap Odoo Community | Chưa có kết quả nghiệm thu PMP-29 và PMP-40 | Tiếp nhận và đối chiếu kết quả theo Mục 9 | Pending |
-| Chính sách AI-01 | Chưa có kết quả nghiệm thu PMP-47 và xác nhận schema | Tiếp tục đánh giá dữ liệu và tính khả thi | Pending |
-| Chính sách AI-02 | Chưa có kết quả nghiệm thu PMP-48 và xác nhận playbook | Tiếp tục đánh giá dữ liệu và tính khả thi | Pending |
-| Tài nguyên và tích hợp AI | Chưa có kết quả tổng hợp PMP-32 và PMP-49 | Đánh giá tài nguyên, phương án tích hợp và đề xuất Go/No-Go | Pending |
-| Biên bản xác nhận chính sách | Chưa có biên bản họp xác nhận chính thức | Tổ chức họp và lưu minh chứng sau khi cuộc họp thực tế diễn ra | Pending |
+Một PEN được đóng trong phạm vi PoC khi đã có lựa chọn rõ ràng, phạm vi áp dụng, giới hạn và đầu ra cần kiểm chứng ở task tiếp theo. Việc đóng PEN ở cấp quyết định không đồng nghĩa chức năng đã được lập trình hoặc kiểm thử.
 
-Bảng trên tổng hợp trạng thái của các nhóm nội dung Pending hiện có, không tạo thêm mã Pending mới.
+Các mục Deferred chỉ được mở lại khi phạm vi dự án thay đổi hoặc có dữ liệu/điều kiện mới. Không yêu cầu nhóm chờ dữ liệu AI hoặc xác nhận pháp lý bên ngoài mới được triển khai luồng Sign cốt lõi.
 
-### 10.2. Nguyên tắc đóng nội dung Pending
+### 10.2. Điều kiện chuyển giai đoạn
 
-Một nội dung Pending chỉ được xác nhận hoàn thành khi đáp ứng đầy đủ các điều kiện phù hợp:
+1. Sign core: được phép chuyển sang Software Design và implementation theo 13 quyết định tại Mục 7.4.
+2. OTP SMS: chỉ nghiệm thu sau khi gateway thật được cấu hình và kiểm thử riêng; Email OTP cũng phải có kết quả kiểm thử riêng.
+3. ACL, concurrency, idempotency, checksum và audit: phải có test case và kết quả thực tế trong các task triển khai/kiểm thử; tài liệu này không tuyên bố đã Pass.
+4. AI-01: chỉ chuyển sang huấn luyện khi có tối thiểu 500 tài liệu độc lập có quyền sử dụng, schema/nhãn, split và tài nguyên được xác minh.
+5. AI-02: chỉ chuyển sang huấn luyện khi có tối thiểu 2.000 đối tượng độc lập có quyền sử dụng, playbook được phê duyệt, nhãn và tài nguyên được xác minh.
+6. Mọi thay đổi vượt ngoài baseline PoC phải có Change Request và cập nhật Decision Log.
 
-- Có kết quả khảo sát hoặc căn cứ nghiệp vụ tương ứng.
-- Xác định được người có thẩm quyền xác nhận.
-- Có quyết định hoặc minh chứng xác nhận thực tế.
-- Cập nhật nguồn tham chiếu và kết quả vào Decision Log.
-- Đồng bộ các yêu cầu và tài liệu chịu ảnh hưởng.
-- Ghi nhận nội dung thay đổi trong Change Log.
+Pull Request được reviewer Approve/Merge, Jira PMP-56 Done và quyết định Adopted for PoC là ba trạng thái khác nhau. Không sử dụng trạng thái này thay thế trạng thái khác.
 
-Việc reviewer chấp thuận tài liệu PMP-56 không mặc nhiên làm thay đổi trạng thái của các chính sách Pending.
 
-Tại phiên bản v0.2, giữ nguyên 16 nội dung Pending G0 và 13 quyết định chưa được xác nhận chính thức.
 
-Gate G0 tiếp tục ở trạng thái Pending.
-
----
 ## 11. Đánh giá rủi ro
 
 | Mã rủi ro | Nội dung | Ảnh hưởng | Biện pháp đề xuất |
@@ -1278,9 +1294,11 @@ Các rủi ro trên là đánh giá phân tích ban đầu, không phải sự c
 10. Đồng bộ thay đổi vào các tài liệu yêu cầu liên quan.
 11. Review và quản lý phiên bản tài liệu.
 
-### 12.2. Điều kiện chuyển quyết định sang Confirmed
+### 12.2. Phân biệt Adopted for PoC và Confirmed
 
-Một quyết định chỉ được chuyển sang Confirmed khi:
+**Adopted for PoC** là trạng thái quyết định trong phạm vi đồ án do Trưởng nhóm xác lập. Trạng thái này cần có nội dung quyết định cụ thể, phạm vi, giới hạn, người quyết định và ngày chốt. Đây là trạng thái được sử dụng cho 13 quyết định tại Mục 7.4.
+
+**Confirmed** chỉ được sử dụng khi:
 
 - Có nội dung quyết định cụ thể.
 - Có căn cứ phù hợp.
@@ -1311,80 +1329,71 @@ Khi một chính sách đã xác nhận cần thay đổi:
 | Pull Request Merged | Tài liệu được tích hợp vào repository chính |
 | Jira PMP-56 Done | Nhiệm vụ đáp ứng điều kiện nghiệm thu đã thống nhất |
 | Decision Confirmed | Chính sách cụ thể được người có thẩm quyền xác nhận |
-| Gate G0 Passed | Các điều kiện bắt buộc của G0 được đáp ứng và xác nhận |
+| Adopted for PoC | Trưởng nhóm đã chốt lựa chọn áp dụng trong phạm vi đồ án/PoC |\n| Gate G0 Passed | Các điều kiện bắt buộc của G0 được đáp ứng và xác nhận |
 
-Các trạng thái trên không được sử dụng thay thế cho nhau. Ví dụ, một PR có thể
-đã Merged trong khi 13/13 quyết định vẫn Pending và Gate G0 chưa đạt.
+Các trạng thái trên không được sử dụng thay thế cho nhau. Ở v0.5, 13/13 quyết định đã Adopted for PoC, nhưng chưa có xác nhận pháp lý/doanh nghiệp bên ngoài và Gate G0 không được hiểu là phê duyệt triển khai production.
 
 Việc hoàn thành bản Draft hoặc merge PR không đủ để tuyên bố Gate G0 đã đạt.
 
-## 13. Tổng hợp trạng thái tại phiên bản v0.4
-
-Hai bộ trạng thái được dùng trong mục này: quy tắc nghiệp vụ (BRR) đi từ
-Specified đến Confirmed; quyết định chính sách (DEC) đi từ Pending đến Confirmed.
+## 13. Tổng hợp trạng thái tại phiên bản v0.5
 
 ### 13.1. Business Rules Register
 
 | Trạng thái | Số lượng |
 |---|---:|
 | Specified | 45 |
-| Confirmed | 0 |
+| Confirmed bởi chủ nghiệp vụ bên ngoài | 0 |
 | Tổng số quy tắc | 45 |
+
+45 quy tắc tiếp tục được duy trì theo trạng thái Specified từ tài liệu nguồn. Việc nhóm dùng các quy tắc làm baseline PoC không biến chúng thành chính sách doanh nghiệp đã Confirmed.
 
 ### 13.2. Decision Log
 
 | Trạng thái | Số lượng |
 |---|---:|
-| Confirmed | 0 |
-| Pending | 13 |
-| **Tổng số quyết định** | **13** |
+| Adopted for PoC | 13 |
+| Chưa có phương án trong phạm vi PoC | 0 |
+| Formal external/business confirmation | 0 |
+| Tổng số quyết định | 13 |
 
-Chưa có quyết định nào được người có thẩm quyền xác nhận. Cả 13 quyết định
-(DEC-01 đến DEC-13) ở trạng thái Pending, kèm phương án đề xuất.
+Cả 13 quyết định SIG-G0-DEC-01 đến SIG-G0-DEC-13 đã được Trưởng nhóm chốt cho phạm vi PoC tại Mục 7.4 ngày 25/12/2026. Không còn quyết định nào thiếu phương án áp dụng trong phạm vi PoC.
 
-### 13.3. Chỉ số xác nhận chính sách
+Việc Adopted for PoC không đồng nghĩa đã có xác nhận từ chủ nghiệp vụ doanh nghiệp, đơn vị pháp lý hoặc giảng viên. Những xác nhận ngoài phạm vi đồ án không được ghi nhận giả.
 
-Tỷ lệ xác nhận chính sách được tính theo công thức:
+### 13.3. Chỉ số chốt quyết định PoC
 
-Tỷ lệ xác nhận chính sách = (Số quyết định có trạng thái Confirmed / Tổng số quyết định cần xác nhận) × 100%.
-
-Tại thời điểm cập nhật phiên bản v0.4 ngày 25/12/2026, Decision Log ghi nhận:
+Tỷ lệ chốt quyết định PoC = (Số quyết định Adopted for PoC / Tổng số quyết định) × 100%.
 
 | Chỉ số | Giá trị |
 |---|---:|
 | Tổng số quyết định | 13 |
-| Confirmed | 0 |
-| Pending | 13 |
-| Rejected | 0 |
-| Superseded | 0 |
-| Tỷ lệ xác nhận chính sách | 0% |
+| Adopted for PoC | 13 |
+| Chưa có phương án trong phạm vi PoC | 0 |
+| Tỷ lệ chốt quyết định PoC | 100% |
+| Xác nhận chính thức từ chủ thể bên ngoài | 0/13 |
 
-Kết quả tính toán:
+Kết quả: (13 / 13) × 100% = 100%.
 
-(0 / 13) × 100% = 0%.
+Chỉ số 100% phản ánh việc Trưởng nhóm đã chốt đủ phương án cho phạm vi PoC. Không được diễn giải thành 100% xác nhận pháp lý hoặc 100% kiểm thử thành công.
 
-Như vậy, tỷ lệ xác nhận chính sách hiện tại là 0%, với 13/13 quyết định vẫn ở trạng thái Pending.
+### 13.4. Kết luận Gate G0 theo phạm vi
 
-Chỉ số này phản ánh trạng thái xác nhận chính sách, không phản ánh tiến độ hoàn thành tài liệu hoặc trạng thái nghiệm thu Pull Request.
-
-Các quyết định chỉ được chuyển sang Confirmed khi có đầy đủ căn cứ, người có thẩm quyền, ngày xác nhận và minh chứng thực tế theo Mục 12.2.
-
-### 13.4. Trạng thái Gate G0
-
-| Điều kiện | Trạng thái |
+| Hạng mục | Quyết định / trạng thái |
 |---|---|
-| Xác định danh sách quy tắc nghiệp vụ | Đã ghi nhận trong Draft |
-| Xác định chính sách cần xác nhận | Đã ghi nhận trong Draft |
-| Xây dựng Decision Log | Đã ghi nhận trong Draft |
-| Truy vết yêu cầu (RTM) | Đã xây dựng bản Draft |
-| Đồng bộ mã BRR/DEC với PMP-33, PMP-34, PMP-35 | Chưa hoàn thành |
-| Xác nhận chính sách nghiệp vụ | Pending |
-| Xác nhận thẩm quyền | Pending |
-| Biên bản xác nhận tại `docs/meetings/` | Chưa có |
-| Kết quả Fit-Gap (PMP-29, PMP-40) | PMP-40 đã nghiệm thu và tích hợp kết quả E1–E10 trong giới hạn báo cáo; PMP-29 đang In Review, chờ reviewer |
-| Kết quả đánh giá khả thi AI (PMP-32, PMP-49) | PMP-47/PMP-48 In Review; PMP-49 In Progress; PMP-32 To Do; chưa có kết luận Go/No-Go được nghiệm thu |
-| Minh chứng phê duyệt | Chưa có |
-| Gate G0 | Pending |
+| Baseline nghiệp vụ Sign core | GO – được chuyển sang Software Design và implementation trong phạm vi PoC |
+| 13 quyết định DEC | 13/13 Adopted for PoC |
+| Ký ảnh OTP SMS/Email | GO có điều kiện kiểm thử riêng từng kênh |
+| Odoo 19 Community + custom addon | GO theo baseline; PMP-40 đã nghiệm thu trong giới hạn E1–E10 |
+| OCA sign_oca | Không chọn làm dependency baseline |
+| AI-01 thiết kế/schema/pipeline | Conditional Go |
+| AI-01 huấn luyện model | NO-GO tại thời điểm này: 0/500 dữ liệu đủ điều kiện |
+| AI-02 thiết kế/schema/playbook workflow | Conditional Go |
+| AI-02 huấn luyện model | NO-GO tại thời điểm này: 0/2.000 đối tượng và chưa có playbook được duyệt |
+| Tích hợp nhà cung cấp chữ ký số / tuyên bố pháp lý | Ngoài phạm vi PoC |
+| Kiểm thử ACL, concurrency, OTP, checksum | Theo task implementation/testing; chưa được tuyên bố Pass |
+| Trạng thái tổng thể | CONDITIONAL GO cho Sign core PoC; không phải production approval hoặc xác nhận pháp lý |
+
+**Kết luận:** Nhóm không cần tiếp tục chờ để bắt đầu thiết kế và triển khai luồng Sign cốt lõi. Hai chức năng AI được tiếp tục ở mức thiết kế và chuẩn bị dữ liệu; huấn luyện chỉ bắt đầu khi đủ dữ liệu, quyền sử dụng, playbook/schema, tài nguyên và protocol theo yêu cầu.
 
 ## 14. Minh chứng và liên kết sản phẩm bàn giao
 ### 14.1. Thông tin bàn giao
@@ -1395,23 +1404,23 @@ Các quyết định chỉ được chuyển sang Confirmed khi có đầy đủ
 | Repository | [GitHub Repository](https://github.com/dinhthanh413-sys/project_management_plan_cnpm_2026) |
 | Người thực hiện | Trần Đình Thành |
 | Reviewer | Nguyễn Quốc Tuấn |
-| Branch | `PMP-56-business-policy-g0` |
-| Tài liệu kỹ thuật | `docs/SRS/PMP-56-Business-Policy-G0.md` |
-| Phiên bản tài liệu | v0.4 - Draft |
-| Commit bàn giao lần đầu | `ee24917` |
+| Branch | PMP-56-business-policy-g0 |
+| Tài liệu kỹ thuật | docs/SRS/PMP-56-Business-Policy-G0.md |
+| Phiên bản tài liệu | v0.5 – Updated Draft / PoC decision baseline |
 | Pull Request | [PR #20](https://github.com/dinhthanh413-sys/project_management_plan_cnpm_2026/pull/20) |
-| Trạng thái Pull Request | Open - Chưa merge |
-| Bàn giao lần đầu | 18/12/2026 |
-| Cập nhật gần nhất | 22/12/2026 |
-| Trạng thái nghiệm thu | Chờ reviewer kiểm tra lại |
-| Kết quả Fit-Gap (PMP-29, PMP-40) | PMP-40 đã nghiệm thu và được tích hợp làm căn cứ kỹ thuật trong phạm vi E1–E10; PMP-29 đang In Review |
-| Kết quả đánh giá khả thi AI (PMP-32, PMP-49) | PMP-47 và PMP-48 In Review; PMP-49 In Progress; PMP-32 To Do |
-| Minh chứng xác nhận chính sách | Pending |
-| Biên bản họp xác nhận | Pending - Chưa có biên bản xác nhận thực tế |
-| 13 quyết định chính sách | Pending |
-| Gate G0 | Pending |
+| Trạng thái Pull Request | Open – cập nhật commit mới, chờ reviewer |
+| Bàn giao ban đầu | 18/12/2026 |
+| Cập nhật | 25/12/2026 |
+| PMP-40 | Done; PR #24 merged |
+| PMP-29 | In Review; PR #33 open |
+| PMP-47 | In Review; PR #30 open; 0/500 dữ liệu đủ điều kiện đã xác minh |
+| PMP-48 | In Review; PR #32 open; chưa có playbook được duyệt và 0/2.000 dữ liệu đủ điều kiện |
+| PMP-49 | In Review; PR #34 open; đề xuất No-Go cho huấn luyện AI |
+| 13 quyết định PoC | 13/13 Adopted for PoC |
+| Điều kiện deferred | PEN-07, PEN-10, PEN-13, PEN-14, PEN-15 |
+| Gate G0 | Conditional Go cho Sign core PoC; AI training No-Go cho đến khi đủ điều kiện |
 
-Thông tin bàn giao được cập nhật theo trạng thái Jira và GitHub tại ngày 22/12/2026. Các kết quả chưa được nghiệm thu hoặc chưa có minh chứng thực tế tiếp tục được ghi nhận là Pending.
+Thông tin Jira/GitHub được đối chiếu ngày 25/12/2026. Các báo cáo PMP-29, PMP-47, PMP-48 và PMP-49 chưa được coi là nghiệm thu cuối vì Jira/PR tương ứng vẫn đang In Review.
 
 ### 14.2. Minh chứng nghiệm thu và phản hồi
 
@@ -1422,28 +1431,15 @@ Các nội dung chỉnh sửa được tiếp tục cập nhật trên branch v�
 
 Sau khi hoàn thành chỉnh sửa, người thực hiện gửi lại reviewer để kiểm tra và nghiệm thu.
 
-### 14.3. Biên bản họp xác nhận chính sách
+### 14.3. Biên bản họp và hồ sơ quyết định PoC
 
-Tại thời điểm cập nhật ngày 19/12/2026, chưa có biên bản họp xác nhận chính thức các chính sách nghiệp vụ G0.
+Phiên bản v0.5 ghi nhận quyết định trực tiếp của Trưởng nhóm Trần Đình Thành ngày 25/12/2026 đối với phạm vi đồ án/PoC tại Mục 7.4. Đây là hồ sơ quyết định trong tài liệu PMP-56, không phải biên bản một cuộc họp đã diễn ra.
 
-Sau khi cuộc họp thực tế diễn ra, biên bản cần ghi nhận:
+Không tạo biên bản họp giả, không tự ghi tên người tham dự và không ghi nhận giảng viên/chủ doanh nghiệp đã phê duyệt khi chưa có xác nhận thực tế.
 
-- Thời gian và thành viên tham dự.
-- Người có thẩm quyền xác nhận.
-- Các chính sách được đưa ra thảo luận.
-- Phương án được thống nhất.
-- Các quyết định đã được xác nhận.
-- Các nội dung tiếp tục Pending.
-- Người chịu trách nhiệm và thời hạn xử lý.
-- Liên kết đến Decision Log và các nhiệm vụ liên quan.
+Do 13 quyết định đã có phương án trong phạm vi PoC, nhóm có thể tiếp tục thiết kế và triển khai Sign core. Nếu sau này tổ chức cuộc họp với chủ nghiệp vụ hoặc giảng viên để xin xác nhận ngoài phạm vi đồ án, biên bản thực tế sẽ được ghi riêng tại Confluence – 02. Meeting Minutes và liên kết bổ sung sau cuộc họp.
 
-Biên bản được lưu theo quy trình quản lý tài liệu của nhóm. Vị trí lưu cần đáp ứng yêu cầu bàn giao trên Jira hoặc được thống nhất điều chỉnh.
 
-Liên kết biên bản sẽ được bổ sung vào tài liệu PMP-56 và Jira sau khi có minh chứng thực tế.
-
-Không tạo biên bản giả, không ghi nhận quyết định chưa được xác nhận và không sử dụng việc approve Pull Request thay cho xác nhận chính sách nghiệp vụ.
-
----
 
 ## 15. Checklist nghiệm thu tài liệu
 
@@ -1486,15 +1482,15 @@ Không tạo biên bản giả, không ghi nhận quyết định chưa được
 
 ### 15.4. Điều kiện xác nhận chính sách và Gate G0
 
-- [ ] Xác định chính thức người có thẩm quyền xác nhận từng nhóm chính sách.
+- [x] Xác định Trưởng nhóm là người quyết định baseline PoC trong phạm vi đồ án; phân biệt với thẩm quyền doanh nghiệp/pháp lý.
 - [ ] Có biên bản họp xác nhận chính sách thực tế.
 - [x] Tích hợp kết quả PMP-40 đã nghiệm thu trong phạm vi E1–E10.
 - [ ] Tích hợp kết quả PMP-29 sau khi PR #33 được reviewer nghiệm thu.
-- [ ] Tích hợp kết quả PMP-47 và PMP-48 sau khi hoàn tất review nghiệm thu.
-- [ ] Tích hợp kết quả PMP-49 sau khi hoàn thành và được kiểm tra; PMP-32 hiện vẫn To Do.
+- [x] Tích hợp kết quả hiện có của PMP-47/PMP-48 ở mức dữ liệu khả thi; không coi báo cáo In Review là nghiệm thu cuối.
+- [x] Tích hợp kết luận hiện có của PMP-49: No-Go cho huấn luyện AI; tiếp tục theo dõi nghiệm thu.
 - [ ] Có minh chứng xác nhận cho từng quyết định đủ điều kiện.
-- [ ] Cập nhật trạng thái các nội dung Pending theo kết quả thực tế.
-- [ ] Có kết luận Gate G0 được xác nhận theo đúng thẩm quyền.
+- [x] Phân loại 16 PEN thành 11 mục đã xử lý ở PoC và 5 điều kiện deferred.
+- [x] Có quyết định Conditional Go cho Sign core PoC; Gate G0 production/legal không được tuyên bố Passed.
 
 ### 15.5. Nguyên tắc đánh giá checklist
 
@@ -1509,85 +1505,58 @@ Việc hoàn thành chỉnh sửa tài liệu, tạo commit hoặc được revi
 
 ## 16. Kết luận
 
-Tài liệu PMP-56 phiên bản v0.3 - Draft được cập nhật trên cơ sở phiên bản v0.2 và feedback review tại Jira PMP-56 và GitHub PR #20.
+Tài liệu PMP-56 phiên bản v0.5 đã chốt baseline nghiệp vụ cho phạm vi PoC để nhóm chuyển sang Software Design và implementation.
 
-### 16.1. Nội dung được duy trì
+### 16.1. Nội dung đã chốt
 
-Tài liệu tiếp tục duy trì các nội dung:
+- 45 Business Rules được duy trì theo đặc tả nguồn.
+- 13/13 DEC đã Adopted for PoC.
+- 11/16 mã PEN đã được xử lý ở cấp quyết định PoC.
+- 5 mã PEN được chuyển thành điều kiện ngoài phạm vi hoặc điều kiện chuyển giai đoạn.
+- Baseline ký ảnh OTP SMS/Email, xác minh, ký tuần tự, thời hạn, cấp lại, thu hồi, chứng cứ, phân quyền, xử lý xung đột và kiến trúc Odoo Community đã được chốt.
+- AI-01 và AI-02 được phân loại rõ Conditional Go cho thiết kế/chuẩn bị; No-Go cho huấn luyện khi chưa có dữ liệu đủ điều kiện.
 
-- 45 quy tắc nghiệp vụ và ràng buộc liên quan.
-- 13 quyết định chính sách cần xác nhận.
-- 16 nội dung Pending G0.
-- 11 rủi ro phân tích ban đầu.
-- Ma trận truy vết đến bảy luồng chức năng của phân hệ Sign.
-- Các điều kiện phụ thuộc vào Fit-Gap và đánh giá khả thi AI.
-- Quy trình xác nhận và quản lý thay đổi chính sách.
+### 16.2. Việc được phép triển khai ngay
 
-### 16.2. Kết quả chỉnh sửa sau feedback
+Nhóm có thể tiếp tục thiết kế và lập trình luồng Sign cốt lõi theo Mục 7.4 mà không cần chờ thêm một vòng xác nhận cho các quyết định PoC đã chốt. Các task implementation cần có branch, commit, PR, test case và minh chứng runtime tương ứng.
 
-Phiên bản v0.3 tập trung hoàn thiện khả năng quản lý, truy vết và đánh giá trạng thái chính sách:
+### 16.3. Các điều kiện không được tuyên bố đã hoàn thành
 
-- Bổ sung phương án phân định thẩm quyền xác nhận từng nhóm chính sách.
-- Hoàn thiện quy ước mã định danh và căn cứ truy vết yêu cầu.
-Cập nhật trạng thái nhiệm vụ phụ thuộc theo Jira tại ngày 22/12/2026.
-- Làm rõ cách tiếp nhận kết quả Fit-Gap và đánh giá khả thi AI.
-- Bổ sung công thức và chỉ số xác nhận chính sách tại Mục 13.
-- Bổ sung yêu cầu về biên bản họp và minh chứng thực tế tại Mục 12.2 và 14.3. 
-- Bổ sung thông tin bàn giao, trạng thái Pull Request và reviewer tại Mục 14.1.
-- Rà soát checklist nghiệm thu tài liệu và điều kiện xác nhận Gate G0 tại Mục 15.
+- Chưa có phê duyệt pháp lý hoặc xác nhận của chủ doanh nghiệp bên ngoài.
+- Chưa kiểm thử thực tế SMS gateway nếu chưa có kết nối thật.
+- Chưa xác nhận giá trị pháp lý của chữ ký.
+- Chưa hoàn tất test ACL, concurrency, idempotency và toàn vẹn chứng cứ.
+- Chưa có 500 tài liệu AI-01 hoặc 2.000 đối tượng AI-02 đủ điều kiện.
+- Chưa có playbook AI-02 được phê duyệt.
+- PMP-29, PMP-47, PMP-48 và PMP-49 còn In Review; PMP-32 còn To Do.
+- PR #20 chưa được reviewer Approve/Merge tại thời điểm cập nhật.
 
-Các nội dung trên là kết quả cập nhật tài liệu, không được hiểu là các chính sách đã được phê duyệt.
-
-### 16.3. Nội dung tiếp tục theo dõi
-
-Các nội dung chưa đủ căn cứ xác nhận bao gồm:
-
-- Người có thẩm quyền xác nhận chính thức từng nhóm chính sách.
-- Biên bản họp xác nhận chính sách nghiệp vụ tại `docs/meetings/` và Confluence.
-- Đồng bộ mã BRR/DEC, nội dung và nguồn tham chiếu với PMP-33, PMP-34 và PMP-35.
-- Tiếp tục khai thác kết quả PMP-40 đã nghiệm thu trong phạm vi E1–E10; không suy rộng kết quả kiểm chứng ngoài phạm vi báo cáo.
-- Theo dõi nghiệm thu PMP-29 (PR #33), hiện đang In Review.
-- Theo dõi PMP-32, hiện ở trạng thái To Do và chưa có kết quả đánh giá khả thi AI để tích hợp.
-- Kết quả nghiệm thu PMP-47 và PMP-48.
-- Kết quả thực hiện PMP-49.
-- Tính nhất quán của toàn bộ liên kết truy vết với các tài liệu phân tích yêu cầu liên quan.
-- Minh chứng xác nhận cho từng quyết định chính sách.
-- Kết quả nghiệm thu lại tài liệu PMP-56.
-
-Các nội dung này chỉ được cập nhật khi có sản phẩm, dữ liệu và minh chứng thực tế.
-
-### 16.4. Kết luận trạng thái G0
+### 16.4. Kết luận trạng thái
 
 | Nội dung | Trạng thái |
 |---|---|
-| Phiên bản tài liệu | v0.4 - Draft |
-| Phân tích quy tắc nghiệp vụ | Đã đặc tả |
-| Phân định thẩm quyền | Proposed |
-| 13 quyết định chính sách | 0/13 Confirmed - 13/13 Pending |
-| 16 nội dung cần xác nhận | Pending |
-| Tỷ lệ xác nhận chính sách | 0% |
-| Kết quả Fit-Gap | PMP-40 Done; kết quả E1–E10 đã được tích hợp làm căn cứ kỹ thuật có giới hạn |
-| Kết quả đánh giá khả thi AI | PMP-47/PMP-48 In Review; PMP-49 In Progress; PMP-32 To Do |
-| Biên bản xác nhận chính sách | Pending |
-| Đồng bộ mã BRR/DEC | Chưa hoàn thành |
-| Nghiệm thu tài liệu | Chờ reviewer kiểm tra lại |
-| Gate G0 | Pending |
+| Phiên bản tài liệu | v0.5 |
+| 13 quyết định PoC | 13/13 Adopted for PoC |
+| Tỷ lệ chốt quyết định PoC | 100% |
+| Sign core PoC | GO – chuyển Software Design/implementation |
+| Odoo 19 Community + erp_sign_student | Baseline đã chốt |
+| OTP SMS/Email | Chọn cho PoC; kiểm thử từng kênh trước khi tuyên bố hoạt động |
+| AI-01 | Conditional Go cho thiết kế; No-Go cho huấn luyện tại thời điểm này |
+| AI-02 | Conditional Go cho thiết kế; No-Go cho huấn luyện tại thời điểm này |
+| Legal/provider/retention production | Ngoài phạm vi PoC |
+| Nghiệm thu tài liệu PMP-56 | Chờ reviewer kiểm tra PR #20 |
+| Gate G0 tổng thể | Conditional Go cho Sign core PoC; không phải production/legal Passed |
 
-Tài liệu PMP-56 là cơ sở quản lý quy tắc nghiệp vụ, quyết định chính sách và các điều kiện phụ thuộc trong quá trình phát triển phân hệ Sign.
-
-Tài liệu được sử dụng làm đầu vào cho quá trình phân tích yêu cầu, thiết kế, lập trình và kiểm thử. Các nội dung chưa được xác nhận phải tiếp tục được quản lý ở trạng thái Pending.
-
-Việc hoàn thành chỉnh sửa tài liệu hoặc được reviewer chấp thuận Pull Request không đồng nghĩa toàn bộ chính sách đã được phê duyệt.
-
-Gate G0 chỉ được xác nhận đạt khi đáp ứng đầy đủ các điều kiện theo tài liệu nguồn và có minh chứng xác nhận từ người có thẩm quyền.
+**Kết luận cuối:** Không còn lý do để giữ toàn bộ công việc Sign core ở trạng thái Pending. Nhóm được phép triển khai theo baseline đã chốt. Những điều kiện còn thiếu được giới hạn đúng phạm vi: kiểm thử kỹ thuật trong các task tương ứng, dữ liệu AI trước khi huấn luyện và xác nhận pháp lý chỉ khi mở rộng ngoài PoC.
 
 ## 17. Change Log
 
 | Phiên bản | Ngày | Người phụ trách | Nội dung |
 |---|---|---|---|
 | v0.1 | 18/12/2026 | Trần Đình Thành | Khởi tạo bản Draft Business Rules Register, Decision Log, ma trận truy vết và danh sách Pending G0. |
-| v0.2 | 19/12/2026 | Trần Đình Thành | Cập nhật tài liệu theo feedback lần 1 tại PMP-56 và PR #20. Bổ sung phân định thẩm quyền, quy ước truy vết, trạng thái nhiệm vụ phụ thuộc, kế hoạch tích hợp kết quả khảo sát, quản lý Pending G0, thông tin bàn giao và checklist nghiệm thu. |
-| v0.3 | 22/12/2026 | Trần Đình Thành | Cập nhật theo feedback review PR #20. Hoàn thiện mục 9.3 về trạng thái nhiệm vụ phụ thuộc; cập nhật thông tin bàn giao tại mục 14.1; rà soát checklist nghiệm thu tại mục 15; bổ sung chỉ số xác nhận chính sách tại mục 13; cập nhật kết luận trạng thái G0 tại mục 16. Giữ nguyên 13 quyết định ở trạng thái Pending do chưa có minh chứng xác nhận thực tế. |
-| v0.4 | 25/12/2026 | Trần Đình Thành | Bổ sung nguồn FPT.eContract và hướng dẫn sử dụng công khai tại Nestlé Việt Nam; cập nhật SIG-G0-DEC-01 theo phương án ký ảnh có xác thực OTP SMS/Email cho PoC; phân biệt ký ảnh OTP với ký số; bổ sung điều kiện, giới hạn và các nội dung Pending; đồng bộ Decision Log và cập nhật trạng thái tài liệu. Không chuyển quyết định nào sang Confirmed. |
+| v0.2 | 19/12/2026 | Trần Đình Thành | Cập nhật tài liệu theo feedback lần 1 tại PMP-56 và PR #20. |
+| v0.3 | 22/12/2026 | Trần Đình Thành | Cập nhật theo feedback review PR #20; bổ sung trạng thái nhiệm vụ phụ thuộc, chỉ số và checklist. |
+| v0.4 | 25/12/2026 | Trần Đình Thành | Bổ sung nguồn FPT.eContract; đề xuất ký ảnh OTP SMS/Email cho PoC; phân biệt ký ảnh OTP với ký số. |
+| v0.5 | 25/12/2026 | Trần Đình Thành | Chốt 13/13 quyết định PoC; chọn ký ảnh OTP, xác minh, ký tuần tự, thời hạn, cấp lại, thu hồi, chứng cứ, ACL, concurrency, giới hạn pháp lý, kiến trúc Odoo Community; quyết định No-Go huấn luyện AI-01/02 do chưa đủ dữ liệu; phân loại 16 PEN thành 11 mục đã xử lý trong PoC và 5 điều kiện deferred; cập nhật trạng thái Jira/GitHub và điều kiện chuyển sang Software Design/implementation. |
 
-**Nguyên tắc quản lý phiên bản:** Các phiên bản tài liệu chỉ phản ánh lịch sử chỉnh sửa và cập nhật nội dung. Việc tăng phiên bản không đồng nghĩa các quyết định chính sách hoặc Gate G0 đã được phê duyệt.
+**Nguyên tắc quản lý phiên bản:** Adopted for PoC là quyết định phạm vi của Trưởng nhóm, không phải phê duyệt pháp lý/doanh nghiệp bên ngoài. Việc tăng phiên bản không chứng minh chức năng đã được lập trình, kiểm thử hoặc Gate G0 production đã Passed.
