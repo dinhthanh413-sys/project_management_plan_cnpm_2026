@@ -921,14 +921,14 @@ Trước khi nghiệm thu chức năng, nhiệm vụ triển khai cần có:
 
 ## 19. Change Log
 
-| Phiên bản | Ngày | Người cập nhật | Nội dung |
-|---|---|---|---|
+| Phiên bản | Ngày | Người cập nhật | Nội dung | Trạng thái |
+|---|---|---|---|---|
 | v0.1 | 20/12/2026 | Nguyễn Quốc Tuấn | Xây dựng đặc tả ban đầu SIG-UR-05 | Bản nháp nội bộ |
 | v0.2 | 21/12/2026 | Nguyễn Quốc Tuấn | Bổ sung Business Rules, trạng thái, Main Flow, AF/EX và FR | Bản nháp nội bộ |
 | v0.3 | 22/12/2026 | Nguyễn Quốc Tuấn | Bổ sung Acceptance Criteria, RTM, bảo mật và sơ đồ | Bản nháp nội bộ |
-| v0.4 | 23/12/2026 | Nguyễn Quốc Tuấn | Hoàn thiện bản gửi review lần đầu |
+| v0.4 | 23/12/2026 | Nguyễn Quốc Tuấn | Hoàn thiện bản gửi review lần đầu | Bản gửi review |
 | v0.5 | 25/12/2026 | Nguyễn Quốc Tuấn | Cập nhật theo feedback review và baseline PMP-56 v0.5: thời hạn 7/30 ngày, OTP, Revoke Draft/Sent, bỏ ACT-05 và Revoke Completed, ký tuần tự, ma trận quyền DEC-08, xử lý đồng thời DEC-09, phương thức ký ảnh OTP, chứng cứ và RTM | Bản nháp nội bộ |
-| v0.6 | 25/12/2026 | Nguyễn Quốc Tuấn | Sửa RTM và danh mục SEC; làm rõ Revoke khi Signing; bắt buộc lý do từ chối; thêm gia hạn, AC-05-40..44; thêm sơ đồ và ánh xạ trạng thái |
+| v0.6 | 25/12/2026 | Nguyễn Quốc Tuấn | Sửa RTM và danh mục SEC; làm rõ Revoke khi Signing; bắt buộc lý do từ chối; bổ sung gia hạn, AC-05-40 đến AC-05-44; bổ sung sơ đồ và ánh xạ trạng thái | Bản cập nhật sau feedback review – chờ review lại |
 
 ---
 
