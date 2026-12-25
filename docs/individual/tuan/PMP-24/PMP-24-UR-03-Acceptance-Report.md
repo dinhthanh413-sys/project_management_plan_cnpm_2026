@@ -10,202 +10,393 @@
 | Sprint | Sprint 2 |
 | Người thực hiện | Nguyễn Quốc Tuấn |
 | Reviewer | Trần Đình Thành |
-| Story | SIG-UR-03 |
+| Pull Request | PR #35 |
+| Tài liệu yêu cầu | `REQUIREMENTS.md` |
+| Tài liệu đối chiếu | PMP-35 – SIG-UR-03 |
+| Baseline chính sách | PMP-56 v0.5 |
 | Business Requirement | SIG-BR-02 |
 | Functional Requirement | SIG-FR-03 |
 | Main Flow | SIG-MF-03 |
 | Acceptance Criteria | SIG-AC-03 |
-| Detailed Requirements | SIG-RQ-CORE-03 |
-| Tài liệu đối chiếu | PMP-35 – Đặc tả yêu cầu xem hồ sơ và thực hiện quyết định ký |
-| Trạng thái báo cáo | Prepared for Review |
+| Detailed Requirement | SIG-RQ-CORE-03 |
+| Phương thức PoC | Ký ảnh xác thực OTP SMS/Email, ký tuần tự; không phải chữ ký số, không khẳng định giá trị pháp lý |
+| Phạm vi nghiệm thu | Đối chiếu tài liệu, truy vết yêu cầu, quy tắc nghiệp vụ và ma trận kiểm thử |
 
 ## 2. Mục tiêu
 
-Mục tiêu của PMP-24 là đối chiếu Story SIG-UR-03 với tài liệu đặc tả chi tiết PMP-35, xác định mức độ đáp ứng của các yêu cầu nghiệp vụ và làm căn cứ để reviewer xem xét nghiệm thu.
+Báo cáo này ghi nhận việc rà soát và đối chiếu Story UR-03 theo các yêu cầu nghiệp vụ, yêu cầu chức năng, luồng chính và tiêu chí chấp nhận đã xác định.
 
-Story đặt ra nhu cầu cho người ký:
+Các mục tiêu cụ thể:
 
-- Xem đúng tài liệu và đúng phiên bản được gửi đến mình.
-- Chỉ truy cập khi đáp ứng điều kiện xác thực và phân quyền.
-- Chỉ thực hiện quyết định khi đến đúng lượt ký.
-- Có thể lựa chọn ký hoặc từ chối theo quy tắc nghiệp vụ.
-- Đảm bảo quyết định được ghi nhận chính xác, không bị thực hiện trùng lặp.
+- Xác định người ký được xem đúng tài liệu và đúng phiên bản tại lượt ký của mình.
+- Làm rõ điều kiện xác minh danh tính và quyền thực hiện quyết định.
+- Đối chiếu quy tắc Đồng ý, Từ chối và xử lý các request gửi lặp hoặc đồng thời.
+- Làm rõ tính duy nhất của quyết định trong một lượt ký.
+- Đối chiếu chính sách ký, xác thực và giới hạn pháp lý theo PMP-56 v0.5.
+- Xây dựng ma trận kiểm thử để phục vụ xác minh kỹ thuật ở các bước tiếp theo.
 
-PMP-24 tập trung vào việc đối chiếu và nghiệm thu tài liệu yêu cầu. Báo cáo này không thay thế kiểm thử chức năng hoặc xác nhận addon đã triển khai hoàn chỉnh.
+Báo cáo tập trung vào việc nghiệm thu nội dung đặc tả và mức độ đầy đủ của truy vết yêu cầu. Báo cáo không thay thế bằng chứng triển khai, kiểm thử tích hợp hoặc kiểm thử vận hành thực tế.
 
-## 3. Phạm vi nghiệm thu
+## 3. Phạm vi
 
 ### 3.1. Trong phạm vi
 
-1. Đối chiếu yêu cầu nghiệp vụ SIG-BR-02.
-2. Kiểm tra sự liên kết giữa SIG-UR-03, SIG-FR-03 và SIG-MF-03.
-3. Đối chiếu các yêu cầu chi tiết trong SIG-RQ-CORE-03.
-4. Xem xét các điều kiện truy cập, xác minh, lượt ký và phiên bản tài liệu.
-5. Xem xét khả năng xử lý ký, từ chối, gửi yêu cầu trùng và lưu vết quyết định.
-6. Tổng hợp các điểm cần kiểm thử hoặc cần quyết định chính sách.
+- Người ký truy cập đúng hồ sơ và đúng phiên bản tài liệu được giao.
+- Xác định đúng người ký và lượt ký hiện tại.
+- Kiểm tra điều kiện xác thực trước khi cho phép quyết định.
+- Thực hiện quyết định Đồng ý hoặc Từ chối.
+- Kiểm soát việc gửi lại request và xử lý request trùng.
+- Kiểm soát hai request cạnh tranh trên cùng một lượt ký.
+- Ghi nhận trạng thái và kết quả quyết định.
+- Bảo đảm quyết định của một phiên bản không tự động chuyển sang phiên bản tài liệu mới.
+- Đối chiếu quyền của các vai trò Requester, Signer, Manager và Administrator.
+- Đối chiếu phương thức ký PoC theo baseline PMP-56 v0.5.
 
 ### 3.2. Ngoài phạm vi
 
-- Triển khai addon hoặc viết mã nguồn xử lý ký.
-- Thay thế nhiệm vụ đặc tả chi tiết PMP-35.
-- Nghiệm thu các luồng mời người ký, theo dõi tiến độ, nhắc hạn, hết hạn hoặc thu hồi thuộc các Story khác.
-- Xác nhận chính sách pháp lý hoặc phương thức ký số khi chưa có quyết định G0.
-- Khẳng định chức năng đã hoạt động thực tế khi chưa có kết quả kiểm thử tương ứng.
+- Xác nhận giá trị pháp lý của chữ ký.
+- Triển khai chứng thư số hoặc tích hợp nhà cung cấp chữ ký số bên ngoài.
+- Chứng minh khả năng đáp ứng các yêu cầu pháp lý chuyên ngành.
+- Kiểm thử lưu trữ pháp lý dài hạn.
+- Kiểm thử tải hoặc kiểm thử hiệu năng quy mô lớn.
+- Xác nhận triển khai thực tế toàn bộ chức năng UR-03 khi chưa có bằng chứng kỹ thuật.
+- Huấn luyện hoặc triển khai mô hình AI trong phạm vi nghiệm thu tài liệu này.
 
 ## 4. Cơ sở đối chiếu
 
-PMP-35 là tài liệu đặc tả chi tiết được sử dụng làm căn cứ đối chiếu cho Story UR-03. Theo thông tin bàn giao của nhóm, PMP-35 đã được reviewer Trần Đình Thành nghiệm thu và chuyển trạng thái Done.
+### 4.1. Tài liệu nguồn
 
-Việc PMP-35 được nghiệm thu xác nhận tài liệu đặc tả đã được chấp thuận; không đồng nghĩa toàn bộ chức năng đã được triển khai hoặc kiểm thử thành công trên Odoo.
+| Tài liệu | Mục đích sử dụng |
+|---|---|
+| `REQUIREMENTS.md` | Nguồn yêu cầu nghiệp vụ và yêu cầu chức năng |
+| PMP-35 – SIG-UR-03 | Đặc tả chi tiết Story UR-03, quy tắc xử lý và Acceptance Criteria |
+| PMP-56 v0.5 | Baseline chính sách và các quyết định của PoC |
+| PMP-37 – SIG-UR-05 | Đối chiếu các tình huống Từ chối, Hết hạn và Thu hồi có liên quan |
+| Tài liệu Odoo 19 Community | Đối chiếu nền tảng kỹ thuật |
+| Tài liệu khảo sát OCA `sign_oca` | Tham khảo khả năng và giới hạn của module có sẵn |
 
-## 5. Đối chiếu yêu cầu nghiệp vụ
+### 4.2. Nguyên tắc sử dụng nguồn
 
-| Mã yêu cầu | Nội dung cần đáp ứng | Nội dung đối chiếu trong PMP-35 |
+- Yêu cầu gốc được truy vết theo mã BR, FR, MF, AC và RQ tương ứng.
+- Các AC phân rã trong PMP-35 được sử dụng để làm rõ cách kiểm tra yêu cầu, không thay thế mã yêu cầu gốc.
+- PMP-56 v0.5 được sử dụng làm baseline chính sách PoC.
+- Nội dung đã thống nhất về chính sách không đồng nghĩa với việc chức năng đã được triển khai hoặc kiểm thử thành công.
+- Kết quả kiểm thử chỉ được đánh dấu đạt khi có bằng chứng chạy thực tế.
+- Nội dung chưa có bằng chứng phải giữ trạng thái Chưa kiểm thử hoặc Chưa kiểm chứng.
+
+## 5. Đối chiếu yêu cầu và truy vết
+
+### 5.1. Yêu cầu gốc
+
+| Nhóm | Mã | Nội dung |
 |---|---|---|
-| SIG-BR-02 | Người ký xem đúng tài liệu và thực hiện quyết định khi đến lượt | Quy tắc truy cập, kiểm tra lượt ký, phiên bản tài liệu và quyết định ký/từ chối |
-| SIG-FR-03 | Hệ thống hỗ trợ người ký xem và quyết định trên tài liệu được phân công | Điều kiện xem tài liệu, xác minh, phân quyền và xử lý quyết định |
-| SIG-MF-03 | Mô tả luồng chính của người ký | Kiểm tra lời mời, xác minh, kiểm tra tài liệu, lượt ký, thực hiện quyết định và lưu kết quả |
-| SIG-AC-03 | Điều kiện chấp nhận Story | Dùng làm căn cứ đối chiếu với các tiêu chí và yêu cầu chi tiết trong tài liệu nguồn |
-| SIG-RQ-CORE-03 | Các yêu cầu chi tiết của luồng xem và quyết định ký | Kiểm tra phiên bản, điều kiện ký, từ chối, tính toàn vẹn và lưu vết |
+| Business Requirement | SIG-BR-02 | Quản lý quá trình ký và quyết định ký của người tham gia |
+| Functional Requirement | SIG-FR-03 | Người ký xem đúng phiên bản tài liệu và thực hiện quyết định khi đến lượt, đáp ứng điều kiện xác minh |
+| Main Flow | SIG-MF-03 | Luồng người ký xem tài liệu và thực hiện quyết định ký |
+| Acceptance Criteria | SIG-AC-03 | Tiêu chí chấp nhận của Story UR-03 |
+| Detailed Requirement | SIG-RQ-CORE-03 | Các quy tắc chi tiết liên quan đến người ký, phiên bản, xác thực và quyết định |
 
-Lưu ý: Cần đối chiếu nguyên văn Acceptance Criteria SIG-AC-03 trên Jira khi reviewer kiểm tra. Không tự xem các tiêu chí mở rộng trong tài liệu PMP-35 là nội dung nguyên bản của SIG-AC-03 nếu chưa có xác nhận từ nguồn.
+### 5.2. Tiêu chí chấp nhận gốc
 
-## 6. Đối chiếu luồng chính SIG-MF-03
+Đối với SIG-AC-03, cần bảo đảm tiêu chí sau được giữ nguyên theo yêu cầu nguồn:
 
-| Bước | Hành vi mong đợi | Nội dung đặc tả cần đối chiếu |
+> Gửi lại cùng quyết định không tạo hai lượt ký cho một người và phiên bản.
+
+Tiêu chí này được sử dụng để kiểm soát việc xử lý request lặp, tránh tạo nhiều bản ghi quyết định cho cùng một người ký trên cùng một phiên bản tài liệu.
+
+### 5.3. Đối chiếu các Acceptance Criteria phân rã trong PMP-35
+
+| Mã AC | Tình huống được kiểm tra | Kết quả mong đợi | Liên kết |
+|---|---|---|---|
+| AC-03-08 | Người ký A đã ký xong và gửi lại cùng quyết định với cùng khóa | Trả về kết quả đã lưu, không tạo bản ghi quyết định mới | EX-07, SIG-BRR-03-07 |
+| AC-03-13 | Hai request cùng token, cùng lượt ký được gửi gần như đồng thời | Chỉ một quyết định được ghi nhận; request còn lại nhận kết quả đã ghi hoặc trạng thái đang xử lý | SIG-RQ-CORE-03, Mục 5.3 PMP-35 |
+| AC-03-22 | Cùng Idempotency Key nhưng người ký gửi Đồng ý rồi gửi Từ chối | Request sau bị từ chối với lỗi xung đột; chỉ quyết định đầu tiên được ghi nhận | Mục 5.3 PMP-35 |
+| AC-03-23 | Request đầu vẫn đang xử lý, nhà cung cấp chưa phản hồi và request thứ hai đến | Trả trạng thái đang xử lý; không gọi nhà cung cấp lần nữa | Mục 5.3 PMP-35 |
+| AC-03-24 | Người ký mở hai tab, một tab Đồng ý và một tab Từ chối, hai request đến đồng thời | Chỉ một quyết định được ghi nhận cho lượt ký đó | Mục 5.3 PMP-35 |
+
+**Lưu ý về phạm vi Idempotency:**
+
+- AC-03-08 kiểm tra gửi lại cùng quyết định và cùng khóa.
+- AC-03-22 kiểm tra cùng khóa nhưng nội dung quyết định khác nhau.
+- AC-03-13 và AC-03-23 kiểm tra xử lý request đồng thời hoặc request đến khi request trước chưa hoàn tất.
+- AC-03-24 kiểm tra tính duy nhất của quyết định khi hai tab gửi hai quyết định khác nhau.
+
+Không gộp các tình huống này thành một trường hợp kiểm tra duy nhất vì chúng có điều kiện đầu vào và kết quả mong đợi khác nhau.
+
+### 5.4. Nguyên tắc truy vết
+
+Các AC phân rã trong PMP-35 làm rõ cách kiểm tra các yêu cầu của SIG-AC-03. Chúng không thay thế các mã nguồn SIG-BR-02, SIG-FR-03, SIG-MF-03, SIG-AC-03 và SIG-RQ-CORE-03.
+
+Trong quá trình đối chiếu, SIG-BRR-03-07 và SIG-FR-03-06 được giữ đúng vai trò liên kết với các quy tắc chống xử lý trùng; không sử dụng mã AC phân rã thay cho mã yêu cầu nguồn.
+
+Chuỗi truy vết: SIG-AC-03 (tiêu chí nguồn) → SIG-BRR-03-07 (quy tắc chống trùng) → FR-03-06 (chức năng thực hiện quy tắc) → AC-03-08, 13, 22, 23, 24 (tình huống kiểm tra).
+
+## 6. Đối chiếu Main Flow SIG-MF-03
+
+### 6.1. Luồng xử lý chính
+
+| Bước | Hoạt động | Điều kiện hoặc kết quả mong đợi |
 |---|---|---|
-| 1 | Người ký mở lời mời hoặc liên kết truy cập | Kiểm tra tính hợp lệ của lời mời/token |
-| 2 | Người ký thực hiện xác minh | Kiểm tra danh tính và mức xác minh được yêu cầu |
-| 3 | Hệ thống kiểm tra quyền truy cập | Chỉ cho phép đúng người ký truy cập phạm vi được phân công |
-| 4 | Hệ thống kiểm tra trạng thái hồ sơ và lượt ký | Chỉ cho phép quyết định khi lượt ký hợp lệ và đến lượt |
-| 5 | Người ký xem tài liệu | Hiển thị đúng tài liệu, phiên bản và thông tin liên quan |
-| 6 | Người ký chọn ký hoặc từ chối | Xử lý theo lựa chọn và quy tắc nghiệp vụ |
-| 7 | Hệ thống kiểm tra lại điều kiện trước khi xử lý | Kiểm tra quyền, token, phiên bản, checksum và trạng thái lượt ký |
-| 8 | Hệ thống lưu kết quả | Ghi nhận quyết định, thời gian, người ký và bằng chứng liên quan |
-| 9 | Hệ thống phản hồi kết quả | Trả về kết quả phù hợp, không báo thành công khi giao dịch chưa được xác nhận |
+| 1 | Người ký truy cập hồ sơ được giao | Xác định đúng hồ sơ và người ký |
+| 2 | Hệ thống kiểm tra lượt ký | Người ký phải đúng lượt và đúng thứ tự |
+| 3 | Hệ thống kiểm tra phiên bản tài liệu | Hiển thị đúng phiên bản được phát hành cho lượt ký |
+| 4 | Người ký thực hiện xác minh | Đáp ứng phương thức xác thực được áp dụng |
+| 5 | Người ký xem nội dung tài liệu | Nội dung được hiển thị đúng phiên bản |
+| 6 | Người ký chọn Đồng ý hoặc Từ chối | Chỉ cho phép quyết định khi đủ điều kiện |
+| 7 | Hệ thống kiểm tra request | Kiểm tra khóa Idempotency, trạng thái lượt ký và tính hợp lệ |
+| 8 | Hệ thống ghi nhận quyết định | Chỉ ghi nhận một quyết định hợp lệ cho lượt ký |
+| 9 | Hệ thống cập nhật trạng thái | Cập nhật kết quả và thông tin liên quan |
+| 10 | Hệ thống lưu dấu vết | Ghi nhận lịch sử xử lý phục vụ đối soát |
 
-## 7. Các quy tắc quan trọng cần nghiệm thu
+### 6.2. Nguyên tắc kiểm soát
 
-### 7.1. Đúng người ký và đúng lượt
-
-- Người ký chỉ được xem và quyết định trên lượt ký được phân công cho mình.
+- Không cho phép người ký thực hiện quyết định khi chưa đến lượt.
+- Không cho phép quyết định trên phiên bản tài liệu không còn hiệu lực.
 - Không cho phép người khác quyết định thay người ký.
-- Không cho phép thực hiện quyết định khi chưa đến lượt hoặc lượt ký không còn hợp lệ.
-- Quyền truy cập phải được kiểm tra phía máy chủ, không chỉ dựa vào việc ẩn nút trên giao diện.
+- Không tạo nhiều quyết định cho cùng một người ký trên cùng một phiên bản và lượt ký.
+- Không gọi lại nhà cung cấp xử lý khi request trước vẫn đang được xử lý.
+- Không tự động chuyển quyết định từ phiên bản cũ sang phiên bản mới.
 
-### 7.2. Đúng phiên bản tài liệu
+## 7. Các quy tắc nghiệp vụ quan trọng
 
-- Tài liệu hiển thị phải đúng phiên bản đã được gửi cho người ký.
-- Quyết định ký phải gắn với phiên bản tài liệu tương ứng.
-- Hệ thống cần kiểm tra tính toàn vẹn của tài liệu trước khi thực hiện quyết định.
-- Nếu phiên bản hoặc checksum thay đổi, hệ thống phải chặn việc ký trên dữ liệu không còn khớp.
+### 7.1. Quy tắc người ký và quyền quyết định
 
-### 7.3. Quyết định ký hoặc từ chối
+- Người thực hiện quyết định phải đúng người ký được giao.
+- Người ký phải đáp ứng điều kiện xác thực và quyền thực hiện.
+- Người ký chỉ được quyết định khi đến lượt trong luồng ký tuần tự.
+- Không cho phép bất kỳ ai, kể cả Administrator, quyết định thay người ký.
 
-- Chỉ cho phép ký khi đáp ứng đầy đủ điều kiện xác minh và điều kiện của lượt ký.
-- Nếu thiếu trường ký bắt buộc, hệ thống phải chặn thao tác ký.
-- Từ chối phải được xử lý theo chính sách về lý do từ chối đã được thống nhất.
-- Không được tự động xem hành động từ chối là hành động ký.
+### 7.2. Quy tắc phiên bản tài liệu
 
-### 7.4. Tính toàn vẹn và chống xử lý trùng
+- Mỗi hồ sơ ký phải gắn với một phiên bản tài liệu cụ thể.
+- Người ký phải xem đúng phiên bản được phát hành cho mình.
+- Khi nội dung tài liệu thay đổi, phải tạo phiên bản hoặc hồ sơ mới theo chính sách.
+- Quyết định trên phiên bản cũ không tự động có hiệu lực đối với phiên bản mới.
+- Hệ thống kiểm tra lại checksum tại thời điểm gửi quyết định; checksum hoặc phiên bản không khớp thì chặn ký.
+- Không cho Đồng ý khi thiếu trường ký bắt buộc; Từ chối không yêu cầu trường ký nhưng bắt buộc nhập lý do.
 
-- Một lượt ký không được ghi nhận nhiều quyết định hợp lệ.
-- Yêu cầu gửi lặp phải được xử lý theo cơ chế chống trùng.
-- Hai yêu cầu đồng thời không được tạo ra hai quyết định cho cùng một lượt ký.
-- Nếu kết quả giao dịch chưa xác định, hệ thống cần xác minh trạng thái trước khi thử lại.
-- Mọi quyết định cần có thông tin lưu vết phục vụ kiểm tra.
+### 7.3. Quy tắc Idempotency
 
-### 7.5. Giới hạn quyền của AI
+Mỗi lượt ký của một người trên một phiên bản chỉ có tối đa một quyết định. Idempotency Key gắn với nội dung request, gồm cả quyết định; cùng key nhưng khác nội dung thì trả lỗi xung đột.
 
-AI không có quyền tự quyết định ký hoặc từ chối thay người ký. Mọi quyết định cuối cùng phải do chủ thể có thẩm quyền thực hiện.
+Cần phân biệt hai nguyên tắc:
 
-## 8. Ma trận kiểm tra đề xuất
+1. **Idempotency của request:** cùng khóa và cùng nội dung request được xử lý như một thao tác đã gửi trước đó; hệ thống trả kết quả đã lưu hoặc trạng thái đang xử lý.
+2. **Tính duy nhất của quyết định:** một người ký trên một phiên bản và một lượt ký chỉ có tối đa một quyết định được ghi nhận.
 
-Các trường hợp dưới đây là danh sách kiểm tra đề xuất cho việc nghiệm thu. Trạng thái mặc định là chưa kiểm thử, không được hiểu là đã Pass.
+Idempotency Key không thay thế quy tắc duy nhất của quyết định. Khi request có khóa khác nhưng lượt ký đã có quyết định hợp lệ, hệ thống vẫn phải kiểm tra trạng thái lượt ký và từ chối quyết định tiếp theo.
 
-| Mã | Nội dung kiểm tra | Kết quả hiện tại |
+### 7.4. Quy tắc request đồng thời
+
+- Hai request hợp lệ cạnh tranh trên cùng một lượt ký không được tạo hai quyết định.
+- Giao dịch hợp lệ commit đầu tiên quyết định trạng thái theo DEC-09.
+- Request đến sau phải kiểm tra lại trạng thái và tính hợp lệ trước khi ghi nhận.
+- Nếu request đầu vẫn đang xử lý, request sau nhận trạng thái đang xử lý.
+- Không gọi nhà cung cấp lần thứ hai đối với cùng thao tác đang xử lý.
+
+### 7.5. Quy tắc Từ chối và Thu hồi
+
+- Từ chối là một quyết định của người ký tại lượt ký được giao.
+- Việc thu hồi hồ sơ chưa hoàn tất phải tuân theo quyền được cấp.
+- Khi thu hồi phải bắt buộc nhập lý do.
+- Không được nhầm lẫn Từ chối với Thu hồi hoặc Hết hạn.
+
+### 7.6. Quy tắc AI
+
+- AI chỉ có vai trò hỗ trợ theo chính sách được thống nhất.
+- Kết quả AI không thay thế quyết định của người ký.
+- Không tự động coi kết quả AI là bằng chứng xác thực danh tính.
+- Không tự động chuyển kết quả AI thành quyết định Đồng ý hoặc Từ chối.
+- Các chính sách AI phải tuân theo baseline PMP-56 v0.5 và trạng thái kiểm chứng riêng.
+
+## 8. Ma trận kiểm thử
+
+### 8.1. Nguyên tắc
+
+Các trường hợp dưới đây là ma trận kiểm thử dự kiến để đối chiếu yêu cầu và chuẩn bị xác minh kỹ thuật. Khi chưa có bằng chứng chạy thực tế, trạng thái phải giữ là **Chưa kiểm thử**.
+
+| Mã TC | Tình huống kiểm thử | Kết quả mong đợi | Trạng thái |
+|---|---|---|---|
+| TC-24-01 | Người ký truy cập hồ sơ được giao | Hiển thị đúng hồ sơ của người ký | Chưa kiểm thử |
+| TC-24-02 | Người không được giao truy cập hồ sơ | Hệ thống từ chối truy cập, không lộ nội dung hồ sơ | Chưa kiểm thử |
+| TC-24-03 | Người ký truy cập khi chưa đến lượt | Không cho phép thực hiện quyết định | Chưa kiểm thử |
+| TC-24-04 | Người ký xem hồ sơ có phiên bản hợp lệ | Hiển thị đúng phiên bản được phát hành | Chưa kiểm thử |
+| TC-24-05 | Người ký truy cập phiên bản đã bị thay thế | Không cho phép quyết định trên phiên bản không còn hiệu lực | Chưa kiểm thử |
+| TC-24-06 | Người ký chưa hoàn thành xác thực | Không cho phép thực hiện quyết định | Chưa kiểm thử |
+| TC-24-07 | Người có quyền thu hồi hồ sơ chưa hoàn tất | Chỉ cho phép thu hồi khi đúng quyền và bắt buộc lý do | Chưa kiểm thử |
+| TC-24-08 | Người ký chọn Từ chối | Ghi nhận quyết định Từ chối và trạng thái tương ứng; bắt buộc lý do | Chưa kiểm thử |
+| TC-24-09 | Người ký gửi quyết định trên lượt ký đã kết thúc | Không tạo quyết định mới | Chưa kiểm thử |
+| TC-24-10 | Gửi lại cùng quyết định với cùng Idempotency Key và cùng nội dung | Trả kết quả đã lưu, không tạo quyết định mới | Chưa kiểm thử |
+| TC-24-11 | Dùng cùng Idempotency Key nhưng thay đổi nội dung quyết định | Trả lỗi xung đột, không ghi nhận request sau | Chưa kiểm thử |
+| TC-24-12 | Hai request cùng quyết định, cùng khóa được gửi đồng thời | Chỉ một quyết định được ghi; request còn lại nhận kết quả đã ghi hoặc trạng thái phù hợp | Chưa kiểm thử |
+| TC-24-13 | Request đầu đang xử lý, request thứ hai đến | Trả trạng thái đang xử lý hoặc kết quả đã lưu; không tạo quyết định trùng | Chưa kiểm thử |
+| TC-24-14 | Hai giao dịch cạnh tranh trên cùng lượt ký | Giao dịch hợp lệ commit đầu tiên quyết định trạng thái (DEC-09); request sau kiểm tra lại và bị từ chối nếu không còn hợp lệ | Chưa kiểm thử |
+| TC-24-15 | Kiểm tra kết quả AI trong luồng ký | AI chỉ hỗ trợ; không tự động thay người ký quyết định | Chưa kiểm thử |
+| TC-24-16 | Kiểm tra dấu vết sau khi người ký quyết định | Lưu được thông tin phục vụ đối soát theo yêu cầu | Chưa kiểm thử |
+| TC-24-17 | Request có kết quả không xác định hoặc lỗi xử lý | Không tự tạo quyết định thứ hai; trạng thái phải được kiểm tra trước khi xử lý lại | Chưa kiểm thử |
+| TC-24-18 | Kiểm tra việc gọi nhà cung cấp khi request trước đang xử lý | Không gọi nhà cung cấp lần nữa cho cùng thao tác đang xử lý | Chưa kiểm thử |
+| TC-24-19 | Người ký đã quyết định trên phiên bản v1, tài liệu được phát hành phiên bản v2 | Quyết định của v1 không tự động chuyển sang v2 | Chưa kiểm thử |
+| TC-24-20 | Ký và Từ chối cùng lượt được gửi đồng thời, khác Idempotency Key | Chỉ quyết định commit hợp lệ đầu tiên được ghi; request còn lại bị từ chối | Chưa kiểm thử |
+| TC-24-21 | Người ký Đồng ý khi đủ điều kiện | Ghi một quyết định, gắn đúng người, lượt và phiên bản | Chưa kiểm thử |
+| TC-24-22 | Đồng ý khi thiếu trường bắt buộc | Chặn ký và chỉ rõ trường thiếu | Chưa kiểm thử |
+| TC-24-23 | Checksum thay đổi trước khi ký | Chặn ký, ghi nhật ký | Chưa kiểm thử |
+| TC-24-24 | Token hết hạn hoặc đã dùng | Máy chủ từ chối, không tạo quyết định | Chưa kiểm thử |
+
+### 8.2. Đối chiếu các trường hợp Idempotency
+
+| Trường hợp | Điều kiện | Kết quả cần bảo đảm |
 |---|---|---|
-| TC-24-01 | Người ký hợp lệ truy cập được tài liệu được phân công | Chưa kiểm thử |
-| TC-24-02 | Người không có quyền không truy cập được tài liệu | Chưa kiểm thử |
-| TC-24-03 | Người ký không thể quyết định thay người khác | Chưa kiểm thử |
-| TC-24-04 | Người ký chưa đến lượt không thể thực hiện quyết định | Chưa kiểm thử |
-| TC-24-05 | Người ký xem được đúng phiên bản tài liệu | Chưa kiểm thử |
-| TC-24-06 | Hệ thống chặn ký khi checksum hoặc phiên bản thay đổi | Chưa kiểm thử |
-| TC-24-07 | Người ký đáp ứng điều kiện xác minh có thể ký | Chưa kiểm thử |
-| TC-24-08 | Hệ thống chặn ký khi thiếu trường bắt buộc | Chưa kiểm thử |
-| TC-24-09 | Người ký có thể từ chối theo quy tắc được duyệt | Chưa kiểm thử |
-| TC-24-10 | Yêu cầu quyết định gửi lặp không tạo quyết định trùng | Chưa kiểm thử |
-| TC-24-11 | Hai yêu cầu đồng thời không tạo hai quyết định | Chưa kiểm thử |
-| TC-24-12 | Hệ thống lưu thông tin quyết định và bằng chứng | Chưa kiểm thử |
-| TC-24-13 | Hệ thống xử lý đúng khi giao dịch có kết quả chưa xác định | Chưa kiểm thử |
-| TC-24-14 | AI không thể tự thực hiện quyết định ký | Chưa kiểm thử |
-| TC-24-15 | Người ký không thể quyết định trên hồ sơ đã kết thúc hoặc không hợp lệ | Chưa kiểm thử |
+| Gửi lại cùng quyết định | Cùng khóa, cùng nội dung | Trả kết quả đã lưu |
+| Cùng khóa, khác quyết định | Cùng khóa nhưng Đồng ý và Từ chối khác nhau | Lỗi xung đột |
+| Hai request cùng khóa đồng thời | Cùng lượt ký và cùng nội dung | Một quyết định được ghi |
+| Request đầu đang xử lý | Nhà cung cấp chưa phản hồi | Request sau nhận trạng thái đang xử lý, không gọi lại nhà cung cấp |
+| Hai tab khác quyết định | Một tab Đồng ý, một tab Từ chối | Chỉ một quyết định được ghi |
+| Hai khóa khác nhau nhưng cùng lượt ký | Lượt ký đã có quyết định hợp lệ | Kiểm tra trạng thái và từ chối quyết định tiếp theo |
 
-**Lưu ý:** Các trường hợp TC-24 là mã kiểm tra nội bộ của báo cáo PMP-24, không thay thế mã Acceptance Criteria gốc trên Jira.
+## 9. Đánh giá môi trường và khả năng kiểm chứng
 
-## 9. Đánh giá trên môi trường Odoo
+### 9.1. Môi trường
 
-Môi trường Odoo 19 Community đã được sử dụng trong các nhiệm vụ khảo sát và POC liên quan.
+| Thành phần | Thông tin |
+|---|---|
+| ERP | Odoo 19 Community |
+| Database | PostgreSQL 15 |
+| Triển khai | Docker Compose |
+| Addon tùy chỉnh | `erp_sign_student` |
+| Module khảo sát | OCA `sign_oca` |
+| Phạm vi báo cáo | Đối chiếu đặc tả, chính sách và khả năng kiểm chứng |
 
-Các quan sát từ PMP-40/PMP-50 chỉ được dùng làm bối cảnh môi trường, không được dùng làm bằng chứng rằng toàn bộ Story UR-03 đã đạt yêu cầu.
+### 9.2. Đối chiếu kiến trúc và phương thức ký
+
+- Kiến trúc mục tiêu của dự án là Odoo 19 Community kết hợp addon tùy chỉnh `erp_sign_student`.
+- Module native `sign` của Odoo Community không được xem là chức năng sẵn có đã đáp ứng đầy đủ yêu cầu của dự án.
+- OCA `sign_oca` chỉ dùng để khảo sát, không được chọn làm dependency baseline (DEC-11).
+- Việc khảo sát module có sẵn không đồng nghĩa với việc kiến trúc cuối cùng sử dụng module đó.
+- Theo baseline PMP-56 v0.5, phương thức ký trong phạm vi PoC là chữ ký dạng hình ảnh kết hợp xác thực OTP qua SMS hoặc Email, áp dụng theo luồng ký tuần tự. Phương thức này không được xem là chữ ký số và báo cáo không khẳng định giá trị pháp lý của chữ ký khi chưa có căn cứ xác nhận tương ứng.
+
+### 9.3. Đối soát yêu cầu và khả năng kiểm chứng
 
 | Nội dung | Đánh giá |
 |---|---|
-| Odoo 19 Community | Đã được xác minh trong các nhiệm vụ môi trường trước đó |
-| Module Sign | Đã khảo sát khả năng sử dụng module OCA Sign |
-| Giao diện Requests/Templates | Đã quan sát trong quá trình POC |
-| Luồng người ký xem đúng phiên bản | Chưa có kết quả kiểm thử độc lập trong PMP-24 |
-| Luồng ký và từ chối hoàn chỉnh | Chưa có kết quả kiểm thử độc lập trong PMP-24 |
-| Kiểm tra đồng thời và chống ký trùng | Chưa có kết quả kiểm thử độc lập trong PMP-24 |
-| Bằng chứng audit cho quyết định | Cần kiểm thử theo phạm vi triển khai thực tế |
+| Quy tắc xem đúng phiên bản | Có yêu cầu trong đặc tả, chưa kiểm thử |
+| Điều kiện xác thực người ký | Có yêu cầu trong đặc tả, chưa kiểm thử |
+| Quy tắc chỉ người ký được giao mới quyết định | Có yêu cầu trong đặc tả, chưa kiểm thử |
+| Chống gửi trùng cùng quyết định | Có yêu cầu trong đặc tả, chưa kiểm thử |
+| Xử lý cùng Idempotency Key nhưng khác nội dung | Có yêu cầu trong đặc tả, chưa kiểm thử |
+| Xử lý request đồng thời | Có yêu cầu trong đặc tả, chưa kiểm thử |
+| Xử lý request khi giao dịch đầu đang chạy | Có yêu cầu trong đặc tả, chưa kiểm thử |
+| Đối soát giao dịch cạnh tranh theo DEC-09 | Có yêu cầu trong đặc tả, chưa kiểm thử |
+| Ghi nhận dấu vết quyết định | Có yêu cầu trong đặc tả, chưa kiểm thử |
+| Không chuyển quyết định sang phiên bản mới | Có yêu cầu trong đặc tả, chưa kiểm thử |
+| Chính sách AI | Đã có baseline, chưa kiểm chứng kỹ thuật |
 
-Không sử dụng bản ghi thử nghiệm PMP-40 hoặc PMP-50 để kết luận các tiêu chí kiểm thử của PMP-24 đã Pass.
+**Kết luận Mục 9:** Các quy tắc đã được xác định trong đặc tả và baseline chính sách. Tuy nhiên, chưa có đủ bằng chứng kiểm thử thực tế để kết luận các quy tắc đã được triển khai và hoạt động đúng trên môi trường Odoo.
 
-## 10. Các điểm cần xác nhận chính sách
+## 10. Đối chiếu chính sách và quyết định PMP-56
 
-Một số nội dung trong đặc tả phụ thuộc quyết định G0 và cần được xác nhận trước khi kiểm thử nghiệm thu chức năng:
+### 10.1. Nguyên tắc phân loại
 
-| Nội dung | Trạng thái |
-|---|---|
-| Thời điểm chuyển hồ sơ từ Waiting sang Signing | Chờ quyết định |
-| Chính sách bắt buộc lý do khi từ chối | Chờ quyết định |
-| Phương thức ký được hỗ trợ | Chờ quyết định |
-| Mức xác minh danh tính | Chờ quyết định |
-| Quy tắc ký tuần tự hoặc song song | Chờ quyết định |
-| Phương án sử dụng OCA Sign hay custom | Chờ quyết định |
-| Thời hạn và việc cấp lại lời mời | Chờ quyết định |
-| Quy trình đối soát khi kết quả giao dịch chưa xác định | Chờ quyết định |
-| Xử lý xung đột giữa ký và thu hồi | Chờ quyết định |
+Các quyết định được phân loại theo trạng thái chính sách của PoC, không dựa riêng vào việc chức năng đã được triển khai hay chưa.
 
-Không tự kết luận các nội dung trên đã được phê duyệt khi chưa có quyết định chính thức.
+- **Adopted for PoC:** Chính sách được chọn áp dụng trong phạm vi PoC.
+- **Deferred:** Nội dung được để ngoài phạm vi PoC.
+- **Chưa kiểm chứng:** Chưa có bằng chứng xác nhận triển khai hoặc kiểm thử kỹ thuật.
+- **Không phải xác nhận pháp lý:** Không được hiểu là chứng nhận hoặc kết luận về hiệu lực pháp lý.
+
+### 10.2. Bảng quyết định
+
+| Mã DEC | Nội dung quyết định | Trạng thái chính sách | Trạng thái kiểm chứng |
+|---|---|---|---|
+| DEC-01 | Phương thức PoC: ký ảnh kết hợp xác thực OTP SMS/Email, ký tuần tự | Adopted for PoC | Chưa xác nhận triển khai và kiểm thử đầy đủ |
+| DEC-02 | Người nội bộ đăng nhập Odoo và được kiểm tra quyền; người ngoài dùng lời mời kết hợp OTP (5 phút, tối đa 5 lần sai, gửi lại sau 60 giây) | Adopted for PoC | Chưa xác nhận triển khai và kiểm thử đầy đủ |
+| DEC-03 | Áp dụng luồng ký tuần tự | Adopted for PoC | Chưa xác nhận triển khai và kiểm thử đầy đủ |
+| DEC-04 | Lời mời 7 ngày, hồ sơ ký 30 ngày từ khi phát hành | Adopted for PoC | Chưa kiểm chứng |
+| DEC-05 | Cấp token mới làm token cũ mất hiệu lực; tài liệu đổi thì tạo phiên bản/hồ sơ mới | Adopted for PoC | Chưa kiểm chứng |
+| DEC-06 | Thu hồi hồ sơ chưa hoàn tất theo quyền, bắt buộc lý do | Adopted for PoC | Chưa kiểm chứng |
+| DEC-07 | Bộ chứng cứ ghi nối tiếp; lưu trữ pháp lý dài hạn ngoài PoC | Adopted for PoC | Chưa kiểm chứng |
+| DEC-08 | Bốn vai trò Requester, Signer, Manager, Administrator; không cho phép bất kỳ ai, kể cả Administrator, quyết định thay người ký | Adopted for PoC | Chưa kiểm chứng đầy đủ |
+| DEC-09 | Giao dịch hợp lệ commit đầu tiên quyết định trạng thái; transaction, khóa hoặc version check, idempotency | Adopted for PoC | Chưa kiểm chứng |
+| DEC-10 | Không tuyên bố chữ ký số, giá trị pháp lý hay chứng nhận | Adopted for PoC | Không phải xác nhận pháp lý |
+| DEC-11 | OCA `sign_oca` chỉ dùng để khảo sát, không chọn làm dependency baseline; sử dụng kiến trúc custom `erp_sign_student` | Adopted for PoC | Chưa xác nhận triển khai đầy đủ |
+| DEC-12 | Chính sách AI-01 theo PMP-56 v0.5 | Adopted for PoC | Chưa kiểm chứng; huấn luyện model đang No-Go |
+| DEC-13 | Chính sách AI-02/playbook theo PMP-56 v0.5 | Adopted for PoC | Chưa kiểm chứng; huấn luyện model đang No-Go |
+
+### 10.3. Nội dung Deferred
+
+**Deferred, ngoài phạm vi PoC:** xác nhận giá trị pháp lý; chứng thư số và nhà cung cấp chữ ký số bên ngoài; lưu trữ pháp lý dài hạn; ký song song; KYC.
+
+Các nội dung Deferred không được xem là điều kiện để kết luận PoC đã hoàn tất. Việc đưa các nội dung này vào phạm vi chỉ thực hiện khi có thay đổi phạm vi và quyết định tương ứng.
 
 ## 11. Kết quả đối chiếu
 
-Dựa trên tài liệu PMP-35 đã được reviewer nghiệm thu, có thể sử dụng tài liệu này làm cơ sở đặc tả cho Story SIG-UR-03.
+### 11.1. Mức độ đầy đủ của tài liệu
 
-| Hạng mục | Kết quả |
+| Nội dung | Kết quả |
 |---|---|
-| Có tài liệu đặc tả chi tiết đối chiếu | Đạt về mặt tài liệu |
-| Có nội dung về đúng người ký và đúng lượt | Đã được đặc tả |
-| Có nội dung về phiên bản và tính toàn vẹn tài liệu | Đã được đặc tả |
-| Có nội dung về ký và từ chối | Đã được đặc tả |
-| Có nội dung về chống xử lý trùng và lưu vết | Đã được đặc tả |
-| Kiểm thử chức năng trên Odoo | Chưa xác nhận |
-| Kiểm thử đồng thời và các tình huống lỗi | Chưa xác nhận |
-| Xác nhận toàn bộ chính sách G0 | Chưa xác nhận |
+| Xác định yêu cầu gốc | Đã đối chiếu |
+| Truy vết BR, FR, MF, AC và RQ | Đã đối chiếu theo tài liệu nguồn |
+| Làm rõ các AC phân rã về Idempotency | Đã bổ sung |
+| Làm rõ quy tắc phiên bản tài liệu | Đã bổ sung |
+| Làm rõ quy tắc người ký và quyền quyết định | Đã bổ sung |
+| Đối chiếu phương thức ký PoC | Đã đồng bộ PMP-56 v0.5 |
+| Phân loại các quyết định chính sách | Đã bổ sung |
+| Ma trận kiểm thử | Đã xây dựng |
+| Bằng chứng kiểm thử thực tế | Chưa có đầy đủ |
+
+### 11.2. Kết quả kiểm chứng kỹ thuật
+
+- Chưa có đủ bằng chứng để kết luận toàn bộ chức năng UR-03 đã được triển khai hoàn chỉnh.
+- Các trường hợp trong Mục 8 hiện là ma trận kiểm thử, chưa được xác nhận Pass.
+- Các quyết định Adopted for PoC là chính sách được chọn, không đồng nghĩa với việc đã triển khai thành công.
+- Các nội dung AI-01 và AI-02 chưa được kiểm chứng; huấn luyện model đang ở trạng thái No-Go.
+- Các nội dung Deferred chỉ mở lại khi phạm vi thay đổi.
+
+### 11.3. Kết quả chung
+
+Báo cáo đã làm rõ các yêu cầu, quy tắc nghiệp vụ, quan hệ truy vết, các tình huống xử lý request lặp và đồng thời, đồng thời đồng bộ các quyết định chính sách theo PMP-56 v0.5.
+
+Tuy nhiên, kết quả hiện tại chỉ xác nhận mức độ hoàn thiện của tài liệu và việc đối chiếu chính sách. Chưa đủ cơ sở để xác nhận triển khai kỹ thuật hoặc nghiệm thu kết quả kiểm thử thực tế.
 
 ## 12. Kết luận và kiến nghị
 
-PMP-35 cung cấp cơ sở đặc tả chi tiết để đối chiếu Story SIG-UR-03, bao gồm các nội dung quan trọng: xác minh người ký, phân quyền, kiểm tra lượt ký, xác định đúng phiên bản tài liệu, xử lý ký hoặc từ chối và lưu vết quyết định.
+### 12.1. Kết luận
 
-Về mặt tài liệu, PMP-24 có cơ sở để chuyển reviewer xem xét nghiệm thu dựa trên PMP-35 đã được nghiệm thu trước đó.
+PMP-24 đã được cập nhật để đối chiếu Story UR-03 theo SIG-BR-02, SIG-FR-03, SIG-MF-03, SIG-AC-03 và SIG-RQ-CORE-03.
 
-Tuy nhiên, báo cáo không khẳng định chức năng đã được triển khai hoặc toàn bộ kiểm thử đã thành công. Các trường hợp kiểm thử thực tế và chính sách G0 còn chờ xác nhận cần được thực hiện hoặc giải quyết trong phạm vi nhiệm vụ triển khai tương ứng.
+Báo cáo đã làm rõ:
 
-**Đề nghị:** Reviewer kiểm tra tính đầy đủ của việc ánh xạ SIG-BR-02, SIG-FR-03, SIG-MF-03, SIG-AC-03 và SIG-RQ-CORE-03 với PMP-35 trước khi xác nhận nghiệm thu PMP-24.
+- Người ký phải xem đúng phiên bản tài liệu và đúng lượt ký.
+- Quyết định chỉ được thực hiện bởi đúng người ký sau khi đáp ứng điều kiện xác minh.
+- Một người ký trên một phiên bản và một lượt ký chỉ có tối đa một quyết định.
+- Idempotency Key được gắn với nội dung request; cùng khóa nhưng khác nội dung phải trả lỗi xung đột.
+- Request đồng thời phải được kiểm soát bằng giao dịch và kiểm tra trạng thái theo DEC-09.
+- Phương thức ký PoC là chữ ký hình ảnh kết hợp OTP SMS/Email theo luồng ký tuần tự, không tuyên bố là chữ ký số hoặc khẳng định giá trị pháp lý.
+- Các quyết định chính sách được phân loại rõ giữa Adopted for PoC và Deferred.
 
-## 13. Lịch sử cập nhật
+### 12.2. Giới hạn và điều kiện tiếp theo
 
-| Phiên bản | Ngày | Người cập nhật | Nội dung |
+- Chưa xác nhận toàn bộ chức năng UR-03 đã được triển khai và kiểm thử thành công.
+- Các TC trong Mục 8 vẫn giữ trạng thái Chưa kiểm thử khi chưa có bằng chứng chạy thực tế.
+- Các DEC Adopted for PoC vẫn cần xác minh kỹ thuật tương ứng.
+- Nội dung Deferred chỉ mở lại khi phạm vi thay đổi.
+
+### 12.3. Kiến nghị
+
+1. Tiếp tục đối chiếu nội dung báo cáo với PMP-35 và PMP-56 trước khi chốt tài liệu.
+2. Khi có triển khai, thực hiện kiểm thử các trường hợp trong Mục 8, ưu tiên Idempotency, request đồng thời và kiểm soát phiên bản.
+3. Lưu bằng chứng kiểm thử tương ứng với từng TC.
+4. Không chuyển trạng thái TC sang Pass nếu chưa có kết quả và bằng chứng thực tế.
+5. Chỉ kết luận nghiệm thu kỹ thuật sau khi có kết quả triển khai và kiểm thử được reviewer xác nhận.
+
+## 13. Change Log
+
+| Phiên bản | Ngày | Người cập nhật | Nội dung thay đổi |
 |---|---|---|---|
-| v0.1 | 23/12/2026 | Nguyễn Quốc Tuấn | Tạo báo cáo đối chiếu và nghiệm thu Story SIG-UR-03 dựa trên tài liệu PMP-35 |
+| v0.1 | 23/12/2026 | Nguyễn Quốc Tuấn | Bản báo cáo ban đầu cho PMP-24 – Story UR-03 |
+| v0.2 | 25/12/2026 | Nguyễn Quốc Tuấn | Cập nhật theo feedback review; hoàn thiện truy vết SIG-AC-03 và các AC phân rã; bổ sung các tình huống Idempotency và TC-24-20 đến TC-24-24; đồng bộ baseline PMP-56 v0.5; bổ sung DEC-04 đến DEC-07, DEC-09, DEC-10; phân loại Deferred; cập nhật quy tắc checksum, trường ký bắt buộc và thông tin PR #35 |
+
+---
+
+**Trạng thái báo cáo:** Bản cập nhật sau feedback review – chờ reviewer kiểm tra lại.
+
+**Lưu ý:** Báo cáo này không xác nhận UR-03 đã được triển khai hoặc kiểm thử thành công. Mọi kết quả kiểm thử vẫn phải được bổ sung bằng bằng chứng thực tế trước khi nghiệm thu kỹ thuật.
