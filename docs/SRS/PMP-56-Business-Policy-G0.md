@@ -1211,7 +1211,7 @@ Trần Đình Thành chịu trách nhiệm điều phối và tổng hợp kết
 
 Việc hoàn thành các nhiệm vụ khảo sát không mặc nhiên đồng nghĩa toàn bộ chính sách G0 đã được xác nhận.
 
-Nếu chưa có đủ căn cứ, tiếp tục giữ trạng thái Pending và không tự tuyên bố Gate G0 đạt.
+Với baseline PoC đã chốt, các điều kiện chưa đáp ứng được chuyển thành điều kiện deferred hoặc điều kiện kiểm chứng ở task tiếp theo. Không giữ toàn bộ luồng Sign core ở Pending chỉ vì các nội dung ngoài phạm vi PoC chưa có.
 
 ---
 
@@ -1264,7 +1264,7 @@ Pull Request được reviewer Approve/Merge, Jira PMP-56 Done và quyết đị
 
 | Mã rủi ro | Nội dung | Ảnh hưởng | Biện pháp đề xuất |
 |---|---|---|---|
-| G0-RISK-01 | Chưa xác định phương thức ký | Sai phạm vi chức năng | Chốt loại ký trước khi thiết kế chi tiết |
+| G0-RISK-01 | Phương thức ký chưa được xác nhận ngoài phạm vi PoC | Sai phạm vi chức năng | Chốt loại ký trước khi thiết kế chi tiết |
 | G0-RISK-02 | Xác minh không phù hợp | Truy cập hoặc ký trái danh tính | Xác nhận authentication policy và kiểm thử phân quyền |
 | G0-RISK-03 | Thay đổi tài liệu đang ký | Mất tính toàn vẹn | Quản lý version và checksum |
 | G0-RISK-04 | Xử lý đồng thời không nhất quán | Trạng thái ký và thu hồi mâu thuẫn | Thiết kế transaction, version check và kiểm thử race condition |
@@ -1475,8 +1475,8 @@ Do 13 quyết định đã có phương án trong phạm vi PoC, nhóm có thể
 - [x] Có liên kết repository GitHub.
 - [x] Có branch và Pull Request chứa mã PMP-56.
 - [x] Có liên kết các nhiệm vụ phụ thuộc.
-- [x] Hoàn thành commit cập nhật phiên bản v0.3.
-- [x] Kiểm tra nội dung phiên bản v0.3 trên branch GitHub.
+- [x] Hoàn thành commit cập nhật phiên bản v0.5.
+- [x] Kiểm tra nội dung phiên bản v0.5 trên branch GitHub.
 - [ ] Gửi lại sản phẩm bàn giao sau chỉnh sửa trên Jira.
 - [ ] Reviewer xác nhận nội dung tài liệu.
 
@@ -1496,7 +1496,7 @@ Do 13 quyết định đã có phương án trong phạm vi PoC, nhóm có thể
 
 Các mục được đánh dấu hoàn thành phản ánh nội dung đã được thể hiện trong tài liệu hoặc đã có căn cứ kiểm tra tương ứng.
 
-Các mục chưa hoàn thành tiếp tục được theo dõi cho đến khi có đủ sản phẩm, minh chứng và xác nhận cần thiết.
+Những mục chưa hoàn thành về chất lượng tài liệu hoặc kiểm thử kỹ thuật tiếp tục được theo dõi tại task tương ứng; chúng không tự động chặn quyết định PoC đã chốt.
 
 Checklist nghiệm thu chất lượng tài liệu được quản lý độc lập với checklist xác nhận chính sách và Gate G0.
 
