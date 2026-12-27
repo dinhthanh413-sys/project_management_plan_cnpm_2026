@@ -13,7 +13,7 @@
 | Người thực hiện | Trần Đình Thành |
 | Reviewer | Nguyễn Quốc Tuấn  |
 | Ngày lập | 18/12/2026 |
-| Ngày cập nhật | 26/12/2026 |
+| Ngày cập nhật | 27/12/2026 |
 | Phiên bản | v0.6 |
 | Trạng thái tài liệu | v0.6 – Chờ review; baseline đề xuất cho thiết kế PoC |
 | Trạng thái Gate G0 | Conditional Go cho Software Design; implementation nghiệp vụ Pending xác nhận chủ nghiệp vụ; AI training No-Go |
@@ -1411,7 +1411,7 @@ Chỉ số 100% tại Mục 13.3 đo lựa chọn PoC nội bộ, không đo xá
 | Phiên bản | v0.6 – chờ reviewer |
 | Pull Request | [PR #20](https://github.com/dinhthanh413-sys/project_management_plan_cnpm_2026/pull/20) – Open; chưa approve/merge |
 | Bàn giao ban đầu | 18/12/2026 |
-| Cập nhật | 26/12/2026 |
+| Cập nhật | 27/12/2026 |
 | PMP-40 | Done; PR #24 merged; giới hạn E1–E10 |
 | PMP-29 | In Progress; PR #33 open, Request Changes |
 | PMP-47/48/49 | In Review; #30/#32/#34 open, chưa nghiệm thu; Tuấn tiếp nhận, Phúc bàn giao |
@@ -1420,7 +1420,7 @@ Chỉ số 100% tại Mục 13.3 đo lựa chọn PoC nội bộ, không đo xá
 | PEN | 13 Resolved / 3 Deferred (13, 14, 15) |
 | Gate G0 | Conditional Go thiết kế; implementation Pending; AI training No-Go |
 
-Snapshot 26/12/2026; link commit có thể truy vết qua PR #20; không gắn SHA v0.6 trước khi commit thực tế, không ghi approval chưa xảy ra.
+Snapshot nghiệp vụ 26/12/2026. Ngày 27/12/2026 đã kiểm tra bản v0.6 trên [commit 005802d](https://github.com/dinhthanh413-sys/project_management_plan_cnpm_2026/commit/005802d32df1e7e640bd7f8f092bbb35cbc6a09c) khớp bản nháp đã bàn giao. Jira PMP-56 đã cập nhật Description và có comment yêu cầu reviewer kiểm tra ngày 26/12/2026. PR #20 tiếp tục Open, chưa có approval hoặc merge phiên bản v0.6.
 
 ### 14.2. Minh chứng nghiệm thu và phản hồi
 
@@ -1460,8 +1460,8 @@ Sau xác nhận, đồng bộ SRS/RTM và cập nhật Gate. Reviewer chỉ xác
 - [x] Bảng 7.3 đủ DEC-01..13; nêu minh chứng nội bộ và giới hạn xác nhận.
 - [x] Tách Conditional Go thiết kế, Pending implementation và No-Go training.
 - [x] Có branch/PR #20, link Jira và phiên bản/changelog nhất quán.
-- [ ] Commit/push v0.6 và kiểm tra file trên PR #20; chỉ đánh dấu khi đã thực hiện.
-- [ ] Cập nhật thông tin bàn giao Jira và gửi lại reviewer.
+- [x] Commit/push v0.6 và kiểm tra file trên PR #20 (commit 005802d; đối chiếu 27/12/2026).
+- [x] Cập nhật thông tin bàn giao Jira và gửi lại reviewer (Description và comment tại PMP-56 ngày 26/12/2026).
 - [ ] Reviewer chấp thuận phiên bản mới và Leader merge đúng quy trình.
  
 ### 15.3. Điều kiện xác nhận chính sách, G0 và runtime (không đánh đồng với review tài liệu)
@@ -1522,6 +1522,6 @@ V0.6 bảo toàn register 45 BRR/13 DEC/16 PEN; 13/13 có lựa chọn thiết k
 | v0.3 | 22/12/2026 | Trần Đình Thành | Cập nhật theo feedback review PR #20; bổ sung trạng thái nhiệm vụ phụ thuộc, chỉ số và checklist. |
 | v0.4 | 25/12/2026 | Trần Đình Thành | Bổ sung nguồn FPT.eContract; đề xuất ký ảnh OTP SMS/Email cho PoC; phân biệt ký ảnh OTP với ký số. |
 | v0.5 | 25/12/2026 | Trần Đình Thành | Chốt 13/13 quyết định PoC; chọn ký ảnh OTP, xác minh, ký tuần tự, thời hạn, cấp lại, thu hồi, chứng cứ, ACL, concurrency, giới hạn pháp lý, kiến trúc Odoo Community; quyết định No-Go huấn luyện AI-01/02 do chưa đủ dữ liệu; phân loại 16 PEN thành 11 mục đã xử lý trong PoC và 5 điều kiện deferred; cập nhật trạng thái Jira/GitHub và điều kiện chuyển sang Software Design/implementation. |
-| v0.6 | 26/12/2026 | Trần Đình Thành | Hiệu chỉnh theo feedback ngày 25/12: Core Conditional Go cho thiết kế, implementation Pending xác nhận nghiệp vụ; OTP nội bộ/ngoài, lifecycle thu hồi/từ chối, ma trận quyền, 13 PEN Resolved/3 Deferred; đối chiếu RTM và source, snapshot Jira/PR, hợp đồng tích hợp và data plan AI; bỏ tham chiếu lưu Confluence theo quy trình hiện hành, giữ nguyên minh chứng và lịch sử. Bổ sung benchmark FPT IS, Nestlé Việt Nam, Odoo, Docusign và truy vết DEC/MF tại Mục 3.5; không đổi quyết định hoặc trạng thái G0. |
+| v0.6 | 26/12/2026 | Trần Đình Thành | Hiệu chỉnh theo feedback ngày 25/12: Core Conditional Go cho thiết kế, implementation Pending xác nhận nghiệp vụ; OTP nội bộ/ngoài, lifecycle thu hồi/từ chối, ma trận quyền, 13 PEN Resolved/3 Deferred; đối chiếu RTM và source, snapshot Jira/PR, hợp đồng tích hợp và data plan AI; bỏ tham chiếu lưu Confluence theo quy trình hiện hành, giữ nguyên minh chứng và lịch sử. Bổ sung benchmark FPT IS, Nestlé Việt Nam, Odoo, Docusign và truy vết DEC/MF tại Mục 3.5; không đổi quyết định hoặc trạng thái G0. Ngày 27/12/2026 bổ sung minh chứng bàn giao thực tế và đánh dấu hai mục checklist đã thực hiện; giữ nguyên v0.6 và trạng thái chờ review. |
 
 **Nguyên tắc quản lý phiên bản:** Adopted for PoC là quyết định phạm vi thiết kế của Trưởng nhóm, không thay xác nhận chủ nghiệp vụ, pháp lý hoặc nghiệm thu. Tăng phiên bản không chứng minh chức năng đã được lập trình, kiểm thử hoặc Gate G0 đã Passed.
