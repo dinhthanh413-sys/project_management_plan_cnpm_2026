@@ -10,13 +10,13 @@
 | Nhiệm vụ liên quan | PMP-40 (Fit-Gap); PMP-50 (Docker Compose); PMP-41 (khởi tạo addon, Sprint 3); PMP-56 (Business Policy G0) |
 | Nền tảng | Odoo 19.0 Community, PostgreSQL 15, Docker Compose |
 | Nguồn khảo sát chính | PMP-40 v0.4 – Preliminary, branch `PMP-40-fit-gap` |
-| Nguồn chính sách | PMP-56 v0.3 – Draft, PR #20 |
+| Nguồn chính sách | PMP-56 v0.6 (cập nhật 27/12/2026), PR #20 – Open, chờ review |
 | Tài liệu | `docs/SRS/PMP-29-SIG-POC-01-Fit-Gap-Report.md` |
-| Phiên bản tài liệu | v0.5 – Draft for Review (các bản v0.1–v0.4 là bản nháp nội bộ) |
-| Ngày cập nhật | 22/12/2026 |
-| Trạng thái G0 | Pending |
+| Phiên bản tài liệu | v0.7 – Draft for Review |
+| Ngày cập nhật | 28/12/2026 |
+| Trạng thái G0 | Chưa Passed: Conditional Go cho Software Design; implementation Pending; AI training No-Go |
 
-> **Lưu ý về mức độ xác minh:** Báo cáo tổng hợp kết quả khảo sát PMP-40 và đối chiếu chính sách với PMP-56 v0.3. Các kết quả được phân biệt giữa kiểm tra thực tế `[RUN]`, đọc source `[SRC-ODOO]`/`[SRC-OCA]`, tài liệu yêu cầu `[YC]` và nội dung chính sách chờ xác nhận `[PMP-56]`. Không có kiểm tra bổ sung ngoài các kết quả E1–E10 được ghi nhận trong PMP-40. Những nội dung chưa kiểm tra đầy đủ được giữ ở trạng thái một phần, chưa kết luận hoặc Pending. Báo cáo không khẳng định phân hệ Sign đã được triển khai hoàn chỉnh hoặc có hiệu lực pháp lý.
+> **Lưu ý về mức độ xác minh:** Báo cáo tổng hợp kết quả khảo sát PMP-40 và đối chiếu chính sách với PMP-56 v0.6. Các kết quả được phân biệt giữa kiểm tra thực tế `[RUN]`, đọc source `[SRC-ODOO]`/`[SRC-OCA]`, tài liệu yêu cầu `[YC]` và nội dung chính sách `[PMP-56]`. Không có kiểm tra bổ sung ngoài E1–E10 của PMP-40. **Adopted for PoC** là lựa chọn của Trưởng nhóm cho phạm vi thiết kế PoC, không phải **Confirmed** bởi chủ nghiệp vụ. Báo cáo không khẳng định phân hệ Sign đã được triển khai hoàn chỉnh hoặc có hiệu lực pháp lý.
 
 ---
 
@@ -51,7 +51,7 @@ PMP-29 tập trung vào khảo sát, tổng hợp và đề xuất phương án 
 | Xác định model, field, action và thành phần kỹ thuật | Có; phân biệt runtime và source |
 | Tổng hợp kết quả PMP-40 | Có |
 | Xác định Gap và Pending | Có |
-| Đề xuất phạm vi PoC | Có; chờ G0 |
+| Đề xuất phạm vi PoC | Có; theo baseline Adopted for PoC, chờ xác nhận trước implementation |
 | Đề xuất hướng triển khai Sprint 3 | Có |
 | Khởi tạo và triển khai addon hoàn chỉnh | Không |
 | Xây dựng đầy đủ workflow ký thực tế | Không |
@@ -69,7 +69,7 @@ PMP-29 tập trung vào khảo sát, tổng hợp và đề xuất phương án 
 | Đề xuất phạm vi PoC | Cung cấp dữ liệu | Thực hiện | Căn cứ triển khai |
 | Khởi tạo addon `erp_sign_student` | Không | Không | Có |
 | Tạo model, menu, view, ACL và cài addon | Không | Không | Có |
-| Quyết định sử dụng `sign_oca` | Không tự quyết định | Đề xuất, chờ G0 và Leader | Thực hiện theo quyết định được duyệt |
+| Quyết định sử dụng `sign_oca` | Không tự quyết định | Ghi nhận theo DEC-11: không chọn làm dependency baseline | Thực hiện theo quyết định được duyệt |
 
 PMP-29 không thay thế PMP-40 và không thực hiện lại các thí nghiệm đã có trong PMP-40. PMP-29 không tạo hoặc commit mã nguồn addon; việc khởi tạo và triển khai addon thuộc PMP-41 và các nhiệm vụ Sprint 3 liên quan.
 
@@ -87,7 +87,7 @@ Việc khởi tạo addon `custom_addons/erp_sign_student`, xây dựng model, m
 | `[SRC-OCA]` | Source OCA/sign nhánh 19.0, module `sign_oca` | Tham khảo cách module bên thứ ba triển khai; không phải kiểm thử runtime |
 | `[DOC-E]` | Tài liệu Odoo Sign Enterprise | Chỉ tham khảo hành vi Enterprise, không dùng làm bằng chứng Community |
 | `[PMP-40]` | Báo cáo Fit-Gap PMP-40 v0.4 | Nguồn tổng hợp kết quả khảo sát |
-| `[PMP-56]` | Business Policy G0 v0.3, PR #20 | Nguồn mã DEC/PEN và các chính sách cần xác nhận |
+| `[PMP-56]` | Business Policy G0 v0.6, PR #20 | Nguồn mã DEC/PEN, baseline G0 và trạng thái chính sách |
 
 **Nguyên tắc đánh giá:**
 
@@ -127,7 +127,7 @@ Image Docker và tên file cấu hình Compose (`docker-compose.yml` theo PMP-40
 | `queue_job` | Không xuất hiện trong môi trường khảo sát | Dependency cần xem xét nếu có nhu cầu |
 | `sign_oca` | Installed để khảo sát | Module bên thứ ba thuộc OCA, không phải module native của Odoo |
 
-`sign_oca` được cài trong môi trường khảo sát để phục vụ PMP-40/PMP-29. Việc cài đặt không đồng nghĩa module đã được chọn cho sản phẩm hoặc được commit vào addon của nhóm. Quyết định sử dụng phải xem xét license AGPL-3, dependency `portal`, yêu cầu kiến trúc và xác nhận G0.
+`sign_oca` được cài trong môi trường khảo sát để phục vụ PMP-40/PMP-29. Việc cài đặt không đồng nghĩa module được chọn cho sản phẩm hoặc được commit vào addon của nhóm. Theo DEC-11 (Adopted for PoC), `sign_oca` không được chọn làm dependency baseline do license AGPL-3, phụ thuộc `portal` và luồng nghiệp vụ cốt lõi chưa được kiểm chứng đầy đủ.
 
 ### 4.2. Ghi chú vận hành phục vụ PMP-41
 
@@ -251,13 +251,13 @@ Bảng phân biệt thành phần ghi nhận từ runtime với thành phần ch
 
 ## 7. Ma trận truy vết Functional Requirements và Fit-Gap
 
-Mục này tổng hợp khả năng đáp ứng của Odoo 19 Community và module bên thứ ba `sign_oca` đối với bảy Functional Requirement của phân hệ Sign. Ma trận được xây dựng bằng cách đối chiếu yêu cầu nghiệp vụ, kết quả khảo sát PMP-40 và quan hệ truy vết chính sách trong PMP-56 v0.3.
+Mục này tổng hợp khả năng đáp ứng của Odoo 19 Community và module bên thứ ba `sign_oca` đối với bảy Functional Requirement của phân hệ Sign. Ma trận được xây dựng bằng cách đối chiếu yêu cầu nghiệp vụ, kết quả khảo sát PMP-40 và quan hệ truy vết chính sách trong PMP-56 v0.6.
 
 **Nguồn đối chiếu:**
 
-- RTM tại mục 8 của PMP-56 v0.3 – Draft (PR #20): xác định quan hệ giữa DEC, UR, FR, MF, RQ và AC.
-- Business Rules Register tại mục 5 của PMP-56 v0.3: xác định các nhóm BRR theo luồng nghiệp vụ và quy tắc dùng chung.
-- Danh sách DEC tại mục 7 và Pending G0 tại mục 10 của PMP-56 v0.3: xác định các quyết định và nội dung còn chờ xác nhận.
+- RTM tại mục 8 của PMP-56 v0.6 (PR #20): xác định quan hệ giữa DEC, UR, FR, MF, RQ và AC.
+- Business Rules Register tại mục 5 của PMP-56 v0.6: xác định các nhóm BRR theo luồng nghiệp vụ và quy tắc dùng chung.
+- Decision Log tại mục 7 và danh sách PEN tại mục 10 của PMP-56 v0.6: xác định quyết định đã chọn cho PoC, mục đã xử lý và mục Deferred.
 - PMP-40 v0.4 – Preliminary: cung cấp kết quả khảo sát E1–E10 và phân tích Fit-Gap.
 - `REQUIREMENTS.md`: cung cấp yêu cầu nghiệp vụ và yêu cầu AI của dự án.
 
@@ -280,12 +280,12 @@ Mục này tổng hợp khả năng đáp ứng của Odoo 19 Community và modu
 
 **Nguyên tắc truy vết:**
 
-1. Quan hệ BRR, DEC và PEN được giữ theo cấu trúc Business Rules Register và RTM của PMP-56 v0.3. PMP-29 không tự tạo, sửa hoặc phê duyệt quan hệ chính sách.
+1. Quan hệ BRR, DEC và PEN được giữ theo Business Rules Register và RTM của PMP-56 v0.6. PMP-29 không tự tạo, sửa hoặc phê duyệt quan hệ chính sách.
 2. BRR được trình bày theo nhóm nghiệp vụ chính. Các BRR dùng chung được ghi riêng, không mặc nhiên gán toàn bộ vào từng FR.
 3. DEC và PEN trong ma trận thể hiện các quyết định và nội dung Pending có quan hệ truy vết với FR theo RTM. Đây không phải bằng chứng chức năng đã triển khai hoặc chính sách đã được phê duyệt.
 4. PEN được tổng hợp từ các DEC tương ứng theo PMP-56. PEN-16 là nội dung dùng chung về thẩm quyền phê duyệt, liên quan DEC-01 đến DEC-13.
 5. Các liên kết CORE trong FR-06 và FR-07 là quan hệ mở rộng được ghi nhận trong RTM PMP-56; không có nghĩa các chức năng AI đã được kiểm thử trong PMP-29.
-6. Nếu PMP-56 thay đổi sau v0.3, phải đối chiếu lại RTM và Business Rules Register trước khi phát hành bản PMP-29 tiếp theo.
+6. Nếu PMP-56 thay đổi sau v0.6, phải đối chiếu lại RTM và Business Rules Register trước khi phát hành bản PMP-29 tiếp theo.
 
 ### 7.2. Ma trận truy vết tổng hợp
 
@@ -305,7 +305,8 @@ Mục này tổng hợp khả năng đáp ứng của Odoo 19 Community và modu
 - BRR-30 đến BRR-35 là nhóm quy tắc dùng chung; phạm vi ảnh hưởng cần được đọc cùng nội dung từng BRR trong PMP-56.
 - BRR-36 đến BRR-45 liên quan các yêu cầu AI theo PMP-56.
 - DEC-12 và DEC-13 có liên kết mở rộng đến FR-01 và FR-03 trong RTM. Đây là quan hệ truy vết chính sách, không phải kết luận rằng AI đã được khảo sát hoặc kiểm thử trong PMP-29.
-- PEN-16 là nội dung Pending dùng chung về thẩm quyền phê duyệt, không phải một quyết định kỹ thuật riêng của từng FR.
+- PEN-16 là nội dung dùng chung về thẩm quyền xác nhận, đã Resolved for PoC; xác nhận của chủ nghiệp vụ trước implementation vẫn còn thiếu.
+- Trạng thái theo PMP-56 v0.6: PEN-01..12 và PEN-16 là Resolved for PoC; PEN-13, PEN-14, PEN-15 là Deferred. DEC-01..13 là Adopted for PoC.
 
 ### 7.3. Đánh giá khả năng đáp ứng theo Functional Requirement
 
@@ -316,8 +317,8 @@ Mục này tổng hợp khả năng đáp ứng của Odoo 19 Community và modu
 | SIG-FR-03 – Xem hồ sơ và thực hiện quyết định ký | Có thể phát triển controller, view và xử lý nghiệp vụ bằng ORM. E6 chỉ kiểm tra ACL trên `crm.tag`, không phải model Sign. | `[RUN]` E9 xác nhận giao diện tạo Sign Request Draft, upload PDF và hiển thị một số trạng thái/nút. Chưa kiểm thử ký qua portal. | Kiểm tra đúng người, đúng lượt, từ chối, khóa phiên bản, idempotency, chống ký lặp, xử lý đồng thời và ngăn AI tự thực hiện hành động ký. | OCA + Custom + Pending |
 | SIG-FR-04 – Hoàn tất tuyến và lưu bộ chứng cứ | Có attachment, ACL và nền tảng để phát triển bộ chứng cứ. E4 mới xác minh SHA-1; E6 chưa chứng minh quyền file theo bản ghi. | `[SRC-OCA]` ghi nhận PDF kết quả, log và thành phần hash; chưa xác minh đầy đủ tính bất biến và quy trình lưu trữ. | SHA-256, audit append-only, liên kết hồ sơ nguồn, quyền tải file theo bản ghi, chống callback lặp và tích hợp Documents nếu được duyệt. | OCA + Custom + Integration + Pending |
 | SIG-FR-05 – Từ chối, hết hạn hoặc thu hồi hồ sơ ký | Có ORM và cron làm nền để xây dựng state machine và xử lý thời hạn. E8 mới kiểm tra danh sách Scheduled Actions, chưa kiểm tra cron thực thi. | `[SRC-OCA]` ghi nhận trạng thái Cancelled và phương thức `cancel()`; chưa kiểm thử đầy đủ từ chối, hết hạn và thu hồi. | Trạng thái từ chối, lý do, actor, hết hạn, thu hồi, hồ sơ thay thế, khóa giao dịch và xử lý lượt ký đến muộn. | Custom + Pending |
-| SIG-FR-06 – AI-01: Trích điều khoản và thông tin quan trọng trước ký | Odoo Community có thể làm nền để tích hợp thành phần xử lý tài liệu, nhưng PMP-29 chưa đánh giá tính khả thi AI. | PMP-29 chưa khảo sát hoặc kiểm thử khả năng AI của `sign_oca`. | Trích xuất điều khoản, nguồn trích dẫn, schema, model nội bộ, dữ liệu đánh giá và ngưỡng Extraction theo yêu cầu AI. | AI + Custom; chờ kết quả nhiệm vụ AI liên quan |
-| SIG-FR-07 – AI-02: Đánh dấu sai khác điều khoản so với playbook đã duyệt | Có thể phát triển chức năng đối chiếu bằng thành phần AI riêng; PMP-29 chưa kiểm thử. | PMP-29 chưa khảo sát hoặc kiểm thử khả năng AI của `sign_oca`. | Quản lý phiên bản playbook, đối chiếu sai khác, giải thích kết quả, model nội bộ, dữ liệu đánh giá và ngưỡng Classification. | AI + Custom; chờ kết quả nhiệm vụ AI liên quan |
+| SIG-FR-06 – AI-01: Trích điều khoản và thông tin quan trọng trước ký | Odoo Community có thể làm nền để tích hợp thành phần xử lý tài liệu, nhưng PMP-29 chưa đánh giá tính khả thi AI. | PMP-29 chưa khảo sát hoặc kiểm thử khả năng AI của `sign_oca`. | Trích xuất điều khoản, nguồn trích dẫn, schema, model nội bộ, dữ liệu đánh giá và ngưỡng Extraction theo yêu cầu AI. | AI + Custom; DEC-12: Conditional Go thiết kế, No-Go huấn luyện (0/500) |
+| SIG-FR-07 – AI-02: Đánh dấu sai khác điều khoản so với playbook đã duyệt | Có thể phát triển chức năng đối chiếu bằng thành phần AI riêng; PMP-29 chưa kiểm thử. | PMP-29 chưa khảo sát hoặc kiểm thử khả năng AI của `sign_oca`. | Quản lý phiên bản playbook, đối chiếu sai khác, giải thích kết quả, model nội bộ, dữ liệu đánh giá và ngưỡng Classification. | AI + Custom; DEC-13: Conditional Go thiết kế, No-Go huấn luyện (0/2.000, chưa có playbook duyệt) |
 
 **Giới hạn đánh giá:**
 
@@ -329,29 +330,25 @@ Mục này tổng hợp khả năng đáp ứng của Odoo 19 Community và modu
 
 ### 7.4. Đối chiếu trạng thái chính sách và giới hạn kết luận
 
-Theo PMP-56 v0.3 – Draft (PR #20), tại thời điểm sử dụng tài liệu làm nguồn đối chiếu:
+Theo PMP-56 v0.6 (PR #20):
 
-- 13 quyết định `SIG-G0-DEC-01` đến `SIG-G0-DEC-13` vẫn ở trạng thái Pending.
-- 16 nội dung `SIG-G0-PEN-01` đến `SIG-G0-PEN-16` vẫn chờ căn cứ hoặc xác nhận phù hợp.
-- Gate G0 vẫn Pending.
-- PEN-16 liên quan thẩm quyền phê duyệt các quyết định DEC-01 đến DEC-13.
-- Reviewer kiểm tra chất lượng tài liệu không mặc nhiên là người có thẩm quyền phê duyệt chính sách.
+- 13/13 quyết định `SIG-G0-DEC-01` đến `DEC-13` là **Adopted for PoC**; 0/13 có bằng chứng xác nhận của chủ nghiệp vụ bên ngoài.
+- 13/16 PEN là **Resolved for PoC** (PEN-01..12, PEN-16); PEN-13, 14, 15 **Deferred**.
+- Sign core: Conditional Go cho Software Design; implementation nghiệp vụ Pending xác nhận.
+- AI-01/AI-02: Conditional Go cho thiết kế và chuẩn bị dữ liệu; No-Go huấn luyện.
+- Gate G0 chưa Passed.
 
-PMP-29 sử dụng các mã DEC/PEN để thể hiện chính sách có ảnh hưởng đến từng yêu cầu và những nội dung còn thiếu cần được xác nhận.
-
-Không có DEC hoặc PEN nào được chuyển sang Confirmed trong báo cáo này. Việc một chức năng có thể phát triển về mặt kỹ thuật không đồng nghĩa chính sách nghiệp vụ tương ứng đã được phê duyệt.
-
-Nếu trạng thái hoặc nội dung PMP-56 thay đổi sau v0.3, cần kiểm tra lại PR và tài liệu nguồn trước khi cập nhật trạng thái trong PMP-29.
+Không có DEC nào được chuyển sang Confirmed trong báo cáo này. Phản hồi review PMP-29 dẫn PMP-56 v0.5; báo cáo dùng v0.6 vì mới hơn. Khác biệt đáng chú ý: PEN-07 và PEN-10 đã chuyển sang Resolved for PoC (tổng 13 Resolved / 3 Deferred).
 
 ### 7.5. Kết luận Fit-Gap từ ma trận
 
 1. Năm FR nghiệp vụ CORE có thể sử dụng nền tảng Odoo Community để phát triển, nhưng vẫn còn khoảng trống về xác minh người ký, thứ tự ký, phiên bản tài liệu, audit, quyền truy cập và xử lý đồng thời.
 2. `sign_oca` có các thành phần kỹ thuật có thể tham khảo hoặc đánh giá kế thừa. Tuy nhiên, kết quả runtime E7–E9 chưa đủ để xác nhận module đáp ứng toàn bộ yêu cầu nghiệp vụ, bảo mật và chính sách của dự án.
 3. Hai FR AI chưa thuộc phạm vi kiểm thử của PMP-29. Cần sử dụng kết quả đánh giá riêng từ các nhiệm vụ AI liên quan trước khi xác định phương án triển khai.
-4. Các chính sách ảnh hưởng đến phương án kỹ thuật và phạm vi triển khai vẫn phải được xác nhận tại G0.
+4. Các chính sách ảnh hưởng đến phương án kỹ thuật đã được chọn cho thiết kế PoC; vẫn phải được xác nhận trước implementation.
 5. Quan hệ BRR, DEC và PEN trong mục này phục vụ truy vết giữa yêu cầu và chính sách; nếu phát hiện khác biệt giữa Business Rules Register và RTM PMP-56, cần đồng bộ tài liệu nguồn trước khi xem ma trận là cơ sở chính thức.
 6. Ma trận này là phần tổng hợp Fit-Gap phục vụ PMP-29, không thay thế RTM chi tiết trong PMP-56 hoặc các tài liệu đặc tả UR tương ứng.
-7. Kết quả khảo sát chỉ hỗ trợ đề xuất phương án PoC; không được xem là quyết định chọn `sign_oca`, quyết định tự xây hoặc xác nhận G0.
+7. Phương án kiến trúc theo DEC-11 là Adopted for PoC; không được xem là Confirmed hoặc G0 Passed.
 
 
 ## 8. Danh sách Gap và Pending
@@ -361,38 +358,39 @@ Nếu trạng thái hoặc nội dung PMP-56 thay đổi sau v0.3, cần kiểm 
 | GAP-01 | Sign native thuộc Enterprise, không cài được trên Community khảo sát | Cao | Không dùng làm phương án trên môi trường hiện tại |
 | GAP-02 | Checksum hiện có là SHA-1, chưa đáp ứng SHA-256 | Trung bình | Bổ sung SHA-256 riêng trong custom addon |
 | GAP-03 | Chưa xác minh đầy đủ từ chối, hết hạn và thu hồi | Cao | Thiết kế state machine, lưu lý do và actor |
-| GAP-04 | Chưa xác minh đầy đủ thứ tự ký và hạn token | Cao | Xây quy tắc tuyến ký và thời hạn sau khi G0 xác nhận |
+| GAP-04 | Chưa xác minh đầy đủ thứ tự ký và hạn token | Cao | Xây quy tắc tuyến ký và thời hạn theo DEC-03/04 (Adopted for PoC) |
 | GAP-05 | Chưa có bằng chứng về chống ký lặp và xử lý đồng thời | Cao | Thiết kế idempotency, unique constraint, khóa giao dịch |
 | GAP-06 | Audit append-only và mail tracking chưa xác minh đầy đủ | Trung bình | Thiết kế model log riêng; kiểm tra tracking qua giao diện |
 | GAP-07 | Chưa chứng minh quyền truy cập file theo bản ghi | Cao | Kiểm thử ACL, record rule, RPC, export, download |
 | GAP-08 | `documents` và `queue_job` không có trong môi trường | Trung bình | Dùng attachment và cron nếu phù hợp; dependency bổ sung phải được duyệt |
-| GAP-09 | Chưa chốt phương thức ký, nhà cung cấp, giới hạn pháp lý | Cao | Chờ chính sách G0 |
-| GAP-10 | `sign_oca` có dependency và license khác định hướng addon nhóm | Trung bình | Leader quyết định tại G0 |
-| GAP-11 | Hai yêu cầu AI chưa được khảo sát kỹ thuật trong PMP-29 | Cao | Theo track AI riêng |
+| GAP-09 | Phương thức ký đã chọn cho PoC nhưng chưa được xác nhận; giá trị pháp lý ngoài phạm vi | Cao | Theo DEC-01/10: ký ảnh có OTP SMS/Email, không tích hợp nhà cung cấp ký số; chờ xác nhận trước implementation |
+| GAP-10 | `sign_oca` có dependency và license khác định hướng addon nhóm | Trung bình | Theo DEC-11: không chọn làm dependency baseline; giữ làm tài liệu tham khảo |
+| GAP-11 | Hai yêu cầu AI chưa được khảo sát kỹ thuật trong PMP-29 | Cao | Theo track AI riêng (PMP-32/47/48/49) |
+| GAP-12 | OTP SMS/Email theo DEC-01/02 chưa được khảo sát trong E1–E10 | Cao | Khảo sát gateway SMS, cấu hình email và kiểm thử từng kênh ở task triển khai |
 
-## 9. Chính sách cần xác nhận tại G0
+## 9. Baseline G0 và các nội dung còn cần xác nhận
 
-Các chính sách dưới đây tham chiếu PMP-56 v0.3 – Draft (PR #20). Cả 13 quyết định và Gate G0 vẫn Pending; PMP-29 không tự phê duyệt chính sách thay Leader hoặc người có thẩm quyền. Mã DEC/PEN và tiêu đề tóm tắt cần đối chiếu lại nếu PMP-56 thay đổi.
+Theo PMP-56 v0.6, mục 7 và 10. PMP-29 không tự phê duyệt chính sách.
 
-| Mã quyết định | Nội dung chính sách theo PMP-56 | Pending liên quan | Ảnh hưởng đến PoC | Trạng thái |
+| Mã quyết định | Nội dung | Baseline cho thiết kế PoC | PEN (for PoC) | Trạng thái quyết định |
 |---|---|---|---|---|
-| SIG-G0-DEC-01 | Phương thức ký | PEN-01 | Cách ghi nhận hành động ký | Pending |
-| SIG-G0-DEC-02 | Mức xác minh người ký | PEN-02 | Phạm vi xác minh | Pending |
-| SIG-G0-DEC-03 | Thứ tự ký và ký song song | PEN-03 | Mô hình tuyến ký | Pending |
-| SIG-G0-DEC-04 | Thời hạn ký và lời mời | PEN-04 | Token và xử lý hết hạn | Pending |
-| SIG-G0-DEC-05 | Phát hành lại lời mời và hồ sơ | PEN-05 | Vô hiệu yêu cầu cũ | Pending |
-| SIG-G0-DEC-06 | Thu hồi hồ sơ | PEN-06 | Trạng thái và lý do thu hồi | Pending |
-| SIG-G0-DEC-07 | Lưu trữ bộ chứng cứ | PEN-07 | Cấu trúc và thời điểm lưu evidence | Pending |
-| SIG-G0-DEC-08 | Phân quyền và truy cập | PEN-08 | ACL, record rule, quyền tải file | Pending |
-| SIG-G0-DEC-09 | Xung đột ký–thu hồi | PEN-09 | Xử lý giao dịch đồng thời | Pending |
-| SIG-G0-DEC-10 | Giới hạn pháp lý và nhà cung cấp | PEN-10, PEN-11 | Phạm vi tích hợp | Pending |
-| SIG-G0-DEC-11 | Native/Custom Odoo | PEN-12 | Lựa chọn custom hoặc OCA | Pending |
-| SIG-G0-DEC-12 | Chính sách AI-01 | PEN-13, PEN-15 | Thuộc nhiệm vụ AI liên quan | Pending |
-| SIG-G0-DEC-13 | Chính sách AI-02 và playbook | PEN-14, PEN-15 | Thuộc nhiệm vụ AI liên quan | Pending |
+| SIG-G0-DEC-01 | Phương thức ký | Ký ảnh có OTP SMS hoặc Email; không gọi là chữ ký số | PEN-01: Resolved | Adopted for PoC; chưa Confirmed |
+| SIG-G0-DEC-02 | Mức xác minh | Nội bộ: Odoo + quyền hồ sơ + OTP; bên ngoài: lời mời + OTP (5 phút, 5 lần sai, gửi lại ≥ 60 giây) | PEN-02: Resolved | Adopted for PoC; chưa Confirmed |
+| SIG-G0-DEC-03 | Thứ tự ký | Chỉ ký tuần tự; ký song song ngoài PoC | PEN-03: Resolved | Adopted for PoC; chưa Confirmed |
+| SIG-G0-DEC-04 | Thời hạn | Lời mời 7 ngày, hồ sơ 30 ngày | PEN-04: Resolved | Adopted for PoC; chưa Confirmed |
+| SIG-G0-DEC-05 | Phát hành lại | Token cũ vô hiệu; đổi file tạo phiên bản/hồ sơ mới | PEN-05: Resolved | Adopted for PoC; chưa Confirmed |
+| SIG-G0-DEC-06 | Thu hồi, từ chối | Thu hồi khi chưa hoàn tất, có lý do; từ chối đúng lượt → Rejected | PEN-06: Resolved | Adopted for PoC; chưa Confirmed |
+| SIG-G0-DEC-07 | Bộ chứng cứ | Append-only, SHA-256; retention pháp lý ngoài PoC | PEN-07: Resolved | Adopted for PoC; chưa Confirmed |
+| SIG-G0-DEC-08 | Phân quyền | Requester, Signer, Manager, Administrator; default deny, kiểm tra server | PEN-08: Resolved | Adopted for PoC; chưa Confirmed |
+| SIG-G0-DEC-09 | Xung đột ký–thu hồi | First-valid-commit, kiểm lại state/version, idempotency | PEN-09: Resolved | Adopted for PoC; chưa Confirmed |
+| SIG-G0-DEC-10 | Pháp lý, nhà cung cấp | Không tuyên bố pháp lý, không tích hợp nhà cung cấp ký số | PEN-10, 11: Resolved | Adopted for PoC; chưa Confirmed |
+| SIG-G0-DEC-11 | Native/Custom | Odoo 19 Community + `erp_sign_student` (`base`, `mail`); không chọn `sign_oca` | PEN-12: Resolved | Adopted for PoC; chưa Confirmed |
+| SIG-G0-DEC-12 | AI-01 | Cho thiết kế/chuẩn bị; No-Go huấn luyện | PEN-13, 15: Deferred | Adopted for PoC; chưa Confirmed |
+| SIG-G0-DEC-13 | AI-02 và playbook | Cho thiết kế/chuẩn bị; No-Go huấn luyện | PEN-14, 15: Deferred | Adopted for PoC; chưa Confirmed |
 
-**Nội dung Pending dùng chung:** `SIG-G0-PEN-16` – thẩm quyền phê duyệt chính sách; cần xác định cá nhân hoặc đơn vị chịu trách nhiệm xác nhận DEC-01..13.
+**Nội dung dùng chung:** `SIG-G0-PEN-16` (thẩm quyền xác nhận) đã Resolved for PoC: Trưởng nhóm chọn baseline thiết kế, chủ nghiệp vụ xác nhận trước implementation.
 
-**Nguyên tắc:** Chỉ cập nhật trạng thái quyết định khi có xác nhận và căn cứ tương ứng. Reviewer kiểm tra chất lượng tài liệu không mặc nhiên là người phê duyệt chính sách. PR được Approve hoặc nhiệm vụ chuyển Done không đồng nghĩa chính sách đã Confirmed.
+**Nguyên tắc:** Adopted for PoC khác Confirmed. PR được Approve hoặc task chuyển Done không đồng nghĩa chính sách đã Confirmed hay Gate G0 đã Passed.
 
 ## 10. Phương án kỹ thuật và phạm vi PoC đề xuất
 
@@ -406,52 +404,43 @@ Các chính sách dưới đây tham chiếu PMP-56 v0.3 – Draft (PR #20). C�
 | Thành phần kế thừa | Template, request, signer, portal theo source | ORM, mail, attachment, ACL |
 | Phần cần phát triển | Các Gap nghiệp vụ và bảo mật còn thiếu | Model, workflow, trạng thái, giao diện ký, portal, ghi nhận chữ ký trên PDF và cơ chế nghiệp vụ |
 | Rủi ro | Phụ thuộc module ngoài và license; hành vi chưa kiểm thử đầy đủ | Khối lượng phát triển và kiểm thử lớn |
-| Điều kiện lựa chọn | Leader duyệt dependency và license | Xác nhận phạm vi PoC, năng lực thực hiện và chính sách G0 |
+| Trạng thái theo DEC-11 | Không chọn làm dependency baseline | Adopted for PoC |
 
-### 10.2. Đề xuất phương án tạm thời
+### 10.2. Phương án theo baseline DEC-11
 
-Từ kết quả khảo sát hiện có, phương án B được đề xuất làm **cơ sở nghiên cứu PoC tạm thời**, không phải quyết định triển khai chính thức.
+**Phương án B** được chọn cho thiết kế PoC (Adopted for PoC, chưa Confirmed): Odoo 19.0 Community kết hợp addon `erp_sign_student`, ưu tiên dependency `base` và `mail`.
 
-Lý do:
+`sign_oca` không được chọn làm dependency baseline vì:
 
-- Phù hợp định hướng dependency `base`, `mail` của addon nhóm.
-- Kiểm soát được model, workflow và quy tắc nghiệp vụ theo yêu cầu.
-- Tránh phụ thuộc trực tiếp vào module bên thứ ba khi license và phạm vi sử dụng chưa được xác nhận.
-- Cho phép phát triển và kiểm thử theo từng phần.
+- License AGPL-3, khác định hướng LGPL-3 của addon nhóm.
+- Phụ thuộc `portal`.
+- Luồng nghiệp vụ cốt lõi chưa được kiểm chứng đầy đủ (E7–E9).
 
-Phương án A **chưa bị loại bỏ**. Việc chọn cuối cùng cần tối thiểu:
-
-1. Xác nhận của Leader và người có thẩm quyền về phạm vi sử dụng.
-2. Đánh giá license AGPL-3 và ảnh hưởng dependency `portal`.
-3. Kết quả kiểm tra bổ sung E8–E10 và các luồng ký còn thiếu.
-4. Đánh giá khả năng đáp ứng của OCA so với yêu cầu nghiệp vụ.
-5. Chi phí phát triển và kiểm thử của phương án tự xây.
-
-Nếu chọn B, nhóm phải tự xây và kiểm thử các thành phần OCA có thể đã cung cấp: giao diện ký, cơ chế portal cho người ký và chức năng ghi nhận chữ ký trên PDF. Đây là khối lượng đáng kể, không chỉ là tạo model hồ sơ. `sign_oca` tiếp tục là tài liệu tham khảo kỹ thuật; không dùng chính thức trong addon của nhóm khi chưa có quyết định về dependency và license.
+Kết quả khảo sát OCA tại mục 5 và 6 được giữ nguyên làm tài liệu tham khảo kỹ thuật. Nhóm phải tự xây và kiểm thử giao diện ký, cơ chế truy cập cho người ký và ghi nhận chữ ký trên PDF; đây là khối lượng đáng kể. Cách cung cấp truy cập cho người ký bên ngoài trong phạm vi `base`/`mail` cần được xác định ở thiết kế. Thay đổi kiến trúc hoặc thêm dependency phải qua quyết định mới.
 
 ### 10.3. Phạm vi PoC đề xuất
 
-| Trong phạm vi đề xuất | Ngoài phạm vi đề xuất |
+| Trong phạm vi | Ngoài phạm vi |
 |---|---|
-| Model hồ sơ và lượt ký | Chữ ký số có chứng thư số và provider thực tế |
-| Quản lý trạng thái hồ sơ | Cam kết hiệu lực pháp lý của chữ ký |
-| Người ký và thứ tự ký theo chính sách được duyệt | Xác minh danh tính nâng cao khi chưa có chính sách |
-| Workflow duyệt, từ chối, hết hạn và thu hồi | Triển khai production |
-| Phân quyền model và quyền truy cập file | Cấp quyền truy cập file ngoài chính sách ACL |
-| Checksum, snapshot và audit | Tuyên bố bất biến khi chưa có cơ chế chứng minh |
-| Chống xử lý trùng và xử lý giao dịch đồng thời | Bỏ qua kiểm thử race condition |
-| Tích hợp nguồn nghiệp vụ theo phạm vi được duyệt | Tích hợp provider bên ngoài chưa được duyệt |
-| Kiểm thử cài đặt, nâng cấp và các luồng CORE | Hai chức năng AI thuộc track riêng |
+| Ký ảnh có OTP SMS hoặc Email, kiểm thử riêng từng kênh | Chữ ký số, chứng thư, nhà cung cấp ký số |
+| Hồ sơ, lượt ký, ký tuần tự | Ký song song hoặc kết hợp |
+| Lời mời 7 ngày, hồ sơ 30 ngày (cấu hình được) | Retention pháp lý dài hạn |
+| Từ chối, hết hạn, thu hồi theo DEC-06 | Phê duyệt thu hồi nhiều cấp |
+| Bốn vai trò, quyền kiểm tra tại server | Cấp quyền ngoài ma trận phân quyền |
+| SHA-256, snapshot, audit append-only | Tuyên bố giá trị pháp lý |
+| Idempotency và xử lý ký–thu hồi đồng thời | Triển khai production |
+| Lưu file bằng `ir.attachment` (tạm thời) | Tuyên bố đã tích hợp Documents (Gap/Pending) |
+| Kiểm thử cài đặt, nâng cấp, các luồng CORE | Hai chức năng AI thuộc track riêng |
 
-Phạm vi trên chỉ là cơ sở lập kế hoạch; các nội dung về phương thức ký, xác minh, thứ tự ký, thời hạn, thu hồi, chứng cứ và quyền truy cập phải rà soát lại sau khi G0 được xác nhận.
+Việc demo OTP qua Email hoặc SMS chỉ được thực hiện sau khi hoàn tất kiểm chứng riêng từng kênh tại nhiệm vụ triển khai tương ứng. Nếu chưa có SMS gateway thật, không được tuyên bố kênh SMS đã hoạt động; kênh Email cũng phải có kết quả kiểm thử thực tế trước khi được ghi nhận là đã kiểm chứng. Implementation nghiệp vụ chỉ bắt đầu sau khi có xác nhận của chủ nghiệp vụ hoặc người được ủy quyền.
 
-### 10.4. Kiểm chứng bổ sung đề xuất trước khi chốt phương án
+### 10.4. Kiểm chứng bổ sung đề xuất cho giai đoạn triển khai
 
-Lấy từ phần "việc còn lại" của PMP-40; chỉ chuyển kết luận sang "đã kiểm chứng" khi có kết quả thật, đủ phạm vi.
+Các việc dưới đây là kiểm chứng đề xuất cho các task triển khai, không phải điều kiện thực hiện lại E1–E10 trong PMP-29. Chỉ ghi "đã kiểm chứng" khi có kết quả thật, đủ phạm vi.
 
 | Ưu tiên | Việc | Mục đích |
 |---|---|---|
-| P0 | E9 đầy đủ: template, signer, gửi, ký qua portal, ký lại bằng token cũ, đổi file sau khi gửi | Xác nhận hoặc bác bỏ các nhận định "chưa thấy" ở mục 6.4 |
+| P1 | E9 mở rộng (chỉ khi cần tham khảo hành vi `sign_oca`): template, signer, gửi, ký qua portal, token cũ, đổi file sau khi gửi | Làm rõ các nhận định "chưa thấy" ở mục 6.4 |
 | P0 | E10: hai phiên PostgreSQL cùng khóa một dòng; thử cancel đồng thời với ký | Cơ sở cho GAP-05 |
 | P0 | Kiểm edition trực tiếp (ví dụ xác nhận không có `web_enterprise`) | Hoàn tất phân biệt Community/Enterprise |
 | P0 | E7: ảnh log cài đặt; xác nhận trạng thái Git của `custom_addons/sign_oca` | Không commit mã OCA khi chưa có quyết định |
@@ -462,22 +451,22 @@ Lấy từ phần "việc còn lại" của PMP-40; chỉ chuyển kết luận 
 
 ## 11. Đề xuất triển khai Sprint 3
 
-Sprint 3 (25/12/2026–01/01/2027): theo tài liệu bàn giao, chưa đặt deadline từng nhiệm vụ và tất cả ở trạng thái To Do. Báo cáo này không thay đổi phân công hay lịch, và không có nghĩa Sprint 3 đã bắt đầu. Việc chuyển sang triển khai chỉ thực hiện theo điều kiện G0 và kết quả Fit-Gap; đọc Description Jira trước khi bắt đầu. Theo bàn giao, PMP-29 và PMP-32 là mục cha; PMP-30 và PMP-31 là mục Sprint 3 làm cha của PMP-42–44 và PMP-45–46.
+Trạng thái PMP-51, PMP-54, PMP-55 theo snapshot Jira ngày 26/12/2026 trong PMP-56 v0.6 mục 9.3. Các nhiệm vụ khác giữ người phụ trách theo bàn giao Sprint 2, chưa đối chiếu lại Jira. Báo cáo không thay đổi phân công hay lịch. Theo bàn giao, PMP-29 và PMP-32 là mục cha; PMP-30 và PMP-31 là mục cha của PMP-42–44 và PMP-45–46.
 
-| Nhiệm vụ | Người phụ trách (theo bàn giao Sprint 2) | Nội dung (theo bàn giao) | Gap/Pending liên quan (đề xuất) |
-|---|---|---|---|
-| PMP-30 (PoC-02) | Tuấn | Hồ sơ PDF, hai người duyệt, ACL, hạn/thu hồi; cha của PMP-42–44 | GAP-03, 04, 07 |
-| PMP-31 (PoC-03) | Thành | Checksum, snapshot, audit, idempotency, xung đột; cha của PMP-45–46 | GAP-02, 05, 06 |
-| PMP-41 | Tuấn | Khởi tạo addon `custom_addons/erp_sign_student`; `base`/`mail`, manifest, imports, model/menu/form/ACL, install/upgrade | GAP-10 (dependency, license) |
-| PMP-42 | Tuấn | Thử nghiệm model hồ sơ và tuyến ký | GAP-03, 04 |
-| PMP-43 | Tuấn | Thử nghiệm workflow và giao diện duyệt | GAP-03, 05 |
-| PMP-44 | Tuấn | Phân quyền server, thứ tự ký, CRUD/RPC/export/download, multi-company, thu hồi group | GAP-04, 07; DEC-03, DEC-08 |
-| PMP-45 | Thành | Thử nghiệm toàn vẹn tài liệu và checksum | GAP-02, 05 |
-| PMP-46 | Thành | Thử nghiệm audit trail và bộ chứng cứ | GAP-06; DEC-07 |
-| PMP-51 | Thành | Tổng hợp SRS v0.1, NFR, INT, G0, Fit-Gap và ma trận truy vết | Nhận đầu vào từ báo cáo này |
-| PMP-52 | Phúc | Test tích hợp PoC, install/upgrade, 5 CORE, ACL, checksum, audit, transaction; Pass/Fail/Blocked | Toàn bộ lát cắt PoC |
-| PMP-54 | Thành | NFR: bảo mật, hiệu năng, tác vụ nền, toàn vẹn, transaction, usability | GAP-05, 07, 08 |
-| PMP-55 | Tuấn | INT: Documents, Employees, Sales, Purchase/provider; nguồn, version, quyền, lỗi, chống trùng | GAP-08; DEC-10 |
+| Nhiệm vụ | Người phụ trách | Trạng thái | Nội dung (theo bàn giao) | Gap/Pending liên quan (đề xuất) |
+|---|---|---|---|---|
+| PMP-30 (PoC-02) | Tuấn | Chưa đối chiếu Jira | Hồ sơ PDF, hai người duyệt, ACL, hạn/thu hồi; cha của PMP-42–44 | GAP-03, 04, 07 |
+| PMP-31 (PoC-03) | Thành | Chưa đối chiếu Jira | Checksum, snapshot, audit, idempotency, xung đột; cha của PMP-45–46 | GAP-02, 05, 06 |
+| PMP-41 | Tuấn | Chưa đối chiếu Jira | Khởi tạo addon `custom_addons/erp_sign_student`; `base`/`mail`, manifest, imports, model/menu/form/ACL, install/upgrade | GAP-10 (dependency, license) |
+| PMP-42 | Tuấn | Chưa đối chiếu Jira | Thử nghiệm model hồ sơ và tuyến ký | GAP-03, 04 |
+| PMP-43 | Tuấn | Chưa đối chiếu Jira | Thử nghiệm workflow và giao diện duyệt | GAP-03, 05 |
+| PMP-44 | Tuấn | Chưa đối chiếu Jira | Phân quyền server, thứ tự ký, CRUD/RPC/export/download, multi-company, thu hồi group | GAP-04, 07; DEC-03, DEC-08 |
+| PMP-45 | Thành | Chưa đối chiếu Jira | Thử nghiệm toàn vẹn tài liệu và checksum | GAP-02, 05 |
+| PMP-46 | Thành | Chưa đối chiếu Jira | Thử nghiệm audit trail và bộ chứng cứ | GAP-06; DEC-07 |
+| PMP-51 | Thành | To Do | Tổng hợp SRS v0.1, NFR, INT, G0, Fit-Gap và ma trận truy vết | Nhận đầu vào từ báo cáo này |
+| PMP-52 | Phúc | Chưa đối chiếu Jira | Test tích hợp PoC, install/upgrade, 5 CORE, ACL, checksum, audit, transaction; Pass/Fail/Blocked | Toàn bộ lát cắt PoC |
+| PMP-54 | Thành | In Review | NFR: bảo mật, hiệu năng, tác vụ nền, toàn vẹn, transaction, usability | GAP-05, 07, 08 |
+| PMP-55 | Phúc | To Do | INT: Documents, Employees, Sales, Purchase/provider; nguồn, version, quyền, lỗi, chống trùng | GAP-08; DEC-10 |
 
 Cột cuối là đề xuất ánh xạ của PMP-29, không phải phạm vi đã được giao trên Jira. PMP-29 chỉ cung cấp căn cứ khảo sát, không thay thế các nhiệm vụ triển khai.
 
@@ -486,14 +475,14 @@ Cột cuối là đề xuất ánh xạ của PMP-29, không phải phạm vi đ
 | ID | Rủi ro | Mức độ | Biện pháp giảm thiểu |
 |---|---|---|---|
 | R1 | Kết luận về `sign_oca` dựa một phần trên source, chưa kiểm thử toàn bộ | Trung bình | Bổ sung kiểm thử runtime trước khi quyết định |
-| R2 | License AGPL-3 có thể không phù hợp định hướng addon nhóm | Trung bình | Chờ Leader xác nhận trước khi sử dụng |
-| R3 | Chính sách G0 chưa được xác nhận | Cao | Giữ Pending, không triển khai dựa trên giả định |
+| R2 | Tái sử dụng mã hoặc dependency AGPL-3 của `sign_oca` ngoài baseline | Trung bình | Không commit mã OCA; thay đổi phải có quyết định mới |
+| R3 | Baseline mới Adopted for PoC, chưa được chủ nghiệp vụ xác nhận | Cao | Chỉ dùng cho thiết kế; implementation Pending |
 | R4 | Xử lý đồng thời gây trạng thái không nhất quán | Cao | Thiết kế khóa giao dịch, kiểm thử race |
 | R5 | Quyền truy cập file chưa xác minh đầy đủ | Cao | Kiểm thử quyền trên hồ sơ, RPC, export, download |
-| R6 | Phương án tự xây có khối lượng lớn hơn dự kiến | Cao | Đánh giá chi phí giao diện ký, portal, chữ ký PDF trước khi chốt |
+| R6 | Phương án tự xây (DEC-11) có khối lượng lớn hơn dự kiến | Cao | Ước lượng giao diện ký, truy cập người ký, chữ ký PDF, OTP khi lập kế hoạch |
 | R7 | Dùng tài liệu Enterprise để suy luận Community | Cao | Phân biệt rõ edition và nguồn bằng chứng |
 | R8 | Thiếu minh chứng đối chiếu cho một số kết quả khảo sát | Trung bình | Dẫn chiếu minh chứng PMP-40, bổ sung khi có kiểm tra mới |
-| R9 | PMP-29 và PMP-40 tham chiếu khác phiên bản PMP-56 | Thấp | Cập nhật PMP-40 mục 10 sang PMP-56 v0.3 cùng đợt |
+| R9 | PMP-40 v0.4 ra trước PMP-56 v0.6; PMP-56 còn mở trên PR #20 và có thể thay đổi | Trung bình | PMP-40 chỉ dùng làm bằng chứng khảo sát; đối chiếu lại PMP-56 trước khi nghiệm thu |
 
 ## 13. Giới hạn khảo sát
 
@@ -507,7 +496,7 @@ Cột cuối là đề xuất ánh xạ của PMP-29, không phải phạm vi đ
 - Chưa kiểm tra đầy đủ multi-company, hiệu năng, nâng cấp và các tình huống bảo mật chuyên sâu.
 - Chưa có kết luận pháp lý về phương thức ký hoặc giá trị pháp lý của hồ sơ.
 - FR-06 và FR-07 chỉ đối chiếu với tài liệu yêu cầu; không có thử nghiệm AI trong PMP-29.
-- Chính sách G0 chưa được xem là đã phê duyệt; báo cáo không khẳng định chức năng Sign đã được triển khai hoàn chỉnh.
+- Gate G0 chưa Passed; baseline Adopted for PoC không phải Confirmed. OTP SMS/Email chưa được khảo sát. Báo cáo không khẳng định chức năng Sign đã được triển khai hoàn chỉnh.
 
 ## 14. Đối chiếu điều kiện nghiệm thu
 
@@ -522,7 +511,7 @@ Cột cuối là đề xuất ánh xạ của PMP-29, không phải phạm vi đ
 | Xác định model, field, action đã xác minh | Đáp ứng một phần | Mục 6.3 phân biệt runtime và source; một số field/XML ID chưa xác minh |
 | Minh chứng khảo sát môi trường thực tế | Đáp ứng một phần | Đường dẫn minh chứng PMP-40 (mục 15); E7 chưa có ảnh log cài đặt |
 | Danh sách Gap, Pending và đề xuất Sprint 3 | Đáp ứng | Mục 8, 9, 11 |
-| Đối chiếu chính sách G0 với PMP-56 | Đáp ứng | Mục 9; 13 DEC và 16 PEN vẫn Pending |
+| Đối chiếu chính sách G0 với PMP-56 | Đã cập nhật, chờ reviewer | Mục 7.4, 9, 10: 13 DEC Adopted for PoC; 13/16 PEN Resolved for PoC, 3/16 Deferred |
 
 ## 15. Minh chứng và tài liệu tham chiếu
 
@@ -548,21 +537,21 @@ Cột cuối là đề xuất ánh xạ của PMP-29, không phải phạm vi đ
 ### 15.2. Tài liệu tham chiếu
 
 1. `Sign/REQUIREMENTS.md`, `CUSTOMIZATION.md`, `EXAMPLES.md`, `README.md`.
-2. PMP-40 v0.4 – Fit-Gap Odoo 19 Community, branch `PMP-40-fit-gap`.
-3. PMP-56 v0.3 – Business Policy G0, PR #20, branch `PMP-56-business-policy-g0`.
+2. PMP-40 v0.4 – Fit-Gap Odoo 19 Community, PR #24 (đã merge).
+3. PMP-56 v0.6 – Business Policy G0, PR #20, branch `PMP-56-business-policy-g0`.
 4. Tài liệu bàn giao Sprint 2 và Project Context & AI Working Guide.
 5. OCA/sign, nhánh 19.0: https://github.com/OCA/sign/tree/19.0/sign_oca
 6. Odoo 19.0 source: https://github.com/odoo/odoo/tree/19.0
 
 ## 16. Kết luận
 
-Qua kết quả tổng hợp PMP-40 và đối chiếu với PMP-56 v0.3, Odoo 19 Community có các thành phần nền làm cơ sở phát triển giải pháp quản lý hồ sơ và quy trình ký nội bộ theo yêu cầu dự án. Tuy nhiên, tracking, cron, quyền file theo bản ghi và xử lý đồng thời chưa được xác minh đầy đủ.
+Qua kết quả tổng hợp PMP-40 và đối chiếu với PMP-56 v0.6, Odoo 19 Community có các thành phần nền làm cơ sở phát triển giải pháp quản lý hồ sơ và quy trình ký nội bộ theo yêu cầu dự án. Tuy nhiên, tracking, cron, quyền file theo bản ghi và xử lý đồng thời chưa được xác minh đầy đủ.
 
 Module Sign chính thức không khả dụng trên môi trường khảo sát; kết luận edition Community được suy ra gián tiếp từ thông tin module và license trong E2. Module OCA `sign_oca` cài đặt thành công nhưng chưa đủ bằng chứng để kết luận đáp ứng toàn bộ yêu cầu nghiệp vụ, bảo mật và chính sách của dự án. Các yêu cầu về thứ tự ký, từ chối, hết hạn, thu hồi, SHA-256, audit, chống ký lặp, xử lý đồng thời và quyền truy cập file cần được thiết kế hoặc xác minh bổ sung.
 
-Báo cáo đề xuất phương án xây model riêng trên Odoo Community làm cơ sở nghiên cứu PoC tạm thời; phương án kế thừa `sign_oca` kết hợp Custom vẫn được giữ để so sánh, chưa bị loại bỏ. Nếu tự xây, nhóm phải tính đến giao diện ký, cơ chế portal và ghi nhận chữ ký trên PDF, không chỉ tạo model dữ liệu.
+Theo DEC-11 (Adopted for PoC), phương án cho thiết kế là Odoo 19 Community kết hợp addon `erp_sign_student` với dependency `base`, `mail`; `sign_oca` không được chọn làm dependency baseline, kết quả khảo sát OCA được giữ để tham khảo.
 
-Việc lựa chọn phương án cuối cùng, phạm vi ký, xác minh người ký, lưu trữ chứng cứ và các chính sách liên quan phải chờ xác nhận tại G0. Theo PMP-56 v0.3, 13 quyết định DEC và 16 nội dung PEN vẫn Pending; Gate G0 chưa đạt. PMP-29 hoàn thành vai trò tổng hợp khảo sát và đề xuất kỹ thuật; việc phát triển addon thuộc PMP-41 và các nhiệm vụ Sprint 3 liên quan.
+Theo PMP-56 v0.6: 13/13 DEC Adopted for PoC, 0/13 xác nhận bên ngoài; 13/16 PEN Resolved for PoC và 3/16 PEN Deferred; Sign core được Conditional Go cho Software Design, implementation còn Pending; AI No-Go huấn luyện; Gate G0 chưa Passed. PMP-29 tổng hợp khảo sát và đề xuất kỹ thuật; việc phát triển addon thuộc PMP-41 và các nhiệm vụ liên quan.
 
 ## 17. Version và Change Log
 
@@ -576,4 +565,4 @@ Các phiên bản v0.1–v0.4 là **bản nháp nội bộ** của người th�
 | v0.4 | 22/12/2026 | Nguyễn Quốc Tuấn | Bổ sung model, field, action và thành phần kỹ thuật đã xác minh; làm rõ Community là kết luận gián tiếp; đồng bộ DEC/PEN theo PMP-56 v0.3; cập nhật nhiệm vụ Sprint 3 theo bàn giao; làm rõ phương án PoC tạm thời và giới hạn bằng chứng | Bản nháp nội bộ |
 | v0.5 | 22/12/2026 | Nguyễn Quốc Tuấn | Đồng bộ ánh xạ DEC/PEN ở bảng FR với PMP-40 mục 11; dùng tên kỹ thuật nhóm quyền, liệt kê đủ 10 model `sign.oca.*`, sequence `SECUR_SIGN` ghi nhãn `[RUN]`, tách giá trị trạng thái nội bộ (source) khỏi nhãn hiển thị (giao diện); viết lại mục Sprint 3 theo đúng bàn giao ("thử nghiệm", PMP-44 đầy đủ, chưa đặt deadline, PMP-30/31 là mục cha); thêm mục kiểm chứng bổ sung 10.4, rủi ro R9, checklist PR; sửa lỗi vặt (nhãn nguồn, tên file Compose, header, license phương án B) | Bản đề nghị review |
 | v0.6 | 22/12/2026 | Nguyễn Quốc Tuấn | Cập nhật Sprint 2, đồng bộ đường dẫn tài liệu với tên file thực tế trong PR và điều chỉnh mô tả ranh giới PMP-29/PMP-41 theo Description Jira | Sửa theo feedback review PR #33 |
-
+| v0.7 | 28/12/2026 | Nguyễn Quốc Tuấn | Đồng bộ PMP-56 v0.6 tại mục 7, 9, 10, 12–16; phân biệt Adopted for PoC với Confirmed; kiến trúc theo DEC-11; cập nhật PMP-51/54/55; thêm GAP-12 (OTP); đồng bộ header với Change Log. Không thực hiện thêm thí nghiệm | Sửa theo feedback review PMP-29 |
