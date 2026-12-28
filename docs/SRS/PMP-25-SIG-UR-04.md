@@ -160,17 +160,19 @@ Các hàng đều thuộc chuỗi trên. Mã BRR/DEC dưới đây viết tắt 
 
 Tài liệu PMP-36 mục 10–15 là nơi đặc tả FR, các bước, alternative/exception flow, dữ liệu, AC chi tiết, sơ đồ và test scenarios. UR chỉ xác nhận nhu cầu; không thay thế các artifact đó.
 
+
 ## 8. Đối chiếu baseline và giới hạn
 
 | Nguồn/chênh lệch | Quy tắc áp dụng trong PMP-25 | Việc cần làm tiếp |
 |---|---|---|
-| | PMP-56 v0.6 (commit fd430e1) | Sử dụng làm baseline thiết kế PoC | Adopted for PoC chưa đồng nghĩa với Confirmed bởi chủ nghiệp vụ ||
+| PMP-56 v0.6 (commit fd430e1) | Sử dụng làm baseline thiết kế PoC | Adopted for PoC chưa đồng nghĩa với Confirmed bởi chủ nghiệp vụ |
 | PMP-36 S03/AF-04-05/AC-04-06 có ký song song | Chỉ ký tuần tự theo DEC-03; không đưa nhánh song song vào phạm vi PoC | Ghi rõ scope khi hợp nhất RTM/SRS; owner/reviewer quyết định đồng bộ đặc tả |
 | PMP-36 Pending G0 cho quyền/hash/lưu trữ | DEC-07/08/09/11 đã có lựa chọn thiết kế: SHA-256, append-only, 4 role, default deny, chống trùng, custom Sign | Chưa được phép implementation chính sách, chưa xác nhận ACL/hash/race; giữ Pending/Deferred cho phần chưa xác nhận |
 | Documents là đích yêu cầu nguồn | Gap/Pending trên Community; ir.attachment chỉ là phương án thiết kế lưu nội bộ | PMP-55 làm rõ tích hợp, ACK, retry, điều kiện kết thúc; không xem mock là E2E |
-|PMP-36 PR #26 đã merged ngày 27/12/2026.
-Sử dụng artifact đã tích hợp làm căn cứ đối chiếu.|
-| Chính sách lưu/định dạng xuất/backup chưa xác nhận | Tra cứu theo quyền và kiểm toàn vẹn là nhu cầu; không tự chọn retention pháp lý | Chủ nghiệp vụ/quản trị dữ liệu, NFR PMP-54 xác nhận | Bảo đảm nhất quán khi review PMP-25 |
+| PMP-36 PR #26 đã merged ngày 27/12/2026 | Sử dụng artifact đã tích hợp làm căn cứ đối chiếu | Bảo đảm nhất quán khi review PMP-25 |
+| Chính sách lưu/định dạng xuất/backup chưa xác nhận | Tra cứu theo quyền và kiểm toàn vẹn là nhu cầu; không tự chọn retention pháp lý | Chủ nghiệp vụ/quản trị dữ liệu, NFR PMP-54 xác nhận |
+| Ký ảnh, OTP và bằng chứng không đồng nghĩa ký số | Người dùng được thông tin đúng mức xác minh; không tuyên bố chứng thư/tuân thủ | DEC-10; ký số ngoài phạm vi PoC |
+
 ## 9. Căn cứ và tài liệu tham chiếu
 
 - [Jira PMP-25](https://dinhthanh413.atlassian.net/browse/PMP-25) và [PMP-19](https://dinhthanh413.atlassian.net/browse/PMP-19); BR đồng hành v0.1 dự kiến docs/SRS/PMP-19-SIG-BR-03.md.
@@ -186,7 +188,7 @@ Sử dụng artifact đã tích hợp làm căn cứ đối chiếu.|
 - [x] Truy vết BR → UR → FR/MF/RQ/AC, đối chiếu PMP-36 và chênh lệch v0.6.
 - [x] Tạo branch, commit và PR riêng cho PMP-25.
 - [x] Cập nhật liên kết PR và thông tin bàn giao trên Jira.
-- [ ] Đồng bộ thông tin phiên bản v0.2 và baseline PMP-56 trên Jira.
+- [x] Đồng bộ thông tin phiên bản v0.2 và baseline PMP-56 trên Jira.
 - [ ] Thành xem và xác nhận nhu cầu phù hợp nghiệp vụ, đồng bộ bản PMP-19 sau review.
 - [ ] Reviewer Nguyễn Thiên Phúc xác nhận tài liệu UR nhất quán và không lặp PMP-36.
 - [ ] Tích hợp theo quy trình và chỉ chuyển Done khi đạt điều kiện bàn giao.
