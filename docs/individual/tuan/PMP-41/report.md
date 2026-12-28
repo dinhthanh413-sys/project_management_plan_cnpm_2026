@@ -1,169 +1,382 @@
-# BÁO CÁO CÁ NHÂN – PMP-41
-## Technical Bootstrap Addon – Odoo 19
+# PMP-41 – Báo cáo triển khai Addon Bootstrap
 
-### 1. Thông tin chung
+<text>**INTERNAL DRAFT – BẢN NHÁP NỘI BỘ**</text>
 
-| Nội dung | Thông tin |
+| Thông tin | Giá trị |
 |---|---|
 | Mã nhiệm vụ | PMP-41 |
-| Dự án | Odoo 19 – Sign ERP – CNPM 2026 |
-| Sprint | Sprint 3 |
+| Tên nhiệm vụ | Technical Addon Bootstrap |
+| Phiên bản báo cáo | v0.2 |
+| Trạng thái tài liệu | Internal Draft – Chờ rà soát |
+| Ngày cập nhật | 28/12/2026 |
 | Người thực hiện | Nguyễn Quốc Tuấn |
 | Reviewer | Trần Đình Thành |
+| Sprint | Sprint 2 |
 | Repository | `dinhthanh413-sys/project_management_plan_cnpm_2026` |
 | Branch | `PMP-41-addon-bootstrap` |
-| Odoo version | Odoo 19.0-20261203 |
-| Database kiểm thử | `pmp41_test`, `pmp41_fresh_test` |
-| Loại thay đổi | Custom – Technical Bootstrap |
-| Trạng thái G0 | Conditional Go for Software Design |
+| Pull Request | PR #49 |
+| Odoo | 19.0-20261203 |
+| Database kiểm thử | `pmp41_review_fresh`, `pmp41_test` |
+| Addon | `erp_sign_student` |
 
-### 2. Mục tiêu công việc
+---
 
-Mục tiêu của PMP-41 là xây dựng bộ khung kỹ thuật ban đầu cho addon `erp_sign_student` trên nền tảng Odoo 19 Community.
+## 1. Mục tiêu
 
-Công việc tập trung vào việc thiết lập cấu trúc module, khai báo model, quyền truy cập, giao diện quản lý và kiểm tra khả năng cài đặt, nâng cấp addon.
+Xây dựng và kiểm chứng khung kỹ thuật ban đầu cho addon `erp_sign_student` trên Odoo 19 Community.
 
-Đây là bước chuẩn bị kỹ thuật cho quá trình phát triển tiếp theo, không đồng nghĩa với việc đã hoàn thành toàn bộ nghiệp vụ ký tài liệu hoặc chức năng AI của hệ thống.
+Nhiệm vụ tập trung vào việc thiết lập cấu trúc addon, khai báo manifest, model thử nghiệm, quyền truy cập kỹ thuật và giao diện Bootstrap cơ bản.
 
-### 3. Công việc cá nhân đã thực hiện
+Kết quả PMP-41 là nền tảng kỹ thuật cho các nhiệm vụ phát triển tiếp theo. Phạm vi này chưa bao gồm việc triển khai hoàn chỉnh quy trình ký nội bộ hoặc xác nhận tính pháp lý của chữ ký.
 
-#### 3.1. Khởi tạo cấu trúc addon
+## 2. Phạm vi thực hiện
 
-Tạo addon tại:
+### 2.1. Nội dung thực hiện
 
-`custom_addons/erp_sign_student/`
+- Khởi tạo cấu trúc addon `erp_sign_student`.
+- Khai báo thông tin module trong `__manifest__.py`.
+- Khai báo các file `__init__.py` để nạp thành phần addon.
+- Tạo model thử nghiệm `erp.sign.bootstrap`.
+- Khai báo quyền truy cập model trong `security/ir.model.access.csv`.
+- Xây dựng List View và Form View.
+- Khai báo Window Action và menu Bootstrap.
+- Kiểm tra cài mới addon trên database kiểm thử mới.
+- Kiểm tra nâng cấp addon trên database kiểm thử đã tồn tại.
+- Ghi nhận kết quả và lưu minh chứng.
 
-Thiết lập các thành phần:
+### 2.2. Nội dung ngoài phạm vi
 
-- `__manifest__.py`: Khai báo thông tin module, phiên bản và dependencies.
-- `__init__.py`: Khởi tạo module Python.
-- `models/`: Chứa các model của addon.
-- `security/`: Khai báo quyền truy cập.
-- `views/`: Chứa các giao diện và menu.
+- Chưa triển khai đầy đủ mô hình hồ sơ ký và tuyến ký nghiệp vụ.
+- Chưa xác lập chính sách phân quyền nghiệp vụ chính thức.
+- Chưa triển khai chữ ký điện tử có giá trị pháp lý.
+- Chưa triển khai chức năng AI.
+- Chưa thay đổi hoặc xác nhận các quyết định nghiệp vụ đang Pending tại PMP-56.
 
-Addon sử dụng hai dependencies chính là `base` và `mail`.
+## 3. Căn cứ và môi trường thực hiện
 
-#### 3.2. Xây dựng model
+### 3.1. Căn cứ
 
-Tạo model `erp.sign.bootstrap` để kiểm tra khả năng khởi tạo model tùy chỉnh trong Odoo.
+- Nhiệm vụ PMP-41 trên Jira.
+- Cấu trúc repository của dự án Odoo 19 – Sign ERP – CNPM 2026.
+- Tài liệu và quyết định liên quan tại PMP-56.
+- Feedback reviewer trên Pull Request #49.
 
-Model gồm hai trường:
+PMP-41 chỉ triển khai khung kỹ thuật trong phạm vi được giao, không tự mở rộng các quyết định nghiệp vụ chưa được xác nhận.
 
-- `name`: Reference, bắt buộc nhập.
-- `description`: Description, lưu nội dung mô tả.
+### 3.2. Môi trường
 
-Model được khai báo trong `models/erp_sign_bootstrap.py` và import thông qua file `models/__init__.py`.
-
-#### 3.3. Thiết lập quyền truy cập
-
-Tạo file:
-
-`security/ir.model.access.csv`
-
-Khai báo quyền đọc, ghi, tạo và xóa bản ghi cho nhóm người dùng nội bộ `base.group_user`.
-
-Mục đích là đảm bảo người dùng nội bộ có thể thao tác với model bootstrap trong phạm vi kiểm thử.
-
-#### 3.4. Xây dựng giao diện
-
-Tạo file:
-
-`views/erp_sign_bootstrap_views.xml`
-
-Các thành phần được xây dựng:
-
-- List View để hiển thị danh sách bản ghi.
-- Form View để xem và chỉnh sửa thông tin.
-- Window Action để mở model.
-- Menu gốc `ERP Sign Student`.
-- Menu con `Bootstrap Records`.
-
-Qua đó, người dùng có thể truy cập và thao tác với model từ giao diện Odoo.
-
-#### 3.5. Kiểm tra cài đặt và nâng cấp
-
-Thực hiện kiểm thử trên hai database độc lập:
-
-**Fresh Install**
-
-- Database: `pmp41_fresh_test`.
-- Thực hiện cài đặt addon `erp_sign_student`.
-- Kiểm tra quá trình tải module, model, ACL và XML.
-- Odoo hoàn thành quá trình khởi tạo registry và shutdown bình thường.
-- Truy vấn PostgreSQL xác nhận module có trạng thái `installed`.
-
-**Upgrade**
-
-- Database: `pmp41_test`.
-- Thực hiện nâng cấp addon bằng tùy chọn `-u erp_sign_student`.
-- Kiểm tra quá trình cập nhật model, quyền truy cập và giao diện.
-- Log ghi nhận module được tải thành công và registry được khởi tạo.
-
-Các thao tác kiểm thử được thực hiện trên database riêng, không thay đổi database dùng chung của nhóm.
-
-### 4. Kết quả đạt được
-
-| STT | Nội dung | Kết quả |
-|---|---|---|
-| 1 | Khởi tạo addon `erp_sign_student` | Hoàn thành |
-| 2 | Khai báo manifest và dependencies | Hoàn thành |
-| 3 | Xây dựng model bootstrap | Hoàn thành |
-| 4 | Thiết lập ACL | Hoàn thành |
-| 5 | Xây dựng List View và Form View | Hoàn thành |
-| 6 | Tạo Action và Menu | Hoàn thành |
-| 7 | Kiểm thử Fresh Install | Thành công |
-| 8 | Kiểm thử Upgrade | Thành công |
-| 9 | Xác nhận module state | `installed` |
-
-Kết quả cho thấy addon đã đáp ứng các yêu cầu kỹ thuật cơ bản của phạm vi bootstrap.
-
-### 5. Minh chứng thực hiện
-
-Các ảnh chụp màn hình được lưu tại:
-
-`docs/individual/tuan/evidence/`
-
-| Mã minh chứng | Nội dung |
+| Thành phần | Giá trị |
 |---|---|
-| E01 | [Bổ sung minh chứng theo checklist PMP-41] |
-| E02 | Giao diện Bootstrap Records và menu addon |
-| E03 | Log kiểm thử Fresh Install |
-| E04 | Kết quả PostgreSQL xác nhận module `installed` |
+| Hệ điều hành | Windows |
+| Công cụ phát triển | Visual Studio Code |
+| Container | Docker Compose |
+| ERP | Odoo 19 Community |
+| Phiên bản Odoo | 19.0-20261203 |
+| Database | PostgreSQL 15 |
+| Addon | `erp_sign_student` |
+| Addons path | `/mnt/extra-addons` |
+| Odoo config | `/etc/odoo/odoo.conf` |
+| Fresh Install DB | `pmp41_review_fresh` |
+| Upgrade DB | `pmp41_test` |
 
-Các minh chứng được sử dụng để đối chiếu quá trình xây dựng và kiểm thử addon.
+Đường dẫn addon trong repository:
 
-### 6. Khó khăn và cách xử lý
+```text
+custom_addons/erp_sign_student
+```
 
-Trong quá trình triển khai, phát sinh một số vấn đề kỹ thuật:
+Addon được mount vào môi trường Odoo thông qua thư mục `/mnt/extra-addons`.
 
-- XML declaration ban đầu không nằm ở đầu file, gây lỗi khi nạp XML. Đã chỉnh sửa để khai báo XML nằm đúng vị trí.
-- Quá trình truy vấn PostgreSQL từ PowerShell gặp vấn đề với cách lồng dấu nháy. Đã chuyển sang cách gọi `psql` trực tiếp từ Docker để truy vấn chính xác.
-- Cần phân biệt rõ kiểm thử Fresh Install và Upgrade, do hai thao tác sử dụng database và mục tiêu kiểm tra khác nhau.
+## 4. Cấu trúc addon
 
-Sau khi xử lý, các lần kiểm thử được ghi nhận thành công.
+Cấu trúc addon được xây dựng như sau:
 
-### 7. Hạn chế và phạm vi chưa thực hiện
+```text
+erp_sign_student/
+├── __init__.py
+├── __manifest__.py
+├── models/
+│   ├── __init__.py
+│   └── erp_sign_bootstrap.py
+├── security/
+│   └── ir.model.access.csv
+└── views/
+    └── erp_sign_bootstrap_views.xml
+```
 
-- Addon hiện mới là bộ khung kỹ thuật ban đầu.
-- Model bootstrap chưa đại diện cho model nghiệp vụ ký tài liệu chính thức.
-- Chưa triển khai quy trình tạo, gửi, phê duyệt và hoàn tất ký tài liệu.
-- Chưa triển khai các chức năng AI.
-- Các quyết định nghiệp vụ cần tiếp tục tuân thủ trạng thái G0 và xác nhận của người có thẩm quyền.
+### 4.1. Vai trò các thành phần
 
-Vì vậy, kết quả PMP-41 không được xem là bằng chứng hoàn thành toàn bộ hệ thống Sign ERP.
+| Thành phần | Vai trò |
+|---|---|
+| `__manifest__.py` | Khai báo thông tin addon và dependencies |
+| `__init__.py` | Nạp các thành phần Python |
+| `models/` | Chứa model thử nghiệm |
+| `security/ir.model.access.csv` | Khai báo quyền truy cập model |
+| `views/` | Chứa giao diện XML, action và menu |
 
-### 8. Đánh giá kết quả cá nhân
+**Minh chứng:** E01 – Cấu trúc addon trong VS Code.
 
-Thông qua nhiệm vụ PMP-41, mình đã thực hiện được các công việc cơ bản trong phát triển module tùy chỉnh trên Odoo 19, bao gồm tổ chức cấu trúc addon, xây dựng model, thiết lập quyền truy cập, tạo giao diện XML và kiểm thử cài đặt, nâng cấp module.
+## 5. Model và quyền truy cập
 
-Quá trình thực hiện cũng giúp mình hiểu rõ hơn cách Odoo quản lý module, dependencies, registry, database và cơ chế nạp dữ liệu XML.
+### 5.1. Model Bootstrap
 
-Kết quả hiện tại tạo nền tảng kỹ thuật để tiếp tục triển khai các chức năng tiếp theo của dự án theo đúng phạm vi đã được định hướng.
+Model `erp.sign.bootstrap` được xây dựng nhằm kiểm tra khả năng khai báo và nạp model tùy chỉnh trong addon.
 
-### 9. Kết luận
+Các trường dữ liệu cơ bản:
 
-PMP-41 đã hoàn thành phần xây dựng technical bootstrap addon `erp_sign_student` và kiểm thử cài đặt mới, nâng cấp trên các database thử nghiệm.
+- `name`: tên bản ghi.
+- `description`: mô tả bản ghi.
 
-Sản phẩm và minh chứng được chuẩn bị để gửi reviewer kiểm tra thông qua Pull Request.
+Model này chỉ có mục đích kiểm chứng kỹ thuật, không phải mô hình hồ sơ ký hoặc tuyến ký nghiệp vụ chính thức.
 
-Nhiệm vụ chỉ được xem là nghiệm thu sau khi reviewer xác nhận. Các chức năng nghiệp vụ và AI sẽ được triển khai trong những nhiệm vụ tiếp theo theo quyết định và phạm vi được phê duyệt.
+### 5.2. Quyền truy cập
+
+File:
+
+```text
+custom_addons/erp_sign_student/security/ir.model.access.csv
+```
+
+Khai báo quyền CRUD cho nhóm `base.group_user` đối với model `erp.sign.bootstrap`.
+
+Các quyền được khai báo gồm:
+
+| Quyền | Giá trị |
+|---|---|
+| Read | 1 |
+| Write | 1 |
+| Create | 1 |
+| Unlink | 1 |
+
+**Giới hạn quan trọng:** Quyền truy cập trên chỉ áp dụng cho model bootstrap thử nghiệm. Không được xem đây là chính sách phân quyền chính thức cho hồ sơ ký, người tạo, người duyệt, người ký hoặc tuyến ký.
+
+Chính sách phân quyền nghiệp vụ cần được xác định riêng theo yêu cầu và quyết định được xác nhận của dự án.
+
+## 6. Giao diện Bootstrap
+
+File giao diện:
+
+```text
+custom_addons/erp_sign_student/views/erp_sign_bootstrap_views.xml
+```
+
+Các thành phần được khai báo:
+
+1. List View cho model `erp.sign.bootstrap`.
+2. Form View cho model `erp.sign.bootstrap`.
+3. Window Action `action_erp_sign_bootstrap`.
+4. Menu gốc `ERP Sign Student`.
+5. Menu con `Bootstrap Records`.
+
+Mục tiêu là kiểm tra Odoo có thể nạp và hiển thị view, action và menu của addon.
+
+Giao diện Bootstrap chỉ phục vụ kiểm chứng khung kỹ thuật, chưa phải giao diện hoàn chỉnh của quy trình ký nội bộ.
+
+**Minh chứng:** E02 – Giao diện Bootstrap Records trên Odoo.
+
+## 7. Kiểm thử kỹ thuật
+
+### 7.1. Kiểm thử cài mới (Fresh Install)
+
+**Database:** `pmp41_review_fresh`
+
+Lệnh kiểm thử:
+
+```powershell
+docker exec -e PGPASSWORD="$(docker exec project_management_plan_cnpm_2026-web-1 printenv PASSWORD)" project_management_plan_cnpm_2026-web-1 sh -c 'PGPASSWORD="$PGPASSWORD" odoo --config=/etc/odoo/odoo.conf -d pmp41_review_fresh -i erp_sign_student --without-demo=true --stop-after-init'
+```
+
+Kết quả ghi nhận từ log:
+
+- Database kiểm thử được khởi tạo.
+- Odoo nạp module `erp_sign_student`.
+- File `security/ir.model.access.csv` được nạp.
+- File `views/erp_sign_bootstrap_views.xml` được nạp.
+- Module hoàn tất quá trình loading.
+- Registry được khởi tạo thành công.
+- Tiến trình Odoo kết thúc bình thường.
+
+Các thông tin log đáng chú ý:
+
+```text
+Loading module erp_sign_student (19/28)
+Module erp_sign_student loaded
+Modules loaded.
+Registry loaded
+```
+
+Không ghi nhận lỗi XML hoặc Python làm gián đoạn quá trình cài đặt.
+
+**Kết luận:** Fresh Install thành công trên database `pmp41_review_fresh`.
+
+**Minh chứng:** E03 – Fresh Install Success.
+
+### 7.2. Kiểm tra trạng thái module
+
+Sau khi cài mới, thực hiện truy vấn SQL:
+
+```sql
+SELECT name, state
+FROM ir_module_module
+WHERE name = 'erp_sign_student';
+```
+
+Kết quả ghi nhận:
+
+```text
+name              | state
+------------------+-----------
+erp_sign_student  | installed
+```
+
+Kết quả xác nhận module `erp_sign_student` có trạng thái `installed` trên database kiểm thử.
+
+**Kết luận:** Module đã được đăng ký và cài đặt thành công trong database kiểm thử.
+
+**Minh chứng:** E04 – Module Installed.
+
+### 7.3. Kiểm thử nâng cấp (Upgrade)
+
+**Database:** `pmp41_test`
+
+Lệnh kiểm thử:
+
+```powershell
+docker exec -e PGPASSWORD="$(docker exec project_management_plan_cnpm_2026-web-1 printenv PASSWORD)" project_management_plan_cnpm_2026-web-1 sh -c 'PGPASSWORD="$PGPASSWORD" odoo --config=/etc/odoo/odoo.conf -d pmp41_test -u erp_sign_student --stop-after-init'
+```
+
+Kết quả ghi nhận:
+
+- Odoo nạp module `erp_sign_student`.
+- File ACL được nạp.
+- File view XML được nạp.
+- Module hoàn tất quá trình loading.
+- Registry được khởi tạo thành công.
+- Tiến trình Odoo kết thúc bình thường.
+
+Không ghi nhận lỗi XML hoặc Python làm gián đoạn quá trình nâng cấp.
+
+**Kết luận:** Upgrade thành công trên database `pmp41_test`.
+
+**Minh chứng:** E05 – Upgrade Success.
+
+### 7.4. Tổng hợp kết quả kiểm thử
+
+| Hạng mục | Database | Kết quả ghi nhận |
+|---|---|---|
+| Fresh Install | `pmp41_review_fresh` | Thành công |
+| Nạp ACL CSV | `pmp41_review_fresh` | Thành công |
+| Nạp XML View | `pmp41_review_fresh` | Thành công |
+| Kiểm tra trạng thái module | `pmp41_review_fresh` | `installed` |
+| Upgrade | `pmp41_test` | Thành công |
+
+Các kết quả trên chỉ xác nhận khả năng cài đặt, nạp module và nâng cấp trong môi trường kiểm thử đã nêu. Chúng không thay thế kiểm thử nghiệp vụ hoặc kiểm thử bảo mật toàn diện.
+
+## 8. Danh sách minh chứng
+
+Thư mục lưu minh chứng:
+
+```text
+docs/individual/tuan/PMP-41/evidence/
+```
+
+| Mã | Tên tệp | Nội dung |
+|---|---|---|
+| E01 | `PMP-41-E01-addon-structure.png` | Cấu trúc addon trong VS Code |
+| E02 | `PMP-41-E02-bootstrap-views.png` | Giao diện Bootstrap Records trên Odoo |
+| E03 | `PMP-41-E03-fresh-install-success.png` | Log kiểm thử Fresh Install |
+| E04 | `PMP-41-E04-module-installed.png` | Kết quả truy vấn trạng thái module |
+| E05 | `PMP-41-E05-upgrade-success.png` | Log kiểm thử Upgrade |
+
+Các minh chứng phải là ảnh chụp thực tế từ repository và môi trường kiểm thử.
+
+Không sử dụng ảnh minh họa hoặc ảnh không thuộc môi trường thực hiện để thay thế kết quả kiểm thử.
+
+## 9. Đối chiếu feedback reviewer
+
+| Feedback | Nội dung cập nhật |
+|---|---|
+| XML declaration | Đã sửa file XML, đưa khai báo XML về đầu file |
+| Fresh Install và Upgrade | Bổ sung database và lệnh kiểm thử có thể tái hiện |
+| ACL scope | Làm rõ CRUD chỉ áp dụng cho model bootstrap thử nghiệm |
+| Evidence | Chuẩn hóa tên E01–E05 và đường dẫn lưu |
+| Version và Change Log | Bổ sung phiên bản báo cáo và lịch sử thay đổi |
+| Tested commit | Bổ sung Full SHA cần đối chiếu với commit trên PR |
+
+Các nội dung trên được cập nhật trong bản nháp nội bộ. Việc hoàn tất feedback chỉ được xác nhận sau khi reviewer kiểm tra lại thay đổi và chấp thuận PR.
+
+## 10. Giới hạn và rủi ro
+
+1. Model `erp.sign.bootstrap` chỉ là model thử nghiệm.
+2. ACL của `base.group_user` không đại diện cho chính sách phân quyền nghiệp vụ.
+3. Giao diện Bootstrap chưa bao gồm chức năng hồ sơ ký hoặc tuyến ký.
+4. Fresh Install và Upgrade chưa chứng minh tính đúng đắn của toàn bộ nghiệp vụ.
+5. Chưa có kết luận về chữ ký điện tử có giá trị pháp lý.
+6. Chưa triển khai chức năng AI.
+7. Các quyết định nghiệp vụ còn Pending tại PMP-56 phải tiếp tục được giữ nguyên trạng thái cho tới khi có xác nhận có thẩm quyền.
+
+## 11. Kết luận
+
+PMP-41 đã xây dựng được khung addon kỹ thuật `erp_sign_student` trên Odoo 19 Community.
+
+Kết quả kiểm thử ghi nhận:
+
+- Cấu trúc addon đã được thiết lập.
+- Model bootstrap đã được khai báo.
+- ACL và XML View được Odoo nạp thành công.
+- Fresh Install thành công trên `pmp41_review_fresh`.
+- Trạng thái module được xác nhận là `installed`.
+- Upgrade thành công trên `pmp41_test`.
+
+Các kết quả phù hợp với mục tiêu kiểm chứng khung kỹ thuật ban đầu của PMP-41.
+
+Bản báo cáo này được lập ở trạng thái **Internal Draft**, phục vụ rà soát nội bộ trước khi cập nhật chính thức vào Pull Request. Nhiệm vụ chỉ được chuyển sang Done sau khi reviewer chấp thuận thay đổi và các minh chứng liên quan.
+
+## 12. Thông tin commit và Pull Request
+
+**Repository:**
+
+`dinhthanh413-sys/project_management_plan_cnpm_2026`
+
+**Branch:**
+
+`PMP-41-addon-bootstrap`
+
+**Pull Request:**
+
+[PR #49 – PMP-41](https://github.com/dinhthanh413-sys/project_management_plan_cnpm_2026/pull/49)
+
+**File XML đã sửa:**
+
+`custom_addons/erp_sign_student/views/erp_sign_bootstrap_views.xml`
+
+**Full SHA lấy từ lệnh Git local:**
+
+```text
+bee8983c7eb4dc2e917ee1e93052127823dd0686
+```
+
+**Lệnh lấy SHA:**
+
+```powershell
+git log -1 --format="%H" -- custom_addons/erp_sign_student/views/erp_sign_bootstrap_views.xml
+```
+
+**Lưu ý:** SHA trên là commit gần nhất thay đổi file XML theo lịch sử Git local tại thời điểm chạy lệnh. Cần đối chiếu với tab Commits của PR #49 để xác nhận commit đã được push lên GitHub và đúng là commit được sử dụng cho các lần kiểm thử được ghi nhận trong báo cáo.
+
+## 13. Change Log
+
+| Phiên bản | Ngày | Nội dung |
+|---|---|---|
+| v0.1 | 28/12/2026 | Bản báo cáo ban đầu về cấu trúc addon và kết quả kiểm thử |
+| v0.2 | 28/12/2026 | Bổ sung feedback reviewer, lệnh Fresh Install/Upgrade, phạm vi ACL, danh sách E01–E05, thông tin commit và giới hạn kiểm thử |
+
+---
+
+**Trạng thái tài liệu:** Internal Draft – Chờ rà soát nội bộ.
+
+**Trạng thái nhiệm vụ:** Pending Reviewer Approval.
+
+**Người thực hiện:** Nguyễn Quốc Tuấn.
+
+**Reviewer:** Trần Đình Thành.
