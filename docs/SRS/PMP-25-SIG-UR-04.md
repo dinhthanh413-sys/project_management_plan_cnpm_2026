@@ -10,7 +10,7 @@
 | Owner / Assignee | Trần Đình Thành |
 | Reviewer | Nguyễn Thiên Phúc |
 | Deadline | 29/12/2026 |
-| Phiên bản | v0.1 – Draft for Review |
+| Phiên bản | v0.2 – In Review |
 | Ngày lập | 27/12/2026 |
 | Business Requirement | SIG-BR-03 (PMP-19, bản nháp v0.1 đồng hành) |
 | User Requirement | SIG-UR-04 |
@@ -18,7 +18,7 @@
 | Baseline | Odoo 19 Community; custom Sign dự kiến |
 | Gate G0 | Conditional Go cho Software Design; implementation Pending; quyết định Adopted for PoC, chưa Confirmed |
 | Bàn giao dự kiến | docs/SRS/PMP-25-SIG-UR-04.md |
-| Trạng thái thực tế | Jira To Do; bản nháp, chưa review/commit/PR |
+| Trạng thái thực tế | Jira In Review; PR #44 Open; chờ reviewer nghiệm thu |
 
 ## 2. Nhu cầu người dùng và giá trị
 
@@ -164,14 +164,13 @@ Tài liệu PMP-36 mục 10–15 là nơi đặc tả FR, các bước, alternat
 
 | Nguồn/chênh lệch | Quy tắc áp dụng trong PMP-25 | Việc cần làm tiếp |
 |---|---|---|
-| Jira dẫn PMP-56 v0.5, PR #20 hiện v0.6 | Dùng v0.6 commit fd430e1, Adopted for PoC; không Confirmed | Đồng bộ dẫn chiếu sau duyệt; reviewer xác nhận |
+| | PMP-56 v0.6 (commit fd430e1) | Sử dụng làm baseline thiết kế PoC | Adopted for PoC chưa đồng nghĩa với Confirmed bởi chủ nghiệp vụ ||
 | PMP-36 S03/AF-04-05/AC-04-06 có ký song song | Chỉ ký tuần tự theo DEC-03; không đưa nhánh song song vào phạm vi PoC | Ghi rõ scope khi hợp nhất RTM/SRS; owner/reviewer quyết định đồng bộ đặc tả |
 | PMP-36 Pending G0 cho quyền/hash/lưu trữ | DEC-07/08/09/11 đã có lựa chọn thiết kế: SHA-256, append-only, 4 role, default deny, chống trùng, custom Sign | Chưa được phép implementation chính sách, chưa xác nhận ACL/hash/race; giữ Pending/Deferred cho phần chưa xác nhận |
 | Documents là đích yêu cầu nguồn | Gap/Pending trên Community; ir.attachment chỉ là phương án thiết kế lưu nội bộ | PMP-55 làm rõ tích hợp, ACK, retry, điều kiện kết thúc; không xem mock là E2E |
-| PMP-36 đã Approve nhưng PR #26 chưa merge, Jira In Review | Dùng bản snapshot, không gán Done hoặc sửa artifact đã review | Leader/reviewer xử lý tích hợp theo quy trình |
-| Chính sách lưu/định dạng xuất/backup chưa xác nhận | Tra cứu theo quyền và kiểm toàn vẹn là nhu cầu; không tự chọn retention pháp lý | Chủ nghiệp vụ/quản trị dữ liệu, NFR PMP-54 xác nhận |
-| Ký ảnh OTP và bằng chứng không đồng nghĩa ký số | Người dùng được thông tin đúng mức xác minh; không tuyên bố chứng thư/tuân thủ | DEC-10; ngoài phạm vi PoC |
-
+|PMP-36 PR #26 đã merged ngày 27/12/2026.
+Sử dụng artifact đã tích hợp làm căn cứ đối chiếu.|
+| Chính sách lưu/định dạng xuất/backup chưa xác nhận | Tra cứu theo quyền và kiểm toàn vẹn là nhu cầu; không tự chọn retention pháp lý | Chủ nghiệp vụ/quản trị dữ liệu, NFR PMP-54 xác nhận | Bảo đảm nhất quán khi review PMP-25 |
 ## 9. Căn cứ và tài liệu tham chiếu
 
 - [Jira PMP-25](https://dinhthanh413.atlassian.net/browse/PMP-25) và [PMP-19](https://dinhthanh413.atlassian.net/browse/PMP-19); BR đồng hành v0.1 dự kiến docs/SRS/PMP-19-SIG-BR-03.md.
@@ -185,17 +184,26 @@ Tài liệu PMP-36 mục 10–15 là nơi đặc tả FR, các bước, alternat
 - [x] Soạn actor, user story, giá trị, trigger, pre/postcondition, quyền theo hồ sơ.
 - [x] Đối chiếu trạng thái, đủ lượt/chứng cứ, file/hash, ngoại lệ và AC gốc.
 - [x] Truy vết BR → UR → FR/MF/RQ/AC, đối chiếu PMP-36 và chênh lệch v0.6.
+- [x] Tạo branch, commit và PR riêng cho PMP-25.
+- [x] Cập nhật liên kết PR và thông tin bàn giao trên Jira.
+- [ ] Đồng bộ thông tin phiên bản v0.2 và baseline PMP-56 trên Jira.
 - [ ] Thành xem và xác nhận nhu cầu phù hợp nghiệp vụ, đồng bộ bản PMP-19 sau review.
 - [ ] Reviewer Nguyễn Thiên Phúc xác nhận tài liệu UR nhất quán và không lặp PMP-36.
-- [ ] Tạo branch/commit/PR riêng, cập nhật link và version vào Jira sau khi có phép.
 - [ ] Tích hợp theo quy trình và chỉ chuyển Done khi đạt điều kiện bàn giao.
 
-Nhánh đề xuất: PMP-25-sig-ur-04. Commit đề xuất: PMP-25: Define completion tracking and evidence retrieval user requirement. PR title đề xuất: [PMP-25] Đặc tả SIG-UR-04 theo dõi hoàn thành tuyến và tra cứu chứng cứ.
+**Thông tin bàn giao:**
+
+- Branch: `PMP-25-sig-ur-04`
+- PR: [#44](https://github.com/dinhthanh413-sys/project_management_plan_cnpm_2026/pull/44)
+- Jira: [PMP-25](https://dinhthanh413.atlassian.net/browse/PMP-25)
+- Reviewer: Nguyễn Thiên Phúc.
+- Trạng thái: In Review – chờ nghiệm thu.
 
 ## 11. Change Log
 
 | Version | Ngày | Thay đổi | Trạng thái |
 |---|---|---|---|
 | v0.1 | 27/12/2026 | Bản nháp UR dựa trên PMP-19, yêu cầu nguồn, PMP-56 v0.6 và PMP-36 v0.1; RTM và chênh lệch baseline | Draft for Review |
+| v0.2 | 28/12/2026 | Cập nhật metadata, trạng thái Jira/PR, thông tin tích hợp PMP-36 và chuẩn hóa dẫn chiếu baseline PMP-56 v0.6; không thay đổi phạm vi yêu cầu nghiệp vụ | In Review |
 
-Không có kiểm thử trên Odoo, số liệu runtime, commit/PR mới, xác nhận chủ nghiệp vụ hoặc phê duyệt reviewer được tạo từ việc soạn tài liệu này.
+Tài liệu chỉ đặc tả yêu cầu người dùng và đối chiếu baseline thiết kế PoC. Chưa thực hiện kiểm thử trên Odoo, chưa xác nhận kết quả runtime, chưa có xác nhận chính thức của chủ nghiệp vụ hoặc phê duyệt reviewer.
