@@ -7,14 +7,14 @@
 | Dự án | CNPM 2026 – Odoo Sign ERP |
 | Mã nhiệm vụ | PMP-18 |
 | Mã yêu cầu | SIG-BR-02 |
-| Owner luồng (MF-02, MF-03) | Nguyễn Thiên Phúc |
+| Owner luồng (MF-02, MF-03) | Nguyễn Huỳnh Thiên Phúc |
 | Reviewer | Trần Đình Thành |
 | Phiên bản | v0.1 |
 | Ngày lập | 27/12/2026 |
 | Trạng thái | Draft – chờ review |
 | Baseline chính sách | PMP-56 v0.6 (26/12/2026, chờ review) – xem mục 11 |
 | Vị trí lưu | `docs/SRS/PMP-18-SIG-BR-02.md` |
-| Pull Request / Jira | Chưa cập nhật |
+
 
 Tài liệu này mô tả yêu cầu cấp nghiệp vụ. Các quyết định DEC ở trạng thái **Adopted for PoC**: dùng cho phân tích và thiết kế, còn chờ chủ nghiệp vụ xác nhận trước khi lập trình nghiệp vụ. Chưa có nội dung nào được kiểm thử runtime.
 
@@ -222,4 +222,4 @@ Mã dùng theo register chung của PMP-56 (`SIG-BRR-xx` là viết gọn của 
 
 | Phiên bản | Ngày | Người phụ trách | Nội dung |
 |---|---|---|---|
-| v0.1 | 27/12/2026 | Nguyễn Thiên Phúc | Khởi tạo tài liệu SIG-BR-02: phạm vi, stakeholders, luồng, quy tắc, ngoại lệ, RTM và danh sách Pending |
+| v0.1 | 27/12/2026 | Nguyễn Huỳnh Thiên Phúc | Khởi tạo tài liệu SIG-BR-02: phạm vi, stakeholders, luồng, quy tắc, ngoại lệ, RTM và danh sách Pending |
