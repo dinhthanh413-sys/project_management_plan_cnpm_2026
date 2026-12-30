@@ -85,8 +85,11 @@ OTP và kết quả xác minh phải gắn với đúng người, hồ sơ, phi�
 | OTP | 5 phút, dùng một lần | Mã hết hạn hoặc đã dùng không còn giá trị. |
 | Nhập sai OTP | Tối đa 5 lần | Chặn xác minh bằng mã đó, không cấp quyền ký. |
 | Gửi lại OTP | Cách lần gửi trước ít nhất 60 giây | Chưa đủ thời gian thì từ chối gửi lại. Cấp mã mới làm mã cũ mất hiệu lực. |
+| Kết quả xác minh OTP | Không vượt quá thời hạn hiệu lực của OTP tương ứng | Yêu cầu xác minh lại nếu hết hiệu lực; vô hiệu sau khi ghi nhận quyết định hoặc khi người, hồ sơ, phiên bản hoặc lượt ký thay đổi. |
 
-Các giá trị mặc định có thể cấu hình. Chỉ chủ hồ sơ hoặc quản lý có quyền được gia hạn khi hồ sơ đang ở `Waiting` hoặc `Signing` và chưa đến hạn. Ghi thời hạn cũ, mới, người thực hiện và thời điểm. Gia hạn hồ sơ không tự gia hạn lời mời. Tại hoặc sau mốc hết hạn, chặn thao tác ngay cả khi tác vụ cập nhật trạng thái chưa chạy. Hết hạn OTP hoặc lời mời không tự làm hồ sơ hết hạn. Khoảng cách 60 giây chỉ áp dụng cho gửi lại OTP.
+Các giá trị mặc định có thể cấu hình. Chỉ chủ hồ sơ hoặc quản lý có quyền được gia hạn khi hồ sơ đang ở `Waiting` hoặc `Signing` và chưa đến hạn. Ghi thời hạn cũ, mới, người thực hiện và thời điểm. Gia hạn hồ sơ không tự gia hạn lời mời. Tại hoặc sau mốc hết hạn, chặn thao tác ngay cả khi tác vụ cập nhật trạng thái chưa chạy. Hết hạn OTP hoặc lời mời không tự làm hồ sơ hết hạn.
+
+**Đề xuất chờ xác nhận:** Giới hạn gửi lại OTP tối đa 3 lần trong 15 phút, mỗi lần cách nhau ít nhất 60 giây. Giới hạn nhập sai tính cộng dồn tối đa 5 lần trong 15 phút trên cùng người ký, hồ sơ, phiên bản và lượt ký. Việc cấp mã hoặc liên kết mới không được đặt lại bộ đếm. Khi vượt giới hạn, tạm khóa xác minh cho đến khi đủ điều kiện thử lại. Chính sách này cần được xác nhận trước khi triển khai.
 | Kết quả xác minh OTP | Không vượt quá thời hạn hiệu lực của OTP tương ứng | Yêu cầu xác minh lại nếu hết hiệu lực; vô hiệu sau khi ghi nhận quyết định hoặc khi người, hồ sơ, phiên bản hoặc lượt ký thay đổi. |
 <a id="caplai"></a>
 
@@ -103,7 +106,7 @@ Các giá trị mặc định có thể cấu hình. Chỉ chủ hồ sơ hoặc
 <a id="vongdoi"></a>
 
 ## 5. Vòng đời hồ sơ và quyền kết thúc
-
+**Trạng thái chính sách G0:** 13 quyết định từ DEC-01 đến DEC-13 được sử dụng làm baseline thiết kế PoC trên cơ sở thống nhất nội bộ nhóm, chưa thay thế phê duyệt chính thức của chủ nghiệp vụ. Thiết kế Sign Core được thực hiện theo Conditional Go; triển khai nghiệp vụ chính thức còn chờ xác nhận. Các đề xuất bổ sung sau review chưa được thống nhất phải giữ trạng thái Pending. Gate G0 chưa Passed.
 ### SIG-G0-DEC-06 · Trạng thái và quyền xử lý
 
 | Trạng thái trước | Sự kiện và điều kiện | Trạng thái sau |
@@ -156,6 +159,8 @@ Nếu còn lượt bắt buộc, chỉ mở lượt kế tiếp hợp lệ. Nế
 Chứng cứ được **ghi nối tiếp**. Không sửa đè hoặc xóa các quyết định đã ghi nhận, kể cả khi hồ sơ kết thúc giữa chừng. Không lưu OTP dạng rõ, token, mật khẩu hoặc khóa tích hợp trong chứng cứ hay nhật ký. Khi tra cứu hoặc xuất, kiểm tra quyền theo DEC-08 và cho phép đối chiếu SHA-256 với file tương ứng. Nếu sai lệch, báo lỗi toàn vẹn, ghi nhật ký và giữ nguyên chứng cứ. Không tự đổi trạng thái hồ sơ đã kết thúc.
 
 Chỉ dùng dữ liệu được phép sử dụng hoặc dữ liệu tổng hợp. Không đưa hợp đồng thật lên kho công khai. Dữ liệu thử nghiệm được giữ trong phạm vi đồ án và dọn theo quy định quản lý dữ liệu. Thời hạn lưu trữ pháp lý dài hạn nằm ngoài phạm vi này.
+**Đề xuất chờ xác nhận về nhận file hoàn tất:** Khi hồ sơ chuyển `Completed`, hệ thống thông báo kết quả cho các bên được phép nhận. Người ký bên ngoài nhận liên kết xem hoặc tải file hoàn tất riêng, có thời hạn, phạm vi truy cập cụ thể và yêu cầu xác minh danh tính. Không tái sử dụng hoặc kích hoạt lại liên kết ký đã bị vô hiệu. Liên kết nhận kết quả chỉ cấp quyền đọc hoặc tải tài liệu được phép, không cấp quyền ký, chỉnh sửa hoặc truy cập chứng cứ ngoài phạm vi được phân quyền.
+
 
 <a id="trung"></a>
 
@@ -168,7 +173,7 @@ Hệ thống lấy trạng thái từ giao dịch hợp lệ đầu tiên đư�
 | Tình huống | Kết quả bắt buộc |
 |---|---|
 | Thu hồi, từ chối hoặc hết hạn đã có hiệu lực trước khi ký | Chặn quyết định đến sau và ghi nhận xung đột. |
-| Một lượt ký thành công trước, vẫn còn lượt bắt buộc | Giữ quyết định đã ký. Cho phép thu hồi tiếp theo nếu đáp ứng DEC-06. |
+| Một lượt ký thành công trước, vẫn còn lượt bắt buộc | Giữ quyết định đã ký. Cho phép thu hồi tiếp theo nếu đáp ứng DEC-06. | Đã đủ chữ ký nhưng chưa lưu thành công file kết quả hoặc chứng cứ | Giữ `Signing`, không mở thêm lượt và không yêu cầu ký lại. Cho phép đối soát và xử lý lại phần còn thiếu khi hồ sơ còn hiệu lực. Nếu có yêu cầu thu hồi hợp lệ trước khi hết hạn, chuyển `Revoked`. Nếu đến hạn mà chưa đáp ứng DEC-07, chuyển `Expired`. Giữ nguyên các quyết định ký và chứng cứ đã ghi nhận. |
 | Hồ sơ đã hoàn tất trước khi yêu cầu thu hồi đến | Giữ `Completed` và chặn thu hồi. |
 | Gửi lại cùng mã chống trùng và cùng nội dung đã xử lý sau khi kiểm tra quyền | Trả kết quả đã ghi nhận trong phạm vi được xem. Dù đổi mã gửi, một lượt đã quyết định không được ghi lần hai. |
 | Cùng mã chống trùng nhưng nội dung khác | Báo xung đột, không ghi đè kết quả. |
@@ -193,7 +198,17 @@ Việc lưu file nội bộ qua `ir.attachment` là phương án trong phạm vi
 ## 9. AI hỗ trợ rà soát trước khi gửi hoặc ký
 
 **Giới hạn chung.** AI chỉ đưa ra gợi ý. Không tự sửa chứng từ gốc, thêm người ký, ký, từ chối hợp đồng, xác nhận chữ ký thật hoặc kết luận pháp lý. Người có thẩm quyền xem xét, sửa hoặc từ chối đề nghị. Trước khi áp dụng, kiểm tra lại quyền, phiên bản nguồn và tính hợp lệ của dữ liệu.
-**Điều kiện đưa AI vào sử dụng.** Chỉ sử dụng kết quả AI trong luồng nghiệp vụ chính thức khi G0 và G1 đã được xác nhận, mô hình đáp ứng G2 và có checkpoint nội bộ hợp lệ. Việc nghiệm thu tài liệu chính sách nghiệp vụ không đồng nghĩa với việc AI đã đủ điều kiện huấn luyện hoặc triển khai. Khi chưa đáp ứng, chỉ thực hiện thiết kế và các hoạt động chuẩn bị được phép.
+**Điều kiện đánh giá và đưa AI vào sử dụng:** Áp dụng các cổng đánh giá theo mục 8 của `AI_REQUIREMENTS_STANDARD.md`.
+
+| Gate | Điều kiện bắt buộc |
+|---|---|
+| G0 — Chốt bài toán | Xác định FR/MF/RQ, nguồn dữ liệu, chính sách chưa chốt, tính khả thi dữ liệu, protocol, ngưỡng đánh giá và hardware được Leader/chủ nhiệm duyệt. |
+| G1 — Dữ liệu | Có dataset, hướng dẫn gán nhãn, manifest/checksum, split IDs, kiểm tra leakage, phân bố dữ liệu và agreement. |
+| G2 — Model | Có code train/infer/eval, checkpoints, configs, seeds, baselines, tối thiểu hai ablation, kết quả đánh giá và phân tích CI, slice, error. |
+
+Không bắt đầu huấn luyện khi chưa đáp ứng điều kiện G0 và G1. Không nghiệm thu mô hình khi chưa đáp ứng G2. Việc tích hợp và nghiệm thu toàn bộ phân hệ tiếp tục tuân theo G3 và G4 của chuẩn AI.
+
+Hiện tại, AI Training ở trạng thái No-Go pending eligible data. Việc nghiệm thu tài liệu chính sách nghiệp vụ không đồng nghĩa với việc AI đã đủ điều kiện huấn luyện hoặc triển khai.
 
 ### SIG-G0-DEC-12 · AI-01 — Trích xuất thông tin
 
@@ -217,7 +232,9 @@ Khi tài liệu nguồn hoặc phiên bản playbook áp dụng thay đổi, ho�
 | Chức năng | Ngưỡng tối thiểu |
 |---|---|
 | AI-01 | 500 tài liệu độc lập, 20 biến thể, 100 tài liệu kiểm thử độc lập và ít nhất 5 biến thể kiểm thử chưa xuất hiện trong tập huấn luyện. |
-| AI-02 | 2.000 đối tượng độc lập, 100 mẫu mỗi lớp nghiệp vụ và 30 mẫu mỗi lớp trong tập kiểm thử. Ít nhất 20% mẫu chủ quan có hai người gán nhãn độc lập. |
+| AI-02 | 2.000 đối tượng độc lập, 100 mẫu mỗi lớp nghiệp vụ và 30 mẫu mỗi lớp trong tập kiểm thử. |
+
+Theo DATA-02 của `AI_REQUIREMENTS_STANDARD.md`, đối với nhãn chủ quan, tối thiểu 20% mẫu kiểm thử phải được hai người gán nhãn độc lập. Phải báo cáo mức độ đồng thuận (agreement), xử lý bất đồng và giữ tập kiểm thử do người đánh giá xác nhận. Nhãn do mô hình tạo ra nhưng chưa được con người kiểm tra không được xem là ground truth độc lập.
 
 <a id="brr"></a>
 
@@ -318,6 +335,7 @@ Mã luồng và yêu cầu lấy từ `Odoo/Sign/REQUIREMENTS.md`. Mỗi dòng �
 | SIG-MF-05 · Từ chối, hết hạn, thu hồi | SIG-FR-05 / SIG-RQ-CORE-05 | BRR-25–29 |
 | SIG-MF-06 · Trích xuất nội dung | SIG-FR-06 / SIG-AI-01-RQ-01–10 | BRR-36–37, 40–45 |
 | SIG-MF-07 · Đối chiếu điều khoản | SIG-FR-07 / SIG-AI-02-RQ-01–10 | BRR-38–45 |
+
 | Nguồn tham khảo | Nội dung đối chiếu |
 |---|---|
 | [FPT.eContract – Ký tài liệu](https://econtract.fpt.com/bai-huong-dan/ky-tai-lieu/) · [Kênh OTP, mục 3.2](https://econtract.fpt.com/chinh-sach-xu-ly-du-lieu-ca-nhan/) | DEC-01, 02, 10 · Ký ảnh có xác minh qua SMS hoặc email và phân biệt với ký số. |
