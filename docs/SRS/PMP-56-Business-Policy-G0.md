@@ -1382,29 +1382,34 @@ Các điều kiện kỹ thuật, dữ liệu và thử nghiệm giữ nguyên; 
 ## 14. Minh chứng và liên kết sản phẩm bàn giao
 ### 14.1. Thông tin bàn giao
 
+
 | Nội dung | Liên kết hoặc trạng thái |
 |---|---|
-| Jira PMP-56 | [PMP-56](https://dinhthanh413.atlassian.net/browse/PMP-56) – Sprint 3 theo snapshot; In Progress; due 26/12/2026 tại lần kiểm tra 29/12 |
+| Jira PMP-56 | [PMP-56](https://dinhthanh413.atlassian.net/browse/PMP-56) – Sprint 3; In Review; deadline 26/12/2026 (đã quá hạn tại snapshot 30/12/2026). |
 | Repository | [GitHub Repository](https://github.com/dinhthanh413-sys/project_management_plan_cnpm_2026) |
 | Người thực hiện | Trần Đình Thành |
-| Reviewer | Nguyễn Quốc Tuấn; Phúc đã góp ý trước đó |
-| Branch | PMP-56-business-policy-g0 |
-| Tài liệu kỹ thuật | docs/SRS/PMP-56-Business-Policy-G0.md |
-| Phiên bản | v0.7 – chờ reviewer |
-| Pull Request | [PR #20](https://github.com/dinhthanh413-sys/project_management_plan_cnpm_2026/pull/20) – Open; chưa approve/merge |
+| Reviewer chính | Nguyễn Quốc Tuấn |
+| Người hỗ trợ đối chiếu | Nguyễn Thiên Phúc |
+| Branch | `PMP-56-business-policy-g0` |
+| Tài liệu | `docs/SRS/PMP-56-Business-Policy-G0.md` |
+| Phiên bản | v0.7 – chờ reviewer nghiệm thu |
+| Commit v0.7 | `8523209dbb5c6668bd6b62cc8e2b4648be382214` |
+| Pull Request | [PR #20](https://github.com/dinhthanh413-sys/project_management_plan_cnpm_2026/pull/20) – Open; chưa Approve/Merge |
 | Bàn giao ban đầu | 18/12/2026 |
-| Cập nhật | 29/12/2026 |
-| PMP-40 | Done; PR #24 merged; giới hạn E1–E10 |
-| PMP-29 | In Review; PR #33 open, chờ re-review |
-| PMP-47/48/49 | In Progress; #30/#47/#32/#34 open theo lần rà trước họp, chưa nghiệm thu; Tuấn tiếp nhận, Phúc bàn giao |
-| PMP-32 | To Do; Tuấn |
-| DEC | 13/13 Approved for PoC theo xác nhận Trưởng nhóm |
-| PEN | 13 Resolved / 3 Deferred (13, 14, 15) |
-| Gate G0 | Core Go về chính sách/phạm vi; triển khai theo kế hoạch sau review/merge và các điều kiện kỹ thuật; AI No-Go training; tổng thể chưa Passed |
+| Cập nhật gần nhất | 29/12/2026 |
+| PMP-40 | Done; PR #24 merged; giới hạn bằng chứng E1–E10 được bảo toàn. |
+| PMP-29 | In Review; PR #33 Open; chưa nghiệm thu cuối cùng. |
+| PMP-47 | In Progress; PR #30 và PR #47 Open; Tuấn phụ trách. |
+| PMP-48 | In Progress; PR #32 Open; Tuấn phụ trách. |
+| PMP-49 | In Progress; PR #34 Open; Tuấn phụ trách. |
+| PMP-32 | To Do theo snapshot Jira; Tuấn phụ trách. |
+| DEC | 13/13 Approved for PoC theo xác nhận nội bộ của Trưởng nhóm. |
+| PEN | 13 Resolved for PoC / 3 Deferred (PEN-13, PEN-14, PEN-15). |
+| Sign Core | Go cho chính sách/phạm vi PoC và Software Design. |
+| Implementation | Theo kế hoạch, review/merge và điều kiện kỹ thuật tương ứng. |
+| AI-01/AI-02 | Conditional Go cho thiết kế và chuẩn bị dữ liệu; No-Go huấn luyện. |
+| Gate G0 tổng thể | Chưa Passed. |
 
-Trạng thái Jira trong bảng cập nhật ngày 29/12/2026 sau họp; thông báo 28/12 bên dưới là lịch sử. Ngày 27/12/2026 đã kiểm tra bản v0.6 trên [commit 005802d](https://github.com/dinhthanh413-sys/project_management_plan_cnpm_2026/commit/005802d32df1e7e640bd7f8f092bbb35cbc6a09c) khớp bản nháp đã bàn giao. Jira PMP-56 đã cập nhật Description và có comment yêu cầu reviewer kiểm tra ngày 26/12/2026. PR #20 tiếp tục Open, chưa có approval hoặc merge phiên bản v0.6. Kiểm tra trực tiếp đầu nhánh ngày 29/12 sau họp: commit fd430e1512a3707039ab9a7440146ce12e10b847, PR Open; file vẫn v0.6. Bản v0.7 này chưa được push.
-
-**Cập nhật theo thông báo email 28/12/2026:** PMP-29 v0.7/PR #33 được Tuấn báo cập nhật theo PMP-56 v0.6, Jira chuyển In Review; PMP-47 PR #47 cập nhật khảo sát AI-01, In Review; PMP-41 PR #49 báo fresh install/upgrade thành công và In Review chờ Thành kiểm tra. Đây là thông báo thành viên, không phải nghiệm thu của PMP-56. Cần đối chiếu Jira/PR thực tế ở vòng review tương ứng.
 
 ### 14.2. Minh chứng nghiệm thu và phản hồi
 
@@ -1425,9 +1430,24 @@ Sau khi hoàn thành chỉnh sửa, người thực hiện gửi lại reviewer 
 
 ### 14.3. Hồ sơ xác nhận và bước tiếp theo
 
-V0.5 ghi nhận lựa chọn nội bộ của Trưởng nhóm ngày 25/12; v0.6 sửa theo feedback 25/12. V0.7 chuẩn bị ngày 28/12, hoàn thiện ngày 29/12 sau họp, ghi nhận xác nhận đồng thuận cả nhóm do Trưởng nhóm cung cấp (§7.3), bổ sung 4 góp ý reviewer và làm rõ thẩm quyền PoC. Không giả biên bản hoặc chữ ký; không ghi nhận doanh nghiệp hay giảng viên đã phê duyệt.
 
-Bước tiếp theo: đưa v0.7 vào branch hiện tại, ghi nhận quyết định nhóm tại Jira/PR #20, reviewer kiểm tra lại; sau approve/merge và hoàn thành bàn giao, chuyển PMP-56 Done. Đồng bộ BR/UR/MF, SRS/RTM PMP-51 và backlog phụ thuộc; điều kiện thiết kế/kỹ thuật/AI tiếp tục theo dõi tại các task tương ứng. Chưa có commit/push/approve/merge hoặc thay đổi Jira do việc chuẩn bị v0.7 này.
+**Trạng thái bàn giao và bước tiếp theo:**
+
+Phiên bản v0.7 đã được commit và push lên branch `PMP-56-business-policy-g0`, commit `8523209dbb5c6668bd6b62cc8e2b4648be382214`, đồng thời cập nhật trên PR #20.
+
+Các quyết định nghiệp vụ PoC đã được nhóm thống nhất trong phạm vi đồ án theo xác nhận của Trưởng nhóm sau cuộc họp ngày 29/12/2026. Không yêu cầu doanh nghiệp tham chiếu hoặc giảng viên phê duyệt riêng từng DEC.
+
+Các bước còn lại:
+
+1. Hoàn thiện thông tin snapshot Jira/GitHub tại 14.1.
+2. Cập nhật checklist bàn giao và trạng thái commit/push tại 15.2.
+3. Bổ sung liên kết minh chứng xác nhận nội bộ tại 15.3 nếu có hồ sơ thực tế.
+4. Gửi reviewer Nguyễn Quốc Tuấn kiểm tra lại phiên bản v0.7.
+5. Sau khi reviewer Approve, Leader thực hiện Merge PR #20 theo quy trình.
+6. Chỉ chuyển PMP-56 sang Done sau khi hoàn tất nghiệm thu, merge và bàn giao.
+
+Việc đã chốt chính sách PoC không đồng nghĩa PR đã được nghiệm thu, implementation đã hoàn thành hoặc Gate G0 tổng thể đã Passed.
+
 
 ## 15. Checklist nghiệm thu tài liệu
 
@@ -1447,19 +1467,19 @@ Bước tiếp theo: đưa v0.7 vào branch hiện tại, ghi nhận quyết đ�
  
 ### 15.2. Kiểm tra feedback và sản phẩm bàn giao
 
-- [x] Ghi rõ trạng thái Jira/PR phụ thuộc, PMP-29 In Review, PMP-40 Done và hạn chế; PMP-47/48/49 Tuấn tiếp nhận, giữ tác giả gốc.
-- [x] Bảng 7.3 đủ DEC-01..13; nêu minh chứng nội bộ và giới hạn xác nhận.
-- [x] Tách Core Go về chính sách/phạm vi, triển khai theo kế hoạch/điều kiện kỹ thuật, AI No-Go training và G0 tổng thể chưa Passed.
-- [x] Có branch/PR #20, link Jira và phiên bản/changelog nhất quán.
-- [x] Commit/push v0.6 và kiểm tra file trên PR #20 (commit 005802d; đối chiếu 27/12/2026).
-- [x] Cập nhật thông tin bàn giao Jira và gửi lại reviewer (Description và comment tại PMP-56 ngày 26/12/2026).
-- [ ] Commit/push v0.7 vào PR #20, cập nhật Jira và gửi lại reviewer.
-- [ ] Reviewer chấp thuận v0.7, Leader merge và bàn giao theo quy trình; sau đó chuyển PMP-56 Done.
+- [x] Commit/push v0.7 vào branch `PMP-56-business-policy-g0`, cập nhật PR #20; commit `8523209dbb5c6668bd6b62cc8e2b4648be382214`.
+- [x] Đối chiếu trạng thái Jira PMP-56: In Review tại snapshot ngày 30/12/2026.
+- [x] Đối chiếu PR #20: Open, chưa Approve/Merge.
+- [ ] Gửi reviewer Nguyễn Quốc Tuấn thông báo hoàn thiện các nội dung đồng bộ §14.1, 15.2 và 15.3.
+- [ ] Reviewer kiểm tra và Approve v0.7.
+- [ ] Leader Merge PR #20 và hoàn tất bàn giao.
+- [ ] Chuyển Jira PMP-56 sang Done sau khi đáp ứng đầy đủ Definition of Done.
+
  
 ### 15.3. Điều kiện quyết định, G0 và runtime (theo dõi riêng)
 
-- [x] 13/13 Approved for PoC theo xác nhận đồng thuận của Trưởng nhóm; 13 Resolved/3 Deferred.
-- [ ] Lưu liên kết xác nhận quyết định nhóm vào Jira/PR hoặc biên bản họp thực tế; không yêu cầu doanh nghiệp tham chiếu phê duyệt.
+- [x] 13/13 DEC Approved for PoC theo xác nhận đồng thuận nội bộ của Trưởng nhóm sau cuộc họp ngày 29/12/2026; 13 PEN Resolved for PoC và 3 PEN Deferred.
+- [ ] Bổ sung liên kết minh chứng xác nhận thống nhất nhóm vào Jira/PR nếu có hồ sơ hoặc liên kết thực tế. Không tự tạo biên bản hoặc tuyên bố có xác nhận của bên thứ ba.
 - [ ] Đồng bộ SRS/RTM và tài liệu con theo baseline đã merge; kiểm tra điều kiện thiết kế/kỹ thuật theo kế hoạch triển khai.
 - [ ] PMP-29/32/47/48/49 nghiệm thu theo nhiệm vụ tương ứng; PMP-55 xác định contract; không chặn đóng task phân tích chính sách vì AI thiếu dữ liệu.
 - [ ] AI-01/02 đủ dữ liệu/permission (sàn, biến thể/lớp, test), schema/playbook, nhãn, protocol, ngưỡng và compute; G0 AI được chốt trước training.
@@ -1500,7 +1520,8 @@ V0.7 bảo toàn 45 BRR, 13 DEC, 16 PEN và RTM; 13/13 Approved for PoC theo xá
 | Sign core Implementation | Go về chính sách/phạm vi; theo kế hoạch sau review/merge và điều kiện kỹ thuật |
 | AI-01 và AI-02 | Conditional Go thiết kế/chuẩn bị; No-Go train |
 | Gate G0 | Core Go về chính sách/phạm vi; G0 tổng thể chưa Passed |
-| Nghiệm thu tài liệu | Chờ reviewer Tuấn; PR #20 Open, Jira In Progress tại snapshot 29/12 |
+| Nghiệm thu tài liệu | Chờ reviewer Nguyễn Quốc Tuấn kiểm tra và Approve v0.7; PR #20 Open, Jira PMP-56 In Review tại snapshot ngày 30/12/2026. |
+
 
 **Kết luận cuối:** Chính sách PoC đã được nhóm thống nhất, đủ cơ sở đóng PMP-56 sau review/merge và hoàn thành bàn giao; không phụ thuộc xác nhận từng chính sách từ doanh nghiệp tham chiếu hoặc việc đã huấn luyện AI. Những công việc kiểm chứng kỹ thuật, dữ liệu/AI, tuân thủ và phạm vi production được quản lý theo nhiệm vụ/giai đoạn riêng.
 
