@@ -107,7 +107,11 @@ Các giá trị mặc định có thể cấu hình. Chỉ chủ hồ sơ hoặc
 <a id="vongdoi"></a>
 
 ## 5. Vòng đời hồ sơ và quyền kết thúc
+
 **Trạng thái chính sách G0:** 13 quyết định từ DEC-01 đến DEC-13 được sử dụng làm baseline phân tích và thiết kế PoC trên cơ sở thống nhất nội bộ nhóm, chưa thay thế phê duyệt chính thức của chủ nghiệp vụ. Sign Core: Go cho phân tích và thiết kế trong phạm vi PoC. AI-01 và AI-02: Conditional Go cho thiết kế và chuẩn bị dữ liệu; No-Go cho huấn luyện khi chưa đáp ứng đủ điều kiện. Triển khai nghiệp vụ chính thức còn chờ xác nhận. Các đề xuất bổ sung sau review chưa được thống nhất giữ trạng thái Pending. Gate G0 toàn dự án chưa Passed.
+
+### SIG-G0-DEC-06 · Trạng thái và quyền xử lý
+
 | Trạng thái trước | Sự kiện và điều kiện | Trạng thái sau |
 |---|---|---|
 | `Draft` — nháp | Phát hành hợp lệ theo DEC-03, mở lượt đầu | `Waiting` — chờ quyết định đầu tiên |
@@ -174,6 +178,7 @@ Hệ thống lấy trạng thái từ giao dịch hợp lệ đầu tiên đư�
 | Thu hồi, từ chối hoặc hết hạn đã có hiệu lực trước khi ký | Chặn quyết định đến sau và ghi nhận xung đột. |
 | Một lượt ký thành công trước, vẫn còn lượt bắt buộc | Giữ quyết định đã ký. Cho phép thu hồi tiếp theo nếu đáp ứng DEC-06. |
 | Đã đủ chữ ký nhưng chưa lưu thành công file kết quả hoặc chứng cứ | Giữ `Signing`, không mở thêm lượt và không yêu cầu ký lại. Cho phép đối soát và xử lý lại phần còn thiếu khi hồ sơ còn hiệu lực. Nếu có yêu cầu thu hồi hợp lệ trước khi hết hạn, chuyển `Revoked`. Nếu đến hạn mà chưa đáp ứng DEC-07, chuyển `Expired`. Giữ nguyên các quyết định ký và chứng cứ đã ghi nhận. |
+| Hồ sơ đã hoàn tất trước khi yêu cầu thu hồi đến | Giữ `Completed` và chặn thu hồi. |
 | Gửi lại cùng mã chống trùng và cùng nội dung đã xử lý sau khi kiểm tra quyền | Trả kết quả đã ghi nhận trong phạm vi được xem. Dù đổi mã gửi, một lượt đã quyết định không được ghi lần hai. |
 | Cùng mã chống trùng nhưng nội dung khác | Báo xung đột, không ghi đè kết quả. |
 | Thông báo kết quả đến muộn, lặp hoặc chưa rõ kết quả giao dịch | Đối chiếu mã sự kiện, nguồn và phiên bản. Chờ xác minh nếu chưa đủ căn cứ. Không tự ký lại hoặc áp dụng kết quả cho hồ sơ thay thế. |
