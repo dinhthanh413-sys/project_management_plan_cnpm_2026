@@ -107,9 +107,7 @@ Các giá trị mặc định có thể cấu hình. Chỉ chủ hồ sơ hoặc
 <a id="vongdoi"></a>
 
 ## 5. Vòng đời hồ sơ và quyền kết thúc
-**Trạng thái chính sách G0:** 13 quyết định từ DEC-01 đến DEC-13 được sử dụng làm baseline thiết kế PoC trên cơ sở thống nhất nội bộ nhóm, chưa thay thế phê duyệt chính thức của chủ nghiệp vụ. Thiết kế Sign Core được thực hiện theo Conditional Go; triển khai nghiệp vụ chính thức còn chờ xác nhận. Các đề xuất bổ sung sau review chưa được thống nhất phải giữ trạng thái Pending. Gate G0 chưa Passed.
-### SIG-G0-DEC-06 · Trạng thái và quyền xử lý
-
+**Trạng thái chính sách G0:** 13 quyết định từ DEC-01 đến DEC-13 được sử dụng làm baseline phân tích và thiết kế PoC trên cơ sở thống nhất nội bộ nhóm, chưa thay thế phê duyệt chính thức của chủ nghiệp vụ. Sign Core: Go cho phân tích và thiết kế trong phạm vi PoC. AI-01 và AI-02: Conditional Go cho thiết kế và chuẩn bị dữ liệu; No-Go cho huấn luyện khi chưa đáp ứng đủ điều kiện. Triển khai nghiệp vụ chính thức còn chờ xác nhận. Các đề xuất bổ sung sau review chưa được thống nhất giữ trạng thái Pending. Gate G0 toàn dự án chưa Passed.
 | Trạng thái trước | Sự kiện và điều kiện | Trạng thái sau |
 |---|---|---|
 | `Draft` — nháp | Phát hành hợp lệ theo DEC-03, mở lượt đầu | `Waiting` — chờ quyết định đầu tiên |
