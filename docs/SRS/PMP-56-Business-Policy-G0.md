@@ -73,6 +73,8 @@ Người ký dùng ảnh chữ ký và xác nhận bằng OTP qua SMS hoặc ema
 
 Đối với người ký bên ngoài, chỉ cấp quyền xem tài liệu sau khi xác minh thành công. Kết quả xác minh có thể được sử dụng để thực hiện một quyết định trên đúng lượt nếu còn hiệu lực. Không yêu cầu nhập lại cùng mã OTP đã sử dụng. Nếu kết quả xác minh hết hiệu lực hoặc thông tin hồ sơ thay đổi, phải xác minh lại.
 
+**Đề xuất chờ xác nhận:** Tách phiên xem tài liệu khỏi hiệu lực xác minh quyết định ký. Phiên xem có thời hạn tối đa 30 phút kể từ khi xác minh thành công, không vượt quá hạn lời mời hoặc hồ sơ. Khi thực hiện quyết định ký hoặc từ chối, nếu kết quả xác minh OTP đã hết hiệu lực thì phải xác minh lại. Phiên xem bị vô hiệu khi quyền bị thu hồi, phiên bản tài liệu thay đổi hoặc lượt ký kết thúc.
+
 Máy chủ chặn ký nếu thiếu trường bắt buộc, file thay đổi, xác minh thất bại hoặc hồ sơ đã kết thúc. Khi từ chối, áp dụng DEC-06.
 
 OTP và kết quả xác minh phải gắn với đúng người, hồ sơ, phiên bản và lượt ký. Sau khi ghi quyết định, đóng lượt, vô hiệu liên kết và quyền xác minh tương ứng.
@@ -90,7 +92,6 @@ OTP và kết quả xác minh phải gắn với đúng người, hồ sơ, phi�
 Các giá trị mặc định có thể cấu hình. Chỉ chủ hồ sơ hoặc quản lý có quyền được gia hạn khi hồ sơ đang ở `Waiting` hoặc `Signing` và chưa đến hạn. Ghi thời hạn cũ, mới, người thực hiện và thời điểm. Gia hạn hồ sơ không tự gia hạn lời mời. Tại hoặc sau mốc hết hạn, chặn thao tác ngay cả khi tác vụ cập nhật trạng thái chưa chạy. Hết hạn OTP hoặc lời mời không tự làm hồ sơ hết hạn.
 
 **Đề xuất chờ xác nhận:** Giới hạn gửi lại OTP tối đa 3 lần trong 15 phút, mỗi lần cách nhau ít nhất 60 giây. Giới hạn nhập sai tính cộng dồn tối đa 5 lần trong 15 phút trên cùng người ký, hồ sơ, phiên bản và lượt ký. Việc cấp mã hoặc liên kết mới không được đặt lại bộ đếm. Khi vượt giới hạn, tạm khóa xác minh cho đến khi đủ điều kiện thử lại. Chính sách này cần được xác nhận trước khi triển khai.
-| Kết quả xác minh OTP | Không vượt quá thời hạn hiệu lực của OTP tương ứng | Yêu cầu xác minh lại nếu hết hiệu lực; vô hiệu sau khi ghi nhận quyết định hoặc khi người, hồ sơ, phiên bản hoặc lượt ký thay đổi. |
 <a id="caplai"></a>
 
 ## 4. Cấp lại lời mời và thay đổi tài liệu
@@ -174,7 +175,8 @@ Hệ thống lấy trạng thái từ giao dịch hợp lệ đầu tiên đư�
 |---|---|
 | Thu hồi, từ chối hoặc hết hạn đã có hiệu lực trước khi ký | Chặn quyết định đến sau và ghi nhận xung đột. |
 | Một lượt ký thành công trước, vẫn còn lượt bắt buộc | Giữ quyết định đã ký. Cho phép thu hồi tiếp theo nếu đáp ứng DEC-06. | Đã đủ chữ ký nhưng chưa lưu thành công file kết quả hoặc chứng cứ | Giữ `Signing`, không mở thêm lượt và không yêu cầu ký lại. Cho phép đối soát và xử lý lại phần còn thiếu khi hồ sơ còn hiệu lực. Nếu có yêu cầu thu hồi hợp lệ trước khi hết hạn, chuyển `Revoked`. Nếu đến hạn mà chưa đáp ứng DEC-07, chuyển `Expired`. Giữ nguyên các quyết định ký và chứng cứ đã ghi nhận. |
-| Hồ sơ đã hoàn tất trước khi yêu cầu thu hồi đến | Giữ `Completed` và chặn thu hồi. |
+| Một lượt ký thành công trước, vẫn còn lượt bắt buộc | Giữ quyết định đã ký. Cho phép thu hồi tiếp theo nếu đáp ứng DEC-06. |
+| Đã đủ chữ ký nhưng chưa lưu thành công file kết quả hoặc chứng cứ | Giữ `Signing`, không mở thêm lượt và không yêu cầu ký lại. Cho phép đối soát và xử lý lại phần còn thiếu khi hồ sơ còn hiệu lực. Nếu có yêu cầu thu hồi hợp lệ trước khi hết hạn, chuyển `Revoked`. Nếu đến hạn mà chưa đáp ứng DEC-07, chuyển `Expired`. Giữ nguyên các quyết định ký và chứng cứ đã ghi nhận. |
 | Gửi lại cùng mã chống trùng và cùng nội dung đã xử lý sau khi kiểm tra quyền | Trả kết quả đã ghi nhận trong phạm vi được xem. Dù đổi mã gửi, một lượt đã quyết định không được ghi lần hai. |
 | Cùng mã chống trùng nhưng nội dung khác | Báo xung đột, không ghi đè kết quả. |
 | Thông báo kết quả đến muộn, lặp hoặc chưa rõ kết quả giao dịch | Đối chiếu mã sự kiện, nguồn và phiên bản. Chờ xác minh nếu chưa đủ căn cứ. Không tự ký lại hoặc áp dụng kết quả cho hồ sơ thay thế. |
