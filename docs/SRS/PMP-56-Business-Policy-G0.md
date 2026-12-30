@@ -66,13 +66,16 @@ Người ký dùng ảnh chữ ký và xác nhận bằng OTP qua SMS hoặc ema
 
 ### SIG-G0-DEC-02 · Xác minh người ký
 
-| Đối tượng | Điều kiện để ký |
-|---|---|
-| Người nội bộ | Đăng nhập Odoo, có quyền trên hồ sơ, đúng lượt và phiên bản, xác minh OTP thành công. |
-| Người bên ngoài | Lời mời còn hiệu lực gắn đúng người, hồ sơ và phiên bản, đúng lượt, xác minh OTP thành công. |
+| Đối tượng | Điều kiện xem tài liệu | Điều kiện thực hiện quyết định ký |
+|---|---|---|
+| Người nội bộ | Đăng nhập Odoo, có quyền trên hồ sơ, đúng lượt và phiên bản. | Đáp ứng điều kiện xem và xác minh OTP thành công khi ký. |
+| Người bên ngoài | Có lời mời còn hiệu lực, đúng người, hồ sơ, phiên bản, lượt ký và đã xác minh OTP thành công. | Đáp ứng điều kiện xem và có kết quả xác minh OTP còn hiệu lực, gắn đúng lượt ký. |
 
-Máy chủ chặn ký nếu thiếu trường bắt buộc, file thay đổi, xác minh thất bại hoặc hồ sơ đã kết thúc. Khi từ chối, áp dụng DEC-06. OTP chỉ có hiệu lực cho đúng người, hồ sơ, phiên bản và lượt đã yêu cầu. Sau khi ghi quyết định, đóng lượt và vô hiệu liên kết của lượt đó.
+Đối với người ký bên ngoài, chỉ cấp quyền xem tài liệu sau khi xác minh thành công. Kết quả xác minh có thể được sử dụng để thực hiện một quyết định trên đúng lượt nếu còn hiệu lực. Không yêu cầu nhập lại cùng mã OTP đã sử dụng. Nếu kết quả xác minh hết hiệu lực hoặc thông tin hồ sơ thay đổi, phải xác minh lại.
 
+Máy chủ chặn ký nếu thiếu trường bắt buộc, file thay đổi, xác minh thất bại hoặc hồ sơ đã kết thúc. Khi từ chối, áp dụng DEC-06.
+
+OTP và kết quả xác minh phải gắn với đúng người, hồ sơ, phiên bản và lượt ký. Sau khi ghi quyết định, đóng lượt, vô hiệu liên kết và quyền xác minh tương ứng.
 ### SIG-G0-DEC-04 · Thời hạn và gia hạn
 
 | Đối tượng | Giá trị mặc định | Khi hết hạn hoặc vượt giới hạn |
@@ -84,7 +87,7 @@ Máy chủ chặn ký nếu thiếu trường bắt buộc, file thay đổi, x�
 | Gửi lại OTP | Cách lần gửi trước ít nhất 60 giây | Chưa đủ thời gian thì từ chối gửi lại. Cấp mã mới làm mã cũ mất hiệu lực. |
 
 Các giá trị mặc định có thể cấu hình. Chỉ chủ hồ sơ hoặc quản lý có quyền được gia hạn khi hồ sơ đang ở `Waiting` hoặc `Signing` và chưa đến hạn. Ghi thời hạn cũ, mới, người thực hiện và thời điểm. Gia hạn hồ sơ không tự gia hạn lời mời. Tại hoặc sau mốc hết hạn, chặn thao tác ngay cả khi tác vụ cập nhật trạng thái chưa chạy. Hết hạn OTP hoặc lời mời không tự làm hồ sơ hết hạn. Khoảng cách 60 giây chỉ áp dụng cho gửi lại OTP.
-
+| Kết quả xác minh OTP | Không vượt quá thời hạn hiệu lực của OTP tương ứng | Yêu cầu xác minh lại nếu hết hiệu lực; vô hiệu sau khi ghi nhận quyết định hoặc khi người, hồ sơ, phiên bản hoặc lượt ký thay đổi. |
 <a id="caplai"></a>
 
 ## 4. Cấp lại lời mời và thay đổi tài liệu
@@ -184,12 +187,13 @@ Chỉ mô tả đúng phương thức ký ảnh có OTP. Không tuyên bố đã
 - **Lưu file.** Trên Odoo 19 Community, phân hệ Sign dùng `erp_sign_student` với `base` và `mail`. Có thể lưu file nội bộ qua `ir.attachment`. Lưu file nội bộ không tự xác nhận đã chuyển file cho Documents. Dùng SHA-256 riêng để kiểm tra toàn vẹn, không dựa duy nhất vào SHA-1 của tệp đính kèm.
 - **Trao đổi với phân hệ nguồn.** Khi liên kết Employees, Sales hoặc Purchase, mỗi kết quả phải gắn mã hồ sơ nguồn, mã yêu cầu hoặc sự kiện và phiên bản dữ liệu. Kiểm tra quyền và chống xử lý trùng ở bên nhận.
 - **Lỗi tích hợp.** Theo dõi riêng trạng thái hoàn tất ký và trạng thái gửi kết quả. Nếu chưa có xác nhận từ bên nhận, không báo đồng bộ thành công. Giữ dữ liệu đối soát và lý do lỗi. Khi phân hệ bị tắt, chặn thao tác mới phụ thuộc vào phân hệ đó.
-
+Việc lưu file nội bộ qua `ir.attachment` là phương án trong phạm vi PoC. Yêu cầu tích hợp Documents được đặc tả riêng tại PMP-55. Không coi việc lưu tệp nội bộ là đã đáp ứng đầy đủ yêu cầu tích hợp Documents khi chưa có căn cứ kiểm chứng.
 <a id="ai"></a>
 
 ## 9. AI hỗ trợ rà soát trước khi gửi hoặc ký
 
 **Giới hạn chung.** AI chỉ đưa ra gợi ý. Không tự sửa chứng từ gốc, thêm người ký, ký, từ chối hợp đồng, xác nhận chữ ký thật hoặc kết luận pháp lý. Người có thẩm quyền xem xét, sửa hoặc từ chối đề nghị. Trước khi áp dụng, kiểm tra lại quyền, phiên bản nguồn và tính hợp lệ của dữ liệu.
+**Điều kiện đưa AI vào sử dụng.** Chỉ sử dụng kết quả AI trong luồng nghiệp vụ chính thức khi G0 và G1 đã được xác nhận, mô hình đáp ứng G2 và có checkpoint nội bộ hợp lệ. Việc nghiệm thu tài liệu chính sách nghiệp vụ không đồng nghĩa với việc AI đã đủ điều kiện huấn luyện hoặc triển khai. Khi chưa đáp ứng, chỉ thực hiện thiết kế và các hoạt động chuẩn bị được phép.
 
 ### SIG-G0-DEC-12 · AI-01 — Trích xuất thông tin
 
@@ -236,8 +240,8 @@ Khi tài liệu nguồn hoặc phiên bản playbook áp dụng thay đổi, ho�
 |---|---|---|
 | SIG-G0-BRR-07 | Chỉ phát hành hồ sơ khi đủ dữ liệu bắt buộc, đúng quyền và có phương thức xác minh đã cấu hình. | DEC-02, DEC-08 |
 | SIG-G0-BRR-08 | Lời mời hoặc liên kết phải có thời hạn. | DEC-04 |
-| SIG-G0-BRR-09 | Biết URL hồ sơ không đủ để thực hiện ký trái danh tính. | DEC-02 |
-| SIG-G0-BRR-10 | Xác minh thất bại phải bị giới hạn số lần thử và không được cấp quyền thao tác. | DEC-02 |
+| SIG-G0-BRR-09 | Biết URL hồ sơ không đủ để được cấp quyền xem hoặc thực hiện quyết định ký. Người ký phải đáp ứng điều kiện xác minh và quyền truy cập theo DEC-02. | DEC-02, DEC-08 |
+| SIG-G0-BRR-10 | Xác minh thất bại phải bị giới hạn số lần thử theo DEC-04 và không được cấp quyền thao tác. | DEC-02, DEC-04 |
 | SIG-G0-BRR-11 | Token hết hạn hoặc đã sử dụng không được dùng để ký lại. Không ghi thông tin bí mật vào log. | DEC-04, DEC-05 |
 | SIG-G0-BRR-12 | Cấp lại lời mời phải đúng quyền và không tạo người ký trùng. | DEC-05 |
 
@@ -245,7 +249,7 @@ Khi tài liệu nguồn hoặc phiên bản playbook áp dụng thay đổi, ho�
 
 | Mã quy tắc | Nội dung áp dụng | Chính sách |
 |---|---|---|
-| SIG-G0-BRR-13 | Chỉ người đúng lượt và đủ xác minh mới được thực hiện quyết định ký. | DEC-02, DEC-03 |
+| SIG-G0-BRR-13 | Chỉ người đúng lượt, đúng phiên bản, có quyền và đáp ứng điều kiện xác minh theo loại quyết định mới được thực hiện quyết định ký hoặc từ chối. | DEC-02, DEC-03, DEC-06 |
 | SIG-G0-BRR-14 | Quyết định ký phải gắn với đúng người ký và phiên bản tài liệu. | DEC-01, DEC-02 |
 | SIG-G0-BRR-15 | Không cho ký khi thiếu trường bắt buộc hoặc checksum tài liệu thay đổi. | DEC-01, DEC-05 |
 | SIG-G0-BRR-16 | Gửi lại cùng quyết định không được tạo thêm lượt ký hoặc hiệu ứng nghiệp vụ trùng. | DEC-09 |
@@ -295,7 +299,7 @@ Khi tài liệu nguồn hoặc phiên bản playbook áp dụng thay đổi, ho�
 | SIG-G0-BRR-40 | AI chỉ tạo đề nghị. Không tự ký, tự thêm người ký, tự từ chối hợp đồng hoặc kết luận pháp lý. | DEC-12, DEC-13 |
 | SIG-G0-BRR-41 | Áp dụng kết quả AI phải qua kiểm tra quyền, phiên bản, tính hợp lệ của dữ liệu và xác nhận của con người. | DEC-08, DEC-12, DEC-13 |
 | SIG-G0-BRR-42 | Nguồn thay đổi hoặc quyền bị thu hồi phải làm kết quả AI cũ hết hiệu lực. | DEC-08, DEC-12, DEC-13 |
-| SIG-G0-BRR-43 | Model phải do nhóm tự huấn luyện hoặc fine-tune và vận hành nội bộ. Không sử dụng API ngoài thay phần học. | DEC-12, DEC-13 |
+| SIG-G0-BRR-43 | Model phải do nhóm tự huấn luyện hoặc fine-tune và vận hành nội bộ, có checkpoint hợp lệ và đáp ứng các gate tương ứng trước khi đưa vào sử dụng. Không sử dụng API ngoài thay phần học. | DEC-12, DEC-13 |
 | SIG-G0-BRR-44 | Thiếu dữ liệu đủ điều kiện thì dừng huấn luyện chức năng AI tương ứng. Không tạo dữ liệu kiểm thử ngẫu nhiên để đạt số lượng. | DEC-12, DEC-13 |
 | SIG-G0-BRR-45 | Khi AI lỗi, quá thời gian xử lý hoặc không đủ căn cứ, luồng nghiệp vụ gốc vẫn phải sử dụng được. | DEC-12, DEC-13 |
 
@@ -312,9 +316,8 @@ Mã luồng và yêu cầu lấy từ `Odoo/Sign/REQUIREMENTS.md`. Mỗi dòng �
 | SIG-MF-03 · Xem và quyết định ký | SIG-FR-03 / SIG-RQ-CORE-03 | BRR-13–18, 25 |
 | SIG-MF-04 · Hoàn tất và lưu chứng cứ | SIG-FR-04 / SIG-RQ-CORE-04 | BRR-19–24 |
 | SIG-MF-05 · Từ chối, hết hạn, thu hồi | SIG-FR-05 / SIG-RQ-CORE-05 | BRR-25–29 |
-| SIG-MF-06 · Trích xuất nội dung | SIG-FR-06 / AI-01 | BRR-36–37, 40–45 |
-| SIG-MF-07 · Đối chiếu điều khoản | SIG-FR-07 / AI-02 | BRR-38–45 |
-
+| SIG-MF-06 · Trích xuất nội dung | SIG-FR-06 / SIG-AI-01-RQ-01–10 | BRR-36–37, 40–45 |
+| SIG-MF-07 · Đối chiếu điều khoản | SIG-FR-07 / SIG-AI-02-RQ-01–10 | BRR-38–45 |
 | Nguồn tham khảo | Nội dung đối chiếu |
 |---|---|
 | [FPT.eContract – Ký tài liệu](https://econtract.fpt.com/bai-huong-dan/ky-tai-lieu/) · [Kênh OTP, mục 3.2](https://econtract.fpt.com/chinh-sach-xu-ly-du-lieu-ca-nhan/) | DEC-01, 02, 10 · Ký ảnh có xác minh qua SMS hoặc email và phân biệt với ký số. |
