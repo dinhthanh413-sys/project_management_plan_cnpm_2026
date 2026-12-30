@@ -1,558 +1,762 @@
-# PMP-48 – Khảo sát nguồn dữ liệu và đánh giá tính khả thi tại G0 của SIG-AI-02
+# PMP-48 – KHẢO SÁT NGUỒN DỮ LIỆU VÀ ĐÁNH GIÁ TÍNH KHẢ THI TẠI G0 CỦA SIG-AI-02
 
 ## 1. Thông tin tài liệu
 
 | Thuộc tính | Nội dung |
 |---|---|
 | Dự án | CNPM 2026 – Odoo Sign ERP |
-| Phân hệ | Sign (Ký tên) |
+| Phân hệ | Sign |
 | Mã nhiệm vụ | PMP-48 |
-| Sprint | Sprint 2 |
-| Chức năng đánh giá | SIG-AI-02 – Đánh dấu sai khác điều khoản so với playbook đã duyệt |
-| Liên quan | SIG-FR-07, SIG-MF-07, SIG-AC-07, SIG-AI-02-RQ-01 đến RQ-10 |
-| Người thực hiện | Nguyễn Huỳnh Thiên Phúc |
+| Chức năng | SIG-AI-02 – Đánh dấu sai khác điều khoản so với Playbook đã duyệt |
+| Yêu cầu liên quan | SIG-FR-07, SIG-MF-07, SIG-AC-07, SIG-AI-02-RQ-01 đến RQ-10 |
+| Người thực hiện ban đầu | Nguyễn Huỳnh Thiên Phúc |
+| Người tiếp nhận bàn giao | Nguyễn Quốc Tuấn |
 | Reviewer | Trần Đình Thành |
-| Hạn theo kế hoạch | 20/12/2026 |
-| Ngày khảo sát | 21/12/2026 |
-| Phiên bản | v0.1 |
-| Trạng thái | Draft |
-| Gate | G0 – Pending |
-| Phụ thuộc | PMP-38 (đặc tả AI-02), PMP-56 (chính sách G0); là đầu vào cho PMP-49 |
+| Phiên bản | v0.2 |
+| Trạng thái tài liệu | Draft for Review |
+| Gate | G0 – Conditional Go cho thiết kế và chuẩn bị dữ liệu; G0 AI chưa Passed |
+| Ngày cập nhật | 30/12/2026 |
+| Tài liệu phụ thuộc | PMP-38, PMP-40, PMP-56, AI_REQUIREMENTS_STANDARD.md, REQUIREMENTS.md |
+| Nhiệm vụ tiếp theo | PMP-49 |
 
-> **Quy ước trạng thái nguồn tin trong tài liệu này:** *Đã kiểm chứng*: Thông tin đọc trực tiếp từ tài liệu/trang nguồn công khai tại ngày khảo sát. *Chưa kiểm chứng*: Chưa xác minh được trên trang gốc. *Cần nhóm/Leader xác nhận*: Nội dung phụ thuộc vào quyết định chính thức từ Leader hoặc chủ nhiệm dự án. Tài liệu tập trung đánh giá tính khả thi tại Cổng G0, chưa chứa số liệu đo lường thực nghiệm model.
+> **Quy ước:** “Đã kiểm chứng” là thông tin có căn cứ từ nguồn được dẫn chiếu. “Đề xuất” là phương án kỹ thuật chưa được phê duyệt. “Pending Confirmation” là nội dung cần Leader hoặc chủ nhiệm dự án xác nhận. Tài liệu này đánh giá tính khả thi tại G0, không công bố kết quả huấn luyện hoặc hiệu năng mô hình chưa được thực nghiệm.
 
 ---
 
-## 2. Mục tiêu, Phạm vi và Nguyên tắc đánh giá G0
+## 2. Mục tiêu, phạm vi và nguyên tắc đánh giá G0
 
 ### 2.1. Mục tiêu
 
-Tài liệu này thực hiện đánh giá tính khả thi tại Cổng G0 của chức năng **SIG-AI-02** (Đánh dấu sai khác điều khoản hợp đồng so với playbook đã được phê duyệt). Báo cáo tiến hành khảo sát các nguồn dữ liệu hợp đồng và playbook hiện có, đối chiếu với toàn bộ 10 yêu cầu kỹ thuật **SIG-AI-02-RQ-01 đến RQ-10**, bộ yêu cầu chức năng **SIG-FR-07**, luồng chính **SIG-MF-07** và tiêu chí chấp nhận **SIG-AC-07**. Trên cơ sở đó, xây dựng phương án gán nhãn 4 lớp, quy trình kiểm soát chất lượng nhãn chủ quan, phương pháp chia dữ liệu chống rò rỉ, đề xuất kiến trúc model tự fine-tune (NLI / Clause–Policy Pair Classifier), hệ thống baseline, ablation, protocol thực nghiệm ban đầu và đề xuất kết luận Go/No-Go tại G0.
+Tài liệu đánh giá tính khả thi của SIG-AI-02 – chức năng hỗ trợ phát hiện sai khác giữa điều khoản hợp đồng và điều kiện trong Playbook đã được phê duyệt.
+
+Nội dung khảo sát bao gồm:
+
+- Đối chiếu SIG-FR-07, SIG-MF-07, SIG-AC-07 và 10 yêu cầu SIG-AI-02-RQ-01 đến RQ-10.
+- Khảo sát nguồn dữ liệu hợp đồng công khai và khả năng hình thành dữ liệu nội bộ tiếng Việt.
+- Xác định đơn vị dữ liệu, quy mô mục tiêu, phân bố nhãn và yêu cầu chống rò rỉ dữ liệu.
+- Đề xuất quy trình gán nhãn, kiểm tra chất lượng và xử lý bất đồng.
+- Đề xuất kiến trúc mô hình tự fine-tune, Baseline, Ablation và protocol EXP-01.
+- Đánh giá sơ bộ phần cứng, thời gian, môi trường vận hành nội bộ và giới hạn nghiệp vụ.
+- Đưa ra kết luận đề xuất cho G0 và các điều kiện cần hoàn thành ở G1, G2 và các gate tiếp theo.
 
 ### 2.2. Phạm vi thực hiện
 
-| Nội dung | Trạng thái thực hiện | Ghi chú / Căn cứ |
-|---|---|---|
-| Đối chiếu chi tiết SIG-FR-07, SIG-MF-07, SIG-AC-07 và RQ-01..10 | Có thực hiện | Trực tiếp từ REQUIREMENTS.md và PMP-38 |
-| Khảo sát nguồn hợp đồng, điều khoản, playbook, giấy phép sử dụng | Có thực hiện | Đánh giá các dataset công khai và nguồn nội bộ |
-| Xác định đơn vị dữ liệu độc lập và phương pháp đếm mẫu | Có thực hiện | Xác định quy mô cặp Clause–Policy |
-| Đánh giá khả năng đáp ứng 2.000 mẫu độc lập, ≥100 mẫu/lớp, ≥30 test/lớp | Có thực hiện | Đối chiếu quy mô sàn DATA-04 |
-| Đề xuất phương án gán nhãn 4 lớp và quy trình gán nhãn độc lập 20% | Có thực hiện | Áp dụng quy định DATA-02 và SIG-AI-02-RQ-01 |
-| Đề xuất phương án chia train/val/test 70/15/15 chống leakage | Có thực hiện | Áp dụng quy định DATA-03 Group Splitting |
-| Xem xét các trường hợp dữ liệu thiếu, nhãn hiếm, OOD và shift | Có thực hiện | Phân tích ca khó theo SIG-AI-02-RQ-05 |
-| Đề xuất kiến trúc model tự fine-tune, 2 baseline và 2 ablation | Có thực hiện | Tuân thủ quy định EXP-02, EXP-03 và RQ-02 |
-| Đánh giá chỉ tiêu Macro-F1 ≥ 0,75, recall ≥ 0,60, ECE ≤ 0,10, delta ≥ 5% | Có thực hiện | Định hình khung đánh giá theo RQ-07 và EXP-04 |
-| Đánh giá tài nguyên phần cứng, thời gian, vận hành offline | Có thực hiện | Tuân thủ SYS-01..04 và LOCAL-01..03 |
-| Huấn luyện model thực tế, gán nhãn toàn bộ dữ liệu, đo F1 thực | Không thực hiện | Ngoài phạm vi G0 (thuộc giai đoạn G1–G2) |
-| Đưa ra kết luận Go/No-Go chính thức cấp dự án | Không thực hiện | Đề xuất căn cứ cho PMP-49 do Leader phê duyệt |
+| Nội dung | Phạm vi trong PMP-48 |
+|---|---|
+| Đối chiếu yêu cầu AI-02 | Thực hiện |
+| Khảo sát dataset công khai | Thực hiện |
+| Kiểm tra dữ liệu nội bộ | Ghi nhận theo bằng chứng hiện có |
+| Định nghĩa đơn vị dữ liệu | Đề xuất và chờ đối chiếu DATA-04 |
+| Xây dựng quy tắc phân lớp | Đề xuất |
+| Đề xuất Group Splitting | Thực hiện ở mức thiết kế |
+| Thiết kế Baseline và Ablation | Đề xuất |
+| Xây dựng protocol EXP-01 | Đề xuất |
+| Benchmark phần cứng | Chưa thực hiện |
+| Thu thập đủ 2.000 mẫu | Không thuộc phạm vi PMP-48 |
+| Gán nhãn toàn bộ dataset | Không thuộc phạm vi PMP-48 |
+| Huấn luyện mô hình thực tế | Không thuộc phạm vi PMP-48 |
+| Công bố kết quả Macro-F1/ECE | Không thực hiện khi chưa có thực nghiệm |
+| Phê duyệt G0 chính thức | Thuộc thẩm quyền Leader/chủ nhiệm dự án |
 
 ### 2.3. Nguyên tắc đánh giá
 
-1. **Tính trung thực và nguyên tắc Absolute Grounding**: Không tự bịa đặt số liệu dữ liệu, không tạo lập kết quả đo lường giả lập để vượt qua cổng kiểm tra.
-2. **Minh bạch khoảng thiếu (Gap Analysis)**: Phân định rõ ràng giữa số lượng dữ liệu đã kiểm chứng thực tế và chỉ tiêu sàn thiết kế của đề bài.
-3. **Tuân thủ quy trình dừng G0**: Nếu nguồn dữ liệu không đáp ứng quy mô tối thiểu hoặc chưa có giấy phép hợp pháp, bắt buộc ghi nhận trạng thái **Pending G0** hoặc **No-Go**, không tự ý hạ chỉ tiêu hoặc sử dụng dữ liệu không phù hợp để đối phó.
+1. Không tạo số liệu dữ liệu, kết quả thực nghiệm hoặc bằng chứng kỹ thuật chưa tồn tại.
+2. Phân biệt rõ số liệu dataset công khai với dữ liệu hợp lệ của dự án.
+3. Không xem dữ liệu tiếng Anh là dữ liệu tiếng Việt tương đương.
+4. Không tính các mẫu sinh từ cùng một nguồn thành nhiều đối tượng độc lập nếu chưa đáp ứng quy tắc độc lập.
+5. Không sử dụng tập Test để huấn luyện, điều chỉnh tham số hoặc chọn checkpoint.
+6. Không tự hạ chỉ tiêu DATA-04 để phù hợp với lượng dữ liệu đang có.
+7. Không tự quyết định các chính sách còn Pending trong PMP-56.
+8. AI-02 chỉ hỗ trợ người có thẩm quyền xem xét, không thay thế quyết định nghiệp vụ hoặc tư vấn pháp lý.
 
-### 2.4. Ranh giới nghiệp vụ liên quan đến phát hành lời mời và xác minh người ký
+### 2.4. Ranh giới nghiệp vụ với MF-02
 
-Theo các quy tắc SIG-G0-BRR-07 đến SIG-G0-BRR-12 trong PMP-56, việc phát hành hồ sơ và lời mời ký phải tuân thủ điều kiện dữ liệu bắt buộc, quyền thao tác, phương thức xác minh, thời hạn lời mời, hiệu lực token và điều kiện cấp lại lời mời.
+SIG-AI-02 tập trung vào việc đánh giá mức độ phù hợp của điều khoản hợp đồng với Playbook đã được phê duyệt.
 
-Các nội dung trên thuộc phạm vi nghiệp vụ phát hành lời mời và xác minh người ký (UR-02 / FR-02 / MF-02), không phải chức năng trực tiếp của SIG-AI-02.
+Các nghiệp vụ phát hành hồ sơ, phát hành lời mời ký, xác minh danh tính, quản lý token và quyền ký thuộc luồng nghiệp vụ tương ứng, không thuộc chức năng trực tiếp của AI-02.
 
-Trong phạm vi PMP-48, AI-02 chỉ đánh giá mức độ phù hợp của điều khoản hợp đồng so với Playbook đã được phê duyệt. Kết quả AI chỉ mang tính chất đề xuất để người có thẩm quyền xem xét; không được dùng để tự cấp quyền ký, bỏ qua xác minh danh tính hoặc thay đổi người ký.
+Kết quả AI không được dùng để:
 
-Các điều kiện phát hành hồ sơ, xác minh danh tính và quản lý lời mời phải tiếp tục được xử lý bởi luồng nghiệp vụ Sign tương ứng. Những chính sách chi tiết chưa được xác nhận tại G0 phải giữ trạng thái Pending, không tự giả định là đã được phê duyệt.
+- Tự cấp quyền ký hoặc thay đổi người ký.
+- Bỏ qua bước xác minh danh tính.
+- Tự động từ chối hoặc hủy hợp đồng.
+- Tự sửa đổi chứng từ gốc.
+- Đưa ra kết luận pháp lý thay người có thẩm quyền.
 
 ---
 
-## 3. Tài liệu nguồn và Căn cứ chuẩn mực
+## 3. Tài liệu nguồn và căn cứ chuẩn mực
 
-Tài liệu được xây dựng dựa trên sự đối chiếu và tổng hợp từ các văn bản chuẩn mực của hệ thống:
-
-| Mã nguồn | Tài liệu tham chiếu | Phạm vi và vai trò áp dụng |
+| Mã | Tài liệu | Vai trò |
 |---|---|---|
-| **SRC-01** | REQUIREMENTS.md – Odoo Sign, Mục 13.2 | Cung cấp 10 yêu cầu kỹ thuật chi tiết SIG-AI-02-RQ-01 đến RQ-10, các luồng SIG-MF-07 và tiêu chí SIG-AC-07. |
-| **SRC-02** | AI_REQUIREMENTS_STANDARD.md | Cung cấp bộ chuẩn chung do sinh viên tự xây dựng: DATA-01..04 (dữ liệu & leakage), EXP-01..04 (protocol & baseline), ngưỡng Classification, SYS-01..05 và LOCAL-01..03. |
-| **SRC-03** | PMP-38-SIG-UR-07.md | Đặc tả yêu cầu SIG-UR-07/SIG-FR-07: Định nghĩa 4 nhãn nghiệp vụ, các loại cảnh báo, sơ đồ Main Flow Diagram và ma trận truy vết. |
-| **SRC-04** | PMP-40-Fit-Gap.md | Kết quả phân loại Fit-Gap Odoo Community 19.0: Đã xác nhận SIG-AI-02 thuộc loại Custom AI, chạy nội bộ không qua API ngoài. |
-| **SRC-05** | PMP-56-Business-Policy-G0.md | Chính sách nghiệp vụ G0: Quản lý phiên bản playbook, quy định dừng G0 khi thiếu dữ liệu (SIG-G0-BRR-44). |
-| **SRC-06** | Jira Task PMP-48 & PMP-47 | Thông tin mã nhiệm vụ, phạm vi bàn giao và cấu trúc báo cáo khảo sát feasibility chuẩn. |
+| SRC-01 | `REQUIREMENTS.md` | Căn cứ yêu cầu chức năng, Main Flow, Acceptance Criteria và RQ của SIG-AI-02 |
+| SRC-02 | `AI_REQUIREMENTS_STANDARD.md` | Căn cứ DATA-01..04, EXP-01..04, SYS-01..05 và LOCAL-01..03 |
+| SRC-03 | `PMP-38` | Đặc tả SIG-UR-07/SIG-FR-07, nhãn nghiệp vụ, cảnh báo và Main Flow |
+| SRC-04 | `PMP-40` | Kết quả Fit-Gap Odoo Community 19.0 |
+| SRC-05 | `PMP-56` | Chính sách nghiệp vụ G0, quản lý Playbook và các quyết định còn Pending |
+| SRC-06 | Jira PMP-48 | Phạm vi nhiệm vụ và yêu cầu bàn giao |
+| SRC-07 | PR #32 | Bản báo cáo gốc và nhận xét review |
+| SRC-08 | ContractNLI | Dataset tham khảo cho bài toán NLI trên hợp đồng |
+| SRC-09 | MAUD v1 | Dataset tham khảo cho đọc hiểu và phân tích hợp đồng M&A |
+| SRC-10 | CUAD v1 | Dataset tham khảo cho nhận diện và trích xuất điều khoản |
+
+**Lưu ý về căn cứ nội bộ:** Các mã tài liệu trên là danh mục truy vết. Phiên bản chuẩn được dùng để chốt yêu cầu phải là phiên bản thực tế trong repository và được Leader xác nhận. Không mặc định bản dự thảo PMP-56 là chính sách đã được phê duyệt cuối cùng.
 
 ---
 
-## 4. Đối chiếu Chi tiết Yêu cầu SIG-AI-02 và Đánh giá Khả năng Đáp ứng
+## 4. Đối chiếu SIG-AI-02 với yêu cầu hệ thống
 
-Dưới đây là bảng đối chiếu chi tiết giữa 10 yêu cầu kỹ thuật bắt buộc của chức năng SIG-AI-02 (theo SRC-01) với trạng thái đáp ứng thực tế tại thời điểm G0:
+### 4.1. Bảng đối chiếu 10 yêu cầu kỹ thuật
 
-| Mã Yêu cầu | Nội dung Yêu cầu Bắt buộc (theo SRC-01) | Đánh giá Khả năng Đáp ứng tại G0 | Trạng thái G0 |
+| Mã yêu cầu | Nội dung chính | Đánh giá tại G0 | Trạng thái |
 |---|---|---|---|
-| **SIG-AI-02-RQ-01**<br>Dữ liệu và nhãn | **Input:** Clause hợp đồng và Playbook có phiên bản, loại hợp đồng, điều kiện do người có thẩm quyền xác nhận.<br>**Target:** 4 nhãn (`compliant`, `deviation`, `missing`, `insufficient-context`) kèm rationale/source span.<br>Chốt schema, cutoff, nguồn và quyền trong manifest. Không suy nhãn từ output model. | Đã đặc tả schema gồm 4 nhãn tại PMP-38. Tuy nhiên, trong phạm vi dữ liệu và tài liệu hiện được cung cấp, chưa có bộ dữ liệu hợp đồng tiếng Việt đã gán nhãn được xác minh là đáp ứng các quy tắc tại SIG-AI-02-RQ-01. Vì vậy, yêu cầu mới đáp ứng ở mức đặc tả schema, chưa đáp ứng ở mức dữ liệu thực tế. | Chưa đáp ứng |
-| **SIG-AI-02-RQ-02**<br>Model phải tự học | Fine-tune Clause–Policy pair classifier/NLI, calibration và reject khi playbook không áp dụng.<br>Nộp mã train, loss, cấu hình, seed, artifact checksum và checkpoint/adapter thực sự thay đổi. | Đề xuất phương án fine-tune Cross-Encoder / NLI trên nền PhoBERT / XLM-RoBERTa (xem Mục 8). Chưa tiến hành huấn luyện. | Đề xuất |
-| **SIG-AI-02-RQ-03**<br>Quy mô và split | **Quy mô sàn:** 2.000 đối tượng độc lập; phân bố lớp và test tối thiểu theo DATA-04.<br>Group theo đối tượng nguồn. Áp dụng DATA-01..04. Nếu chưa đủ dữ liệu phải dừng G0, không dựng test ngẫu nhiên. | Khảo sát ghi nhận **0 mẫu hợp đồng tiếng Việt có nhãn** hợp lệ. Vi phạm ngưỡng sàn 2.000 đối tượng. Bắt buộc dừng ở trạng thái Pending G0. | Chưa đáp ứng |
-| **SIG-AI-02-RQ-04**<br>Output và giải thích | Danh sách điều kiện, predicted label, source clause span, playbook span, confidence.<br>Có input_snapshot, cutoff, model_version, source/schema version; trạng thái abstained khi không đủ chắc chắn. | Đã đặc tả cấu trúc dữ liệu đầu ra và cơ chế abstain tại PMP-38 (Mục 3.7 và 8.5). | Đã đặc tả |
-| **SIG-AI-02-RQ-05**<br>Độ khó bắt buộc | Xử lý các ca khó: Phủ định kép; ngoại lệ trong phụ lục; điều khoản tương đương dùng từ khác; playbook hết hiệu lực; thiếu ngữ cảnh.<br>Xử lý ít nhất hai điều kiện khó cùng xuất hiện. | Đã lập danh sách cảnh báo (SIG-WRN-07-01 đến 06) trong PMP-38. Cần xây dựng tập test chứa các ca khó kết hợp. | Đã thiết kế |
-| **SIG-AI-02-RQ-06**<br>So sánh công bằng | Tối thiểu **hai baseline** (Rule keyword và Frozen NLI/model nền) dùng cùng split/input/candidate pool.<br>Tối thiểu **hai ablation** theo EXP-03. |Đã đề xuất Baseline 1 (Keyword & Rule Engine) và Baseline 2 (Frozen Encoder + Trained Classification Head) tại Mục 8.2. Đề xuất Ablation 1 (Head-only), Ablation 2 (Without Calibration)
-và Ablation 3 (Without Abstain) tại Mục 8.3. Các phương án hiện ở mức thiết kế, chưa triển khai thực nghiệm. | Đề xuất |
-| **SIG-AI-02-RQ-07**<br>Chất lượng định lượng | Macro-F1 ≥ 0,75; recall từng lớp nghiệp vụ ≥ 0,60; cải thiện ≥ 5 điểm % so với baseline mạnh nhất.<br>ECE ≤ 0,10 nếu xuất xác suất. Nộp CI/slices. | Khung đánh giá và công thức đo lường đã được xác lập. Chưa có số liệu thực nghiệm. | Đã xác lập ngưỡng |
-| **SIG-AI-02-RQ-08**<br>Gắn vào nghiệp vụ | Kích hoạt tại SIG-MF-01/03. Người review xem xét trước khi gửi/ký.<br>**Không tự từ chối hợp đồng hoặc đưa tư vấn pháp lý.** Giữ chứng từ gốc riêng biệt. | Đã đặc tả luồng kiểm tra 8 bước tại PMP-38, bảo đảm con người là tác nhân quyết định cuối cùng. | Đã đặc tả |
-| **SIG-AI-02-RQ-09**<br>Chạy nội bộ & vận hành | Train/infer/evaluate bằng model tự vận hành; **không dùng API ngoài** thay phần học.<br>Job có idempotency, retry/timeout/failed state, model registry. Áp dụng SYS-01..04, LOCAL-01..03. | Đã phân tích kiến trúc chạy nền trên Odoo Queue Job nội bộ. Đảm bảo 100% air-gapped. | Đã thiết kế |
-| **SIG-AI-02-RQ-10**<br>Bằng chứng nghiệm thu | Ít nhất 30 ca tích hợp theo SYS-05, ≥20 lỗi model được phân tích.<br>Dữ liệu test độc lập và tái lập từ checkout sạch. Ánh xạ SIG-FR-07 → SIG-MF-07 → SIG-AC-07. | Đã xác định yêu cầu tối thiểu 30 ca kiểm thử tích hợp và phân tích ít nhất 20 lỗi model theo SIG-AI-02-RQ-10. Tuy nhiên, các ca kiểm thử và phân tích lỗi thực tế chưa được triển khai tại G0, do chưa có model được huấn luyện và tập dữ liệu kiểm thử độc lập. Nội dung này được chuyển sang kế hoạch thực hiện tại các gate G3–G4, không được xem là bằng chứng đã hoàn thành. | Thuộc G3–G4 |
+| RQ-01 | Input Clause, Playbook có phiên bản, target 4 nhãn, rationale và source span | Đã có hướng thiết kế schema; chưa có dataset tiếng Việt được xác nhận | Đặc tả một phần |
+| RQ-02 | Mô hình tự học, fine-tune, calibration và abstain | Có phương án kiến trúc; chưa huấn luyện | Đề xuất |
+| RQ-03 | Quy mô dữ liệu và chia tập chống leakage | Chưa có dữ liệu tiếng Việt hợp lệ được xác minh đáp ứng quy mô sàn | Chưa đáp ứng |
+| RQ-04 | Output, confidence, evidence span, snapshot và version | Có thể thiết kế theo PMP-38; cần kiểm tra tính nhất quán schema | Đặc tả |
+| RQ-05 | Xử lý phủ định, ngoại lệ, diễn đạt tương đương, Playbook hết hiệu lực và thiếu ngữ cảnh | Đã xác định các nhóm tình huống khó; chưa có tập kiểm thử thực tế | Đã thiết kế |
+| RQ-06 | Hai Baseline và tối thiểu hai Ablation theo chuẩn | Đã đề xuất; cần tách cấu hình trùng lặp | Đề xuất |
+| RQ-07 | Macro-F1, Recall từng lớp, Delta Improvement và ECE | Có khung chỉ số; chưa có kết quả thực nghiệm | Chưa đo |
+| RQ-08 | Tích hợp nghiệp vụ, người review quyết định cuối cùng | Có thể triển khai theo luồng review; chưa phải bằng chứng tích hợp hoàn chỉnh | Đặc tả |
+| RQ-09 | Vận hành nội bộ, không phụ thuộc Cloud API, quản lý Job và Model Registry | Đã xác định nguyên tắc; chưa có bằng chứng triển khai allowlist/deny-egress | Đề xuất |
+| RQ-10 | Kiểm thử tích hợp, phân tích lỗi và khả năng tái lập | Chưa có mô hình và tập Test độc lập để nghiệm thu | Chưa thực hiện |
+
+### 4.2. Đối chiếu SIG-FR-07
+
+SIG-FR-07 yêu cầu hệ thống hỗ trợ phát hiện sai khác giữa điều khoản hợp đồng và Playbook, có khả năng giải thích, truy xuất nguồn và phân quyền.
+
+Đánh giá:
+
+- Phần nghiệp vụ có thể được đặc tả trong Odoo.
+- Phần AI cần một mô hình tự huấn luyện hoặc fine-tune có checkpoint và bằng chứng thay đổi trọng số.
+- Cần lưu lại nguồn dữ liệu, phiên bản Playbook, phiên bản mô hình và bằng chứng điều khoản.
+- Chưa đủ căn cứ xác nhận khả năng đạt các ngưỡng chất lượng khi chưa có dữ liệu và thực nghiệm.
+
+### 4.3. Đối chiếu SIG-MF-07
+
+Luồng xử lý dự kiến:
+
+1. Chốt snapshot hợp đồng và Playbook.
+2. Kiểm tra tính hợp lệ, quyền truy cập và phiên bản dữ liệu.
+3. Tạo yêu cầu xử lý AI.
+4. Worker thực hiện suy luận bằng mô hình nội bộ.
+5. Kiểm tra kết quả, confidence và điều kiện abstain.
+6. Hiển thị kết quả cùng bằng chứng cho người review.
+7. Người có thẩm quyền xem xét và đưa ra quyết định.
+8. Lưu quyết định, phiên bản dữ liệu và thông tin truy vết.
+
+**Đánh giá:** Luồng trên có thể được thiết kế trong kiến trúc Odoo, nhưng khả năng vận hành thực tế cần được kiểm chứng qua các giai đoạn triển khai và kiểm thử.
+
+### 4.4. Đối chiếu SIG-AC-07
+
+SIG-AC-07 cần được đánh giá theo từng gate, không gộp điều kiện khảo sát, dữ liệu, huấn luyện và nghiệm thu thành một bước.
+
+Tại PMP-48, chưa có bằng chứng để xác nhận Macro-F1, Recall, ECE, kiểm thử tích hợp hoặc phân tích lỗi. Những nội dung này phải được thực hiện tại các giai đoạn tương ứng.
 
 ---
 
-### 4.1. Đối chiếu SIG-FR-07, SIG-MF-07 và SIG-AC-07
+## 5. Khảo sát nguồn dữ liệu và đánh giá khoảng thiếu
 
-* **SIG-FR-07 (Yêu cầu chức năng):** Hệ thống hỗ trợ phát hiện sai khác điều khoản bằng model tự huấn luyện, có nguồn truy vết và phân quyền. *Đánh giá khả thi:* Phần nghiệp vụ và giao diện review đã hoàn thành đặc tả (PMP-38). Phần model AI chưa đủ điều kiện triển khai do thiếu dữ liệu huấn luyện.
-* **SIG-MF-07 (Luồng chính 8 bước):** Luồng nghiệp vụ từ chốt snapshot hợp đồng/playbook (S01), kiểm tra dữ liệu (S02), enqueue job (S03), worker chạy checkpoint NLI (S04), validate & abstain (S05), hiển thị cho người review (S06), xác nhận chấp nhận (S07), đến lưu quyết định & truy vết (S08). *Đánh giá khả thi:* Luồng nghiệp vụ trên Odoo 19 Community hoàn toàn khả thi về mặt kỹ thuật ERP.
-* **SIG-AC-07 (Tiêu chí chấp nhận G0–G4):** Tiêu chí đòi hỏi đáp ứng đủ 10 RQ, đạt ngưỡng Macro-F1 ≥ 0,75, recall ≥ 0,60, ECE ≤ 0,10, hoàn thành 30 ca tích hợp và 20 bài phân tích lỗi. *Đánh giá khả thi:* Hiện tại chưa đạt do mới dừng ở giai đoạn khảo sát G0.
+### 5.1. Định nghĩa đơn vị dữ liệu
 
----
+Đối với bài toán SIG-AI-02, đơn vị đánh giá dự kiến là một trường hợp đối chiếu giữa:
 
-## 5. Khảo sát Nguồn Dữ liệu, Điều khoản & Playbook
+- Một hợp đồng nguồn.
+- Một phiên bản Playbook đã được xác nhận.
+- Một điều kiện hoặc quy tắc trong Playbook.
+- Một điều khoản liên quan trong hợp đồng, nếu tồn tại.
+- Một nhãn kết quả và bằng chứng giải thích.
 
-### 5.1. Định nghĩa Đơn vị Dữ liệu Độc lập và Phương pháp Đếm Mẫu
+Schema đề xuất:
 
-Đối với bài toán đánh giá sai khác điều khoản hợp đồng so với playbook (SIG-AI-02), đơn vị dữ liệu được xác định là một đối tượng đánh giá giữa hợp đồng nguồn và một điều kiện kiểm tra cụ thể trong playbook.
-
-- **Đơn vị mẫu cơ sở (Evaluation Instance):** Bao gồm Contract_ID, Playbook_ID, Playbook_Version, PolicyCondition_ID và Clause_ID (nếu tìm thấy điều khoản tương ứng).
-- **Trường hợp có điều khoản:** Ghi nhận Clause_ID và nội dung điều khoản được đối chiếu với PolicyCondition.
-- **Trường hợp thiếu điều khoản:** Clause_ID được để trống và ghi nhận nhãn `missing`, kèm bằng chứng cho thấy đã kiểm tra phạm vi hợp đồng và phụ lục liên quan.
-- **Trường hợp không đủ ngữ cảnh:** Ghi nhận nhãn `insufficient-context` khi tài liệu hoặc thông tin cần thiết để đánh giá chưa đầy đủ.
-
-**Quy định đếm mẫu độc lập:**
-
-1. Mỗi đối tượng phải có thông tin định danh nguồn hợp đồng, phiên bản playbook và điều kiện kiểm tra để truy vết.
-2. Nhiều cặp Clause–Policy được tạo từ cùng một hợp đồng hoặc cùng nguồn mẫu không mặc nhiên được xem là các đối tượng độc lập.
-3. Các bản sao, thay đổi định dạng, paraphrase hoặc biến đổi văn bản từ cùng một hợp đồng gốc không được tính thành mẫu độc lập mới.
-4. Việc xác định tính độc lập phải xét quan hệ giữa hợp đồng nguồn, mẫu văn bản, phiên bản playbook và điều kiện kiểm tra.
-5. Danh sách đối tượng được tính vào quy mô dataset phải được lưu trong manifest, bao gồm mã định danh, nguồn, phiên bản, nhãn, quyền sử dụng và checksum.
-
-Quy mô dữ liệu tối thiểu được đối chiếu theo DATA-04 và SIG-AI-02-RQ-03. Chỉ các đối tượng đáp ứng điều kiện độc lập, quyền sử dụng và chất lượng nhãn mới được tính vào quy mô hợp lệ.
-
-
-
-### 5.2. Khảo sát các Bộ Dữ liệu Công khai và Nguồn Nội bộ
-
-Khảo sát được thực hiện tại ngày 21/12/2026 đối với các nguồn dữ liệu công khai và nội bộ:
-
-| STT | Tên Nguồn Dữ liệu | Nội dung & Ngôn ngữ | Quy mô & Cấu trúc | Giấy phép / Consent | Mức độ Phù hợp với SIG-AI-02 | Trạng thái Kiểm chứng |
-|---|---|---|---|---|---|---|
-| 1 | **ContractNLI**<br>(Koreeda & Manning, 2021) | Bài toán NLI trên hợp đồng thương mại (NDA).<br>*Ngôn ngữ:* Tiếng Anh. | 17 hợp đồng NDA, 442 câu điều kiện policy, 10.279 cặp gán nhãn (*Entailment, Contradiction, NotMentioned*). | CC BY 4.0 | **Một phần:** Đã có cấu trúc cặp Clause–Policy (NLI), tương đồng bài toán. Tuy nhiên, khác ngôn ngữ (Tiếng Anh) và schema nhãn chưa khớp 4 lớp của Odoo. | Đã kiểm chứng<br>(arXiv:2110.04177) |
-| 2 | **MAUD**<br>(Atticus Project, 2023) | Đọc hiểu và phân tích điều khoản hợp đồng M&A.<br>*Ngôn ngữ:* Tiếng Anh. | 145 hợp đồng M&A, 14.000+ nhãn đối chiếu điều khoản. | CC BY 4.0 | **Một phần:** Giúp tham khảo thiết kế điều kiện kiểm tra hợp đồng M&A. Không phải tiếng Việt. | Đã kiểm chứng |
-| 3 | **CUAD v1**<br>(Atticus Project, 2021) | Trích xuất 41 loại điều khoản hợp đồng.<br>*Ngôn ngữ:* Tiếng Anh. | 510 hợp đồng thương mại, 13.000+ span annotations. | CC BY 4.0 | **Thấp:** Chỉ trích xuất đơn lẻ (Extraction), không có thông tin đối chiếu với Playbook (NLI pair). | Đã kiểm chứng |
-| 4 | **Bộ Hợp đồng & Playbook Tiếng Việt Nội bộ** | Hợp đồng Mua bán, Lao động, Dịch vụ tiếng Việt.<br>*Ngôn ngữ:* Tiếng Việt. | **0 mẫu hợp lệ** (Chưa có bộ dữ liệu nào được thu thập và gán nhãn chính thức). | Chưa có | **Rất cao (Mục tiêu):** Phù hợp 100% với yêu cầu nghiệp vụ hệ thống Odoo Sign. | Chưa có nguồn tại ngày 21/12/2026 |
-| 5 | **Dữ liệu Hợp đồng Sinh tổng hợp (Synthetic Data)** | Hợp đồng và Playbook sinh tự động từ Template & LLM. | Không giới hạn. | Quyền nội bộ | **Rơi vào hạn chế DATA-01:** Chỉ dùng bổ sung Train/Stress test. **Không được dùng làm tập Test chính.** | Ghi nhận quy định |
-
-### 5.3. Đối chiếu Chỉ tiêu Sàn và Đánh giá Khoảng thiếu (Gap Analysis)
-
-Bảng dưới đây tổng hợp khoảng thiếu dữ liệu thực tế so với chỉ tiêu sàn bắt buộc của bộ chuẩn AI (DATA-04 và RQ-03):
-
-| Chỉ tiêu Dữ liệu & Nhãn | Yêu cầu Sàn Bắt buộc (DATA-04 / RQ-03) | Số lượng Hiện có Đã xác minh (Tiếng Việt, Hợp pháp, Đã gán nhãn) | Khoảng thiếu Thực tế (Gap) | Đánh giá Khả thi tại G0 |
-|---|---|---|---|---|
-| **Tổng số đối tượng độc lập** | ≥ 2.000 cặp Clause–Policy | 0 cặp | ** thiếu 2.000 cặp** | **Chưa đáp ứng** |
-| **Phân bố 4 nhãn nghiệp vụ** | Cần xác nhận quy định phân bố nhãn theo DATA-04 | 0 mẫu đã gán nhãn được xác minh | Chưa xác định được gap theo từng nhãn | Chưa đáp ứng |
-| **Số lượng theo từng Business Class** | Theo định nghĩa và ngưỡng chính thức tại DATA-04 | Chưa có dữ liệu phân loại theo Business Class | Chưa xác định được gap theo từng class | Chưa đáp ứng |
-| **Bộ Playbook có phiên bản đã duyệt** | Tối thiểu 3 loại hợp đồng có Playbook chuẩn (PMP-56) | 0 bộ đã duyệt | thiếu 3 bộ Playbook | Chưa đáp ứng |
-| **Hồ sơ Manifest & Quyền dữ liệu** | Có Manifest đầy đủ Checksum, Consent (DATA-01) | Chưa có | Khuyết toàn bộ | Chưa đáp ứng |
-
-> **Lưu ý:** Bốn nhãn `compliant`, `deviation`, `missing` và
-> `insufficient-context` là các nhãn phân loại kết quả đánh giá.
-> Không mặc định xem bốn nhãn này là các business class.
-> Việc xác định business class và số lượng tối thiểu trên từng class
-> cần tuân thủ định nghĩa chính thức tại DATA-04.
-
-> **Kết luận khảo sát dữ liệu:** Do số mẫu hiện có bằng **0**, hệ thống vi phạm nghiêm trọng chỉ tiêu quy mô sàn DATA-04. Theo đúng quy định **SIG-G0-BRR-44** và **SIG-AI-02-RQ-03**, dự án **BẮT BUỘC BÁO CÁO TRẠNG THÁI PENDING G0 / NO-GO BAN ĐẦU VỀ DỮ LIỆU**, không được phép tự tạo dữ liệu giả lập hoặc dựng tập test ngẫu nhiên để đối phó nghiệm thu.
-
----
-
-## 6. Phương án Gán Nhãn, Kiểm soát Chất lượng & Đánh giá Bất đồng
-
-### 6.1. Phương án Gán nhãn 4 Lớp Nghiệp vụ (SIG-AI-02-RQ-01)
-
-Nhãn ground truth phải do chuyên gia/nhân sự nghiệp vụ pháp lý gán trực tiếp, tuân thủ nguyên tắc tuyệt đối: **Không suy nhãn từ output của bất kỳ model AI nào**.
-
-| Nhãn (Label) | Ý nghĩa Nghiệp vụ | Quy tắc Gán Nhãn Chi tiết | Ví dụ Minh họa |
-|---|---|---|---|
-| **`compliant`**<br>(Phù hợp) | Điều khoản hợp đồng đáp ứng đầy đủ điều kiện Playbook. | Tìm thấy $Clause_i$ tương ứng và nội dung thỏa mãn tất cả các tiêu chí trong $PolicyCondition_j$. | *Playbook:* Thời hạn thanh toán ≤ 30 ngày.<br>*Hợp đồng:* "Bên A thanh toán cho Bên B trong vòng 15 ngày kể từ ngày nhận hóa đơn." |
-| **`deviation`**<br>(Sai khác) | Điều khoản hợp đồng có tồn tại nhưng vi phạm/khác biệt với Playbook. | Tìm thấy $Clause_i$ đối ứng nhưng thông số/nghĩa vụ trái ngược hoặc bất lợi so với $PolicyCondition_j$. | *Playbook:* Phạt vi phạm hợp đồng tối đa 8%.<br>*Hợp đồng:* "Mức phạt vi phạm hợp đồng là 12% tổng giá trị hợp đồng bị vi phạm." |
-| **`missing`**<br>(Thiếu điều khoản) | Hợp đồng hoàn toàn không có điều khoản tương ứng với Playbook. | Duyệt toàn văn hợp đồng (bao gồm phụ lục) nhưng không có $Clause$ nào đề cập đến $PolicyCondition_j$. | *Playbook:* Bắt buộc có điều khoản Bảo mật thông tin (NDA).<br>*Hợp đồng:* Không có điều khoản nào đề cập đến bảo mật thông tin. |
-| **`insufficient-context`**<br>(Không đủ ngữ cảnh) | Không đủ dữ kiện để kết luận Phù hợp hay Sai khác. | $Clause_i$ tham chiếu đến tài liệu ngoài không kèm theo, hoặc văn phong cực kỳ mơ hồ, mâu thuẫn. | *Playbook:* Áp dụng luật điều chỉnh là Pháp luật Việt Nam.<br>*Hợp đồng:* "Luật điều chỉnh theo Điều khoản chung công bố trên Website" (nhưng không đính kèm). |
-
-### 6.2. Quy trình Kiểm tra Nhãn Chủ quan và Xử lý Bất đồng (DATA-02)
-
-### 6.2. Quy trình Kiểm tra Nhãn Chủ quan và Xử lý Bất đồng (DATA-02)
-
-Do việc đánh giá mức độ phù hợp hoặc sai khác giữa điều khoản hợp đồng và Playbook có thể phát sinh khác biệt trong cách diễn giải, dữ liệu cần được kiểm soát chất lượng thông qua quy trình gán nhãn và xử lý bất đồng.
-
-Quy trình thực hiện gồm các bước:
-
-1. **Phân chia mẫu gán nhãn:** Tối thiểu 20% tổng số mẫu được lựa chọn để hai người gán nhãn thực hiện độc lập. Với quy mô mục tiêu 2.000 cặp Clause–Policy, tỷ lệ này tương ứng ít nhất 400 mẫu. Các mẫu còn lại được thực hiện theo quy trình gán nhãn đã thống nhất.
-
-2. **Đo lường độ đồng thuận:** Sử dụng Cohen’s Kappa để đánh giá mức độ đồng thuận giữa hai người gán nhãn trên nhóm mẫu được gán nhãn độc lập.
-
-   \[
-   \kappa = \frac{P_o-P_e}{1-P_e}
-   \]
-
-   Trong đó:
-   - \(P_o\): tỷ lệ đồng thuận quan sát được.
-   - \(P_e\): tỷ lệ đồng thuận dự kiến do ngẫu nhiên.
-
-3. **Đánh giá chất lượng nhãn:** Ghi nhận kết quả Kappa cùng tỷ lệ đồng thuận và số lượng mẫu bất đồng. DATA-02 yêu cầu kiểm soát việc gán nhãn độc lập và xử lý bất đồng, nhưng không quy định ngưỡng Kappa bắt buộc là 0,70. Nếu nhóm đề xuất sử dụng ngưỡng này, cần ghi rõ đây là tiêu chí đề xuất và chờ xác nhận.
-
-4. **Xử lý bất đồng:** Các mẫu có nhãn khác nhau giữa hai người gán nhãn được chuyển cho người có trách nhiệm chuyên môn xem xét, đối chiếu với Playbook và Labeling Guideline để thống nhất nhãn cuối cùng.
-
-5. **Cập nhật hướng dẫn gán nhãn:** Những trường hợp gây tranh luận hoặc dễ nhầm lẫn phải được ghi nhận và bổ sung vào Labeling Guideline nhằm hạn chế bất đồng trong các đợt gán nhãn tiếp theo.
-
-**Trạng thái tại G0:** Chưa có bộ dữ liệu tiếng Việt được xác nhận hoàn thành gán nhãn và kiểm tra đồng thuận. Kết quả Kappa thực tế sẽ được cập nhật sau khi có dữ liệu và thực hiện gán nhãn độc lập.
-
----
-
-## 7. Phương án Chia Dữ liệu & Phòng chống Rò rỉ (DATA-03)
-### 7.1. Nguyên tắc Chia Dữ liệu Theo Nhóm Nguồn (Group Splitting)
-
-Để hạn chế hiện tượng rò rỉ dữ liệu (Data Leakage), các mẫu có nguồn gốc từ cùng một hợp đồng hoặc cùng một mẫu văn bản không được phân tán đồng thời vào tập Train, Validation và Test.
-
-Quy trình chia dữ liệu đề xuất áp dụng Group Splitting theo các nguyên tắc:
-
-- **Đơn vị chia (Group Key):** Sử dụng `Contract_ID` làm khóa nhóm chính. Trường hợp nhiều hợp đồng được tạo từ cùng một mẫu văn bản, cần xem xét `Template_ID` để tránh các mẫu gần giống nhau xuất hiện ở nhiều tập.
-- **Tỷ lệ phân chia mục tiêu:** Train 70%, Validation 15%, Test 15%, theo DATA-03.
-- **Nguyên tắc phân bổ:** Toàn bộ các cặp Clause–Policy thuộc cùng một nhóm nguồn phải nằm trong duy nhất một tập dữ liệu.
-- **Kiểm tra phân bố lớp:** Sau khi chia, cần kiểm tra số lượng mẫu của từng lớp trong mỗi tập. Không được tự ý chia nhỏ một nhóm nguồn chỉ để đạt tỷ lệ hoặc số lượng mẫu mong muốn.
-- **Trạng thái thực tế:** Các tỷ lệ và số lượng dưới đây là phương án thiết kế cho quy mô 2.000 mẫu, chưa phải kết quả chia dữ liệu thực tế vì bộ dữ liệu hiện chưa được xác nhận đầy đủ.
-
-| Tập Dữ liệu | Tỷ lệ mục tiêu | Quy mô dự kiến nếu có 2.000 mẫu | Quy tắc phân bổ | Trạng thái |
-|---|---:|---:|---|---|
-| **TRAIN** | 70% | 1.400 cặp | Chứa các nhóm Contract_ID/Template_ID được phân vào tập huấn luyện. | Dự kiến |
-| **VALIDATION** | 15% | 300 cặp | Chứa các nhóm nguồn riêng biệt, không trùng với Train và Test. | Dự kiến |
-| **TEST** | 15% | 300 cặp | Chứa các nhóm nguồn riêng biệt; chỉ sử dụng để đánh giá cuối cùng sau khi khóa tập Test. | Dự kiến |
-
-**Lưu ý:** Tỷ lệ 70/15/15 là tỷ lệ mục tiêu. Số lượng thực tế có thể chênh lệch do phải bảo toàn nhóm nguồn và kiểm soát phân bố lớp. Việc chia dữ liệu chỉ được thực hiện sau khi có dataset hợp lệ, manifest và thông tin nguồn dữ liệu được xác nhận.
-
-
-### 7.2. Các Biện pháp Phòng chống Rò rỉ Dữ liệu Chi tiết (DATA-03 Checklist)
-
-### 7.2. Các Biện pháp Phòng chống Rò rỉ Dữ liệu Chi tiết (DATA-03 Checklist)
-
-Để bảo đảm kết quả đánh giá mô hình phản ánh đúng khả năng tổng quát hóa trên dữ liệu chưa từng được sử dụng trong huấn luyện, cần áp dụng các biện pháp kiểm soát rò rỉ dữ liệu sau:
-
-1. **Thứ tự chia dữ liệu:** Thực hiện chia Train/Validation/Test trước khi áp dụng Augmentation, Oversampling hoặc Paraphrasing. Các thao tác học tham số tiền xử lý như Feature Normalization và xây dựng Vocabulary phải được fit trên tập Train, sau đó áp dụng cho Validation và Test mà không học lại từ hai tập này.
-
-2. **Khử trùng lặp dữ liệu (Deduplication Audit):** Sử dụng MD5 hoặc SHA256 để phát hiện các tệp có nội dung giống hệt nhau. Các mẫu trùng lặp phải được loại bỏ hoặc gom vào cùng một nhóm trước khi chia dữ liệu. Hash chỉ phát hiện trùng lặp chính xác, không đủ để phát hiện các văn bản gần giống hoặc đã diễn đạt lại; cần kiểm tra bổ sung khi có điều kiện.
-
-3. **Kiểm soát mốc thời gian (Cutoff Enforcement):** Chỉ sử dụng thông tin đã tồn tại tại thời điểm hệ thống thực hiện đánh giá. Không sử dụng dữ liệu được bổ sung sau thời điểm dự đoán hoặc phát hiện sai khác để tạo đặc trưng đầu vào.
-
-4. **Khóa tập Test (Locked Test Set):** Sau khi hoàn tất chia dữ liệu, tập Test phải được giữ riêng và không sử dụng để huấn luyện, điều chỉnh siêu tham số, lựa chọn ngưỡng hoặc chọn checkpoint. Chỉ sử dụng tập Test trong bước đánh giá cuối cùng theo quy trình nghiệm thu đã thống nhất.
-
-5. **Lưu vết quá trình chia dữ liệu:** Cần lưu manifest gồm mã mẫu, mã hợp đồng nguồn, nhóm dữ liệu, tập được phân bổ và phiên bản dữ liệu. Manifest giúp kiểm tra việc trùng nhóm giữa Train, Validation và Test.
-
-**Trạng thái tại G0:** Các biện pháp trên là phương án kiểm soát đề xuất. Chưa có manifest và kết quả kiểm tra chia dữ liệu thực tế được xác nhận trong phạm vi khảo sát này.
-
----
-
-## 8. Phương án Kiến trúc Model, Baseline, Ablation & Protocol Thực nghiệm
-
-### 8.1. Khảo sát Phương án Model Tự Huấn luyện (Clause–Policy Pair Classifier / NLI)
-
-Bài toán phát hiện sai khác giữa điều khoản hợp đồng và Playbook có thể được tiếp cận theo hướng phân loại cặp văn bản (Pair Classification), tham khảo phương pháp Natural Language Inference (NLI).
-
-- **Input:** Cặp văn bản gồm điều khoản hợp đồng (Clause) và điều kiện chính sách tương ứng (Policy Condition).
-- **Output:** Một trong bốn nhãn `compliant`, `deviation`, `missing`, `insufficient-context`, kèm điểm tin cậy (Confidence Score) để hỗ trợ người có thẩm quyền xem xét.
-
-#### Đánh giá các Backbone Pretrained Candidate
-
-| Pretrained Backbone | Ngôn ngữ và quy mô | Đặc điểm kỹ thuật | Ưu điểm và hạn chế đối với SIG-AI-02 | Trạng thái đánh giá |
-|---|---|---|---|---|
-| `vinai/phobert-base-v2` | Mô hình tiếng Việt, khoảng 135M tham số. | Kiến trúc dựa trên RoBERTa. Giới hạn độ dài đầu vào theo cấu hình mô hình. Giấy phép AGPL-3.0. | **Ưu điểm:** Được tiền huấn luyện chuyên biệt cho tiếng Việt. **Hạn chế:** Cần xử lý văn bản dài và kiểm tra điều kiện giấy phép trước khi lựa chọn triển khai. | Ứng viên khảo sát |
-| `FacebookAI/xlm-roberta-base` | Mô hình đa ngôn ngữ, hỗ trợ 100 ngôn ngữ. | Kiến trúc RoBERTa đa ngôn ngữ. Giấy phép MIT. | **Ưu điểm:** Có khả năng xử lý dữ liệu đa ngôn ngữ. **Hạn chế:** Cần kiểm tra hiệu quả thực tế trên dữ liệu hợp đồng tiếng Việt và tài nguyên tính toán cần thiết. | Ứng viên đối chứng |
-
-#### Nguyên tắc lựa chọn mô hình
-
-Chưa xác định mô hình chính thức tại G0. Việc lựa chọn giữa PhoBERT và XLM-RoBERTa cần dựa trên kết quả thực nghiệm với cùng tập dữ liệu, cùng cách chia tập và cùng tiêu chí đánh giá.
-
-Các tiêu chí so sánh gồm:
-
-- Macro-F1 và F1-score theo từng nhãn.
-- Khả năng nhận diện các trường hợp thiếu ngữ cảnh.
-- Thời gian suy luận và mức sử dụng bộ nhớ.
-- Khả năng xử lý điều khoản dài.
-- Điều kiện giấy phép và khả năng triển khai trong môi trường dự án.
-
-**Trạng thái tại G0:** Hai mô hình là ứng viên khảo sát, chưa có kết quả thực nghiệm đủ căn cứ để kết luận mô hình nào phù hợp hơn.
-
-### 8.2. Đề xuất Hệ thống Baseline Công bằng (EXP-02 & SIG-AI-02-RQ-06)
-
-Để đánh giá mức đóng góp của mô hình học sâu, đề xuất triển khai tối thiểu hai phương pháp Baseline. Các phương pháp cần được đánh giá trên cùng tập Test, cùng bộ nhãn và cùng phạm vi dữ liệu.
-
-1. **Baseline 1 (Keyword & Rule Engine):**
-
-   Sử dụng tập quy tắc Regex và phương pháp khớp từ khóa để đối chiếu điều khoản hợp đồng với điều kiện trong Playbook.
-
-   Ví dụ: Kiểm tra sự xuất hiện và khác biệt của các giá trị như thời hạn thanh toán, tỷ lệ phần trăm hoặc điều kiện chấm dứt hợp đồng.
-
-   Đây là phương pháp đối chứng dựa trên quy tắc, không yêu cầu huấn luyện mô hình học máy.
-
-2. **Baseline 2 (Frozen Encoder + Trained Classification Head):**
-
-   Sử dụng mô hình pretrained làm Encoder và đóng băng trọng số của Encoder. Chỉ huấn luyện Classification Head trên tập Train đã được gán nhãn.
-
-   Phương pháp này giúp đánh giá khả năng phân loại khi chỉ huấn luyện lớp đầu ra, từ đó so sánh với phương án fine-tune toàn bộ Backbone.
-
-#### Nguyên tắc so sánh
-
-- Sử dụng cùng tập dữ liệu Train, Validation và Test.
-- Sử dụng cùng hệ thống nhãn và quy tắc tiền xử lý.
-- Báo cáo Macro-F1, Precision, Recall và F1-score theo từng nhãn.
-- Ghi nhận thời gian suy luận và tài nguyên tính toán.
-- Không sử dụng tập Test để điều chỉnh tham số hoặc lựa chọn mô hình.
-
-**Trạng thái tại G0:** Đây là hai phương án Baseline được đề xuất. Chưa có kết quả chạy thực nghiệm được xác nhận.
-
-### 8.3. Đề xuất Hệ thống Ablation Study (EXP-03 & SIG-AI-02-RQ-06)
-
-Ablation Study được đề xuất nhằm đánh giá mức đóng góp của từng thành phần kỹ thuật trong mô hình SIG-AI-02. Các thí nghiệm cần sử dụng cùng tập dữ liệu và điều kiện đánh giá để bảo đảm khả năng so sánh.
-
-1. **Ablation 1 (Frozen Encoder + Head-only Training):**
-
-   Đóng băng toàn bộ trọng số Encoder của Backbone và chỉ huấn luyện Classification Head trên tập Train.
-
-   Mục đích: Đánh giá mức đóng góp của việc cập nhật trọng số Encoder so với phương án chỉ huấn luyện lớp phân loại.
-
-2. **Ablation 2 (Without Calibration):**
-
-   Loại bỏ bước hiệu chỉnh xác suất (Temperature Scaling Calibration), nhưng giữ nguyên kiến trúc mô hình và cơ chế Abstain.
-
-   Mục đích: Đánh giá ảnh hưởng của Calibration đến Expected Calibration Error (ECE) và độ tin cậy của xác suất dự đoán.
-
-3. **Ablation 3 (Without Abstain):**
-
-   Loại bỏ cơ chế Abstain Threshold, yêu cầu mô hình đưa ra dự đoán cho mọi mẫu.
-
-   Mục đích: Đánh giá ảnh hưởng của cơ chế Abstain đến tỷ lệ bao phủ (Coverage) và chất lượng dự đoán.
-
-#### Nguyên tắc thực hiện
-
-- Mỗi thí nghiệm chỉ thay đổi thành phần kỹ thuật đang được khảo sát.
-- Giữ nguyên dữ liệu, cách chia tập và các điều kiện đánh giá còn lại.
-- Ghi nhận Macro-F1, ECE và Coverage khi phù hợp với từng thí nghiệm.
-- Không sử dụng tập Test để lựa chọn cấu hình hoặc điều chỉnh tham số.
-
-**Trạng thái tại G0:** Ba phương án Ablation là thiết kế thực nghiệm đề xuất. Chưa có kết quả chạy thử được xác nhận.
-
----
-
-## 9. Đánh giá Chỉ số Chất lượng & Khả năng Đạt Ngưỡng
-
-### 9.1. Khung Chỉ số Đánh giá Kỹ thuật (SIG-AI-02-RQ-07 & Classification Standard)
-
-Việc đánh giá mô hình SIG-AI-02 được đề xuất dựa trên các chỉ số định lượng sau. Các ngưỡng dưới đây là mục tiêu đánh giá cần được đối chiếu với yêu cầu dự án và xác nhận trong quá trình nghiệm thu, không phải kết quả thực nghiệm đã đạt được.
-
-1. **Macro-F1 Score (Chỉ số chính):**
-
-   Đánh giá hiệu năng trung bình giữa bốn nhãn, trong đó mỗi nhãn có trọng số như nhau.
-
-   \[
-   Macro\text{-}F1 = \frac{1}{C}\sum_{c=1}^{C}F1_c
-   \]
-
-   **Ngưỡng mục tiêu:** Macro-F1 ≥ 0,75.
-
-2. **Recall theo từng nhãn (Per-class Recall):**
-
-   Đánh giá khả năng nhận diện đầy đủ các mẫu thuộc từng nhãn.
-
-   \[
-   Recall_c = \frac{TP_c}{TP_c + FN_c}
-   \]
-
-   **Ngưỡng mục tiêu:** Recall ≥ 0,60 đối với từng nhãn `compliant`, `deviation`, `missing` và `insufficient-context`.
-
-3. **Mức cải thiện so với Baseline (Delta Improvement):**
-
-   So sánh Macro-F1 của mô hình đề xuất với Baseline có kết quả tốt nhất trên cùng tập Test.
-
-   **Ngưỡng mục tiêu đề xuất:**
-
-   \[
-   Macro\text{-}F1_{Proposed} - Macro\text{-}F1_{Baseline} \ge 0,05
-   \]
-
-   Tương ứng mức cải thiện tối thiểu 5 điểm phần trăm.
-
-4. **Sai số hiệu chỉnh kỳ vọng (Expected Calibration Error - ECE):**
-
-   Đánh giá mức độ phù hợp giữa xác suất dự đoán và độ chính xác thực tế của mô hình.
-
-   \[
-   ECE = \sum_{m=1}^{M}\frac{|B_m|}{N}
-   |acc(B_m)-conf(B_m)|
-   \]
-
-   Trong đó M là số khoảng xác suất, N là tổng số mẫu, acc là độ chính xác thực tế và conf là độ tin cậy trung bình của các dự đoán trong mỗi khoảng.
-
-   **Ngưỡng mục tiêu:** ECE ≤ 0,10 với M = 10 khoảng xác suất.
-
-#### Nguyên tắc báo cáo
-
-- Báo cáo kết quả tổng thể và kết quả riêng theo từng nhãn.
-- Ghi rõ tập dữ liệu và phiên bản mô hình được sử dụng.
-- Không kết luận mô hình đạt ngưỡng khi chưa có kết quả đánh giá trên tập Test độc lập.
-- Trường hợp không đạt ngưỡng, cần ghi nhận nguyên nhân và đề xuất phương án cải thiện.
-
-**Trạng thái tại G0:** Các chỉ số và ngưỡng trên là tiêu chí đánh giá mục tiêu. Chưa có kết quả thực nghiệm được xác nhận.
-
-### 9.2. Đánh giá Tính Khả thi Kỹ thuật về Khả năng Đạt Ngưỡng
-
-Hiện chưa đủ bằng chứng thực nghiệm để khẳng định SIG-AI-02 có thể đạt các ngưỡng tại mục 9.1. Các kết quả từ bộ dữ liệu và nghiên cứu quốc tế chỉ có giá trị tham khảo về phương pháp; không thể chuyển trực tiếp thành dự báo hiệu năng cho dữ liệu hợp đồng tiếng Việt của dự án.
-
-Các yếu tố ảnh hưởng đến khả năng đạt ngưỡng gồm:
-
-- **Quy mô và độ phủ dữ liệu:** Cần có đủ mẫu đại diện cho bốn nhãn và các dạng điều khoản trong Playbook.
-- **Chất lượng gán nhãn:** Nhãn cần nhất quán, có hướng dẫn rõ ràng và có quy trình phân xử các trường hợp bất đồng.
-- **Mức độ tương đồng miền dữ liệu:** Dữ liệu huấn luyện cần phản ánh ngôn ngữ, cấu trúc và cách diễn đạt trong hợp đồng tiếng Việt thực tế.
-- **Khả năng tổng quát hóa:** Cần đánh giá trên các hợp đồng hoặc mẫu văn bản không xuất hiện trong tập Train.
-- **Tài nguyên tính toán:** Thời gian huấn luyện, bộ nhớ và khả năng xử lý văn bản dài cần được đo bằng thử nghiệm thực tế.
-
-Do chưa có bộ dữ liệu tiếng Việt đã được xác nhận, chưa có kết quả chia tập và chưa thực hiện huấn luyện/đánh giá, khả năng đạt Macro-F1 ≥ 0,75, Recall từng nhãn ≥ 0,60 và ECE ≤ 0,10 hiện được xếp là **chưa đủ bằng chứng để kết luận**.
-
-**Kết luận tại G0:** Mục tiêu kỹ thuật có thể tiếp tục được khảo sát, nhưng chỉ được xác nhận sau khi hoàn thành dữ liệu, gán nhãn, thực nghiệm Baseline và đánh giá trên tập Test độc lập. Không suy ra một mức Macro-F1 cụ thể chỉ từ kết quả của bộ dữ liệu quốc tế.
-
----
-
-## 10. Khảo sát Hạ tầng Phần cứng, Thời gian & Vận hành Nội bộ
-
-### 10.1. Đánh giá Môi trường Phần cứng Nội bộ Hiện có
-
-Thông tin dưới đây ghi nhận cấu hình máy tính được khảo sát ngày 21/12/2026. Đây là cấu hình thiết bị hiện có tại thời điểm khảo sát, chưa được xác nhận là máy chủ triển khai hoặc máy huấn luyện chính thức của SIG-AI-02.
-
-| Thông số phần cứng | Cấu hình ghi nhận | Đánh giá sơ bộ |
-|---|---|---|
-| **Bộ xử lý (CPU)** | Intel Core i3-1125G4 (4 cores, 8 threads, 2.0GHz) | Có thể phục vụ các tác vụ xử lý dữ liệu và kiểm thử logic ở quy mô nhỏ. |
-| **Bộ nhớ (RAM)** | 12 GB DDR4 | Có thể chạy các thành phần ứng dụng cơ bản, nhưng cần theo dõi mức sử dụng bộ nhớ khi chạy đồng thời Odoo, PostgreSQL và mô hình AI. |
-| **Đồ họa (GPU / VRAM)** | GPU tích hợp Intel UHD Graphics, bộ nhớ dùng chung khoảng 5.9 GB; không có GPU rời. | Hạn chế đối với việc huấn luyện hoặc fine-tune mô hình Transformer. Cần thử nghiệm và đo tài nguyên trước khi quyết định khả năng thực hiện trên thiết bị này. |
-| **Ổ cứng (Storage)** | Dung lượng trống ghi nhận khoảng 89 GB. | Cần kiểm tra thêm dung lượng thực tế dành cho dữ liệu, checkpoint, môi trường phần mềm và bản sao lưu. |
-
-**Nhận xét sơ bộ:**
-
-- Thiết bị hiện tại phù hợp hơn với việc phát triển, kiểm thử ứng dụng và thử nghiệm suy luận ở quy mô nhỏ.
-- Việc fine-tune PhoBERT hoặc XLM-R trên thiết bị này có rủi ro về thời gian xử lý và bộ nhớ. Chưa có số đo thực nghiệm để kết luận thiết bị không thể thực hiện.
-- Cần khảo sát thêm máy có GPU phù hợp hoặc môi trường huấn luyện được dự án cho phép.
-- Chưa chốt cấu hình phần cứng huấn luyện chính thức và chưa có số liệu benchmark về thời gian huấn luyện, mức sử dụng RAM/VRAM.
-
-**Kết luận:** Cấu hình hiện tại chỉ được xem là môi trường khảo sát ban đầu. Khả năng đáp ứng huấn luyện và vận hành SIG-AI-02 cần được xác nhận bằng thử nghiệm thực tế và quyết định tại G0.
-
-### 10.2. Ranh giới Vận hành Offline và An toàn Nghiệp vụ (SYS-01..04 & LOCAL-01..03)
-
-1. **Ranh giới dữ liệu và kết nối bên ngoài:**
-   - Môi trường Inference chính thức dự kiến vận hành nội bộ, không gửi nội dung hợp đồng hoặc dữ liệu người ký đến các Cloud API bên thứ ba.
-   - Việc sử dụng Google Colab, Kaggle hoặc dịch vụ Cloud khác cho mục đích thử nghiệm/huấn luyện chỉ được xem xét với dữ liệu công khai, dữ liệu tổng hợp đã được kiểm tra quyền sử dụng hoặc dữ liệu đã được phê duyệt rõ ràng.
-   - Không tải dữ liệu hợp đồng nội bộ, dữ liệu cá nhân hoặc thông tin mật lên môi trường Cloud khi chưa có phê duyệt về bảo mật và quyền xử lý dữ liệu.
-   - Nếu yêu cầu Air-gapped áp dụng cho toàn bộ vòng đời dữ liệu, việc huấn luyện phải sử dụng hạ tầng nội bộ được phê duyệt thay vì dịch vụ Cloud.
-
-2. **Giới hạn quyền hạn nghiệp vụ (Business Guardrail):**
-   - AI-02 chỉ đóng vai trò **Trợ lý Gợi ý (Proposal Engine)**, hỗ trợ phát hiện và phân loại sai khác giữa điều khoản hợp đồng và Playbook.
-   - AI-02 không tự động hủy hoặc từ chối hợp đồng, không tự ý sửa đổi chứng từ gốc và không thay thế quyết định của người có thẩm quyền.
-   - Kết quả AI cần được người dùng có quyền xem xét trước khi được sử dụng trong quy trình nghiệp vụ.
-   - AI-02 không đưa ra tư vấn pháp lý tự động hoặc khẳng định tính hợp pháp của hợp đồng.
-
-3. **Xử lý sự cố và tính liên tục của hệ thống:**
-   - Mỗi yêu cầu xử lý cần có mã định danh để hỗ trợ theo dõi và hạn chế xử lý trùng lặp.
-   - Khi Job AI gặp Timeout, lỗi tài nguyên hoặc lỗi xử lý, hệ thống cần ghi nhận trạng thái lỗi, mã theo dõi và thông tin phục vụ kiểm tra.
-   - Lỗi của AI-02 không được làm gián đoạn chức năng xem hợp đồng và luồng ký gốc của Odoo.
-   - Cơ chế Retry cần có giới hạn và kiểm soát để tránh tạo ra kết quả hoặc tác vụ trùng lặp.
-
-**Trạng thái tại G0:** Đây là các nguyên tắc vận hành và an toàn được đề xuất. Cơ chế kỹ thuật cụ thể, quyền truy cập, chính sách lưu log và cấu hình triển khai cần được xác nhận trong các bước thiết kế và triển khai tiếp theo.
-
----
-
-## 11. Đề xuất Kết luận Go/No-Go G0 & Các Điều kiện Bổ sung
-
-### 11.1. Đề xuất Kết luận Cổng G0
-
-Dựa trên phạm vi khảo sát và các bằng chứng hiện có tại thời điểm lập tài liệu, SIG-AI-02 chưa đủ điều kiện để xác nhận khả năng triển khai chính thức tại G0.
-
-Các vấn đề còn cần làm rõ gồm:
-
-- **Dữ liệu:** Chưa có bộ dữ liệu hợp đồng tiếng Việt được xác nhận đầy đủ về nguồn gốc, quyền sử dụng, quy mô và mức độ đại diện.
-- **Gán nhãn:** Cần hoàn thiện hướng dẫn gán nhãn, quy trình kiểm tra chất lượng và phân xử các trường hợp bất đồng.
-- **Thực nghiệm:** Chưa có kết quả Baseline, huấn luyện mô hình và đánh giá trên tập Test độc lập.
-- **Hạ tầng:** Chưa chốt môi trường huấn luyện chính thức và chưa có số liệu benchmark.
-- **Quản trị:** Cần xác nhận các quyết định chính sách G0 liên quan đến phạm vi, quyền sử dụng dữ liệu và giới hạn vận hành AI-02.
-
-**Kết luận đề xuất tại thời điểm khảo sát: PENDING G0 / CHƯA ĐỦ BẰNG CHỨNG ĐỂ GO.**
-
-Đây là trạng thái đề xuất của tài liệu PMP-48, không thay thế quyết định phê duyệt chính thức của người có thẩm quyền hoặc nhóm dự án.
-
-Chỉ xem xét chuyển sang trạng thái GO khi các điều kiện dữ liệu, gán nhãn, thực nghiệm, hạ tầng và chính sách liên quan được xác nhận bằng bằng chứng phù hợp.
-
-### 11.2. Điều kiện Cần bổ sung để Chuyển Cổng PASSED tại G1/G2
-
-Để nhiệm vụ SIG-AI-02 được xem xét chuyển sang giai đoạn thực nghiệm và huấn luyện (G1/G2), cần hoàn thiện và xác nhận các điều kiện sau:
-
-1. **Thu thập và gán nhãn dữ liệu:**
-   - Xây dựng bộ dữ liệu Clause–Policy tiếng Việt đáp ứng quy mô và yêu cầu chất lượng theo SIG-AI-02-RQ-03 và DATA-04.
-   - Mục tiêu quy mô dữ liệu tối thiểu 2.000 đối tượng độc lập cần được đối chiếu với định nghĩa đơn vị dữ liệu và phạm vi áp dụng trong chuẩn DATA-04.
-   - Thực hiện gán nhãn độc lập tối thiểu 20% mẫu theo DATA-02, có hướng dẫn gán nhãn và quy trình phân xử bất đồng.
-   - Báo cáo mức độ nhất quán giữa người gán nhãn bằng phương pháp phù hợp. Không mặc định ngưỡng Kappa ≥ 0,70 nếu chưa được quy định hoặc phê duyệt.
-
-2. **Xác nhận Playbook và phạm vi nghiệp vụ:**
-   - Xác nhận nguồn gốc, phiên bản và trạng thái phê duyệt của các Playbook được sử dụng.
-   - Đối chiếu nội dung Playbook với phạm vi SIG-AI-02 và các quyết định chính sách liên quan trong PMP-56.
-   - Số lượng Playbook cần sử dụng phải căn cứ vào phạm vi nghiệp vụ đã được phê duyệt, không mặc định bắt buộc có đúng 3 bộ.
-
-3. **Xác nhận hạ tầng huấn luyện và kiểm thử:**
-   - Lựa chọn môi trường huấn luyện phù hợp với kiến trúc mô hình và quy mô dữ liệu.
-   - Đo và ghi nhận CPU, RAM, GPU/VRAM, thời gian huấn luyện và khả năng xử lý văn bản dài.
-   - Chưa cố định yêu cầu GPU VRAM ≥ 16GB khi chưa có kết quả benchmark hoặc căn cứ kỹ thuật được phê duyệt.
-   - Xác nhận môi trường Inference đáp ứng yêu cầu vận hành nội bộ và bảo vệ dữ liệu.
-
-4. **Hoàn thành thực nghiệm và đánh giá:**
-   - Xây dựng và chạy các Baseline theo kế hoạch thực nghiệm.
-   - Đánh giá mô hình trên tập Test độc lập, bảo đảm không rò rỉ dữ liệu giữa các tập.
-   - Báo cáo Macro-F1, Recall từng nhãn, ECE và các chỉ số liên quan theo mục 9.1.
-   - Lưu lại phiên bản dữ liệu, cấu hình mô hình, kết quả thực nghiệm và bằng chứng đánh giá để phục vụ truy vết.
-
-**Nguyên tắc chuyển cổng:** Chỉ đề xuất chuyển sang G1/G2 khi các điều kiện liên quan đã có bằng chứng xác nhận và được người có thẩm quyền xem xét. Các ngưỡng hoặc yêu cầu chưa được phê duyệt phải được ghi nhận là nội dung cần quyết định, không tự chuyển thành điều kiện bắt buộc.
-
----
-
-## 12. Bàn giao mã nguồn, Branch/PR và truy vết Jira (PMP-48)
-
-### 12.1. Thông tin nhiệm vụ
-
-- **Mã nhiệm vụ Jira:** `PMP-48`.
-- **Tên nhiệm vụ:** Khảo sát nguồn dữ liệu và đánh giá tính khả thi tại G0 của chức năng SIG-AI-02.
-- **Tệp bàn giao chính:** `PMP-48-AI02-Feasibility.md`.
-- **Vị trí dự kiến trong repository:** `docs/SRS/PMP-48-AI02-Feasibility.md`.
-
-### 12.2. Quản lý mã nguồn
-
-Tài liệu được quản lý bằng Git để bảo đảm khả năng theo dõi và rà soát thay đổi.
-
-Các thông tin sau được cập nhật theo trạng thái thực tế khi thực hiện bàn giao:
-
-| Thành phần | Thông tin |
+| Trường | Ý nghĩa |
 |---|---|
-| Branch | Cập nhật theo branch thực tế chứa thay đổi PMP-48 |
-| Commit | Ghi nhận mã commit sau khi hoàn tất commit |
-| Pull Request | Bổ sung liên kết PR sau khi tạo |
-| Repository | Repository dự án CNPM 2026 - Odoo ERP |
+| `Contract_ID` | Định danh hợp đồng nguồn |
+| `Source_ID` | Định danh nguồn gốc tài liệu |
+| `Template_ID` | Định danh mẫu hợp đồng nếu có |
+| `Playbook_ID` | Định danh Playbook |
+| `Playbook_Version` | Phiên bản Playbook |
+| `PolicyCondition_ID` | Điều kiện được đối chiếu |
+| `Clause_ID` | Điều khoản tương ứng, có thể rỗng nếu thiếu |
+| `Label` | Nhãn kết quả |
+| `Rationale` | Lý do gán nhãn |
+| `Clause_Span` | Vị trí bằng chứng trong hợp đồng |
+| `Policy_Span` | Vị trí điều kiện trong Playbook |
+| `Source_Permission` | Căn cứ quyền sử dụng |
+| `Data_Version` | Phiên bản dữ liệu |
+| `SHA256` | Hash kiểm tra tính toàn vẹn |
 
-Không sử dụng tên branch, mã commit hoặc liên kết PR chưa được xác minh.
+**Nguyên tắc độc lập:**
 
-### 12.3. Truy vết Jira và quy trình review
+1. Không mặc định mỗi cặp Clause–Policy từ cùng một hợp đồng là một đối tượng độc lập.
+2. Các bản sao, thay đổi định dạng, paraphrase hoặc biến thể từ cùng một hợp đồng gốc không được tự động tính thành mẫu mới.
+3. Các mẫu cùng `Source_ID` hoặc `Template_ID` cần được xem xét chung khi chia tập.
+4. Việc tính số lượng đối tượng hợp lệ phải căn cứ vào định nghĩa DATA-04 được xác nhận.
+5. Mỗi mẫu phải có nguồn, quyền sử dụng, phiên bản và bằng chứng truy vết.
 
-Nhiệm vụ `PMP-48` được liên kết với tài liệu bàn giao thông qua Jira Issue tương ứng.
+**Điểm cần xác nhận:** Định nghĩa trên là phương án vận hành đề xuất. Cần đối chiếu chính xác với định nghĩa “independent object” trong DATA-04 trước khi chính thức chốt số lượng dataset. Không tự khẳng định 2.000 cặp Clause–Policy đồng nghĩa với 2.000 đối tượng độc lập.
 
-Sau khi hoàn tất cập nhật mã nguồn:
+### 5.2. Khảo sát dataset công khai
 
-- Commit các thay đổi thuộc phạm vi PMP-48 trên branch phù hợp.
-- Push branch lên repository.
-- Tạo Pull Request và liên kết PR vào Jira Issue `PMP-48`.
-- Reviewer kiểm tra nội dung, tính nhất quán và bằng chứng bàn giao.
-- Chỉ chuyển nhiệm vụ sang trạng thái `Done` sau khi đáp ứng yêu cầu review và được người có thẩm quyền xác nhận.
+| Dataset | Quy mô và nội dung | Mức độ phù hợp | Hạn chế |
+|---|---|---|---|
+| ContractNLI | 607 NDA, 17 giả thuyết; bài toán NLI trên hợp đồng và xác định evidence span | Cao về phương pháp đối chiếu hợp đồng – điều kiện | Tiếng Anh, 3 nhãn NLI, không tương đương trực tiếp 4 nhãn của dự án |
+| MAUD v1 | 152 hợp đồng M&A, 92 câu hỏi, hơn 47.000 nhãn/annotations | Hữu ích cho đọc hiểu điều khoản và cấu trúc câu hỏi nghiệp vụ | Tiếng Anh, tập trung M&A, không trực tiếp tương đương bài toán Clause–Playbook tiếng Việt |
+| CUAD v1 | 510 hợp đồng thương mại, 41 loại điều khoản, hơn 13.000 nhãn | Hữu ích cho nhận diện và trích xuất điều khoản | Chủ yếu là bài toán extraction, không trực tiếp giải quyết đối chiếu với Playbook |
+| Hợp đồng và Playbook nội bộ | Chưa có mẫu tiếng Việt được xác minh trong phạm vi khảo sát | Phù hợp nhất với nghiệp vụ đích | Thiếu dữ liệu, quyền sử dụng và nhãn đã kiểm tra |
+| Dữ liệu tổng hợp | Có thể tạo tình huống bổ sung phục vụ phát triển | Hữu ích cho stress test và phát triển ban đầu | Không được tự xem là dữ liệu Test độc lập hoặc thay thế dữ liệu thực tế |
 
-### 12.4. Trạng thái bàn giao
+**Nguồn tham khảo chính thức:**
 
-Tài liệu này là báo cáo khảo sát và đánh giá tính khả thi tại G0 cho SIG-AI-02. Các kết luận và tiêu chí đề xuất trong báo cáo cần được đối chiếu với dữ liệu, chính sách và quyết định G0 chính thức trước khi triển khai tiếp.
+- ContractNLI – Stanford: https://stanfordnlp.github.io/contract-nli/
+- ContractNLI – Findings of EMNLP 2021: https://aclanthology.org/2021.findings-emnlp.164/
+- MAUD v1 – Zenodo: https://zenodo.org/records/7500064
+- MAUD – The Atticus Project: https://www.atticusprojectai.org/maud/
+- CUAD – The Atticus Project: https://www.atticusprojectai.org/cuad/
 
-Trạng thái branch, commit và Pull Request được cập nhật theo kết quả thực tế của quá trình bàn giao.
+**Căn cứ giấy phép:**
+
+- MAUD v1 và CUAD được Atticus Project công bố theo CC BY 4.0. Khi sử dụng phải lưu nguồn, phiên bản và tuân thủ điều kiện ghi công.
+- ContractNLI có điều khoản sử dụng dataset riêng. Không tự ghi CC BY 4.0 cho ContractNLI; cần kiểm tra và lưu lại điều khoản sử dụng đi kèm dataset trước khi đưa vào pipeline.
+- Quyền sử dụng dữ liệu công khai không đồng nghĩa với quyền sử dụng dữ liệu hợp đồng nội bộ của dự án.
+- Trước khi đưa bất kỳ dữ liệu nào vào huấn luyện, phải kiểm tra giấy phép, điều khoản sử dụng, nguồn gốc và quyền xử lý.
+
+### 5.3. Đánh giá DATA-04 và phương án phân bổ dữ liệu
+
+Theo nội dung review PMP-48, các chỉ tiêu cần đối chiếu gồm:
+
+- Tối thiểu 2.000 đối tượng độc lập.
+- Tối thiểu 100 đối tượng cho mỗi lớp.
+- Tối thiểu 30 đối tượng mỗi lớp trong tập Test.
+
+Bốn nhãn đầu ra được sử dụng trong thiết kế SIG-AI-02:
+
+| Nhãn | Định nghĩa nghiệp vụ |
+|---|---|
+| `compliant` | Điều khoản phù hợp với điều kiện trong Playbook đã duyệt |
+| `deviation` | Điều khoản tồn tại nhưng có nội dung khác hoặc vi phạm điều kiện trong Playbook |
+| `missing` | Không tìm thấy điều khoản bắt buộc sau khi đã kiểm tra phạm vi hợp đồng và phụ lục |
+| `insufficient-context` | Thiếu tài liệu, ngữ cảnh hoặc thông tin cần thiết để đưa ra kết luận đáng tin cậy |
+
+Bốn nhãn trên là **nhãn đầu ra của bài toán**, không phải bốn loại hợp đồng. Cần phân biệt chúng với nhóm nghiệp vụ hoặc loại hợp đồng dùng để kiểm tra độ bao phủ dữ liệu.
+
+#### Phương án phân bổ mục tiêu
+
+Để tránh trường hợp có đủ tổng số mẫu nhưng thiếu mẫu ở một nhãn, đề xuất phân bổ cân bằng như sau:
+
+| Nhãn | Tổng mục tiêu | Train 70% | Validation 15% | Test 15% |
+|---|---:|---:|---:|---:|
+| `compliant` | 500 | 350 | 75 | 75 |
+| `deviation` | 500 | 350 | 75 | 75 |
+| `missing` | 500 | 350 | 75 | 75 |
+| `insufficient-context` | 500 | 350 | 75 | 75 |
+| **Tổng** | **2.000** | **1.400** | **300** | **300** |
+
+Phương án này đáp ứng về mặt số học các mức mục tiêu 2.000 tổng thể, 100 mỗi lớp và 30 mỗi lớp Test.
+
+Tuy nhiên:
+
+- Đây là **phân bổ mục tiêu đề xuất**, không phải số liệu dữ liệu đã thu thập.
+- Không được chia nhỏ các nhóm nguồn chỉ để đạt đủ số lượng từng tập.
+- Nếu Group Splitting làm cho phân bố thực tế khác bảng, phải báo cáo chênh lệch và xin xác nhận phương án xử lý.
+- Không được kết luận DATA-04 đạt chỉ vì tổng Test có 300 mẫu; phải kiểm tra riêng từng lớp.
+- Cần xác nhận liệu DATA-04 có yêu cầu bổ sung về nhóm nghiệp vụ, loại hợp đồng hoặc tiêu chí độc lập khác hay không.
+
+### 5.4. Gap Analysis
+
+| Chỉ tiêu | Mục tiêu | Hiện trạng khảo sát | Khoảng thiếu |
+|---|---:|---:|---|
+| Đối tượng độc lập | 2.000 | 0 mẫu tiếng Việt được xác minh | 2.000 |
+| `compliant` | 500 theo phương án đề xuất | Chưa có dữ liệu được xác minh | Chưa đáp ứng |
+| `deviation` | 500 theo phương án đề xuất | Chưa có dữ liệu được xác minh | Chưa đáp ứng |
+| `missing` | 500 theo phương án đề xuất | Chưa có dữ liệu được xác minh | Chưa đáp ứng |
+| `insufficient-context` | 500 theo phương án đề xuất | Chưa có dữ liệu được xác minh | Chưa đáp ứng |
+| Test từng lớp | Tối thiểu 30/lớp | Chưa có Test độc lập | Chưa đáp ứng |
+| Quyền sử dụng | Có căn cứ cho từng nguồn | Chưa có bộ dữ liệu nội bộ được xác nhận | Pending |
+
+**Kết luận:** Dataset công khai có giá trị tham khảo phương pháp và hỗ trợ phát triển, nhưng không chứng minh dự án đã có đủ 2.000 đối tượng hợp lệ theo yêu cầu DATA-04. Dữ liệu nội bộ tiếng Việt vẫn là khoảng thiếu quan trọng.
+
+---
+
+## 6. Quy trình gán nhãn và kiểm soát chất lượng
+
+### 6.1. Schema nhãn
+
+Mỗi mẫu cần có tối thiểu:
+
+- Input Clause và Policy Condition.
+- Nhãn cuối cùng.
+- Lý do gán nhãn.
+- Bằng chứng trong hợp đồng.
+- Bằng chứng trong Playbook.
+- Người gán nhãn và thời điểm gán.
+- Phiên bản Labeling Guideline.
+- Trạng thái xác nhận hoặc phân xử.
+
+Không được suy ra nhãn chuẩn từ kết quả dự đoán của mô hình.
+
+### 6.2. Kiểm tra nhãn chủ quan
+
+Đề xuất quy trình:
+
+1. Hai người gán nhãn độc lập trên một tập mẫu được chọn.
+2. Không để người gán nhãn nhìn thấy kết quả của người còn lại trước khi hoàn tất.
+3. Tính tỷ lệ đồng thuận và Cohen’s Kappa đối với dữ liệu phân loại phù hợp.
+4. Lưu danh sách mẫu bất đồng.
+5. Chuyển mẫu bất đồng cho người có chuyên môn xem xét.
+6. Cập nhật Labeling Guideline đối với trường hợp dễ nhầm lẫn.
+
+Công thức Cohen’s Kappa:
+
+\[
+\kappa = \frac{P_o-P_e}{1-P_e}
+\]
+
+Trong đó:
+
+- \(P_o\): tỷ lệ đồng thuận quan sát.
+- \(P_e\): tỷ lệ đồng thuận kỳ vọng do ngẫu nhiên.
+
+Tỷ lệ 20% gán nhãn kép được giữ như phương án kiểm soát chất lượng đề xuất từ bản gốc, nhưng cần đối chiếu DATA-02 trước khi xem là yêu cầu bắt buộc. Với dataset mục tiêu 2.000 mẫu, 20% tương ứng 400 mẫu.
+
+Không tự đặt ngưỡng Kappa bắt buộc 0,70 nếu chưa có căn cứ trong chuẩn hoặc quyết định của Leader.
+
+**Trạng thái G0:** Chưa có kết quả Kappa thực tế vì chưa có dataset tiếng Việt được gán nhãn độc lập.
+
+---
+
+## 7. Phương án chia dữ liệu và phòng chống rò rỉ
+
+### 7.1. Group Splitting
+
+Đề xuất chia dữ liệu theo tỷ lệ mục tiêu:
+
+- Train: 70%.
+- Validation: 15%.
+- Test: 15%.
+
+Khóa nhóm cần xem xét:
+
+- `Contract_ID`: hợp đồng nguồn.
+- `Source_ID`: nguồn tài liệu.
+- `Template_ID`: mẫu hợp đồng.
+- `Playbook_ID` và `Playbook_Version`: phiên bản điều kiện đối chiếu.
+
+Các mẫu có quan hệ nguồn gốc phải được gom nhóm trước khi chia. Không để bản sao hoặc biến thể gần giống của cùng một hợp đồng xuất hiện đồng thời trong Train và Test.
+
+Việc chọn Group Key cuối cùng phải dựa trên cấu trúc dataset và định nghĩa độc lập được xác nhận.
+
+### 7.2. Kiểm soát Leakage
+
+1. Deduplication trước khi chia dữ liệu.
+2. Sử dụng SHA-256 để kiểm tra tệp và snapshot dữ liệu.
+3. Kiểm tra trùng lặp chính xác và, khi có điều kiện, kiểm tra văn bản gần giống.
+4. Chia nhóm nguồn trước khi thực hiện augmentation hoặc paraphrasing.
+5. Chỉ fit các bước tiền xử lý có học tham số trên Train.
+6. Không dùng Test để điều chỉnh threshold, hyperparameter hoặc checkpoint.
+7. Lưu manifest của từng tập.
+8. Khóa Test sau khi xác nhận phân chia.
+9. Lưu phiên bản dataset, script chia dữ liệu và seed.
+10. Kiểm tra không có Group Key trùng giữa Train, Validation và Test.
+
+### 7.3. Manifest đề xuất
+
+| Trường | Ý nghĩa |
+|---|---|
+| `Sample_ID` | Mã mẫu |
+| `Contract_ID` | Mã hợp đồng |
+| `Source_ID` | Nguồn gốc |
+| `Template_ID` | Mẫu văn bản |
+| `Playbook_Version` | Phiên bản Playbook |
+| `Label` | Nhãn |
+| `Split` | Train/Validation/Test |
+| `SHA256` | Hash dữ liệu |
+| `Permission_Status` | Trạng thái quyền sử dụng |
+| `Dataset_Version` | Phiên bản dataset |
+
+**Trạng thái G0:** Đây là phương án thiết kế; chưa có manifest hoặc kết quả audit leakage thực tế.
+
+---
+
+## 8. Kiến trúc mô hình, Baseline, Ablation và protocol thực nghiệm
+
+### 8.1. Phương án mô hình tự huấn luyện
+
+Bài toán được đề xuất theo hướng Clause–Policy Pair Classification, tham khảo Natural Language Inference.
+
+**Input:**
+
+- Clause trong hợp đồng.
+- Policy Condition trong Playbook.
+- Thông tin loại hợp đồng và phiên bản Playbook khi được phép sử dụng.
+
+**Output:**
+
+- Một trong bốn nhãn nghiệp vụ.
+- Confidence Score.
+- Source Clause Span.
+- Policy Span.
+- Rationale.
+- Trạng thái Abstain nếu không đủ điều kiện kết luận.
+
+#### Backbone ứng viên
+
+| Mô hình | Đặc điểm | Đánh giá |
+|---|---|---|
+| PhoBERT | Mô hình pretrained chuyên cho tiếng Việt | Ứng viên phù hợp để khảo sát dữ liệu tiếng Việt; cần kiểm tra license, giới hạn đầu vào và tài nguyên |
+| XLM-RoBERTa | Mô hình pretrained đa ngôn ngữ | Ứng viên đối chứng; cần kiểm tra hiệu năng thực tế trên hợp đồng tiếng Việt |
+
+Chưa chốt mô hình chính thức tại G0. Việc lựa chọn phải căn cứ vào thực nghiệm cùng dữ liệu, cùng split và cùng tiêu chí đánh giá.
+
+Không được coi việc tải pretrained model là hoàn thành yêu cầu tự học. Giai đoạn huấn luyện phải có mã train, cấu hình, loss, seed, checkpoint/adapter và checksum chứng minh trọng số đã thay đổi.
+
+### 8.2. Baseline
+
+**Baseline 1 – Keyword & Rule Engine**
+
+- Dùng Regex và quy tắc đối chiếu từ khóa.
+- Kiểm tra các giá trị như thời hạn, tỷ lệ phần trăm, nghĩa vụ, điều kiện chấm dứt và các cụm từ quan trọng.
+- Không yêu cầu huấn luyện mô hình.
+- Mục đích: tạo mốc so sánh đơn giản, dễ giải thích.
+
+**Baseline 2 – Frozen Encoder + Trained Classification Head**
+
+- Sử dụng pretrained encoder.
+- Đóng băng trọng số encoder.
+- Chỉ huấn luyện classification head.
+- Mục đích: đánh giá hiệu năng khi không cập nhật trọng số backbone.
+
+Hai Baseline phải sử dụng cùng dữ liệu, cùng split, cùng target và cùng quy tắc đánh giá.
+
+### 8.3. Ablation Study
+
+Để không tính trùng cấu hình với Baseline 2, thiết kế Ablation được chỉnh như sau:
+
+**Ablation 1 – Without Domain Fine-tuning (Pending Design Confirmation)**
+
+- Chỉ được triển khai nếu phương pháp đề xuất có một bước domain fine-tuning riêng biệt so với Baseline 2.
+- Nếu cấu hình thực tế vẫn là Frozen Encoder + Trained Classification Head thì đó chính là Baseline 2, không được ghi nhận thành một thí nghiệm Ablation độc lập.
+- Trước khi chạy cần ghi rõ thành phần bị loại bỏ, cấu hình đối chứng và giả thuyết cần kiểm tra.
+
+**Ablation 2 – Without Calibration**
+
+- Giữ nguyên mô hình và dữ liệu.
+- Loại bỏ bước hiệu chỉnh xác suất.
+- So sánh ảnh hưởng đến ECE, Brier Score và độ tin cậy dự đoán.
+
+**Ablation 3 – Without Abstain**
+
+- Giữ nguyên mô hình.
+- Loại bỏ cơ chế từ chối dự đoán.
+- So sánh Coverage và chất lượng dự đoán so với mô hình có Abstain.
+
+Chỉ các thí nghiệm thực sự khác biệt về cấu hình mới được tính là Baseline hoặc Ablation riêng.
+
+### 8.4. Protocol EXP-01 đề xuất
+
+| Thành phần | Thiết kế đề xuất |
+|---|---|
+| Mục tiêu | Phân loại mức độ phù hợp giữa Clause và Policy Condition |
+| Input | Clause, Policy Condition, metadata hợp lệ |
+| Target | 4 nhãn nghiệp vụ |
+| Feature | Nội dung Clause, nội dung Policy, thông tin phiên bản và metadata đã được phép |
+| Cutoff | Snapshot dữ liệu và Playbook tại thời điểm đánh giá; không dùng thông tin phát sinh sau cutoff |
+| Split | Group Split 70/15/15 |
+| Hash | SHA-256 cho dataset, manifest, checkpoint và artifact |
+| Baseline 1 | Keyword & Rule Engine |
+| Baseline 2 | Frozen Encoder + Trained Classification Head |
+| Proposed Model | Fine-tune backbone theo thiết kế được chốt |
+| Ablation | Without Calibration; Without Abstain; Ablation 1 chỉ khi có cấu hình khác biệt được xác nhận |
+| Metric chính | Macro-F1 |
+| Metric phụ | Precision, Recall, F1 từng lớp, PR-AUC, Brier Score, ECE, Coverage |
+| Kiểm định | Confusion Matrix, CI 95%, hard slices |
+| Seed | Tối thiểu 3 seed khi quy trình có yếu tố ngẫu nhiên và tài nguyên cho phép |
+| Tuning | Chỉ sử dụng Train và Validation |
+| Test | Khóa trước khi đánh giá cuối cùng |
+| Reviewer | Reviewer/Leader được dự án chỉ định |
+| Deployment threshold | Chọn trên Validation, ghi rõ tiêu chí và được reviewer xác nhận |
+| Tái lập | Lưu mã nguồn, cấu hình, manifest, seed, checkpoint và môi trường |
+
+#### Không gian tuning đề xuất
+
+Các tham số cần khảo sát:
+
+- Learning rate.
+- Batch size.
+- Epoch.
+- Maximum sequence length.
+- Weight decay.
+- Warm-up ratio.
+- Classification threshold.
+- Calibration temperature.
+- Abstain threshold.
+
+Không điều chỉnh các tham số trên bằng tập Test.
+
+#### Ngân sách tài nguyên và thời gian
+
+Chưa có benchmark đủ căn cứ để đưa ra thời gian huấn luyện hoặc cấu hình GPU bắt buộc.
+
+Trước khi thực nghiệm cần:
+
+1. Xác định máy hoặc máy chủ được phép sử dụng.
+2. Ghi nhận CPU, RAM, GPU/VRAM và dung lượng lưu trữ.
+3. Chạy thử quy mô nhỏ để đo thời gian và mức tiêu thụ tài nguyên.
+4. Xác định giới hạn thời gian và số lần chạy được Leader chấp thuận.
+5. Ghi nhận cấu hình thực tế trong báo cáo thực nghiệm.
+
+Không mặc định Google Colab, Kaggle hoặc Cloud GPU là môi trường được phép.
+
+### 8.5. Quy tắc báo cáo kết quả
+
+Báo cáo thực nghiệm phải có:
+
+- Macro-F1 tổng thể.
+- Precision, Recall và F1 theo từng lớp.
+- Confusion Matrix.
+- CI 95%.
+- PR-AUC, đặc biệt đối với lớp hiếm.
+- Brier Score và ECE.
+- Coverage khi sử dụng Abstain.
+- Hard slices: phủ định kép, ngoại lệ, điều khoản tương đương, Playbook hết hiệu lực, thiếu ngữ cảnh và các trường hợp khó kết hợp.
+- Thời gian suy luận và mức sử dụng tài nguyên.
+- So sánh Baseline và Proposed Model trên cùng điều kiện.
+
+Nếu sử dụng Bootstrap để ước lượng CI 95%, phải lưu phương pháp lấy mẫu và seed. Không báo cáo số liệu giả định như kết quả thực tế.
+
+---
+
+## 9. Chỉ số chất lượng và khả năng đạt ngưỡng
+
+### 9.1. Các chỉ số chính
+
+**Macro-F1**
+
+\[
+Macro\text{-}F1=\frac{1}{C}\sum_{c=1}^{C}F1_c
+\]
+
+Mục tiêu đối chiếu: Macro-F1 ≥ 0,75.
+
+**Per-class Recall**
+
+\[
+Recall_c=\frac{TP_c}{TP_c+FN_c}
+\]
+
+Mục tiêu đối chiếu: Recall ≥ 0,60 cho từng nhãn.
+
+**Delta Improvement**
+
+\[
+\Delta F1=F1_{Proposed}-F1_{BestBaseline}
+\]
+
+Mục tiêu đối chiếu: cải thiện tối thiểu 0,05 nếu yêu cầu được xác nhận theo chuẩn.
+
+**Expected Calibration Error**
+
+\[
+ECE=\sum_{m=1}^{M}\frac{|B_m|}{N}|acc(B_m)-conf(B_m)|
+\]
+
+Mục tiêu đối chiếu: ECE ≤ 0,10 nếu xuất xác suất.
+
+Các ngưỡng trên là mục tiêu đánh giá theo yêu cầu được trích dẫn trong tài liệu dự án, không phải kết quả mô hình đã đạt.
+
+### 9.2. Đánh giá khả năng đạt ngưỡng
+
+Hiện chưa đủ bằng chứng để kết luận SIG-AI-02 có thể đạt các chỉ số mục tiêu vì:
+
+- Chưa có dataset tiếng Việt được xác nhận.
+- Chưa có nhãn chuẩn được kiểm tra chất lượng.
+- Chưa có manifest và split độc lập.
+- Chưa có Baseline chạy thực tế.
+- Chưa có checkpoint mô hình đã fine-tune.
+- Chưa có benchmark phần cứng.
+
+Dataset quốc tế chỉ giúp tham khảo phương pháp, không thể dùng để dự báo trực tiếp Macro-F1 trên dữ liệu hợp đồng tiếng Việt.
+
+**Kết luận:** Khả năng đạt ngưỡng kỹ thuật hiện ở trạng thái chưa đủ bằng chứng để kết luận.
+
+---
+
+## 10. Hạ tầng phần cứng và vận hành nội bộ
+
+### 10.1. Đánh giá phần cứng
+
+Bản gốc ghi nhận một cấu hình khảo sát gồm:
+
+| Thành phần | Thông tin được ghi trong bản gốc | Nhận xét |
+|---|---|---|
+| CPU | Intel Core i3-1125G4 | Có thể phục vụ phát triển và kiểm thử quy mô nhỏ |
+| RAM | 12 GB DDR4 | Cần theo dõi nếu chạy đồng thời Odoo, PostgreSQL và AI |
+| GPU | Intel UHD Graphics, bộ nhớ dùng chung | Không có GPU rời; cần benchmark trước khi kết luận khả năng fine-tune |
+| Storage | Khoảng 89 GB trống | Cần tính dung lượng dữ liệu, checkpoint, môi trường và backup |
+
+**Lưu ý:** Đây là cấu hình được ghi trong báo cáo gốc của Phúc, chưa được xác nhận là hạ tầng chính thức của dự án hoặc máy của Tuấn. Cần kiểm tra lại nguồn và thời điểm ghi nhận trước khi dùng làm căn cứ lựa chọn môi trường huấn luyện.
+
+Không kết luận máy không thể fine-tune chỉ từ cấu hình. Phải có benchmark thực tế.
+
+### 10.2. Yêu cầu LOCAL-01 đến LOCAL-03
+
+Nguyên tắc vận hành:
+
+1. Huấn luyện, suy luận và đánh giá phải được nhóm tự vận hành trên hạ tầng nội bộ được xác định và phê duyệt.
+2. Không gửi nội dung hợp đồng nội bộ, dữ liệu cá nhân hoặc thông tin mật đến Cloud API bên thứ ba.
+3. Không mặc định Google Colab, Kaggle hoặc dịch vụ Cloud là môi trường được phép.
+4. Mọi ngoại lệ về môi trường phải được phê duyệt trước khi sử dụng.
+5. Phải có allowlist để giới hạn kết nối ra ngoài theo chính sách.
+6. Phải có deny-egress đối với các kết nối không được phép.
+7. Lưu bằng chứng kiểm tra kết nối mạng ở giai đoạn triển khai.
+8. Lưu log phục vụ truy vết nhưng không làm lộ nội dung hợp đồng nhạy cảm.
+9. Khi AI Job lỗi, phải có trạng thái lỗi, mã theo dõi và cơ chế retry có giới hạn.
+10. Lỗi AI không được làm gián đoạn luồng xem hợp đồng và luồng ký gốc.
+
+### 10.3. Bằng chứng vận hành cần có ở giai đoạn triển khai
+
+| Bằng chứng | Nội dung cần chứng minh |
+|---|---|
+| Environment Inventory | Danh sách máy và dịch vụ được phép |
+| Network Allowlist | Danh sách endpoint được phép |
+| Deny-egress Test | Kết nối ngoài danh sách bị chặn |
+| Network Test Log | Kết quả kiểm tra kết nối thực tế |
+| Deployment Configuration | Cấu hình môi trường nội bộ |
+| Job Log | Trạng thái xử lý, timeout, retry và failed |
+| Model Registry | Phiên bản model và checkpoint |
+| Data Provenance | Nguồn, phiên bản và checksum dữ liệu |
+
+**Trạng thái G0:** Mới xác định yêu cầu và phương án kiểm soát. Chưa có bằng chứng allowlist/deny-egress hoặc triển khai air-gapped được nghiệm thu.
+
+---
+
+## 11. Kết luận G0 và kế hoạch chuyển gate
+
+### 11.1. Kết luận đề xuất
+
+Căn cứ phạm vi khảo sát, dữ liệu hiện có và nhận xét review, đề xuất kết luận:
+
+**CONDITIONAL GO – CHO PHÉP TIẾP TỤC THIẾT KẾ VÀ CHUẨN BỊ DỮ LIỆU.**
+
+Đồng thời:
+
+**G0 AI CHƯA PASSED – NO-GO ĐỐI VỚI HUẤN LUYỆN MÔ HÌNH CHÍNH THỨC.**
+
+Hai trạng thái trên không mâu thuẫn:
+
+- Conditional Go cho phép tiếp tục hoàn thiện đặc tả, schema, Labeling Guideline, khảo sát nguồn và chuẩn bị kế hoạch dữ liệu.
+- G0 AI chưa Passed có nghĩa chưa đủ điều kiện để bắt đầu huấn luyện chính thức.
+- Không được xem Conditional Go là phê duyệt dữ liệu hoặc cho phép sử dụng nguồn dữ liệu chưa rõ quyền.
+
+Đây là kết luận đề xuất trong PMP-48, không thay thế quyết định chính thức của Leader hoặc chủ nhiệm dự án.
+
+### 11.2. Phân biệt các gate
+
+| Gate | Mục tiêu | Điều kiện chính | Trạng thái trong PMP-48 |
+|---|---|---|---|
+| G0 | Chốt bài toán, phạm vi, chính sách và tính khả thi ban đầu | Rõ yêu cầu, nguồn dữ liệu, quyền sử dụng, rủi ro và điều kiện dừng | Đề xuất Conditional Go; AI chưa Passed |
+| G1 | Chuẩn bị dữ liệu | Có nguồn hợp lệ, manifest, quy trình gán nhãn, kiểm tra chất lượng và split plan | Chưa hoàn thành |
+| G2 | Huấn luyện và đánh giá mô hình | Dataset hợp lệ, protocol được duyệt, môi trường được phép, Baseline và thực nghiệm | Chưa được phép bắt đầu chính thức |
+| G3–G4 | Tích hợp và nghiệm thu | Kiểm thử, phân tích lỗi, bằng chứng tích hợp và tái lập | Ngoài phạm vi hoàn thành PMP-48 |
+
+Không yêu cầu hoàn thành thực nghiệm G2 trước khi chuyển sang G1.
+
+### 11.3. Điều kiện cần xác nhận
+
+| Nội dung | Người/nhóm cần xác nhận | Trạng thái |
+|---|---|---|
+| Định nghĩa chính thức đối tượng độc lập DATA-04 | Leader/nhóm AI | Pending |
+| Cách tính 100 mẫu mỗi lớp và 30 mẫu mỗi lớp Test | Leader/nhóm AI | Pending |
+| Phạm vi loại hợp đồng và Playbook sử dụng | Chủ nhiệm nghiệp vụ | Pending |
+| Số lượng Playbook cần thiết | Leader/chủ nhiệm nghiệp vụ | Pending |
+| Quyền sử dụng dữ liệu nội bộ | Chủ sở hữu dữ liệu | Pending |
+| Tỷ lệ gán nhãn kép | Nhóm AI/Reviewer | Cần đối chiếu DATA-02 |
+| Cấu hình hạ tầng huấn luyện | Leader/nhóm kỹ thuật | Pending |
+| Allowlist và deny-egress | Nhóm hạ tầng/bảo mật | Pending |
+| Protocol EXP-01 chính thức | Reviewer/Leader | Pending |
+
+### 11.4. Kế hoạch tiếp theo
+
+**G1 – Chuẩn bị dữ liệu**
+
+- Xác nhận nguồn và quyền sử dụng.
+- Chốt định nghĩa đối tượng độc lập.
+- Xây dựng manifest.
+- Hoàn thiện Labeling Guideline.
+- Chuẩn bị kế hoạch gán nhãn và xử lý bất đồng.
+- Kiểm tra phân bố lớp và khả năng đáp ứng DATA-04.
+
+**G2 – Huấn luyện**
+
+Chỉ thực hiện sau khi có phê duyệt phù hợp:
+
+- Chốt môi trường nội bộ.
+- Hoàn thiện protocol EXP-01.
+- Chạy Baseline.
+- Fine-tune mô hình.
+- Thực hiện Ablation.
+- Đánh giá trên Test độc lập.
+- Lưu checkpoint, cấu hình, seed và kết quả.
+
+**G3–G4 – Tích hợp và nghiệm thu**
+
+- Tích hợp vào luồng nghiệp vụ.
+- Kiểm thử quyền, trạng thái lỗi và khả năng phục hồi.
+- Kiểm thử các tình huống khó.
+- Phân tích lỗi mô hình.
+- Kiểm tra khả năng tái lập và bằng chứng vận hành nội bộ.
+
+---
+
+## 12. Bàn giao và truy vết GitHub/Jira
+
+### 12.1. Thông tin file
+
+| Thuộc tính | Giá trị |
+|---|---|
+| File | `PMP-48-AI02-Feasibility.md` |
+| Đường dẫn thực tế theo PR #32 | `docs/individual/phuc/PMP-48-AI02-Feasibility.md` |
+| Repository đích | `dinhthanh413-sys/project_management_plan_cnpm_2026` |
+| PR | #32 |
+| Branch nguồn hiện tại | `PMP-48-AI02-Feasibility-at-G0` |
+| Branch đích hiện tại | `PMP-48-AI02-Feasibility` |
+| Tác giả bản gốc | Nguyễn Huỳnh Thiên Phúc |
+| Người tiếp nhận chỉnh sửa | Nguyễn Quốc Tuấn |
+| Reviewer | Trần Đình Thành |
+
+### 12.2. Nguyên tắc bàn giao
+
+- Giữ nguyên ghi nhận tác giả bản gốc của Phúc.
+- Ghi nhận Tuấn là người tiếp nhận và cập nhật nội dung sau review.
+- Không đổi đường dẫn file thành `docs/report/` hoặc `docs/SRS/` nếu PR hiện tại vẫn dùng đường dẫn `docs/individual/phuc/`.
+- Không tạo PR thay thế khi PR #32 vẫn là PR đang được review.
+- Không merge trước khi reviewer chấp thuận.
+- Sau khi cập nhật, kiểm tra lại PR description để bảo đảm đường dẫn file khớp với repository.
+- Jira PMP-48 chỉ được chuyển Done sau khi reviewer nghiệm thu và quy trình dự án cho phép.
+
+### 12.3. Trạng thái bàn giao
+
+Bản v0.2 là bản cập nhật nội dung đề xuất để xử lý các nhận xét Request Changes trong PR #32.
+
+Trạng thái GitHub cần được cập nhật sau khi người thực hiện thay nội dung file và commit. Không xem nội dung được soạn trong báo cáo này là bằng chứng đã push hoặc đã được merge.
+
+---
+
+## 13. Change Log
+
+| Phiên bản | Ngày | Người cập nhật | Nội dung |
+|---|---|---|---|
+| v0.1 | 21/12/2026 | Nguyễn Huỳnh Thiên Phúc | Bản khảo sát nguồn dữ liệu và đánh giá tính khả thi ban đầu |
+| v0.2 | 30/12/2026 | Nguyễn Quốc Tuấn – tiếp nhận cập nhật | Sửa quy mô ContractNLI/MAUD; bổ sung nguồn tham chiếu; làm rõ DATA-04 và phương án phân bổ; loại bỏ cấu hình Baseline/Ablation trùng; bổ sung EXP-01; làm rõ LOCAL-01..03; phân biệt G0, G1, G2; chuẩn hóa bàn giao và trạng thái |
+
+---
+
+## 14. Kết luận cuối cùng
+
+PMP-48 đã xác định được hướng tiếp cận kỹ thuật phù hợp cho SIG-AI-02 ở mức khảo sát: sử dụng Clause–Policy Pair Classification, tham khảo NLI, xây dựng bốn nhãn nghiệp vụ, áp dụng Group Splitting, có Baseline/Ablation, đánh giá bằng các chỉ số phân loại và calibration, đồng thời duy trì cơ chế con người xem xét kết quả.
+
+Tuy nhiên, khoảng thiếu lớn nhất hiện nay là dữ liệu hợp đồng tiếng Việt có quyền sử dụng rõ ràng, nhãn được kiểm tra chất lượng và khả năng đáp ứng DATA-04. Các dataset công khai chỉ đóng vai trò tham khảo phương pháp, không thay thế dữ liệu hợp lệ của dự án.
+
+Vì vậy, kết luận phù hợp là **Conditional Go cho thiết kế và chuẩn bị dữ liệu; G0 AI chưa Passed và chưa cho phép huấn luyện chính thức**. Các bước tiếp theo phải được thực hiện theo đúng thứ tự gate, có xác nhận chính sách và lưu đầy đủ bằng chứng.
+
+PMP-48 không tuyên bố đã thu thập đủ 2.000 mẫu, không tuyên bố đã huấn luyện mô hình và không công bố kết quả thực nghiệm chưa được xác minh.
