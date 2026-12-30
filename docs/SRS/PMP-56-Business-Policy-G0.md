@@ -2,6 +2,8 @@
 
 Phạm vi áp dụng gồm ký tuần tự bằng ảnh chữ ký có xác minh OTP, quản lý chứng cứ và hai chức năng AI hỗ trợ rà soát hợp đồng. Mỗi hồ sơ chỉ áp dụng cho đúng phiên bản tài liệu đã chọn.
 
+**Trạng thái chính sách G0:** 13 quyết định từ DEC-01 đến DEC-13 được sử dụng làm baseline phân tích và thiết kế PoC trên cơ sở thống nhất nội bộ nhóm, chưa thay thế phê duyệt chính thức của chủ nghiệp vụ. Sign Core: Go cho phân tích và thiết kế trong phạm vi PoC. AI-01 và AI-02: Conditional Go cho thiết kế và chuẩn bị dữ liệu; No-Go cho huấn luyện khi chưa đáp ứng đủ điều kiện. Triển khai nghiệp vụ chính thức còn chờ xác nhận. Các đề xuất bổ sung sau review chưa được thống nhất giữ trạng thái Pending. Gate G0 toàn dự án chưa Passed.
+
 **Hồ sơ** quản lý toàn bộ tuyến ký. **Lượt ký** là phần việc của một người theo thứ tự đã định. **Lời mời** cấp đường dẫn tới một lượt. **OTP** là mã xác minh dùng một lần. Hết hạn lời mời hoặc OTP chỉ ảnh hưởng đến phương tiện xác minh tương ứng.
 
 [Tra theo luồng MF và nguồn yêu cầu](#nguon) · [Tra theo mã quy tắc](#brr)
@@ -73,7 +75,7 @@ Người ký dùng ảnh chữ ký và xác nhận bằng OTP qua SMS hoặc ema
 
 Đối với người ký bên ngoài, chỉ cấp quyền xem tài liệu sau khi xác minh thành công. Kết quả xác minh có thể được sử dụng để thực hiện một quyết định trên đúng lượt nếu còn hiệu lực. Không yêu cầu nhập lại cùng mã OTP đã sử dụng. Nếu kết quả xác minh hết hiệu lực hoặc thông tin hồ sơ thay đổi, phải xác minh lại.
 
-**Đề xuất chờ xác nhận:** Tách phiên xem tài liệu khỏi hiệu lực xác minh quyết định ký. Phiên xem có thời hạn tối đa 30 phút kể từ khi xác minh thành công, không vượt quá hạn lời mời hoặc hồ sơ. Khi thực hiện quyết định ký hoặc từ chối, nếu kết quả xác minh OTP đã hết hiệu lực thì phải xác minh lại. Phiên xem bị vô hiệu khi quyền bị thu hồi, phiên bản tài liệu thay đổi hoặc lượt ký kết thúc.
+**Đề xuất chờ xác nhận:** Tách phiên xem tài liệu khỏi hiệu lực xác minh quyết định ký. Phiên xem có thời hạn tối đa 30 phút kể từ khi xác minh thành công, không vượt quá hạn lời mời hoặc hồ sơ. Khi ký, hoặc khi người ký bên ngoài từ chối, nếu kết quả xác minh OTP đã hết hiệu lực thì phải xác minh lại. Phiên xem bị vô hiệu khi quyền bị thu hồi, phiên bản tài liệu thay đổi hoặc lượt ký kết thúc.
 
 Máy chủ chặn ký nếu thiếu trường bắt buộc, file thay đổi, xác minh thất bại hoặc hồ sơ đã kết thúc. Khi từ chối, áp dụng DEC-06.
 
@@ -107,8 +109,6 @@ Các giá trị mặc định có thể cấu hình. Chỉ chủ hồ sơ hoặc
 <a id="vongdoi"></a>
 
 ## 5. Vòng đời hồ sơ và quyền kết thúc
-
-**Trạng thái chính sách G0:** 13 quyết định từ DEC-01 đến DEC-13 được sử dụng làm baseline phân tích và thiết kế PoC trên cơ sở thống nhất nội bộ nhóm, chưa thay thế phê duyệt chính thức của chủ nghiệp vụ. Sign Core: Go cho phân tích và thiết kế trong phạm vi PoC. AI-01 và AI-02: Conditional Go cho thiết kế và chuẩn bị dữ liệu; No-Go cho huấn luyện khi chưa đáp ứng đủ điều kiện. Triển khai nghiệp vụ chính thức còn chờ xác nhận. Các đề xuất bổ sung sau review chưa được thống nhất giữ trạng thái Pending. Gate G0 toàn dự án chưa Passed.
 
 ### SIG-G0-DEC-06 · Trạng thái và quyền xử lý
 
