@@ -17,8 +17,8 @@
 | Deadline Jira | 20/12/2026 |
 | Ngày khảo sát nguồn công khai ban đầu | 21/12/2026 |
 | Ngày rà soát liên kết nguồn | 28/12/2026 |
-| Ngày cập nhật tài liệu | 30/12/2026 |
-| Phiên bản | v0.6 |
+| Ngày cập nhật nội dung | 30/12/2026 |
+| Phiên bản nội dung | v0.8 |
 | Trạng thái | Draft for Review |
 | Gate | G0 – Pending, chưa Passed |
 | File chính thức | `docs/SRS/PMP-47-AI01-Feasibility.md` |
@@ -38,7 +38,7 @@
 | PMP-48 | Khảo sát tính khả thi AI-02 | Nhiệm vụ riêng, không dùng thay dữ liệu AI-01 |
 | PMP-49 | Đánh giá và chốt điều kiện G0 | Nhiệm vụ tiếp nối |
 
-**Nguyên tắc sử dụng nguồn:** PMP-47 dùng yêu cầu gốc trong REQUIREMENTS và chuẩn AI làm căn cứ kỹ thuật; PMP-39 làm căn cứ đặc tả AI-01; PMP-56 bản đã merge làm baseline chính sách hiện hành. Không lấy nội dung AI-02 của PMP-48 thay thế yêu cầu AI-01.
+**Nguyên tắc sử dụng nguồn:** PMP-47 sử dụng yêu cầu gốc trong `REQUIREMENTS.md` và chuẩn AI làm căn cứ kỹ thuật; PMP-39 làm căn cứ đặc tả AI-01; PMP-56 bản đã merge làm baseline chính sách hiện hành. Không sử dụng nội dung AI-02 của PMP-48 để thay thế yêu cầu, dữ liệu hoặc tiêu chí đánh giá của AI-01.
 
 ---
 
@@ -48,19 +48,19 @@
 
 Đánh giá tính khả thi tại G0 của chức năng SIG-AI-01, tập trung vào khả năng trích xuất thông tin quan trọng từ hợp đồng trước khi ký.
 
-Báo cáo cần xác định:
+Báo cáo xác định:
 
 - Nguồn dữ liệu có thể sử dụng, số lượng, ngôn ngữ, nhãn và quyền sử dụng.
 - Khả năng đáp ứng yêu cầu tối thiểu về số lượng tài liệu và độ đa dạng.
-- Schema dữ liệu, phương pháp gán nhãn và truy vết nguồn.
-- Khả năng tự huấn luyện hoặc fine-tune mô hình.
+- Schema dữ liệu, phương pháp gán nhãn và khả năng truy vết nguồn.
+- Khả năng tự xây dựng, huấn luyện hoặc fine-tune mô hình.
 - Baseline, ablation, metric và protocol thực nghiệm.
 - Tài nguyên phần cứng, rủi ro và điều kiện triển khai nội bộ.
-- Những điều kiện còn thiếu để có thể chuyển từ khảo sát sang thực nghiệm.
+- Các điều kiện còn thiếu để chuyển từ khảo sát sang thực nghiệm.
 
 ### 2.2. Phạm vi AI-01
 
-AI-01 là chức năng hỗ trợ trích xuất:
+AI-01 là chức năng hỗ trợ trích xuất thông tin quan trọng từ hợp đồng trước khi ký, bao gồm:
 
 1. Thông tin các bên ký.
 2. Ngày ký, ngày hiệu lực và thời hạn.
@@ -69,9 +69,9 @@ AI-01 là chức năng hỗ trợ trích xuất:
 5. Điều khoản quan trọng.
 6. Thông tin phụ lục có ảnh hưởng đến điều khoản.
 
-Kết quả phải có nguồn trích dẫn theo trang/đoạn, confidence, phiên bản tài liệu và trạng thái xử lý.
+Kết quả trích xuất cần có thông tin truy vết theo trang và đoạn văn bản, confidence, phiên bản tài liệu và trạng thái xử lý.
 
-AI chỉ đưa ra đề nghị. Người dùng có quyền xem, sửa, chấp nhận hoặc từ chối. AI không được tự ký, tự từ chối hợp đồng, tự thay đổi chứng từ gốc hoặc kết luận giá trị pháp lý.
+AI chỉ đưa ra đề nghị. Người dùng có thẩm quyền được xem, sửa, chấp nhận hoặc từ chối kết quả. AI không được tự ký, tự từ chối hợp đồng, tự thay đổi chứng từ gốc hoặc kết luận giá trị pháp lý của hợp đồng.
 
 ### 2.3. Ngoài phạm vi
 
@@ -89,12 +89,12 @@ PMP-47 không thực hiện:
 | Nguyên tắc | Cách áp dụng |
 |---|---|
 | Trung thực dữ liệu | Chỉ ghi số lượng và trạng thái đã có bằng chứng. |
-| Không suy diễn quyền sử dụng | Dataset mở được không đồng nghĩa được phép sử dụng cho mọi mục đích. |
+| Không suy diễn quyền sử dụng | Dataset có thể truy cập không đồng nghĩa được phép sử dụng cho mọi mục đích. |
 | Không nhầm dữ liệu pháp luật với hợp đồng | Tập QA pháp luật hoặc NER không được tính là tập hợp đồng có nhãn. |
 | Không dùng dữ liệu tổng hợp thay dữ liệu thực | Dữ liệu tổng hợp chỉ bổ sung theo giới hạn được duyệt. |
-| Không rò rỉ dữ liệu | Chia theo tài liệu gốc trước augmentation/OCR. |
+| Không rò rỉ dữ liệu | Chia theo tài liệu gốc trước augmentation hoặc OCR. |
 | Không dùng dịch vụ AI bên ngoài | Huấn luyện, suy luận và đánh giá phải chạy nội bộ. |
-| Có Human Review | Mọi kết quả AI là đề nghị, người dùng có thẩm quyền quyết định. |
+| Có Human Review | Mọi kết quả AI là đề nghị; người dùng có thẩm quyền quyết định. |
 | Không tự xác nhận G0 | PMP-47 chỉ đưa ra đánh giá và kiến nghị. |
 
 ---
@@ -121,7 +121,7 @@ PMP-56 đã được Jira chuyển sang **Done** và PR #20 đã được **merg
 - Merge commit: `9297bb8c1cc4ac29ef986c76f402a6aecf20a759`
 - File chính thức: `docs/SRS/PMP-56-Business-Policy-G0.md`
 
-PMP-47 sử dụng bản PMP-56 đã merge làm baseline, đặc biệt là chính sách `SIG-G0-DEC-12` và các quy tắc AI-01 liên quan.
+PMP-47 sử dụng bản PMP-56 đã merge làm baseline chính sách, đặc biệt là `SIG-G0-DEC-12` và các quy tắc AI-01 liên quan.
 
 ### 3.3. Cách hiểu trạng thái chính sách
 
@@ -145,7 +145,7 @@ Việc PMP-56 Done và PR #20 merged xác nhận tài liệu chính sách đã �
 | Đầu ra | Đề nghị có nguồn, confidence và phiên bản |
 | Quyết định | Người dùng có thẩm quyền xem xét và quyết định |
 | Thiếu dữ liệu | Dừng điều kiện huấn luyện, không tự hạ ngưỡng |
-| Nguồn hoặc quyền thay đổi | Kết quả cũ phải hết hiệu lực |
+| Nguồn hoặc quyền thay đổi | Kết quả cũ phải hết hiệu lực khi không còn đáp ứng điều kiện |
 | G0 | Conditional Go cho thiết kế và chuẩn bị dữ liệu; No-Go cho huấn luyện khi chưa đủ điều kiện |
 
 ---
@@ -158,14 +158,14 @@ Việc PMP-56 Done và PR #20 merged xác nhận tài liệu chính sách đã �
 |---|---|---|
 | SIG-FR-06 | Trích xuất điều khoản và thông tin quan trọng trước ký | Có đặc tả trong PMP-39; chưa có model nghiệm thu |
 | SIG-MF-06 | Luồng chọn hồ sơ, kiểm tra quyền, tạo snapshot, chạy AI, hiển thị và xác nhận | Đã đặc tả; chưa kiểm chứng runtime |
-| SIG-AC-06 | Đáp ứng các yêu cầu dữ liệu, model, metric, human review và vận hành | Chưa đạt mức nghiệm thu chức năng AI; cần các gate tiếp theo |
+| SIG-AC-06 | Đáp ứng các yêu cầu dữ liệu, model, metric, Human Review và vận hành | Chưa đạt mức nghiệm thu chức năng AI; cần các gate tiếp theo |
 
 ### 4.2. Requirements Traceability Matrix – 10 yêu cầu AI-01
 
 | RQ | Yêu cầu | Nội dung đáp ứng trong PMP-47 | Giới hạn hiện tại | Tham chiếu |
 |---|---|---|---|---|
-| RQ-01 | Dữ liệu đầu vào, schema và ground truth | Khảo sát nguồn dữ liệu; đề xuất schema F01–F13; nhãn do người đọc hợp đồng gán; trường vắng mặt có nhãn `absent` | Chưa đủ nguồn hợp đồng tiếng Việt có nhãn và quyền sử dụng đã xác minh; schema chưa được chủ nghiệp vụ duyệt | §5, §6 |
-| RQ-02 | Model tự học và kiến trúc trích xuất | Đề xuất clause/span extractor và entity linker riêng; yêu cầu checkpoint, code train, config, seed, loss và checksum | Chưa chọn model cuối cùng; chưa có checkpoint huấn luyện | §8 |
+| RQ-01 | Dữ liệu đầu vào, schema và ground truth | Khảo sát nguồn dữ liệu; đề xuất schema F01–F13; trường vắng mặt có nhãn `absent` | Chưa đủ nguồn hợp đồng tiếng Việt có nhãn và quyền sử dụng đã xác minh; schema chưa được chủ nghiệp vụ duyệt | §5, §6 |
+| RQ-02 | Model tự học và kiến trúc trích xuất | Đề xuất Clause/Span Extractor và Entity Linker riêng; yêu cầu checkpoint, code train, config, seed, loss và checksum | Chưa chọn model cuối cùng; chưa có checkpoint huấn luyện | §8 |
 | RQ-03 | Quy mô và chia dữ liệu | Đối chiếu ngưỡng 500 tài liệu độc lập, 20 biến thể, 100 test; split 70/10/20 nếu đúng 500 | Hiện trạng khảo sát 0/500; chưa có manifest đủ điều kiện | §5, §7 |
 | RQ-04 | Output, nguồn và độ tin cậy | Đề xuất output có field, value, page, span, confidence, source version, schema version, model version và trạng thái | Chưa có output từ model đã huấn luyện | §6, §8 |
 | RQ-05 | Ca khó và xử lý tình huống bất thường | Xây dựng ma trận ca khó, kết quả mong đợi và ca kết hợp ít nhất hai điều kiện khó | Chưa có bộ dữ liệu thực tế để chạy kiểm thử | §9 |
@@ -175,7 +175,7 @@ Việc PMP-56 Done và PR #20 merged xác nhận tài liệu chính sách đã �
 | RQ-09 | Local-only và vận hành | Không API ngoài; queue, idempotency, timeout, retry, failed state; kiểm tra quyền và version nhiều thời điểm | Chưa triển khai hoặc kiểm thử runtime | §11 |
 | RQ-10 | Bằng chứng nghiệm thu và tái lập | Đề xuất test matrix, tối thiểu 30 ca tích hợp, ít nhất 20 phân tích lỗi, artifact và quy trình tái lập từ checkout sạch | Chưa có kết quả thực nghiệm và artifact nghiệm thu | §12 |
 
-**Kết luận RTM:** Cả 10 RQ đều đã được đưa vào phạm vi khảo sát và có nội dung đối chiếu. Các tiêu chí chưa thực hiện được ghi là điều kiện cho giai đoạn tiếp theo, không được chuyển thành kết quả đã đạt.
+**Kết luận RTM:** Cả 10 RQ đều đã được đưa vào phạm vi khảo sát và có nội dung đối chiếu. Các tiêu chí chưa thực hiện được ghi nhận là điều kiện cho giai đoạn tiếp theo, không được chuyển thành kết quả đã đạt.
 
 ---
 
@@ -208,7 +208,7 @@ Trong phạm vi khảo sát nguồn công khai ban đầu của Phúc, chưa xá
 2. Có ground truth phù hợp để gán nhãn các trường F01–F13.
 3. Có giấy phép hoặc căn cứ quyền sử dụng phù hợp cho mục đích nghiên cứu, huấn luyện và đánh giá.
 
-Do đó, hiện trạng được ghi nhận là:
+Do đó, hiện trạng được ghi nhận:
 
 | Chỉ tiêu | Yêu cầu | Hiện trạng tại snapshot 21/12/2026 | Khoảng thiếu |
 |---|---:|---:|---:|
@@ -236,9 +236,9 @@ Chỉ cập nhật số lượng khi có bằng chứng xác minh tương ứng.
 
 | Nguồn | Nội dung và số liệu công bố | Giấy phép/quyền sử dụng | Mức phù hợp |
 |---|---|---|---|
-| CUAD v1 | 510 hợp đồng thương mại, hơn 13.000 nhãn chuyên gia, 41 nhóm điều khoản và 25 loại hợp đồng theo tài liệu nghiên cứu | Zenodo ghi CC BY 4.0; phải tuân thủ điều kiện ghi công và kiểm tra điều khoản áp dụng với từng bản phân phối | Có giá trị tham khảo cho contract review và span extraction; không thay thế dữ liệu hợp đồng tiếng Việt |
-| VLQA | 3.129 bộ câu hỏi pháp luật được gán nhãn chuyên gia; corpus gồm 59.636 điều luật/điều khoản pháp luật | Chưa xác minh được quyền tải và giấy phép sử dụng cho mục tiêu huấn luyện AI-01 | Không phải tập hợp đồng; chỉ tham khảo ngữ cảnh pháp luật, retrieval và QA |
-| VLSP 2016/2018 – NER | Tập dữ liệu nhận dạng thực thể trong văn bản tiếng Việt; không phải hợp đồng | Cần xác minh điều kiện sử dụng và bản phân phối cụ thể | Chỉ tham khảo nhận dạng tên người, tổ chức, địa điểm |
+| CUAD v1 | 510 hợp đồng thương mại, hơn 13.000 nhãn chuyên gia và 41 nhóm điều khoản | Zenodo ghi CC BY 4.0; phải tuân thủ điều kiện ghi công và kiểm tra quyền đối với nội dung hợp đồng bên thứ ba | Có giá trị tham khảo cho contract review và span extraction; không thay thế dữ liệu hợp đồng tiếng Việt |
+| VLQA | 3.129 bộ ba được chuyên gia gán nhãn, mỗi bộ gồm câu hỏi, các điều/khoản pháp luật liên quan và câu trả lời; corpus gồm 59.636 điều/khoản thuộc 27 lĩnh vực pháp luật | Chưa xác minh được quyền tải và giấy phép sử dụng cho mục tiêu huấn luyện AI-01 | Không phải tập hợp đồng; chỉ tham khảo ngữ cảnh pháp luật, retrieval và QA |
+| PhoNER_COVID19 | Khoảng 35.000 thực thể trên hơn 10.000 câu tiếng Việt, gồm 10 loại thực thể trong lĩnh vực COVID-19 | Điều kiện nguồn giới hạn việc sử dụng và phân phối lại dataset; license chuẩn chưa được xác minh đầy đủ | Tham khảo cho nghiên cứu NER tiếng Việt; không phải dữ liệu hợp đồng và không thay thế ground truth F01–F13 |
 | Hợp đồng nội bộ nhóm/doanh nghiệp | Chưa có nguồn nào được xác nhận đủ điều kiện tại snapshot | Chưa có giấy phép/consent được xác nhận | Phù hợp nhất nếu có nguồn hợp pháp và được phê duyệt |
 | Mẫu hợp đồng công khai | Có thể tìm thấy mẫu hợp đồng theo nhiều lĩnh vực nhưng chưa kiểm kê đủ điều kiện | Phải kiểm tra quyền sử dụng, điều khoản trang nguồn và tính độc lập | Có thể dùng tham khảo; không tự động được tính là dữ liệu train/test |
 | Dữ liệu tổng hợp | Có thể sinh từ schema và mẫu đã được phép sử dụng | Cần ghi rõ phương pháp sinh và nguồn đầu vào | Chỉ bổ sung train hoặc stress test theo chuẩn; không thay thế test chính |
@@ -250,15 +250,23 @@ CUAD là nguồn có giá trị tham khảo vì chứa hợp đồng và nhãn �
 - Ngôn ngữ chủ yếu là tiếng Anh.
 - Nhãn điều khoản không trùng hoàn toàn với schema F01–F13.
 - Không thể lấy 510 hợp đồng CUAD để kết luận đã đáp ứng yêu cầu 500 hợp đồng tiếng Việt.
-- Việc sử dụng phải tuân thủ CC BY 4.0 và các điều kiện của bản phân phối.
+- Việc sử dụng phải tuân thủ CC BY 4.0 và kiểm tra thêm quyền đối với nội dung hợp đồng cũng như các thành phần bên thứ ba.
 
 **Nhận định về VLQA:**
 
-VLQA là dữ liệu hỏi đáp pháp luật tiếng Việt, không phải tập hợp đồng có nhãn trích xuất. Con số 59.636 là số điều luật/điều khoản trong corpus pháp luật, không phải 59.636 hợp đồng. Không được đưa con số này vào số lượng tài liệu hợp đồng AI-01.
+VLQA là dữ liệu hỏi đáp pháp luật tiếng Việt, không phải tập hợp đồng có nhãn trích xuất. Con số 59.636 là số điều/khoản pháp luật trong corpus, không phải 59.636 hợp đồng. Không được đưa con số này vào số lượng tài liệu hợp đồng AI-01.
 
-**Nhận định về VLSP NER:**
+**Nhận định về PhoNER_COVID19:**
 
-NER có thể hỗ trợ nghiên cứu nhận dạng thực thể, nhưng không thay thế ground truth hợp đồng và không đáp ứng trực tiếp yêu cầu trích xuất nghĩa vụ, giá trị, ngày tháng hoặc điều khoản.
+PhoNER_COVID19 là nguồn dữ liệu nhận dạng thực thể tiếng Việt trong lĩnh vực COVID-19. Nguồn này có thể hỗ trợ nghiên cứu NER, nhưng không thay thế ground truth hợp đồng và không đáp ứng trực tiếp yêu cầu trích xuất nghĩa vụ, giá trị, ngày tháng hoặc điều khoản theo schema F01–F13. Việc sử dụng phải tuân thủ điều kiện của nguồn dữ liệu và không được mặc định xem đây là nguồn dữ liệu có thể đưa vào train/test của AI-01.
+
+**Kết luận khảo sát:**
+
+Các nguồn CUAD, VLQA và PhoNER_COVID19 có giá trị tham khảo về phương pháp và kỹ thuật xử lý dữ liệu, nhưng chưa thể thay thế tập dữ liệu hợp đồng tiếng Việt có nhãn theo schema F01–F13.
+
+Hợp đồng nội bộ nhóm/doanh nghiệp, mẫu hợp đồng công khai và dữ liệu tổng hợp chỉ có thể được xem xét sử dụng sau khi xác minh quyền sử dụng, nguồn gốc và điều kiện dữ liệu.
+
+Tại thời điểm khảo sát, nhóm chưa xác nhận được nguồn dữ liệu hợp đồng đáp ứng đầy đủ điều kiện về quyền sử dụng, số lượng, chất lượng nhãn và ground truth để triển khai huấn luyện chính thức. Vì vậy, kết quả khảo sát chỉ phục vụ đánh giá tính khả thi và chuẩn bị dữ liệu tại G0, không phải căn cứ xác nhận dữ liệu đã sẵn sàng để huấn luyện.
 
 ### 5.4. Phương án xử lý khoảng thiếu dữ liệu
 
@@ -269,7 +277,7 @@ NER có thể hỗ trợ nghiên cứu nhận dạng thực thể, nhưng không
 | C – Kết hợp dữ liệu | Dùng nguồn tiếng Anh để nghiên cứu phụ, dữ liệu tiếng Việt làm tập chính | Phải tách rõ train/validation/test và nguồn | Chỉ thực hiện sau khi được duyệt |
 | D – Dữ liệu tổng hợp | Sinh mẫu theo schema từ dữ liệu được phép | Không dùng làm test chính để tự chứng minh khả năng tổng quát hóa | Chỉ bổ sung có kiểm soát |
 
-Không tự chọn phương án thay đổi ngôn ngữ mục tiêu hoặc tự hạ ngưỡng dữ liệu. Việc thay đổi cần được phê duyệt tại G0 theo thẩm quyền.
+Không tự chọn phương án thay đổi ngôn ngữ mục tiêu hoặc tự hạ ngưỡng dữ liệu. Việc thay đổi cần được phê duyệt tại G0 theo đúng thẩm quyền.
 
 ### 5.5. Kết luận khảo sát dữ liệu
 
@@ -321,20 +329,31 @@ Không được dùng `absent` thay cho `abstained`. Không được coi output 
 
 ### 6.3. Hướng dẫn gán nhãn
 
-Mỗi nhãn cần lưu:
+Mỗi mẫu dữ liệu được gán nhãn cần lưu đầy đủ thông tin để bảo đảm khả năng truy xuất, kiểm tra và tái lập:
 
-- ID tài liệu và checksum.
-- ID trường F01–F13.
-- Giá trị chuẩn hóa.
-- Text span gốc.
-- Trang chứa thông tin.
-- Người gán nhãn.
-- Thời điểm gán.
-- Phiên bản guideline.
-- Trạng thái review.
-- Lý do bất đồng nếu có.
+- **ID tài liệu và checksum:** Xác định tài liệu nguồn và kiểm tra tính toàn vẹn dữ liệu.
+- **ID trường dữ liệu:** Xác định trường được gán nhãn, tương ứng F01–F13.
+- **Giá trị chuẩn hóa:** Giá trị được trích xuất và chuẩn hóa theo annotation guideline.
+- **Text span gốc:** Đoạn văn bản nguyên bản làm căn cứ cho giá trị được gán nhãn.
+- **Trang chứa thông tin:** Số trang trong tài liệu nguồn.
+- **Người gán nhãn:** ID hoặc thông tin định danh người thực hiện.
+- **Thời điểm gán nhãn:** Thời gian thực hiện thao tác gán nhãn.
+- **Phiên bản guideline:** Phiên bản hướng dẫn được sử dụng.
+- **Trạng thái review:** Pending, Reviewed, Accepted hoặc Rejected.
+- **Lý do bất đồng:** Nguyên nhân khi có khác biệt giữa annotator hoặc giữa annotator và reviewer.
 
-Đối với các nhãn mang tính chủ quan, tối thiểu 20% mẫu kiểm thử phải được hai người gán nhãn độc lập. Cần báo cáo agreement, phương pháp giải quyết bất đồng và người xác nhận ground truth cuối cùng theo DATA-02.
+Đối với các nhãn mang tính chủ quan, tối thiểu **20% mẫu kiểm thử phải được hai người gán nhãn độc lập**, theo chính sách DATA-02 của PMP-56. Hai người gán nhãn cần thực hiện độc lập trước khi đối chiếu kết quả nhằm hạn chế ảnh hưởng lẫn nhau.
+
+Nhóm cần ghi nhận và báo cáo:
+
+- **Mức độ đồng thuận (agreement):** Đánh giá mức độ thống nhất giữa kết quả gán nhãn của hai người.
+- **Phương pháp giải quyết bất đồng:** Đối chiếu bằng chứng và áp dụng guideline khi hai kết quả không thống nhất.
+- **Người xác nhận ground truth cuối cùng:** Người có trách nhiệm xem xét và chốt nhãn chuẩn sau khi xử lý bất đồng.
+- **Phiên bản guideline:** Phiên bản hướng dẫn làm căn cứ cho quá trình gán nhãn và giải quyết bất đồng.
+
+Phạm vi mẫu kiểm thử được sử dụng để tính tỷ lệ double annotation phải được xác định và ghi rõ trong annotation protocol. Việc xác định nhãn chủ quan, cách đánh giá agreement và quy trình xử lý bất đồng cần được thống nhất trước khi triển khai gán nhãn chính thức.
+
+Kết quả gán nhãn chỉ được sử dụng làm ground truth sau khi hoàn tất quy trình review và xác nhận theo guideline đã thống nhất.
 
 ### 6.4. Manifest dữ liệu
 
@@ -364,7 +383,9 @@ Không đưa hợp đồng chứa dữ liệu cá nhân hoặc dữ liệu khác
 
 ### 7.1. Phương án split áp dụng
 
-Nhóm đề xuất tỷ lệ chia **70/10/20 khi có đúng 500 tài liệu độc lập** để làm phương án baseline cho thực nghiệm. Đây là phương án kỹ thuật của nhóm; PMP-56 cung cấp các ngưỡng và điều kiện dữ liệu làm căn cứ, không quy định trực tiếp tỷ lệ split 70/10/20.
+Nhóm đề xuất tỷ lệ chia **70/10/20 khi có đúng 500 tài liệu độc lập** để làm phương án baseline cho thực nghiệm.
+
+Đây là phương án kỹ thuật do nhóm đề xuất. PMP-56 cung cấp các ngưỡng và điều kiện dữ liệu làm căn cứ, không quy định trực tiếp tỷ lệ split 70/10/20.
 
 | Tập dữ liệu | Tỷ lệ | Số lượng khi có đúng 500 tài liệu |
 |---|---:|---:|
@@ -373,9 +394,11 @@ Nhóm đề xuất tỷ lệ chia **70/10/20 khi có đúng 500 tài liệu đ�
 | Test | 20% | 100 |
 | Tổng | 100% | 500 |
 
-Đây là phương án split duy nhất được sử dụng làm baseline cho trường hợp đúng 500 tài liệu. Không giữ đồng thời phương án 70/15/15 như một phương án ngang hàng.
+Phương án trên được đề xuất làm baseline split cho trường hợp có đúng 500 tài liệu độc lập. Không giữ đồng thời phương án 70/15/15 như một phương án ngang hàng.
 
-Nếu số lượng tài liệu thực tế khác 500, cần tính lại quy mô các tập và trình duyệt trước khi chạy thực nghiệm. Không tự điều chỉnh tỷ lệ sau khi xem kết quả test.
+Nếu số lượng tài liệu thực tế khác 500, cần tính lại quy mô các tập, bảo đảm các ngưỡng dữ liệu bắt buộc và trình duyệt trước khi chạy thực nghiệm. Không tự điều chỉnh tỷ lệ sau khi xem kết quả test.
+
+Tỷ lệ split không thay thế các điều kiện về số lượng tài liệu độc lập, độ đa dạng, test độc lập và unseen variants. Việc chia phải được kiểm tra đồng thời theo các điều kiện dữ liệu tương ứng trong PMP-56.
 
 ### 7.2. Nguyên tắc chống rò rỉ
 
@@ -410,8 +433,8 @@ Nếu chưa đáp ứng các điều kiện trên, không được tạo tập t
 
 Theo PMP-39, kiến trúc AI-01 cần có hai thành phần:
 
-1. **Clause/Span Extractor:** nhận diện và trích xuất trường, điều khoản từ văn bản hợp đồng.
-2. **Entity Linker:** liên kết tên thực thể với vai trò tương ứng, ví dụ bên mua, bên bán, bên A, bên B.
+1. **Clause/Span Extractor:** Nhận diện và trích xuất trường, điều khoản từ văn bản hợp đồng.
+2. **Entity Linker:** Liên kết tên thực thể với vai trò tương ứng, ví dụ bên mua, bên bán, bên A, bên B.
 
 Hai thành phần phải được huấn luyện hoặc fine-tune theo yêu cầu của dự án, có checkpoint và artifact riêng để truy vết.
 
@@ -419,10 +442,10 @@ Rule/regex chỉ được sử dụng làm baseline hoặc validator độc lậ
 
 ### 8.2. Backbone ứng viên
 
-| Model | Thông tin đã xác minh | License | Điểm mạnh | Rủi ro |
+| Model | Thông tin khảo sát | License | Điểm mạnh | Rủi ro |
 |---|---|---|---|---|
-| `vinai/phobert-base-v2` | Model tiếng Việt; khoảng 135M tham số; trọng số khoảng 540 MB; yêu cầu word segmentation; giới hạn đầu vào cần quản lý theo model card/README | AGPL-3.0; repository yêu cầu chấp thuận điều kiện truy cập tệp | Phù hợp ngôn ngữ tiếng Việt, kích thước tương đối gọn | Cần đánh giá tương thích license với add-on và phương án phân phối |
-| `FacebookAI/xlm-roberta-base` | Model đa ngôn ngữ; được tiền huấn luyện trên dữ liệu CommonCrawl đa ngôn ngữ | MIT | Có khả năng xử lý ngôn ngữ đa dạng | Tài nguyên lớn hơn; cần benchmark trên dữ liệu hợp đồng tiếng Việt thực tế |
+| `vinai/phobert-base-v2` | Model tiếng Việt; khoảng 135M tham số; tệp trọng số `pytorch_model.bin` khoảng 540 MB (đây là dung lượng tệp trọng số, không phải tổng dung lượng triển khai); yêu cầu word segmentation; model gated trên Hugging Face; giới hạn đầu vào cần quản lý theo model card/README. | AGPL-3.0; repository yêu cầu chấp thuận điều kiện truy cập tệp. | Phù hợp ngôn ngữ tiếng Việt, kích thước tương đối gọn. | Cần đánh giá tương thích license với add-on và phương án phân phối; cần kiểm tra điều kiện truy cập, sử dụng và phân phối. |
+| `FacebookAI/xlm-roberta-base` | Model đa ngôn ngữ; được tiền huấn luyện trên dữ liệu CommonCrawl đa ngôn ngữ. | MIT. | Có khả năng xử lý ngôn ngữ đa dạng. | Tài nguyên lớn hơn; cần benchmark trên dữ liệu hợp đồng tiếng Việt thực tế. |
 
 Nguồn kiểm tra:
 
@@ -448,7 +471,7 @@ Hai baseline phải chạy trên cùng split, cùng input, cùng schema và cùn
 | Ablation 1 | Frozen encoder, chỉ huấn luyện head | Không fine-tune encoder | Đánh giá đóng góp của fine-tuning |
 | Ablation 2 | Model đầy đủ nhưng bỏ Entity Linker | Không liên kết thực thể với vai trò | Đánh giá đóng góp của Entity Linker |
 
-Ablation 2 được chốt là **bỏ Entity Linker**, không đổi sang phương án khác khi chưa có phê duyệt.
+Ablation 2 được xác định là **bỏ Entity Linker**, không đổi sang phương án khác khi chưa có phê duyệt.
 
 Các cấu hình phải dùng cùng split, dữ liệu, metric và protocol để bảo đảm so sánh công bằng.
 
@@ -671,7 +694,7 @@ Các timeout, retry limit và budget p50/p95 cần được xác định tại P
 |---|---|---|
 | Dataset | Manifest, nguồn, license/consent, checksum | Truy vết từng tài liệu |
 | Annotation | Guideline, nhãn, người gán, version | Có ground truth độc lập |
-| DATA-02 | Bằng chứng double annotation tối thiểu 20% mẫu kiểm thử chủ quan | Có agreement và xử lý bất đồng |
+| DATA-02 | Bằng chứng tối thiểu 20% mẫu kiểm thử đối với các nhãn chủ quan được hai người gán nhãn độc lập | Có agreement, phương pháp xử lý bất đồng và người xác nhận ground truth cuối cùng |
 | DATA-03 | Split manifest và báo cáo leakage | Group theo tài liệu gốc |
 | Model | Train code, config, loss, seed, checkpoint | Tái lập được |
 | Model registry | Version, checksum, artifact | Truy vết được |
@@ -725,7 +748,7 @@ PMP-47 chưa có các artifact thực nghiệm này. Đây là danh mục bàn g
 
 ### 13.1. Cấu hình đã ghi nhận
 
-Thông tin dưới đây là cấu hình máy của Nguyễn Thiên Phúc được ghi nhận trong khảo sát ban đầu ngày 21/12/2026.
+Thông tin dưới đây là cấu hình máy của Nguyễn Huỳnh Thiên Phúc được ghi nhận trong khảo sát ban đầu ngày 21/12/2026. Cấu hình này cần được đối chiếu với thông tin hoặc bằng chứng gốc trước khi sử dụng làm căn cứ xác định máy huấn luyện.
 
 | Thành phần | Cấu hình ghi nhận |
 |---|---|
@@ -769,7 +792,7 @@ Các nội dung này cần được xác nhận trong PMP-49 trước khi bắt 
 | R-01 | Không đủ 500 tài liệu độc lập | Rất cao | Tiếp tục thu thập nguồn hợp pháp; không hạ ngưỡng |
 | R-02 | Không có quyền sử dụng dữ liệu | Rất cao | Xác minh license/consent trước khi nhập dataset |
 | R-03 | Dữ liệu tiếng Anh không phù hợp tiếng Việt | Cao | Giữ CUAD làm nguồn tham khảo hoặc phụ |
-| R-04 | Dataset pháp luật bị nhầm thành dataset hợp đồng | Cao | Phân loại rõ VLQA và VLSP |
+| R-04 | Dataset pháp luật hoặc NER bị nhầm thành dataset hợp đồng | Cao | Phân loại rõ VLQA và PhoNER_COVID19 |
 | R-05 | Schema F01–F13 chưa được duyệt | Cao | Xác nhận chủ nghiệp vụ trước khi gán nhãn |
 | R-06 | Nhãn không nhất quán | Cao | Guideline, double annotation và adjudication |
 | R-07 | Rò rỉ dữ liệu giữa các split | Rất cao | Group theo tài liệu gốc, khóa manifest |
@@ -861,7 +884,7 @@ Có thể tiếp tục thiết kế schema, chuẩn bị guideline, xác minh ng
 | PhoBERT README | Thông tin kiến trúc, word segmentation và giới hạn đầu vào | https://github.com/VinAIResearch/PhoBERT |
 | XLM-RoBERTa-base | Model card và license | https://huggingface.co/FacebookAI/xlm-roberta-base |
 | VLQA | Dataset pháp luật tiếng Việt và thống kê nghiên cứu | https://arxiv.org/abs/2507.19995 |
-| VLSP NER | Nghiên cứu dữ liệu NER tiếng Việt | https://arxiv.org/abs/2104.03879 |
+| PhoNER_COVID19 | Nghiên cứu dữ liệu NER tiếng Việt | https://arxiv.org/abs/2104.03879 |
 
 **Nguyên tắc trích dẫn:** Các con số công bố của dataset và thông tin model chỉ phản ánh tài liệu nguồn đã tham khảo. Việc mở được trang nguồn không đồng nghĩa nhóm đã tải, chạy, xác minh toàn bộ dữ liệu hoặc được phép sử dụng cho mọi mục đích.
 
@@ -878,13 +901,16 @@ Có thể tiếp tục thiết kế schema, chuẩn bị guideline, xác minh ng
 | RQ-09 có local-only, idempotency, retry, timeout, failed state | §11 | Đã bổ sung |
 | RQ-10 có evidence, test matrix và reproduction | §12 | Đã bổ sung |
 | 0/500 có snapshot và giới hạn diễn giải | §5.2 | Đã làm rõ |
-| CUAD/VLQA được phân biệt đúng bản chất | §5.3 | Đã làm rõ |
+| CUAD/VLQA/PhoNER_COVID19 được phân biệt đúng bản chất | §5.3, §14, §16.2 | Đã thống nhất |
 | License PhoBERT/XLM-R được ghi rõ | §8.2 | Đã cập nhật |
 | Split chỉ còn một phương án 70/10/20 khi đúng 500 | §7 | Đã thống nhất |
+| Tỷ lệ 70/10/20 được xác định là phương án nhóm đề xuất | §7.1 | Đã làm rõ |
 | Ablation 2 là bỏ Entity Linker | §8.4 | Đã thống nhất |
 | PMP-39 Done, PR #23 merged nhưng schema chưa được duyệt | §15.1 | Đã làm rõ |
+| DATA-02 double annotation được diễn đạt nhất quán | §6.3, §12.1 | Đã chỉnh sửa |
+| Đường dẫn chuẩn AI được thống nhất | §1.1, §16.1 | Đã chuẩn hóa |
 | Giữ đóng góp khảo sát ban đầu của Phúc | §18 | Đã ghi nhận |
-| Một file chính thức, tránh trùng PR #30 | §1, §18 | Đã thống nhất |
+| Một file chính thức, tránh trùng PR #30 | §1, §18 | Đã xác định; PR #30 chờ xử lý đóng |
 | Không bịa kết quả huấn luyện/F1/checkpoint | Toàn tài liệu | Đã tuân thủ |
 | Không tự xác nhận G0 Passed | §3, §15 | Đã tuân thủ |
 
@@ -896,8 +922,8 @@ Có thể tiếp tục thiết kế schema, chuẩn bị guideline, xác minh ng
 
 Báo cáo PMP-47 có hai giai đoạn đóng góp:
 
-- **Nguyễn Huỳnh Thiên Phúc:** thực hiện khảo sát ban đầu, tổng hợp nguồn dữ liệu, ghi nhận giới hạn và cung cấp nội dung bàn giao.
-- **Nguyễn Quốc Tuấn:** tiếp nhận, rà soát, đối chiếu chính sách PMP-56, bổ sung RTM, làm rõ nguồn dữ liệu, schema, split, baseline, ablation, protocol, rủi ro và hoàn thiện báo cáo.
+- **Nguyễn Huỳnh Thiên Phúc:** Thực hiện khảo sát ban đầu, tổng hợp nguồn dữ liệu, ghi nhận giới hạn và cung cấp nội dung bàn giao.
+- **Nguyễn Quốc Tuấn:** Tiếp nhận, rà soát, đối chiếu chính sách PMP-56, bổ sung RTM, làm rõ nguồn dữ liệu, schema, split, baseline, ablation, protocol, rủi ro và hoàn thiện báo cáo.
 
 Việc cập nhật không thay thế tác giả khảo sát ban đầu và không nhận các kết quả chưa kiểm chứng thành kết quả do người tiếp nhận thực hiện.
 
@@ -912,6 +938,14 @@ Việc cập nhật không thay thế tác giả khảo sát ban đầu và khô
 | Tích hợp | Không tạo thêm bản chính thức song song | Là file chính thức duy nhất |
 
 Không được xóa hoặc ghi đè lịch sử đóng góp của Phúc. Bản cá nhân chỉ giữ vai trò lịch sử/tham chiếu, không được xem là một báo cáo chính thức thứ hai.
+
+**Trạng thái xử lý PR #30:**
+
+PR #30 được giữ làm lịch sử khảo sát ban đầu và ghi nhận đóng góp của Nguyễn Huỳnh Thiên Phúc. PR #47 là đầu mối bàn giao chính thức của PMP-47.
+
+Sau khi reviewer xác nhận PR #47 là bản cập nhật hiện hành, đề nghị tác giả PR #30 đóng PR cũ với lý do nội dung khảo sát đã được tiếp nhận và tổng hợp vào tài liệu chính thức tại PR #47. Không merge hai báo cáo thành hai tài liệu chính thức song song.
+
+Việc đóng PR #30 không đồng nghĩa xóa lịch sử commit, nội dung khảo sát hoặc ghi nhận đóng góp của Phúc.
 
 ### 18.3. Làm rõ v0.2 ngày 21/12
 
@@ -934,8 +968,10 @@ Vì vậy:
 | v0.4 | 28/12/2026 | Nguyễn Quốc Tuấn | Bổ sung schema F01–F13, nhãn, DATA-03, baseline, ablation, protocol và checklist. |
 | v0.5 | 28/12/2026 | Nguyễn Quốc Tuấn | Đối chiếu PMP-56 v0.6 tại thời điểm review; cập nhật DEC-12, Conditional Go thiết kế và No-Go huấn luyện. |
 | v0.6 | 30/12/2026 | Nguyễn Quốc Tuấn | Cập nhật theo feedback re-review: RTM đủ 10 RQ, ca khó RQ-05, Human Review RQ-08, Local-only RQ-09, evidence RQ-10; thống nhất split 70/10/20, cập nhật PMP-56 đã Done/merged, sửa lịch sử bàn giao, nguồn dữ liệu và thông tin nghiệm thu. |
+| v0.7 | 30/12/2026 | Nguyễn Quốc Tuấn | Rà soát và cập nhật theo feedback: làm rõ split 70/10/20 là phương án nhóm đề xuất, chuẩn hóa đường dẫn `AI_REQUIREMENTS_STANDARD.md`, thống nhất nội dung DATA-02 và làm rõ trạng thái PR #30 so với PR #47. Tài liệu tiếp tục ở trạng thái Draft for Review, chờ reviewer kiểm tra và xác nhận. |
+| v0.8 | 30/12/2026 | Nguyễn Quốc Tuấn | Chuẩn hóa toàn bộ nội dung: định dạng bảng nguồn dữ liệu, thống nhất PhoNER_COVID19 trong các mục liên quan, rà soát DATA-02, làm rõ điều kiện phần cứng và trạng thái bàn giao. |
 
-**Lưu ý:** v0.6 là nội dung đề xuất cập nhật trong lần sửa này. Chỉ ghi nhận là phiên bản đã có trên GitHub sau khi được commit lên branch và kiểm tra lại commit thực tế.
+**Lưu ý:** v0.8 là phiên bản nội dung được chuẩn bị để cập nhật. Chỉ ghi nhận là phiên bản đã có trên GitHub sau khi được commit lên branch và kiểm tra lại commit thực tế.
 
 ### 18.5. Thông tin bàn giao
 
@@ -946,14 +982,18 @@ Vì vậy:
 - PMP-39: https://github.com/dinhthanh413-sys/project_management_plan_cnpm_2026/pull/23
 - PMP-56: https://github.com/dinhthanh413-sys/project_management_plan_cnpm_2026/pull/20
 
-**Trạng thái bàn giao:** Draft for Review – chờ reviewer kiểm tra phiên bản v0.6 sau khi commit. Chưa tự xác nhận Approve, merge hoặc chuyển Jira PMP-47 sang Done.
+**Trạng thái bàn giao:** Draft for Review – chờ reviewer kiểm tra phiên bản v0.8 sau khi commit. Chưa tự xác nhận Approve, merge hoặc chuyển Jira PMP-47 sang Done.
 
 ---
 
-**KẾT LUẬN CUỐI CÙNG**
+## KẾT LUẬN CUỐI CÙNG
 
-PMP-47 đã hoàn thiện phần khảo sát, đối chiếu yêu cầu, đánh giá khoảng thiếu dữ liệu và đề xuất phương án kỹ thuật ở mức G0. Kết quả hiện tại là Conditional Go cho phân tích, thiết kế và chuẩn bị dữ liệu; No-Go cho huấn luyện AI-01 do chưa xác minh đủ dữ liệu, quyền sử dụng và điều kiện thực nghiệm.
+PMP-47 v0.8 đã tổng hợp phần khảo sát nguồn dữ liệu, đối chiếu yêu cầu AI-01, đánh giá khoảng thiếu dữ liệu và đề xuất phương án kỹ thuật ở mức G0.
 
-Báo cáo không khẳng định đã có 500 tài liệu, không khẳng định đã huấn luyện model, không tuyên bố đạt F1 và không tự xác nhận Gate G0 Passed. Các quyết định còn Pending phải được tiếp tục xử lý theo PMP-56 và PMP-49.
+Kết quả hiện tại là **Conditional Go cho phân tích, thiết kế và chuẩn bị dữ liệu; No-Go cho huấn luyện AI-01** do chưa xác minh đủ dữ liệu, quyền sử dụng và điều kiện thực nghiệm.
+
+Báo cáo không khẳng định đã có 500 tài liệu, không khẳng định đã huấn luyện model, không tuyên bố đạt F1 và không tự xác nhận Gate G0 Passed.
+
+Các quyết định còn Pending phải được tiếp tục xử lý theo PMP-56 và PMP-49. PR #47 là đầu mối tài liệu chính thức để reviewer kiểm tra; PR #30 giữ vai trò lịch sử đóng góp khảo sát ban đầu của Phúc và chờ xử lý đóng sau khi đầu mối chính thức được xác nhận.
 
 Tài liệu được bàn giao cho Trần Đình Thành review và xác nhận trước khi chuyển PMP-47 sang Done.
