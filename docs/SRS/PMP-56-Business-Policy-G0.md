@@ -317,7 +317,7 @@ Theo DATA-02 của `AI_REQUIREMENTS_STANDARD.md`, đối với nhãn chủ quan,
 | SIG-G0-BRR-40 | AI chỉ tạo đề nghị. Không tự ký, tự thêm người ký, tự từ chối hợp đồng hoặc kết luận pháp lý. | DEC-12, DEC-13 |
 | SIG-G0-BRR-41 | Áp dụng kết quả AI phải qua kiểm tra quyền, phiên bản, tính hợp lệ của dữ liệu và xác nhận của con người. | DEC-08, DEC-12, DEC-13 |
 | SIG-G0-BRR-42 | Nguồn thay đổi hoặc quyền bị thu hồi phải làm kết quả AI cũ hết hiệu lực. | DEC-08, DEC-12, DEC-13 |
-| SIG-G0-BRR-43 | Model phải do nhóm tự huấn luyện hoặc fine-tune và vận hành nội bộ, có checkpoint hợp lệ và đáp ứng các gate tương ứng trước khi đưa vào sử dụng. Không sử dụng API ngoài thay phần học. | DEC-12, DEC-13 |
+| SIG-G0-BRR-43 | Nhóm phải tự xây dựng giải pháp AI, tự huấn luyện hoặc fine-tune mô hình và vận hành toàn bộ quy trình trên hạ tầng nội bộ được xác định. Không sử dụng API AI bên thứ ba hoặc dịch vụ AI đám mây trong huấn luyện, suy luận, đánh giá và xử lý dữ liệu hợp đồng. Mô hình phải có checkpoint hợp lệ và đáp ứng các Gate tương ứng trước khi đưa vào sử dụng. | DEC-12, DEC-13 |
 | SIG-G0-BRR-44 | Thiếu dữ liệu đủ điều kiện thì dừng huấn luyện chức năng AI tương ứng. Không tạo dữ liệu kiểm thử ngẫu nhiên để đạt số lượng. | DEC-12, DEC-13 |
 | SIG-G0-BRR-45 | Khi AI lỗi, quá thời gian xử lý hoặc không đủ căn cứ, luồng nghiệp vụ gốc vẫn phải sử dụng được. | DEC-12, DEC-13 |
 
