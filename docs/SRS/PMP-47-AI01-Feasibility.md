@@ -30,7 +30,7 @@
 | Tài liệu/nhiệm vụ | Vai trò trong PMP-47 | Trạng thái |
 |---|---|---|
 | `Odoo/Sign/REQUIREMENTS.md` | Nguồn yêu cầu chức năng và 10 RQ-AI-01 | Căn cứ yêu cầu |
-| `Odoo/Sign/AI_REQUIREMENTS_STANDARD.md` | Chuẩn dữ liệu, đánh giá, baseline, ablation và thực nghiệm | Căn cứ kỹ thuật |
+| `Odoo/AI_REQUIREMENTS_STANDARD.md` | Chuẩn dữ liệu, đánh giá, baseline, ablation và thực nghiệm | Căn cứ kỹ thuật |
 | `Odoo/Sign/CUSTOMIZATION.md` | Phạm vi tùy biến và kiến trúc dự kiến | Tài liệu liên quan |
 | `Odoo/Sign/EXAMPLES.md` | Ví dụ nghiệp vụ và tình huống đầu vào | Tài liệu tham khảo |
 | PMP-39 – `PMP-39-SIG-UR-06.md` | Đặc tả SIG-UR-06, SIG-MF-06, SIG-FR-06, schema và RTM | Done; PR #23 merged |
@@ -364,7 +364,7 @@ Không đưa hợp đồng chứa dữ liệu cá nhân hoặc dữ liệu khác
 
 ### 7.1. Phương án split áp dụng
 
-PMP-56 đã chốt cách chia **70/10/20 khi có đúng 500 tài liệu độc lập**.
+Nhóm đề xuất tỷ lệ chia **70/10/20 khi có đúng 500 tài liệu độc lập** để làm phương án baseline cho thực nghiệm. Đây là phương án kỹ thuật của nhóm; PMP-56 cung cấp các ngưỡng và điều kiện dữ liệu làm căn cứ, không quy định trực tiếp tỷ lệ split 70/10/20.
 
 | Tập dữ liệu | Tỷ lệ | Số lượng khi có đúng 500 tài liệu |
 |---|---:|---:|
@@ -842,7 +842,7 @@ Có thể tiếp tục thiết kế schema, chuẩn bị guideline, xác minh ng
 ### 16.1. Tài liệu nội bộ
 
 1. `Odoo/Sign/REQUIREMENTS.md` – Yêu cầu chức năng và AI-01.
-2. `Odoo/Sign/AI_REQUIREMENTS_STANDARD.md` – Chuẩn dữ liệu và thực nghiệm AI.
+2. `Odoo/AI_REQUIREMENTS_STANDARD.md` – Chuẩn dữ liệu và thực nghiệm AI.
 3. `Odoo/Sign/CUSTOMIZATION.md` – Phạm vi tùy biến.
 4. `Odoo/Sign/EXAMPLES.md` – Ví dụ nghiệp vụ.
 5. `docs/SRS/PMP-39-SIG-UR-06.md` – Đặc tả AI-01.
