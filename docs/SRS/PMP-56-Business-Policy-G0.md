@@ -174,7 +174,6 @@ Hệ thống lấy trạng thái từ giao dịch hợp lệ đầu tiên đư�
 | Tình huống | Kết quả bắt buộc |
 |---|---|
 | Thu hồi, từ chối hoặc hết hạn đã có hiệu lực trước khi ký | Chặn quyết định đến sau và ghi nhận xung đột. |
-| Một lượt ký thành công trước, vẫn còn lượt bắt buộc | Giữ quyết định đã ký. Cho phép thu hồi tiếp theo nếu đáp ứng DEC-06. | Đã đủ chữ ký nhưng chưa lưu thành công file kết quả hoặc chứng cứ | Giữ `Signing`, không mở thêm lượt và không yêu cầu ký lại. Cho phép đối soát và xử lý lại phần còn thiếu khi hồ sơ còn hiệu lực. Nếu có yêu cầu thu hồi hợp lệ trước khi hết hạn, chuyển `Revoked`. Nếu đến hạn mà chưa đáp ứng DEC-07, chuyển `Expired`. Giữ nguyên các quyết định ký và chứng cứ đã ghi nhận. |
 | Một lượt ký thành công trước, vẫn còn lượt bắt buộc | Giữ quyết định đã ký. Cho phép thu hồi tiếp theo nếu đáp ứng DEC-06. |
 | Đã đủ chữ ký nhưng chưa lưu thành công file kết quả hoặc chứng cứ | Giữ `Signing`, không mở thêm lượt và không yêu cầu ký lại. Cho phép đối soát và xử lý lại phần còn thiếu khi hồ sơ còn hiệu lực. Nếu có yêu cầu thu hồi hợp lệ trước khi hết hạn, chuyển `Revoked`. Nếu đến hạn mà chưa đáp ứng DEC-07, chuyển `Expired`. Giữ nguyên các quyết định ký và chứng cứ đã ghi nhận. |
 | Gửi lại cùng mã chống trùng và cùng nội dung đã xử lý sau khi kiểm tra quyền | Trả kết quả đã ghi nhận trong phạm vi được xem. Dù đổi mã gửi, một lượt đã quyết định không được ghi lần hai. |
