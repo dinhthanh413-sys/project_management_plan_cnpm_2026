@@ -18,9 +18,9 @@
 | Baseline nghiệp vụ | PMP-56 v0.5 – Decision Log DEC-01 đến DEC-13 |
 | Nền tảng kỹ thuật | Odoo 19 Community |
 | Add-on dự kiến | `erp_sign_student` |
-| Phiên bản tài liệu | v0.6 – Revised after review |
-| Ngày cập nhật | 25/12/2026 |
-| Trạng thái | Revised Draft for Review |
+| Phiên bản tài liệu | v0.7 – Revised after reviewer feedback |
+| Ngày cập nhật | 31/12/2026 |
+| Trạng thái | Draft for Review |
 | Phạm vi | Đặc tả yêu cầu; không xác nhận chức năng đã triển khai hoặc kiểm thử runtime |
 
 ---
@@ -148,7 +148,7 @@ Ba loại thời hạn phải được quản lý độc lập:
 
 ### 4.3. Quy tắc Revoke theo DEC-06
 
-Requester là người khởi tạo hoặc Manager được phân quyền có thể thu hồi hồ sơ ở trạng thái Draft/Sent chưa hoàn tất (gồm cả Signing, xem 5.5).
+Requester là người khởi tạo hoặc Manager được phân quyền có thể thu hồi hồ sơ ở trạng thái Draft hoặc Sent chưa hoàn tất theo DEC-06. Trạng thái Signing là trạng thái riêng trong mô hình PMP-37 và không được tự mở rộng thành điều kiện Revoke khi DEC-06 không quy định.
 
 Điều kiện:
 
@@ -211,7 +211,7 @@ PoC chỉ hỗ trợ tuyến ký tuần tự theo DEC-03. Không sử dụng nh�
 | Signing | Ký thành công | Lượt hợp lệ, đủ xác minh | Signing hoặc Completed |
 | Sent/Signing | Từ chối | Người ký đúng lượt | Rejected |
 | Sent/Signing | Hết hạn hồ sơ | Đã vượt thời hạn 30 ngày | Expired |
-| Draft/Sent/Signing | Thu hồi | Requester hoặc Manager đủ quyền, chưa Completed | Revoked |
+| Draft/Sent | Thu hồi | Requester hoặc Manager đủ quyền, chưa hoàn tất | Revoked |
 | Completed | Yêu cầu Revoke | Không hợp lệ | Giữ nguyên Completed |
 | Rejected/Expired/Revoked | Yêu cầu ký tiếp | Không hợp lệ | Giữ nguyên trạng thái kết thúc |
 
@@ -231,7 +231,6 @@ stateDiagram-v2
     Signing --> Expired: Quá hạn hồ sơ
     Draft --> Revoked: Thu hồi
     Sent --> Revoked: Thu hồi
-    Signing --> Revoked: Thu hồi
     Completed --> [*]
     Rejected --> [*]
     Expired --> [*]
@@ -249,7 +248,7 @@ Hồ sơ chỉ rời Draft, Sent, Signing sang trạng thái kết thúc; bốn 
 | Lượt Waiting | Not Ready |
 | Lượt Ready, Signed, Rejected | Giữ nguyên |
 
-"Sent" trong DEC-06 được hiểu là hồ sơ đã phát hành và chưa Completed, gồm cả Signing. Đây là diễn giải của PMP-37, cần reviewer xác nhận.
+Theo DEC-06, điều kiện Revoke được giới hạn ở hồ sơ Draft/Sent chưa hoàn tất. `Signing` là trạng thái riêng trong mô hình PMP-37 nên không được gộp vào `Sent` để mở rộng quyền Revoke. Khi hồ sơ đã chuyển sang `Signing`, yêu cầu Revoke không thuộc phạm vi được Adopted for PoC và phải bị chặn; không làm thay đổi các lượt ký hoặc lịch sử đã ghi nhận.
 
 ## 6. Business Rules
 
@@ -347,7 +346,7 @@ Hồ sơ chỉ rời Draft, Sent, Signing sang trạng thái kết thúc; bốn 
 
 **Tiền điều kiện**
 
-- Hồ sơ ở trạng thái Draft, Sent hoặc Signing và chưa Completed.
+- Hồ sơ ở trạng thái Draft hoặc Sent và chưa hoàn tất.
 - Người thực hiện là Requester hoặc Manager được phân quyền.
 - Hồ sơ chưa Completed.
 - Người thực hiện có lý do thu hồi.
@@ -357,7 +356,7 @@ Hồ sơ chỉ rời Draft, Sent, Signing sang trạng thái kết thúc; bốn 
 1. Requester hoặc Manager mở hồ sơ cần thu hồi.
 2. Hệ thống kiểm tra quyền quản lý hồ sơ theo DEC-08.
 3. Hệ thống kiểm tra trạng thái hồ sơ.
-4. Hệ thống chỉ cho phép thu hồi nếu hồ sơ Draft/Sent chưa hoàn tất.
+4. Hệ thống chỉ cho phép thu hồi nếu hồ sơ đang ở Draft hoặc Sent và chưa hoàn tất; trạng thái Signing không thuộc điều kiện Revoke theo DEC-06.
 5. Người thực hiện chọn Revoke.
 6. Hệ thống yêu cầu nhập lý do thu hồi.
 7. Người thực hiện xác nhận thao tác.
@@ -382,32 +381,25 @@ Hồ sơ chỉ rời Draft, Sent, Signing sang trạng thái kết thúc; bốn 
 
 ```mermaid
 flowchart TD
-    subgraph LU["Người dùng"]
-        a["Signer đến lượt Ready từ chối, hoặc Requester, Manager có quyền thu hồi; nhập lý do"]
-        x["Báo lỗi, không đổi dữ liệu"]
-    end
-    subgraph LS["Odoo (erp_sign_student)"]
-        t["Tác vụ nền: hồ sơ quá hạn"]
-        b["Khóa bản ghi; kiểm tra quyền, đúng lượt tuần tự, hồ sơ chưa Completed, phiên bản"]
-        c{"Hợp lệ?"}
-        g["Thông báo các bên"]
-    end
-    subgraph LD["Cơ sở dữ liệu"]
-        d["Ghi Rejected, Expired hoặc Revoked; giữ lượt đã ký, chặn lượt chưa ký; vô hiệu token; ghi lịch sử"]
-        e{"Ghi thành công?"}
-        r["Rollback"]
-        f["Commit"]
-    end
-    a --> b
-    t --> b
-    b --> c
-    c -->|Không| x
-    c -->|Có| d
-    d --> e
-    e -->|Không| r
-    r --> x
-    e -->|Có| f
-    f --> g
+    S([Bắt đầu]) --> E{Sự kiện nào?}
+    E -->|Reject| R1["Signer đúng lượt Ready, đã xác minh"]
+    E -->|Expire| X1["System kiểm tra hạn lời mời và hạn hồ sơ riêng"]
+    E -->|Revoke| V1["Requester khởi tạo hoặc Manager được phân quyền"]
+    R1 --> R2["Bắt buộc lý do; kiểm tra lại quyền, lượt, token và phiên bản"]
+    X1 --> X2{"Đối tượng hết hạn?"}
+    X2 -->|Chỉ lời mời| X3["Vô hiệu lời mời/token; hồ sơ vẫn giữ trạng thái"]
+    X2 -->|Hồ sơ ký| X4["Kiểm tra hồ sơ chưa ở trạng thái kết thúc"]
+    V1 --> V2["Bắt buộc lý do; chỉ cho phép hồ sơ Draft/Sent chưa hoàn tất"]
+    R2 --> T["Ghi sự kiện và cập nhật trạng thái trong transaction"]
+    X4 --> T
+    V2 --> T
+    X3 --> A["Ghi lịch sử sự kiện hết hạn lời mời"]
+    T --> C{"Commit thành công?"}
+    C -->|Không| RB["Rollback; không báo thành công"]
+    C -->|Có| N["Commit; vô hiệu token liên quan và thông báo đúng một lần"]
+    A --> N
+    RB --> F([Kết thúc không thay đổi dữ liệu])
+    N --> Z([Kết thúc])
 ```
 
 Người dùng gửi yêu cầu; hệ thống khóa hồ sơ, kiểm tra quyền, trạng thái, phiên bản rồi ghi quyết định, lịch sử và vô hiệu token trong một giao dịch. Lỗi ghi thì rollback. Thông báo chỉ gửi sau khi commit. Hết hạn riêng lời mời không đổi trạng thái hồ sơ.
@@ -634,8 +626,8 @@ Giao dịch hợp lệ commit đầu tiên quyết định trạng thái cuối 
 
 Ví dụ:
 
-- Nếu ký commit trước và hồ sơ chưa Completed, Revoke đến sau vẫn hợp lệ, lượt đã ký được giữ nguyên.
-- Nếu lượt ký đó làm hồ sơ Completed, Revoke đến sau bị chặn.
+- Nếu giao dịch ký commit trước và hồ sơ đã rời Draft/Sent sang Signing hoặc Completed, yêu cầu Revoke đến sau bị chặn theo điều kiện trạng thái của DEC-06.
+- Nếu Revoke hợp lệ commit trước khi hồ sơ rời Draft/Sent, yêu cầu ký đến sau bị chặn; mọi dữ liệu và lịch sử đã ghi nhận trước đó được bảo toàn.
 - Nếu Revoke hợp lệ commit trước, yêu cầu ký đến sau phải bị chặn.
 - Nếu Expire được ghi nhận trước, thao tác ký không còn hợp lệ phải bị từ chối.
 - Hai yêu cầu Reject giống nhau không được tạo hai quyết định độc lập.
@@ -852,13 +844,10 @@ Các tiêu chí dưới đây là nội dung chấp nhận nghiệp vụ cho UR-
 | BRR-05-20 | FR-05-24 | 11.3 | AC-05-42 | DEC-12, DEC-13 | SEC-05-13 |
 | BRR-05-21 | FR-05-23 | AF-05-09 | AC-05-40 | DEC-04 | SEC-05-14 |
 
-### 17.2. Quy tắc RTM
-
-- Mỗi BRR truy vết được đến FR; mỗi FR có luồng và AC tương ứng.
-- Quyết định PoC liên quan được dẫn bằng DEC; kiểm soát bảo mật truy vết tới yêu cầu kiểm thử server-side.
-- RTM không dùng để khẳng định đã kiểm thử runtime.
 | BRR-05-22 | FR-05-02 | 7.1, 7.2, 7.3 | AC-05-05, 18, 29 | DEC-06 | SEC-05-06 |
 | BRR-05-23 | FR-05-20 | 7.1, 7.2, 7.3 | AC-05-43 | DEC-06 | SEC-05-07 |
+
+**Quy tắc RTM:** Mỗi BRR truy vết được đến FR; mỗi FR có luồng và AC tương ứng. Quyết định PoC liên quan được dẫn bằng DEC; kiểm soát bảo mật truy vết tới yêu cầu kiểm thử server-side. RTM không dùng để khẳng định đã kiểm thử runtime.
 
 ### 17.1. Danh mục kiểm soát
 
@@ -928,13 +917,14 @@ Trước khi nghiệm thu chức năng, nhiệm vụ triển khai cần có:
 | v0.3 | 22/12/2026 | Nguyễn Quốc Tuấn | Bổ sung Acceptance Criteria, RTM, bảo mật và sơ đồ | Bản nháp nội bộ |
 | v0.4 | 23/12/2026 | Nguyễn Quốc Tuấn | Hoàn thiện bản gửi review lần đầu | Bản gửi review |
 | v0.5 | 25/12/2026 | Nguyễn Quốc Tuấn | Cập nhật theo feedback review và baseline PMP-56 v0.5: thời hạn 7/30 ngày, OTP, Revoke Draft/Sent, bỏ ACT-05 và Revoke Completed, ký tuần tự, ma trận quyền DEC-08, xử lý đồng thời DEC-09, phương thức ký ảnh OTP, chứng cứ và RTM | Bản nháp nội bộ |
-| v0.6 | 25/12/2026 | Nguyễn Quốc Tuấn | Sửa RTM và danh mục SEC; làm rõ Revoke khi Signing; bắt buộc lý do từ chối; bổ sung gia hạn, AC-05-40 đến AC-05-44; bổ sung sơ đồ và ánh xạ trạng thái | Bản cập nhật sau feedback review – chờ review lại |
+| v0.6 | 25/12/2026 | Nguyễn Quốc Tuấn | Sửa RTM và danh mục SEC; làm rõ Revoke khi Signing; bắt buộc lý do từ chối; bổ sung gia hạn, AC-05-40 đến AC-05-44; bổ sung sơ đồ và ánh xạ trạng thái | Bản cập nhật sau feedback review |
+| v0.7 | 31/12/2026 | Nguyễn Quốc Tuấn | Đồng bộ Revoke đúng phạm vi Draft/Sent theo DEC-06; loại bỏ diễn giải mở rộng sang Signing; sửa quy tắc xử lý đồng thời; chuẩn hóa RTM và đồng bộ sơ đồ, PR description theo feedback reviewer | Draft for Review |
 
 ---
 
 ## Kết luận
 
-Phiên bản v0.6 cập nhật đặc tả SIG-UR-05 theo baseline PMP-56 v0.5, áp dụng các quyết định Adopted for PoC vào phạm vi từ chối, hết hạn và thu hồi hồ sơ ký.
+Phiên bản v0.7 cập nhật đặc tả SIG-UR-05 theo baseline PMP-56 v0.5, áp dụng các quyết định Adopted for PoC và giới hạn Revoke đúng điều kiện Draft/Sent theo DEC-06.
 
 Các thay đổi trọng yếu gồm:
 
