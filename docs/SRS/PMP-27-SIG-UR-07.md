@@ -117,7 +117,7 @@ AI hỗ trợ đánh dấu sai khác so với playbook đã duyệt, cung cấp 
 | BR-27-07 | Feedback chỉ vào bộ dữ liệu phiên bản sau review | Bắt buộc |
 | BR-27-08 | Ngưỡng, rubric, nguồn dữ liệu và quyền chi tiết cần xác nhận | Pending G0 |
 
-BR-27 là mã phân rã cục bộ, không thay thế BRR chung của PMP-56. Cần đối chiếu DEC-13 và BRR-38..45 với bản v0.7 trước khi chốt.
+BR-27 là mã phân rã cục bộ, không thay thế mã nguồn. Chính sách áp dụng: SIG-G0-DEC-13 và SIG-G0-BRR-38 đến SIG-G0-BRR-45 theo PMP-56 v0.7. Các chính sách chưa được xác nhận giữ trạng thái Pending G0.
 
 ## 5. User Requirement – SIG-UR-07
 
@@ -175,7 +175,7 @@ Reviewer kiểm chứng được đề nghị qua nguồn và lưu quyết đị
 | SIG-AF-07-03 | Model lỗi/timeout | Failed, có mã theo dõi |
 | SIG-EX-07-05 | Reviewer từ chối | Rejected, có lý do, lưu S08 |
 | SIG-AF-07-04 | Retry trùng/chấp nhận đồng thời | Kiểm tra idempotency/version |
-| SIG-EX-07-04 | Nhiều clause hoặc mâu thuẫn | Liệt kê nguồn, reviewer lựa chọn |
+| SIG-EX-07-04 / SIG-WRN-07-04 | Nhiều clause hoặc mâu thuẫn | Liệt kê nguồn, reviewer lựa chọn |
 
 Nguồn mã: bản PMP-27 gốc tham chiếu REQUIREMENTS.md và PMP-38. Cần đối chiếu bản PMP-38 mới nhất trước khi chốt mã.
 
@@ -285,7 +285,7 @@ Hoàn thành tài liệu không đồng nghĩa model đạt hoặc G0 Passed.
 | Hạ tầng | Tài nguyên, kiến trúc nội bộ | Cần xác nhận |
 | PMP-49 | Tổng hợp đề xuất Go/No-Go | Phụ thuộc quyết định |
 
-Conditional Go chỉ có thể là đề xuất cho thiết kế/chuẩn bị dữ liệu nếu đủ căn cứ; không đồng nghĩa Go huấn luyện. Nếu chưa đủ dữ liệu độc lập hoặc chưa có playbook tiếng Việt được duyệt thì chưa đủ căn cứ Go cho huấn luyện. PMP-49 là nơi tổng hợp đề xuất; PMP-27 không tự phê duyệt G0.
+Theo PMP-56 v0.7, AI-02 ở trạng thái Conditional Go cho thiết kế và chuẩn bị dữ liệu; No-Go cho huấn luyện khi chưa đáp ứng đủ điều kiện. Gate G0 toàn dự án chưa Passed. PMP-27 không tự phê duyệt G0.
 
 ## 12. Ma trận truy vết yêu cầu cha – con
 
@@ -320,7 +320,7 @@ Cần đối chiếu số mục và mã phân rã với PMP-38 mới nhất trư
 | Đối chiếu đề bài và REQUIREMENTS.md | Đã soạn Draft |
 | Đối chiếu 10 RQ và tám bước MF | Đã cập nhật Draft |
 | Sơ đồ drawio, SVG, PNG | Cần đồng bộ |
-| Đối chiếu PMP-56 v0.7 | Cần xác nhận bản nguồn |
+| Đối chiếu PMP-56 v0.7 | Đã đối chiếu DEC-13 và BRR-38–45 |
 | Đối chiếu PMP-38 và chuẩn AI | Cần xác nhận mã/ngưỡng |
 | Reviewer xác nhận | Pending |
 | Huấn luyện, test, G0 Passed | Không khẳng định |
