@@ -9,11 +9,11 @@
 | Dự án | Odoo 19 – Sign ERP – CNPM 2026 |
 | Người thực hiện | Nguyễn Quốc Tuấn |
 | Reviewer | Nguyễn Thiên Phúc |
-| Phiên bản | v0.4 |
+| Phiên bản | v0.5 |
 | Trạng thái tài liệu | Draft for Review |
-| Ngày cập nhật | 28/12/2026 |
+| Ngày cập nhật | 31/12/2026 |
 | Vị trí lưu | `docs/SRS/PMP-21-SIG-BR-05.md` |
-| Pull Request | Chờ bổ sung link PR của PMP-21 |
+| Pull Request | [PR #48](https://github.com/dinhthanh413-sys/project_management_plan_cnpm_2026/pull/48) |
 | Trạng thái G0 | Chưa Passed |
 
 ## 2. Mục đích
@@ -36,7 +36,7 @@ Tài liệu ở cấp yêu cầu nghiệp vụ. Tài liệu không huấn luyệ
 | PMP-27, PMP-28 (PR #42, #41) | Tài liệu liên quan MF-06, MF-07 | Số PR theo mô tả task; chưa đối chiếu nội dung |
 | PMP-38, PMP-39 (PR #27, #23) | Đặc tả AI-02 và AI-01 | Merged theo snapshot 26/12/2026 trong PMP-56 |
 | PR #36 | Bàn giao công việc | Số PR theo mô tả task, chưa đối chiếu nội dung; Tuấn tiếp nhận từ Phúc, giữ nguyên tác giả artifact đã hoàn thành |
-| PMP-47, PMP-48, PMP-49 (PR #30, #32, #34) | Khả thi dữ liệu, tài nguyên, tích hợp | In Review, PR Open theo snapshot 26/12/2026; trạng thái hiện tại có thể đã thay đổi |
+| PMP-47, PMP-48, PMP-49 (PR #47, #32, #34) | Khả thi dữ liệu AI-01, AI-02 và tổng hợp G0 | Dùng các báo cáo feasibility liên quan làm căn cứ đối chiếu; trạng thái PR/Jira phải kiểm tra trực tiếp tại thời điểm review |
 
 ## 4. Bối cảnh, stakeholders và giá trị
 
@@ -126,11 +126,11 @@ Các số liệu dưới đây là **yêu cầu phải đạt, chưa phải số
 | Nội dung | AI-01 | AI-02 | Nguồn |
 |---|---|---|---|
 | Tổng dữ liệu | ≥ 500 tài liệu/record, ≥ 20 biến thể | ≥ 2.000 đối tượng độc lập | `REQUIREMENTS.md` AI-01-RQ-03, AI-02-RQ-03 |
-| Phân bố lớp trên toàn bộ dữ liệu | Không áp dụng | ≥ 100 đối tượng mỗi lớp nghiệp vụ | PMP-56 mục 6.13, 9.5 (theo DATA-04) |
-| Tập test | ≥ 100 đối tượng, gồm ≥ 5 biến thể chưa thấy | ≥ 30 mẫu mỗi lớp nghiệp vụ | AI-01: AI-01-RQ-03; AI-02: PMP-56 mục 6.13, 9.5 |
+| Phân bố lớp trên toàn bộ dữ liệu | Không áp dụng | ≥ 100 đối tượng mỗi lớp nghiệp vụ | PMP-56 hiện hành, mục 9 (DATA-04) |
+| Tập test | ≥ 100 đối tượng, gồm ≥ 5 biến thể chưa thấy | ≥ 30 mẫu mỗi lớp nghiệp vụ | AI-01: AI-01-RQ-03; AI-02: PMP-56 hiện hành, mục 9 (DATA-04) |
 | Cách chia | Theo tài liệu gốc/hồ sơ, trước augment và OCR | Theo đối tượng nguồn; theo thời gian nếu có kết quả tương lai | AI-01-RQ-03, AI-02-RQ-03 |
 | Nhãn | Span/field do người đọc hợp đồng gán; có absent | Bốn nhãn trên từng điều kiện, có rationale/source | AI-01-RQ-01, AI-02-RQ-01 |
-| Gán đôi độc lập (DATA-02) | Đối với nhãn chủ quan, tối thiểu 20% mẫu kiểm thử phải được hai người gán nhãn độc lập; tỷ lệ tính trên các mẫu Test thuộc phạm vi nhãn chủ quan, sau khi Test được khóa. Lưu nhãn độc lập, agreement, bất đồng và phân xử. | PMP-56 hiện hành, mục 9 (DATA-02) |
+| Gán đôi độc lập (DATA-02) | Tối thiểu 20% mẫu kiểm thử có nhãn chủ quan phải được hai người gán nhãn độc lập. | Tối thiểu 20% mẫu kiểm thử có nhãn chủ quan phải được hai người gán nhãn độc lập. | PMP-56 hiện hành, mục 9 (DATA-02); giữ tập Test đã được người đánh giá xác nhận, báo cáo agreement và xử lý bất đồng. |
 
 Định nghĩa lớp nghiệp vụ, đơn vị đối tượng và cách ánh xạ bốn nhãn phải được xác nhận trước khi train.
 
