@@ -521,3 +521,4 @@ flowchart TD
 | **v0.3** | **29/12/2026** | **Nguyễn Huỳnh Thiên Phúc** | **Cập nhật trạng thái đối chiếu phụ thuộc:** Cập nhật PMP-20 thành 'Đã hoàn thành đặc tả' (`PMP-20-SIG-BR-04.md`), chốt PMP-23 là phụ thuộc duy nhất còn thiếu/chưa hoàn thành. | **Revised Draft for Review** |
 | v0.4 | 29/12/2026 | Nguyễn Huỳnh Thiên Phúc | Đối chiếu PMP-17 v0.3, PMP-19 v0.1, PMP-34 v0.4; đính chính PMP-20 là chưa hoàn chỉnh và vai trò của PMP-23; bỏ tick checklist nghiệm thu | Revised Draft for Review |
 | v0.5 | 31/12/2026 | Nguyễn Huỳnh Thiên Phúc | Theo feedback PR #46 ngày 30/12: đồng bộ OTP (DEC-02, DEC-06); thời hạn 7/30 ngày là mặc định; đổi nội dung phải tạo phiên bản mới và hồ sơ thay thế; đồng bộ sơ đồ, mã BRR, tham chiếu. | Revised Draft for Review |
+
