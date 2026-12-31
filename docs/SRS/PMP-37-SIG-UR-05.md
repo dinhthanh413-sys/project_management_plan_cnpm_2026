@@ -15,7 +15,7 @@
 | Main Flow | SIG-MF-05 |
 | Detailed Requirements | SIG-RQ-CORE-05 |
 | Acceptance Criteria | SIG-AC-05 |
-| Baseline nghiệp vụ | PMP-56 v0.5 – Decision Log DEC-01 đến DEC-13 |
+| Baseline nghiệp vụ | PMP-56 hiện hành trên main – DEC-01 đến DEC-13 (đối chiếu 31/12/2026) |
 | Nền tảng kỹ thuật | Odoo 19 Community |
 | Add-on dự kiến | `erp_sign_student` |
 | Phiên bản tài liệu | v0.7 – Revised after reviewer feedback |
@@ -35,7 +35,7 @@ Tài liệu mô tả các yêu cầu nghiệp vụ và chức năng liên quan �
 
 Mục tiêu là bảo đảm hệ thống xử lý nhất quán ba tình huống trên, bảo toàn lịch sử, ngăn các lượt ký không còn hợp lệ và duy trì khả năng truy vết.
 
-Tài liệu được cập nhật theo baseline PMP-56 v0.5. Các chính sách đã được Adopted for PoC được áp dụng trong phạm vi PoC, không tiếp tục ghi Pending như phiên bản trước.
+Tài liệu được cập nhật theo file PMP-56 hiện hành trên nhánh `main` (DEC-01 đến DEC-13). Đây là baseline phân tích và thiết kế PoC trên cơ sở thống nhất nội bộ nhóm, chưa thay thế phê duyệt chính thức của chủ nghiệp vụ. Các đề xuất bổ sung chưa được thống nhất tiếp tục giữ Pending; Gate G0 toàn dự án chưa Passed.
 
 ## 2. Phạm vi và ranh giới
 
@@ -148,20 +148,18 @@ Ba loại thời hạn phải được quản lý độc lập:
 
 ### 4.3. Quy tắc Revoke theo DEC-06
 
-Requester là người khởi tạo hoặc Manager được phân quyền có thể thu hồi hồ sơ ở trạng thái Draft hoặc Sent chưa hoàn tất theo DEC-06. Trạng thái Signing là trạng thái riêng trong mô hình PMP-37 và không được tự mở rộng thành điều kiện Revoke khi DEC-06 không quy định.
+Requester sở hữu hồ sơ hoặc Manager được phân quyền có thể thực hiện hai thao tác riêng theo DEC-06:
 
-Điều kiện:
+- **Hủy nháp:** hồ sơ `Draft` được chuyển sang `Cancelled`; bắt buộc có lý do.
+- **Thu hồi:** hồ sơ đã phát hành, tương ứng `Waiting` hoặc `Signing` trong PMP-56 (PMP-37 ánh xạ trạng thái `Sent` sang `Waiting`), được chuyển sang `Revoked`; bắt buộc có lý do. Các lượt đã ký được bảo toàn, các lượt còn lại bị chặn và người liên quan được thông báo.
 
-1. Hồ sơ chưa Completed.
-2. Người thực hiện có quyền thu hồi.
-3. Người thực hiện nhập lý do thu hồi.
-4. Hệ thống kiểm tra lại trạng thái và quyền trước khi xử lý.
-5. Các lượt đã ký được bảo toàn.
-6. Các lượt chưa hoàn thành bị chặn và không thể tiếp tục ký.
-7. Token và lời mời liên quan bị vô hiệu theo chính sách.
-8. Hệ thống ghi nhận tác nhân, lý do và thời điểm thu hồi.
+Điều kiện chung:
 
-Hồ sơ Completed không được sửa hoặc xóa. Nếu cần thay đổi nội dung, người dùng phải tạo hồ sơ mới và duy trì liên kết tham chiếu tới hồ sơ cũ.
+1. Người thực hiện là Requester sở hữu hồ sơ hoặc Manager có quyền trong phạm vi được giao.
+2. Hệ thống kiểm tra lại quyền, trạng thái và phiên bản trong cùng giao dịch trước khi ghi.
+3. Người thực hiện phải nhập lý do.
+4. Hủy nháp chỉ áp dụng với `Draft`; thu hồi áp dụng với `Waiting`/`Signing` (trạng thái `Sent`/`Signing` trong mô hình PMP-37).
+5. Hồ sơ `Completed` không được thu hồi, sửa hoặc xóa. Nếu cần thay đổi, phải tạo hồ sơ mới và duy trì liên kết tham chiếu tới hồ sơ cũ.
 
 ### 4.4. Phân biệt Reject, Expire và Revoke
 
@@ -185,7 +183,8 @@ Không được sử dụng ba trạng thái này thay thế cho nhau.
 | Completed | Tất cả lượt ký bắt buộc đã hoàn thành |
 | Rejected | Có quyết định từ chối làm kết thúc luồng theo quy tắc |
 | Expired | Hồ sơ hết thời hạn hiệu lực |
-| Revoked | Hồ sơ được người có quyền thu hồi khi chưa hoàn tất |
+| Cancelled | Hồ sơ Draft được người có quyền hủy trước khi phát hành |
+| Revoked | Hồ sơ đã phát hành được người có quyền thu hồi khi chưa hoàn tất |
 
 Tên trạng thái là mô hình nghiệp vụ đề xuất cho PoC. Tên kỹ thuật cuối cùng cần được đối chiếu khi triển khai addon.
 
@@ -211,7 +210,8 @@ PoC chỉ hỗ trợ tuyến ký tuần tự theo DEC-03. Không sử dụng nh�
 | Signing | Ký thành công | Lượt hợp lệ, đủ xác minh | Signing hoặc Completed |
 | Sent/Signing | Từ chối | Người ký đúng lượt | Rejected |
 | Sent/Signing | Hết hạn hồ sơ | Đã vượt thời hạn 30 ngày | Expired |
-| Draft/Sent | Thu hồi | Requester hoặc Manager đủ quyền, chưa hoàn tất | Revoked |
+| Draft | Hủy nháp | Requester sở hữu hoặc Manager được phân quyền, có lý do | Cancelled |
+| Sent/Signing | Thu hồi | Requester sở hữu hoặc Manager được phân quyền, có lý do, chưa Completed | Revoked |
 | Completed | Yêu cầu Revoke | Không hợp lệ | Giữ nguyên Completed |
 | Rejected/Expired/Revoked | Yêu cầu ký tiếp | Không hợp lệ | Giữ nguyên trạng thái kết thúc |
 
@@ -229,15 +229,16 @@ stateDiagram-v2
     Signing --> Rejected: Từ chối
     Sent --> Expired: Quá hạn hồ sơ
     Signing --> Expired: Quá hạn hồ sơ
-    Draft --> Revoked: Thu hồi
+    Draft --> Cancelled: Hủy nháp
     Sent --> Revoked: Thu hồi
+    Signing --> Revoked: Thu hồi
     Completed --> [*]
     Rejected --> [*]
     Expired --> [*]
     Revoked --> [*]
 ```
 
-Hồ sơ chỉ rời Draft, Sent, Signing sang trạng thái kết thúc; bốn trạng thái kết thúc không chuyển tiếp.
+Hồ sơ chỉ rời Draft, Sent, Signing sang trạng thái kết thúc; Completed, Rejected, Expired, Revoked và Cancelled không chuyển tiếp.
 
 ### 5.5. Ánh xạ tên trạng thái
 
@@ -248,7 +249,7 @@ Hồ sơ chỉ rời Draft, Sent, Signing sang trạng thái kết thúc; bốn 
 | Lượt Waiting | Not Ready |
 | Lượt Ready, Signed, Rejected | Giữ nguyên |
 
-Theo DEC-06, điều kiện Revoke được giới hạn ở hồ sơ Draft/Sent chưa hoàn tất. `Signing` là trạng thái riêng trong mô hình PMP-37 nên không được gộp vào `Sent` để mở rộng quyền Revoke. Khi hồ sơ đã chuyển sang `Signing`, yêu cầu Revoke không thuộc phạm vi được Adopted for PoC và phải bị chặn; không làm thay đổi các lượt ký hoặc lịch sử đã ghi nhận.
+Theo PMP-56, `Sent` của PMP-37 tương ứng trạng thái `Waiting` của baseline; `Signing` tương ứng trạng thái `Signing`. DEC-06 phân biệt hủy nháp `Draft` sang `Cancelled` với thu hồi hồ sơ đã phát hành ở `Waiting`/`Signing` sang `Revoked`.
 
 ## 6. Business Rules
 
@@ -261,10 +262,10 @@ Theo DEC-06, điều kiện Revoke được giới hạn ở hồ sơ Draft/Sent
 | SIG-BRR-05-05 | OTP có hiệu lực 5 phút, tối đa 5 lần nhập sai và gửi lại cách nhau tối thiểu 60 giây. |
 | SIG-BRR-05-06 | Lời mời, hồ sơ và OTP phải có thời hạn độc lập. |
 | SIG-BRR-05-07 | Token cũ bị vô hiệu khi cấp token mới theo DEC-05. |
-| SIG-BRR-05-08 | Chỉ Requester hoặc Manager được phân quyền mới được Revoke hồ sơ chưa hoàn tất. |
-| SIG-BRR-05-09 | Revoke chỉ áp dụng với hồ sơ Draft/Sent chưa hoàn tất theo DEC-06. |
+| SIG-BRR-05-08 | Chỉ Requester sở hữu hồ sơ hoặc Manager được phân quyền mới được hủy nháp hoặc thu hồi hồ sơ trong phạm vi DEC-06. |
+| SIG-BRR-05-09 | Hủy nháp chỉ áp dụng với Draft; Revoke áp dụng với hồ sơ đã phát hành ở Waiting/Signing (PMP-37: Sent/Signing), chưa Completed. |
 | SIG-BRR-05-10 | Người thực hiện Revoke bắt buộc nhập lý do. |
-| SIG-BRR-05-11 | Revoke phải bảo toàn các lượt đã ký và chặn các lượt chưa hoàn thành. |
+| SIG-BRR-05-11 | Revoke phải bảo toàn các lượt đã ký, chặn các lượt còn lại và thông báo người liên quan. |
 | SIG-BRR-05-12 | Hồ sơ Completed không được sửa hoặc xóa; thay đổi phải tạo hồ sơ mới. |
 | SIG-BRR-05-13 | PoC chỉ hỗ trợ tuyến ký tuần tự theo DEC-03. |
 | SIG-BRR-05-14 | Mọi thao tác phải kiểm tra quyền ở máy chủ theo DEC-08. |
@@ -346,9 +347,8 @@ Theo DEC-06, điều kiện Revoke được giới hạn ở hồ sơ Draft/Sent
 
 **Tiền điều kiện**
 
-- Hồ sơ ở trạng thái Draft hoặc Sent và chưa hoàn tất.
-- Người thực hiện là Requester hoặc Manager được phân quyền.
-- Hồ sơ chưa Completed.
+- Hồ sơ ở trạng thái Sent hoặc Signing (tương ứng Waiting hoặc Signing trong PMP-56) và chưa Completed.
+- Người thực hiện là Requester sở hữu hồ sơ hoặc Manager được phân quyền.
 - Người thực hiện có lý do thu hồi.
 
 **Luồng xử lý**
@@ -356,7 +356,7 @@ Theo DEC-06, điều kiện Revoke được giới hạn ở hồ sơ Draft/Sent
 1. Requester hoặc Manager mở hồ sơ cần thu hồi.
 2. Hệ thống kiểm tra quyền quản lý hồ sơ theo DEC-08.
 3. Hệ thống kiểm tra trạng thái hồ sơ.
-4. Hệ thống chỉ cho phép thu hồi nếu hồ sơ đang ở Draft hoặc Sent và chưa hoàn tất; trạng thái Signing không thuộc điều kiện Revoke theo DEC-06.
+4. Hệ thống chỉ cho phép Revoke nếu hồ sơ đã phát hành và đang ở Sent/Signing (Waiting/Signing theo PMP-56), chưa Completed. Draft được xử lý bằng thao tác Hủy nháp riêng.
 5. Người thực hiện chọn Revoke.
 6. Hệ thống yêu cầu nhập lý do thu hồi.
 7. Người thực hiện xác nhận thao tác.
@@ -373,11 +373,19 @@ Theo DEC-06, điều kiện Revoke được giới hạn ở hồ sơ Draft/Sent
 **Hậu điều kiện**
 
 - Hồ sơ chuyển Revoked.
-- Lượt đã ký được giữ nguyên.
-- Lượt chưa hoàn thành không thể tiếp tục.
+- Lượt đã ký được giữ nguyên; các lượt còn lại bị chặn.
+- Người liên quan được thông báo.
 - Hồ sơ Completed không bị sửa hoặc xóa.
 
-### 7.4. Activity Diagram (swimlane)
+### 7.4. Hủy hồ sơ nháp
+
+**Tiền điều kiện:** Hồ sơ ở `Draft`; người thực hiện là Requester sở hữu hồ sơ hoặc Manager được phân quyền; có lý do hủy.
+
+**Luồng xử lý:** Hệ thống kiểm tra quyền và trạng thái; yêu cầu nhập lý do; ghi nhận tác nhân, lý do và thời điểm trong lịch sử; chuyển hồ sơ sang `Cancelled`; thông báo người liên quan theo chính sách.
+
+**Hậu điều kiện:** Hồ sơ `Cancelled`, không thể phát hành hoặc tiếp tục ký. Lịch sử hủy được bảo toàn.
+
+### 7.5. Activity Diagram (swimlane)
 
 ```mermaid
 flowchart TD
@@ -416,8 +424,8 @@ Người dùng gửi yêu cầu; hệ thống khóa hồ sơ, kiểm tra quyền
 |---|---|---|
 | AF-05-01 | Người ký từ chối nhưng không nhập lý do | Yêu cầu bổ sung lý do; không ghi nhận quyết định |
 | AF-05-02 | Lời mời hết hạn nhưng hồ sơ vẫn còn thời hạn | Chặn lời mời cũ; không tự động chuyển hồ sơ Expired |
-| AF-05-03 | Requester thu hồi hồ sơ chưa phát hành | Cho phép nếu hồ sơ ở Draft và đủ quyền |
-| AF-05-04 | Manager thu hồi hồ sơ trong phạm vi được phân công | Cho phép nếu hồ sơ Draft/Sent chưa hoàn tất và có lý do |
+| AF-05-03 | Requester hoặc Manager hủy hồ sơ nháp chưa phát hành | Chuyển Draft sang Cancelled nếu đúng quyền và có lý do; không gọi đây là Revoke. |
+| AF-05-04 | Manager thu hồi hồ sơ đã phát hành trong phạm vi được phân công | Cho phép nếu hồ sơ ở Waiting/Signing (PMP-37: Sent/Signing), chưa Completed và có lý do. |
 | AF-05-05 | Hồ sơ có lượt đã ký trước khi Revoke | Giữ nguyên lượt đã ký, chặn lượt chưa hoàn thành |
 | AF-05-06 | Cần thay đổi hồ sơ đã Completed | Không cho sửa; yêu cầu tạo hồ sơ mới và liên kết hồ sơ cũ |
 | AF-05-07 | Cấp lại lời mời cho người ký | Vô hiệu token cũ và phát hành token mới theo DEC-05 |
@@ -443,7 +451,7 @@ Người dùng gửi yêu cầu; hệ thống khóa hồ sơ, kiểm tra quyền
 | EX-05-13 | Nhập OTP sai đủ 5 lần hoặc OTP quá 5 phút | Không ghi nhận quyết định; yêu cầu xác minh lại theo chính sách |
 | EX-05-14 | Yêu cầu gửi lại OTP trước 60 giây | Từ chối gửi lại, không tạo OTP mới |
 
-Không đưa quy trình phê duyệt Revoke hoặc nhánh Revoke Completed vào luồng ngoại lệ của PoC.
+Không đưa quy trình phê duyệt Revoke hoặc nhánh Revoke Completed vào luồng ngoại lệ của PoC. Hủy Draft và Revoke Waiting/Signing là hai thao tác riêng theo DEC-06.
 
 ## 9. Functional Requirements
 
@@ -586,7 +594,7 @@ Nếu cần thay đổi tài liệu sau khi phát hành, phải thực hiện th
 ### 12.3. Quyền Manager và Administrator
 
 - Manager được quản lý hồ sơ trong phạm vi công ty hoặc được phân công.
-- Manager được Revoke hồ sơ Draft/Sent chưa hoàn tất nếu có quyền; không mở rộng điều kiện này sang trạng thái Signing.
+- Manager được hủy Draft hoặc Revoke hồ sơ Waiting/Signing trong phạm vi được phân quyền và có lý do.
 - Administrator quản trị cấu hình kỹ thuật.
 - Administrator không mặc nhiên có quyền ký thay, từ chối thay hoặc thu hồi hồ sơ ngoài phạm vi được cấp.
 
@@ -626,8 +634,9 @@ Giao dịch hợp lệ commit đầu tiên quyết định trạng thái cuối 
 
 Ví dụ:
 
-- Nếu giao dịch ký commit trước và hồ sơ đã rời Draft/Sent sang Signing hoặc Completed, yêu cầu Revoke đến sau bị chặn theo điều kiện trạng thái của DEC-06.
-- Nếu Revoke hợp lệ commit trước khi hồ sơ rời Draft/Sent, yêu cầu ký đến sau bị chặn; mọi dữ liệu và lịch sử đã ghi nhận trước đó được bảo toàn.
+- Nếu một lượt ký commit trước và hồ sơ vẫn ở Signing, yêu cầu Revoke đến sau vẫn có thể hợp lệ theo DEC-06; giữ nguyên lượt đã ký và chặn các lượt còn lại.
+- Nếu lượt ký làm hồ sơ Completed, yêu cầu Revoke đến sau bị chặn.
+- Nếu Revoke hợp lệ commit trước, yêu cầu ký đến sau bị chặn; mọi dữ liệu và lịch sử đã ghi nhận trước đó được bảo toàn.
 - Nếu Revoke hợp lệ commit trước, yêu cầu ký đến sau phải bị chặn.
 - Nếu Expire được ghi nhận trước, thao tác ký không còn hợp lệ phải bị từ chối.
 - Hai yêu cầu Reject giống nhau không được tạo hai quyết định độc lập.
@@ -643,7 +652,7 @@ Thiết kế triển khai phải xem xét:
 - Ràng buộc duy nhất cho quyết định trên một lượt ký.
 - Cơ chế đối soát khi kết quả giao dịch chưa xác định.
 
-Chính sách xử lý đồng thời đã được Adopted for PoC. Tuy nhiên, race condition thực tế chưa được kiểm chứng trong tài liệu đặc tả này và phải được kiểm thử ở giai đoạn triển khai.
+Chính sách xử lý đồng thời đã được Baseline nội bộ PoC. Tuy nhiên, race condition thực tế chưa được kiểm chứng trong tài liệu đặc tả này và phải được kiểm thử ở giai đoạn triển khai.
 
 ## 14. Lưu trữ chứng cứ và ranh giới Native/Custom/AI
 
@@ -689,23 +698,21 @@ Trong PoC, cần bảo đảm dữ liệu và lịch sử đủ phục vụ ki�
 
 Không kết luận một chức năng Native đã có sẵn trong Odoo 19 Community nếu chưa có bằng chứng Fit-Gap tương ứng.
 
-## 15. Đối chiếu chính sách G0 theo PMP-56 v0.5
+## 15. Đối chiếu chính sách G0 theo PMP-56 hiện hành
 
 ### 15.1. Nguyên tắc trạng thái
 
-PMP-56 v0.5 đã chốt baseline PoC với 13 quyết định DEC-01 đến DEC-13 ở trạng thái Adopted for PoC.
+PMP-56 hiện hành trên `main` sử dụng DEC-01 đến DEC-13 làm baseline phân tích và thiết kế PoC trên cơ sở thống nhất nội bộ nhóm. Baseline này chưa thay thế phê duyệt chính thức của chủ nghiệp vụ; Gate G0 toàn dự án chưa Passed.
 
 Cần phân biệt:
 
-- **Adopted for PoC:** Quyết định được áp dụng làm baseline trong phạm vi PoC của đồ án.
-- **Confirmed:** Chỉ sử dụng khi có xác nhận của chủ nghiệp vụ, pháp lý hoặc người có thẩm quyền tương ứng kèm minh chứng.
-- **Technical verification pending:** Chính sách đã chốt nhưng chưa có kiểm chứng runtime hoặc kiểm thử kỹ thuật.
-
-Vì vậy, không tiếp tục ghi các chính sách đã được Adopted for PoC là Pending. Đồng thời, không đổi Adopted for PoC thành Confirmed.
+- **Baseline nội bộ cho phân tích/thiết kế PoC:** dùng làm căn cứ thống nhất trong phạm vi đồ án, không đồng nghĩa đã được chủ nghiệp vụ/pháp lý phê duyệt.
+- **Đề xuất Pending:** các đề xuất bổ sung sau review chưa được thống nhất, tiếp tục giữ Pending.
+- **Kiểm chứng kỹ thuật chưa thực hiện:** các điều kiện runtime, ACL/record rules, OTP, transaction và race condition phải được kiểm thử ở nhiệm vụ triển khai; không được suy ra kết quả Pass từ tài liệu đặc tả.
 
 ### 15.2. Đối chiếu DEC-01 đến DEC-13
 
-| DEC | Nội dung theo PMP-56 v0.5 | Áp dụng trong PMP-37 | Trạng thái PoC |
+| DEC | Nội dung theo PMP-56 hiện hành | Áp dụng trong PMP-37 | Trạng thái |
 |---|---|---|---|
 | DEC-01 | Phương thức ký ảnh có xác thực OTP SMS hoặc Email; phân biệt với chữ ký số | Reject/Expire/Revoke không làm thay đổi bản chất phương thức ký; ghi rõ phương thức trong lịch sử | Adopted for PoC |
 | DEC-02 | Mức xác minh người ký theo chính sách PoC | Chỉ người ký đủ điều kiện xác minh mới được thao tác lượt ký; OTP có giới hạn | Adopted for PoC |
@@ -736,7 +743,7 @@ Dù các quyết định đã Adopted for PoC, những nội dung sau vẫn cầ
 - Kiểm thử bảo toàn lịch sử và chứng cứ.
 - Kiểm thử các chuyển trạng thái thực tế trên Odoo.
 
-Các nội dung này là điều kiện kiểm chứng kỹ thuật, không phải lý do để tiếp tục giữ chính sách PoC ở trạng thái Pending.
+Các nội dung này là điều kiện kiểm chứng kỹ thuật, không phải kết quả đã kiểm chứng. Các đề xuất bổ sung chưa được thống nhất trong PMP-56 vẫn phải giữ Pending; Gate G0 toàn dự án chưa Passed.
 
 ## 16. Acceptance Criteria – SIG-AC-05
 
@@ -780,12 +787,12 @@ Các tiêu chí dưới đây là nội dung chấp nhận nghiệp vụ cho UR-
 
 | Mã | Tiêu chí chấp nhận |
 |---|---|
-| AC-05-20 | Requester được thu hồi hồ sơ do mình tạo khi hồ sơ Draft/Sent chưa hoàn tất. |
-| AC-05-21 | Manager được thu hồi hồ sơ Draft/Sent chưa hoàn tất trong phạm vi công ty hoặc được phân công khi có quyền. |
+| AC-05-20 | Requester sở hữu hồ sơ được hủy Draft hoặc Revoke hồ sơ đã phát hành ở Sent/Signing (Waiting/Signing theo PMP-56) khi chưa Completed và có lý do. |
+| AC-05-21 | Manager được hủy Draft hoặc Revoke hồ sơ Sent/Signing chưa Completed trong phạm vi công ty hoặc được phân công khi có quyền và có lý do. |
 | AC-05-22 | Signer không được tự thu hồi hồ sơ nếu không có quyền quản lý tương ứng. |
 | AC-05-23 | Administrator không mặc nhiên có quyền Revoke thay Requester hoặc Manager. |
 | AC-05-24 | Hệ thống yêu cầu nhập lý do trước khi xác nhận Revoke. |
-| AC-05-25 | Hệ thống chặn Revoke nếu hồ sơ đã Completed. |
+| AC-05-25 | Hệ thống chặn Revoke nếu hồ sơ đã Completed; không áp dụng thao tác Revoke để thay thế hủy nháp Draft. |
 | AC-05-26 | Khi Revoke, các lượt đã Signed được bảo toàn. |
 | AC-05-27 | Khi Revoke, các lượt chưa hoàn thành bị chặn và không thể tiếp tục ký. |
 | AC-05-28 | Token và lời mời liên quan bị vô hiệu theo chính sách. |
@@ -806,7 +813,7 @@ Các tiêu chí dưới đây là nội dung chấp nhận nghiệp vụ cho UR-
 
 | Mã | Tiêu chí chấp nhận |
 |---|---|
-| AC-05-36 | Khi giao dịch ký và Revoke xảy ra đồng thời, giao dịch hợp lệ commit đầu tiên quyết định trạng thái; Revoke chỉ hợp lệ nếu hồ sơ vẫn ở Draft/Sent tại thời điểm kiểm tra và ghi nhận. |
+| AC-05-36 | Khi ký và Revoke xảy ra đồng thời, giao dịch hợp lệ commit đầu tiên quyết định trạng thái; nếu ký commit trước nhưng hồ sơ vẫn Signing, Revoke hợp lệ vẫn bảo toàn lượt đã ký và chặn lượt còn lại; nếu hồ sơ Completed thì Revoke bị chặn. |
 | AC-05-37 | Yêu cầu lặp không tạo quyết định hoặc sự kiện nghiệp vụ trùng. |
 | AC-05-38 | Sự kiện Reject, Expire và Revoke được ghi nối tiếp và không bị ghi đè. |
 | AC-05-39 | Khi giao dịch lỗi hoặc chưa xác định kết quả, hệ thống không báo thành công khi chưa có căn cứ xác nhận. |
@@ -925,12 +932,12 @@ Trước khi nghiệm thu chức năng, nhiệm vụ triển khai cần có:
 
 ## Kết luận
 
-Phiên bản v0.7 cập nhật đặc tả SIG-UR-05 theo baseline PMP-56 v0.5, áp dụng các quyết định Adopted for PoC và giới hạn Revoke đúng điều kiện Draft/Sent theo DEC-06.
+Phiên bản v0.7 cập nhật đặc tả SIG-UR-05 theo PMP-56 hiện hành trên `main`, phân biệt hủy Draft với Revoke Waiting/Signing theo DEC-06 và giữ rõ ranh giới giữa thống nhất nội bộ, phê duyệt chính thức và kiểm chứng kỹ thuật.
 
 Các thay đổi trọng yếu gồm:
 
 - Phân biệt thời hạn lời mời 7 ngày, hồ sơ 30 ngày và OTP 5 phút.
-- Chỉ cho phép Revoke hồ sơ Draft/Sent chưa hoàn tất bởi Requester hoặc Manager được phân quyền.
+- Tách hủy hồ sơ Draft sang Cancelled khỏi Revoke hồ sơ Waiting/Signing sang Revoked bởi Requester sở hữu hoặc Manager được phân quyền.
 - Bắt buộc nhập lý do Revoke.
 - Bảo toàn lượt đã ký và chặn lượt chưa hoàn thành.
 - Không Revoke, sửa hoặc xóa hồ sơ Completed.
