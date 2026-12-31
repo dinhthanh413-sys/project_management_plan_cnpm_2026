@@ -1,6 +1,6 @@
 # PMP-23 — Đặc tả yêu cầu người dùng SIG-UR-02: Phát hành lời mời và xác minh người ký
 
-## 1. Metadata
+## 1. Mô tả công việc
 
 | Mục | Nội dung |
 |---|---|
@@ -8,13 +8,13 @@
 | Mã nhiệm vụ | PMP-23 |
 | Người thực hiện (Owner MF-02) | Nguyễn Huỳnh Thiên Phúc |
 | Reviewer | Trần Đình Thành |
-| Phiên bản / Ngày | v0.1 — 29/12/2026 |
+| Phiên bản / Ngày | v0.2 — 31/12/2026 |
 | Trạng thái | Draft for Review |
 | Truy vết | SIG-BR-02 → SIG-UR-02 → SIG-FR-02 / SIG-MF-02 / SIG-RQ-CORE-02 / SIG-AC-02 |
-| Baseline chính sách | PMP-56 v0.7 (13/13 DEC Approved for PoC; chờ review và merge) |
-| Pull Request | Chưa tạo |
+| Baseline chính sách | PMP-56 v0.7, bản trên main ngày 30/12/2026 (thống nhất nội bộ nhóm, chưa được chủ nghiệp vụ phê duyệt chính thức; G0 chưa Passed) |
+| Pull Request | [PR #51](https://github.com/dinhthanh413-sys/project_management_plan_cnpm_2026/pull/51) |
 
-**Nguồn:** `Odoo/Sign/REQUIREMENTS.md` mục 3–6, 12; [PMP-18](./PMP-18-SIG-BR-02.md) v0.4; [PMP-34](./PMP-34-SIG-UR-02.md) v0.4 ([PR #21](https://github.com/dinhthanh413-sys/project_management_plan_cnpm_2026/pull/21)); [PMP-56](./PMP-56-Business-Policy-G0.md) v0.7, DEC-01–05 và DEC-08.
+**Nguồn:** `Odoo/Sign/REQUIREMENTS.md` mục 3–6, 12; [PMP-18](./PMP-18-SIG-BR-02.md) v0.5; [PMP-34](./PMP-34-SIG-UR-02.md) v0.4 ([PR #21](https://github.com/dinhthanh413-sys/project_management_plan_cnpm_2026/pull/21)); [PMP-56](./PMP-56-Business-Policy-G0.md) v0.7, DEC-01–05 và DEC-08.
 
 **Phân vai tài liệu:** PMP-23 mô tả *người dùng cần gì*. PMP-34 đặc tả *hệ thống phải làm gì* (bước S01–S05, FR, luồng ngoại lệ, AC chi tiết). PMP-23 dẫn chiếu, không chép lại.
 
@@ -74,13 +74,15 @@ Requester phát hành được lời mời có hạn cho đúng người; Signer
 - Chỉ người đủ quyền phát hành được hồ sơ đủ dữ liệu; quyền được kiểm tra tại máy chủ.
 - Lời mời gắn đúng hồ sơ, phiên bản và người ký. Mặc định hạn 7 ngày, không vượt hạn hồ sơ (mặc định 30 ngày).
 - Tạo lời mời thành công và gửi thành công là hai kết quả riêng; lỗi gửi phải được báo.
-- Gia hạn chỉ thực hiện trước khi hồ sơ hết hạn, có kiểm tra quyền và audit.
+- Thời hạn 7 ngày và 30 ngày là mặc định, có thể cấu hình. Chỉ chủ hồ sơ hoặc quản lý có quyền được gia hạn khi hồ sơ đang `Waiting` hoặc `Signing` và chưa đến hạn; ghi thời hạn cũ, mới, người thực hiện, thời điểm. Gia hạn hồ sơ không tự gia hạn lời mời.
 - Cấp lại giữ nguyên hồ sơ, phiên bản, người ký, lượt ký; token cũ bị vô hiệu. Hồ sơ đã Expired không được hồi sinh.
-- Nội dung tài liệu thay đổi thì tạo phiên bản hoặc hồ sơ mới, không dùng lại lời mời cũ.
+- Nội dung tài liệu đã phát hành thay đổi thì thu hồi hồ sơ còn hiệu lực, tạo phiên bản tài liệu mới và hồ sơ thay thế; không dùng lại lời mời cũ.
+- `Sent` chỉ cho biết lời mời đã gửi, không phải trạng thái hồ sơ. Gửi lỗi, gửi lại, mở liên kết hoặc xác minh OTP không đổi trạng thái hồ sơ.
 
 ### 5.3. Xác minh đúng kênh và OTP
 
-- Người ký nội bộ đăng nhập Odoo và được kiểm tra quyền. Người ký bên ngoài dùng lời mời kết hợp OTP gửi tới kênh đã khai báo.
+- Người ký nội bộ xem tài liệu khi đã đăng nhập Odoo, có quyền, đúng lượt và phiên bản; xác minh OTP khi ký.
+- Người ký bên ngoài chỉ được xem sau khi xác minh OTP thành công với lời mời còn hiệu lực. Kết quả còn hiệu lực được dùng cho một quyết định trên đúng lượt, không nhập lại mã đã dùng.
 - Phiên đăng nhập không thay thế OTP khi ký (thực hiện ở MF-03).
 - Kênh là SMS **hoặc** Email, không tự chuyển kênh.
 - OTP mặc định: hiệu lực 5 phút, tối đa 5 lần sai, gửi lại cách nhau ít nhất 60 giây, dùng một lần; mã mới làm mã cũ mất hiệu lực.
@@ -93,7 +95,7 @@ Requester phát hành được lời mời có hạn cho đúng người; Signer
 
 - Ký tuần tự: lượt sau chỉ mở khi lượt trước hoàn tất hợp lệ.
 - Biết URL, đã đăng nhập hoặc đã xác minh đều chưa đủ; còn phải đúng người, đúng quyền, đúng lượt, đúng phiên bản và lời mời còn hiệu lực.
-- Quyền xem tài liệu của Signer **chưa đến lượt** đang Pending (mục 7, C-05). Quyền ký trong trường hợp này luôn bị từ chối.
+- Signer chỉ xem tài liệu khi đến đúng lượt được giao và đúng phiên bản (DEC-08). Chưa đến lượt thì không được xem và không được ký.
 
 ## 6. Tiêu chí nghiệm thu UR
 
@@ -115,24 +117,24 @@ Requester phát hành được lời mời có hạn cho đúng người; Signer
 
 | Mã | Chênh lệch | Cách xử lý trong tài liệu này | Cần cập nhật |
 |---|---|---|---|
-| C-01 | Phiên bản chính sách: đề PMP-23 nêu v0.5; [PMP-18](./PMP-18-SIG-BR-02.md) và [PMP-34](./PMP-34-SIG-UR-02.md) dẫn v0.6; bản mới nhất là v0.7. | Dùng v0.7, ghi rõ còn chờ review/merge. | PMP-18, PMP-34 |
-| C-02 | Trạng thái quyết định: PMP-18, PMP-34 ghi “Adopted for PoC”; v0.7 ghi “Approved for PoC”. | Dùng “Approved for PoC”; không coi là Confirmed hay đã test. | PMP-18, PMP-34 |
+| C-01 | Phiên bản chính sách: đề PMP-23 nêu v0.5; PMP-34 dẫn v0.6; bản mới nhất là v0.7. | Dùng v0.7 trên main. | PMP-34 |
+| C-02 | Trạng thái quyết định: PMP-18 (v0.4), PMP-34 ghi “Adopted for PoC”; PMP-56 mới nhất ghi là thống nhất nội bộ nhóm. | Dùng cách ghi của PMP-56; không coi là Confirmed hay đã test. | PMP-34 |
 | C-03 | PMP-34 mục 17.3.1 cho demo bằng Email OTP khi chưa có SMS gateway; DEC-01 v0.7 yêu cầu Email cũng phải được test thật và không tự chuyển kênh. | Theo v0.7. | PMP-34 |
 | C-04 | SIG-BR-02 gồm cả ghi nhận quyết định ký (MF-02 và MF-03); SIG-UR-02 chỉ thuộc MF-02. | Phần quyết định ký chuyển SIG-UR-03. Đây là ranh giới, không phải lỗi. | Không |
-| C-05 | PMP-34 (AF-02-11, sơ đồ) cho chỉ xem khi chưa đến lượt và ghi theo DEC-08; DEC-08 v0.7 chỉ nêu Signer xem lượt được giao, không nói rõ trường hợp chưa đến lượt. | **Pending**, không tự quyết. | Leader chốt; PMP-56, PMP-34 |
+| C-05 | PMP-34 (AF-02-11, sơ đồ) cho xem khi chưa đến lượt; DEC-08 chỉ cho Signer xem ở đúng lượt được giao. | Theo DEC-08: không cho xem trước lượt. | PMP-34 |
 | C-06 | Diễn đạt SIG-BR-02 ở PMP-34 mục 7.1 khác phát biểu tại PMP-18 mục 2. | Dùng PMP-18 làm nguồn của BR. | PMP-34 |
 | C-07 | PMP-18 mục 4.3 và 11 ghi PMP-23 chưa có tài liệu; RTM của PMP-18 gắn SIG-UR-02 với PMP-34. | Bổ sung liên kết PMP-23 sau khi nghiệm thu. | PMP-18 |
-| C-08 | PMP-56 mục 10 (PEN-06) có trạng thái “Sent”; vòng đời ở REQUIREMENTS mục 4 không có. | Dùng “Chờ ký”; không thêm trạng thái. | Xác nhận tại PMP-56 |
+| C-08 | Trạng thái “Sent”. | Theo DEC-06: `Sent` chỉ là đã gửi lời mời; hồ sơ ở `Waiting` (Chờ ký). | Không |
 
 ## 8. Pending / Deferred
 
 | Nội dung | Trạng thái |
 |---|---|
-| OTP xác minh truy cập và OTP khi ký của người bên ngoài là một hay hai lần | Pending |
+| Tách phiên xem tài liệu (tối đa 30 phút) khỏi hiệu lực xác minh quyết định ký | Pending (đề xuất DEC-02) |
 | Khóa và đặt lại bộ đếm sau 5 lần sai | Pending |
 | Giới hạn số lần gửi lại **lời mời** (khác khoảng 60 giây của OTP) | Pending |
 | Quy trình xác nhận thông tin liên hệ của người ký | Pending |
-| Quyền xem khi chưa đến lượt (C-05) | Pending |
+| Giới hạn gửi lại OTP 3 lần trong 15 phút và cộng dồn số lần nhập sai | Pending (đề xuất DEC-04) |
 | Kiểm chứng nhà cung cấp SMS và cấu hình Email | Pending (kiểm chứng kỹ thuật) |
 | Ký song song, chữ ký số, lưu trữ pháp lý dài hạn | Deferred / ngoài PoC |
 
@@ -162,3 +164,4 @@ Tất cả các dòng: SIG-BR-02 → SIG-UR-02 → SIG-FR-02 → SIG-MF-02 → S
 | Phiên bản | Ngày | Người cập nhật | Nội dung | Trạng thái |
 |---|---|---|---|---|
 | v0.1 | 29/12/2026 | Nguyễn Huỳnh Thiên Phúc | Khởi tạo UR, user story, AC, đối chiếu, RTM và sơ đồ minh họa | Draft for Review |
+| v0.2 | 31/12/2026 | Nguyễn Huỳnh Thiên Phúc | Theo feedback PR #51: đồng bộ OTP, quyền xem theo lượt, thời hạn và gia hạn theo PMP-56 mới nhất; sửa cách ghi trạng thái G0 và `Sent`. | Draft for Review |
