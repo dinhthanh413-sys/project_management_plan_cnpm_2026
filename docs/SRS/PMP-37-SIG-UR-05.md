@@ -43,7 +43,7 @@ Tài liệu được cập nhật theo file PMP-56 hiện hành trên nhánh `ma
 
 1. Xử lý từ chối của người ký.
 2. Xử lý hết hạn lời mời và hết hạn hồ sơ ký.
-3. Xử lý thu hồi hồ sơ Draft/Sent chưa hoàn tất.
+3. Xử lý hủy hồ sơ Draft và thu hồi hồ sơ đã phát hành ở Sent/Signing chưa hoàn tất.
 4. Kiểm tra quyền của Requester, Signer, Manager và Administrator.
 5. Bảo toàn các lượt đã ký và chặn các lượt chưa hoàn thành khi thu hồi.
 6. Quản lý token, lời mời, phiên bản và snapshot tài liệu.
@@ -94,7 +94,7 @@ PoC không có bước phê duyệt Revoke mặc định.
 | Xem hồ sơ do mình tạo | Có | Không mặc nhiên | Trong phạm vi công ty hoặc được phân công | Theo quyền quản trị kỹ thuật; không mặc nhiên có quyền nghiệp vụ |
 | Xem lượt ký được giao | Theo quyền quản lý hồ sơ | Có | Trong phạm vi công ty hoặc được phân công | Không mặc nhiên có quyền ký |
 | Từ chối lượt ký của mình | Không | Có | Không ký thay người khác | Không |
-| Thu hồi hồ sơ Draft/Sent chưa hoàn tất | Có, nếu là người khởi tạo | Không | Có, nếu được phân quyền | Không mặc nhiên |
+| Hủy Draft hoặc Revoke Sent/Signing | Có, nếu là người sở hữu | Không | Có, nếu được phân quyền | Không mặc nhiên |
 | Xem lịch sử hồ sơ | Theo quyền quản lý | Phạm vi được giao | Trong phạm vi công ty hoặc được phân công | Theo quyền quản trị được cấp |
 | Sửa cấu hình kỹ thuật | Không | Không | Theo phân quyền riêng | Có |
 | Ký thay người khác | Không | Không | Không | Không |
@@ -133,11 +133,11 @@ PoC áp dụng các giá trị mặc định:
 
 | Loại thời hạn | Giá trị mặc định | Ý nghĩa |
 |---|---:|---|
-| Lời mời ký | 7 ngày | Thời gian hiệu lực của lời mời gửi cho người ký |
+| Lời mời ký | 7 ngày, tối đa đến hạn hồ sơ | Thời gian hiệu lực của lời mời gửi cho người ký |
 | Hồ sơ ký | 30 ngày kể từ khi phát hành | Thời gian hiệu lực của toàn bộ hồ sơ ký |
 | OTP | 5 phút | Thời gian hiệu lực của một mã OTP |
 
-Các giá trị cấu hình và việc gia hạn phải tuân thủ baseline PMP-56. Không tự ý kéo dài thời hạn vượt chính sách.
+Lời mời có hiệu lực tối đa đến hạn hồ sơ. Các giá trị cấu hình và việc gia hạn phải tuân thủ baseline PMP-56. Không tự ý kéo dài thời hạn vượt chính sách.
 
 Ba loại thời hạn phải được quản lý độc lập:
 
@@ -326,7 +326,7 @@ Theo PMP-56, `Sent` của PMP-37 tương ứng trạng thái `Waiting` của bas
 
 1. System kiểm tra thời hạn lời mời và thời hạn hồ sơ.
 2. System phân biệt thời hạn lời mời 7 ngày với thời hạn hồ sơ 30 ngày.
-3. Nếu chỉ lời mời hết hạn, hệ thống chặn token/lời mời đó.
+3. Nếu chỉ lời mời hết hạn, hệ thống chặn token/lời mời đó; hồ sơ vẫn ở trạng thái hiện tại nếu chưa đến hạn hồ sơ.
 4. Nếu hồ sơ chưa hết hạn, việc hết hạn lời mời không tự động làm hồ sơ chuyển Expired.
 5. Nếu hồ sơ vượt thời hạn 30 ngày, hệ thống kiểm tra lại trạng thái hồ sơ.
 6. Hệ thống kiểm tra hồ sơ chưa Completed, Rejected hoặc Revoked.
@@ -353,7 +353,7 @@ Theo PMP-56, `Sent` của PMP-37 tương ứng trạng thái `Waiting` của bas
 
 **Luồng xử lý**
 
-1. Requester hoặc Manager mở hồ sơ cần thu hồi.
+1. Requester sở hữu hồ sơ hoặc Manager được phân quyền mở hồ sơ cần thu hồi.
 2. Hệ thống kiểm tra quyền quản lý hồ sơ theo DEC-08.
 3. Hệ thống kiểm tra trạng thái hồ sơ.
 4. Hệ thống chỉ cho phép Revoke nếu hồ sơ đã phát hành và đang ở Sent/Signing (Waiting/Signing theo PMP-56), chưa Completed. Draft được xử lý bằng thao tác Hủy nháp riêng.
@@ -392,17 +392,21 @@ flowchart TD
     S([Bắt đầu]) --> E{Sự kiện nào?}
     E -->|Reject| R1["Signer đúng lượt Ready, đã xác minh"]
     E -->|Expire| X1["System kiểm tra hạn lời mời và hạn hồ sơ riêng"]
-    E -->|Revoke| V1["Requester khởi tạo hoặc Manager được phân quyền"]
+    E -->|Revoke| V1["Requester sở hữu hoặc Manager được phân quyền"]
+    E -->|Hủy nháp| D1["Requester sở hữu hoặc Manager được phân quyền"]
+    D1 --> D2["Chỉ Draft; bắt buộc lý do; chuyển Cancelled"]
+    D2 --> T
     R1 --> R2["Bắt buộc lý do; kiểm tra lại quyền, lượt, token và phiên bản"]
     X1 --> X2{"Đối tượng hết hạn?"}
     X2 -->|Chỉ lời mời| X3["Vô hiệu lời mời/token; hồ sơ vẫn giữ trạng thái"]
-    X2 -->|Hồ sơ ký| X4["Kiểm tra hồ sơ chưa ở trạng thái kết thúc"]
-    V1 --> V2["Bắt buộc lý do; chỉ cho phép hồ sơ Draft/Sent chưa hoàn tất"]
+    X2 -->|Hồ sơ ký| X4["Kiểm tra hồ sơ ở Waiting/Signing và chưa kết thúc"]
+    V1 --> V2["Bắt buộc lý do; chỉ cho phép Waiting/Signing chưa Completed"]
     R2 --> T["Ghi sự kiện và cập nhật trạng thái trong transaction"]
     X4 --> T
     V2 --> T
     X3 --> A["Ghi lịch sử sự kiện hết hạn lời mời"]
     T --> C{"Commit thành công?"}
+    D2 --> C
     C -->|Không| RB["Rollback; không báo thành công"]
     C -->|Có| N["Commit; vô hiệu token liên quan và thông báo đúng một lần"]
     A --> N
@@ -520,6 +524,8 @@ Không ghi giá trị secret của token vào log hoặc bộ chứng cứ hiể
 
 OTP SMS và OTP Email phải được kiểm thử riêng ở giai đoạn triển khai. Không gộp hai kênh thành một trường hợp kiểm thử duy nhất.
 
+PMP-56 hiện hành còn nêu đề xuất bổ sung giới hạn gửi lại tối đa 3 lần trong 15 phút và giới hạn nhập sai cộng dồn 5 lần trong 15 phút. Đây là đề xuất chưa được thống nhất, tiếp tục Pending; không coi là ngưỡng đã chốt hoặc đưa vào AC hiện tại.
+
 ### 10.4. Phân biệt thời hạn
 
 | Loại | Giá trị | Phạm vi |
@@ -534,7 +540,7 @@ Không dùng thời hạn OTP để kết luận lời mời hoặc hồ sơ đ�
 
 ### 11.1. Phương thức PoC
 
-Theo DEC-01 và DEC-10 của PMP-56 v0.5, PoC sử dụng phương thức ký ảnh có xác thực OTP qua:
+Theo DEC-01 và DEC-10 của PMP-56 hiện hành trên `main`, PoC sử dụng phương thức ký ảnh có xác thực OTP qua:
 
 - SMS OTP.
 - Email OTP.
@@ -652,7 +658,7 @@ Thiết kế triển khai phải xem xét:
 - Ràng buộc duy nhất cho quyết định trên một lượt ký.
 - Cơ chế đối soát khi kết quả giao dịch chưa xác định.
 
-Chính sách xử lý đồng thời đã được Baseline nội bộ PoC. Tuy nhiên, race condition thực tế chưa được kiểm chứng trong tài liệu đặc tả này và phải được kiểm thử ở giai đoạn triển khai.
+Chính sách xử lý đồng thời thuộc baseline phân tích/thiết kế PoC theo thống nhất nội bộ nhóm. Tuy nhiên, race condition thực tế chưa được kiểm chứng trong tài liệu đặc tả này và phải được kiểm thử ở giai đoạn triển khai.
 
 ## 14. Lưu trữ chứng cứ và ranh giới Native/Custom/AI
 
@@ -714,25 +720,25 @@ Cần phân biệt:
 
 | DEC | Nội dung theo PMP-56 hiện hành | Áp dụng trong PMP-37 | Trạng thái |
 |---|---|---|---|
-| DEC-01 | Phương thức ký ảnh có xác thực OTP SMS hoặc Email; phân biệt với chữ ký số | Reject/Expire/Revoke không làm thay đổi bản chất phương thức ký; ghi rõ phương thức trong lịch sử | Adopted for PoC |
-| DEC-02 | Mức xác minh người ký theo chính sách PoC | Chỉ người ký đủ điều kiện xác minh mới được thao tác lượt ký; OTP có giới hạn | Adopted for PoC |
-| DEC-03 | PoC chỉ hỗ trợ ký tuần tự | Loại bỏ nhánh ký song song và giả định nhiều người ký cùng lượt | Adopted for PoC |
-| DEC-04 | Lời mời mặc định 7 ngày; hồ sơ ký 30 ngày từ khi phát hành; OTP 5 phút | Phân biệt ba thời hạn; cập nhật Main Flow, AF/EX và AC | Adopted for PoC |
-| DEC-05 | Cấp lại lời mời/token phải vô hiệu token cũ; hồ sơ thay đổi phải theo quy tắc phiên bản mới | Không cho token cũ tiếp tục sử dụng; không ghi đè hồ sơ gốc | Adopted for PoC |
-| DEC-06 | Revoke hồ sơ Draft/Sent chưa hoàn tất; người khởi tạo hoặc Manager được phân quyền; bắt buộc lý do; bảo toàn lượt đã ký và chặn lượt chưa hoàn thành | Bỏ Revoke Completed và bỏ phê duyệt Revoke mặc định | Adopted for PoC |
-| DEC-07 | Bộ chứng cứ ghi nối tiếp; thời hạn lưu pháp lý dài hạn ngoài PoC | Ghi sự kiện Reject/Expire/Revoke và bảo toàn lịch sử | Adopted for PoC |
-| DEC-08 | Ma trận quyền Requester, Signer, Manager, Administrator | Thay owner-only bằng ma trận quyền tại Mục 3 và Mục 12 | Adopted for PoC |
-| DEC-09 | Giao dịch hợp lệ commit đầu tiên quyết định trạng thái; thiết kế transaction/lock/version check/idempotency | Đồng bộ xử lý race giữa ký, Reject, Expire và Revoke | Adopted for PoC |
-| DEC-10 | Giới hạn pháp lý và nhà cung cấp; không tuyên bố chứng nhận khi chưa có căn cứ | Không gọi ký ảnh OTP là chữ ký số; không tuyên bố giá trị pháp lý | Adopted for PoC |
-| DEC-11 | Phạm vi Odoo Community và phân loại Native/Custom theo Fit-Gap | Giữ ranh giới đặc tả và triển khai; không khẳng định module hoặc chức năng runtime chưa kiểm chứng | Adopted for PoC |
-| DEC-12 | Chính sách AI-01 | AI không tự thực hiện quyết định nghiệp vụ trong luồng UR-05 | Adopted for PoC |
-| DEC-13 | Chính sách AI-02 và playbook | AI không tự từ chối, thu hồi hoặc thay đổi trạng thái hồ sơ | Adopted for PoC |
+| DEC-01 | Phương thức ký ảnh có xác thực OTP SMS hoặc Email; phân biệt với chữ ký số | Reject/Expire/Revoke không làm thay đổi bản chất phương thức ký; ghi rõ phương thức trong lịch sử | Baseline nội bộ PoC |
+| DEC-02 | Mức xác minh người ký theo chính sách PoC | Chỉ người ký đủ điều kiện xác minh mới được thao tác lượt ký; OTP có giới hạn | Baseline nội bộ PoC |
+| DEC-03 | PoC chỉ hỗ trợ ký tuần tự | Loại bỏ nhánh ký song song và giả định nhiều người ký cùng lượt | Baseline nội bộ PoC |
+| DEC-04 | Hồ sơ ký 30 ngày từ lúc phát hành; lời mời 7 ngày tối đa đến hạn hồ sơ; OTP 5 phút; tối đa 5 lần nhập sai và gửi lại cách nhau ít nhất 60 giây | Phân biệt ba thời hạn; giữ riêng các đề xuất giới hạn bổ sung chưa được thống nhất ở trạng thái Pending | Baseline nội bộ PoC |
+| DEC-05 | Cấp lại lời mời/token phải vô hiệu token cũ; hồ sơ thay đổi phải theo quy tắc phiên bản mới | Không cho token cũ tiếp tục sử dụng; không ghi đè hồ sơ gốc | Baseline nội bộ PoC |
+| DEC-06 | Hủy Draft thành Cancelled; thu hồi Waiting/Signing thành Revoked bởi người khởi tạo sở hữu hoặc Manager được phân quyền, có lý do; bảo toàn lượt đã ký, chặn lượt còn lại và thông báo; Completed không được thu hồi | Tách Hủy nháp khỏi Revoke; cho phép Revoke khi Signing còn hiệu lực, không Revoke Completed | Baseline nội bộ PoC |
+| DEC-07 | Bộ chứng cứ ghi nối tiếp; thời hạn lưu pháp lý dài hạn ngoài PoC | Ghi sự kiện Reject/Expire/Revoke và bảo toàn lịch sử | Baseline nội bộ PoC |
+| DEC-08 | Ma trận quyền Requester, Signer, Manager, Administrator | Thay owner-only bằng ma trận quyền tại Mục 3 và Mục 12 | Baseline nội bộ PoC |
+| DEC-09 | Giao dịch hợp lệ commit đầu tiên quyết định trạng thái; thiết kế transaction/lock/version check/idempotency | Đồng bộ xử lý race giữa ký, Reject, Expire và Revoke | Baseline nội bộ PoC |
+| DEC-10 | Giới hạn pháp lý và nhà cung cấp; không tuyên bố chứng nhận khi chưa có căn cứ | Không gọi ký ảnh OTP là chữ ký số; không tuyên bố giá trị pháp lý | Baseline nội bộ PoC |
+| DEC-11 | Phạm vi Odoo Community và phân loại Native/Custom theo Fit-Gap | Giữ ranh giới đặc tả và triển khai; không khẳng định module hoặc chức năng runtime chưa kiểm chứng | Baseline nội bộ PoC |
+| DEC-12 | Chính sách AI-01 | AI không tự thực hiện quyết định nghiệp vụ trong luồng UR-05 | Baseline nội bộ PoC |
+| DEC-13 | Chính sách AI-02 và playbook | AI không tự từ chối, thu hồi hoặc thay đổi trạng thái hồ sơ | Baseline nội bộ PoC |
 
 Lưu ý: DEC-11 chọn custom addon, không dùng OCA sign_oca làm dependency baseline. DEC-12 và DEC-13 hiện No-Go cho huấn luyện model.
 
 ### 15.3. Điều kiện chưa được xem là hoàn tất
 
-Dù các quyết định đã Adopted for PoC, những nội dung sau vẫn cần thực hiện ở nhiệm vụ triển khai:
+Dù các quyết định đã Baseline nội bộ PoC, những nội dung sau vẫn cần thực hiện ở nhiệm vụ triển khai:
 
 - Kiểm thử OTP SMS và Email riêng.
 - Kiểm thử thời hạn lời mời, hồ sơ và OTP.
@@ -766,7 +772,7 @@ Các tiêu chí dưới đây là nội dung chấp nhận nghiệp vụ cho UR-
 
 | Mã | Tiêu chí chấp nhận |
 |---|---|
-| AC-05-09 | Lời mời có thời hạn mặc định 7 ngày theo DEC-04. |
+| AC-05-09 | Lời mời có thời hạn mặc định 7 ngày, không vượt quá hạn hồ sơ theo DEC-04. |
 | AC-05-10 | Hồ sơ ký có thời hạn mặc định 30 ngày kể từ khi phát hành. |
 | AC-05-11 | OTP có hiệu lực 5 phút. |
 | AC-05-12 | Hệ thống giới hạn tối đa 5 lần nhập OTP sai. |
@@ -924,9 +930,9 @@ Trước khi nghiệm thu chức năng, nhiệm vụ triển khai cần có:
 | v0.2 | 21/12/2026 | Nguyễn Quốc Tuấn | Bổ sung Business Rules, trạng thái, Main Flow, AF/EX và FR | Bản nháp nội bộ |
 | v0.3 | 22/12/2026 | Nguyễn Quốc Tuấn | Bổ sung Acceptance Criteria, RTM, bảo mật và sơ đồ | Bản nháp nội bộ |
 | v0.4 | 23/12/2026 | Nguyễn Quốc Tuấn | Hoàn thiện bản gửi review lần đầu | Bản gửi review |
-| v0.5 | 25/12/2026 | Nguyễn Quốc Tuấn | Cập nhật theo feedback review và baseline PMP-56 v0.5: thời hạn 7/30 ngày, OTP, Revoke Draft/Sent, bỏ ACT-05 và Revoke Completed, ký tuần tự, ma trận quyền DEC-08, xử lý đồng thời DEC-09, phương thức ký ảnh OTP, chứng cứ và RTM | Bản nháp nội bộ |
+| v0.5 | 25/12/2026 | Nguyễn Quốc Tuấn | Cập nhật theo feedback review và baseline PMP-56 hiện hành: thời hạn 7/30 ngày, OTP, Revoke Draft/Sent, bỏ ACT-05 và Revoke Completed, ký tuần tự, ma trận quyền DEC-08, xử lý đồng thời DEC-09, phương thức ký ảnh OTP, chứng cứ và RTM | Bản nháp nội bộ |
 | v0.6 | 25/12/2026 | Nguyễn Quốc Tuấn | Sửa RTM và danh mục SEC; làm rõ Revoke khi Signing; bắt buộc lý do từ chối; bổ sung gia hạn, AC-05-40 đến AC-05-44; bổ sung sơ đồ và ánh xạ trạng thái | Bản cập nhật sau feedback review |
-| v0.7 | 31/12/2026 | Nguyễn Quốc Tuấn | Đồng bộ Revoke đúng phạm vi Draft/Sent theo DEC-06; loại bỏ diễn giải mở rộng sang Signing; sửa quy tắc xử lý đồng thời; chuẩn hóa RTM và đồng bộ sơ đồ, PR description theo feedback reviewer | Draft for Review |
+| v0.7 | 31/12/2026 | Nguyễn Quốc Tuấn | Đối chiếu lại PMP-56 hiện hành trên main; tách hủy Draft sang Cancelled khỏi Revoke Waiting/Signing sang Revoked; đồng bộ quyền, thời hạn, OTP, xử lý đồng thời, RTM và sơ đồ theo baseline hiện hành và feedback reviewer | Draft for Review |
 
 ---
 
