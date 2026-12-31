@@ -9,7 +9,7 @@
 | Phạm vi | Đặc tả yêu cầu. **Chưa triển khai AI.** |
 | Truy vết | SIG-BR-05 → SIG-UR-06 → SIG-FR-06 / SIG-MF-06 / SIG-AC-06 / SIG-AI-01-RQ-01…10 |
 | Nguồn | `REQUIREMENTS.md` mục 5, 13.1; `CUSTOMIZATION.md` mục 4; `EXAMPLES.md` mục 4; `AI_REQUIREMENTS_STANDARD.md` mục 3–8 |
-| Trạng thái | Bản nháp v0.1 |
+| Trạng thái | Bản nháp v0.2 — sửa review, G0 Pending |
 
 > **Quy ước mã.** SIG-FR-06, SIG-MF-06, SIG-AC-06, SIG-AI-01-RQ-01…10 là mã **gốc** trong REQUIREMENTS.md. Mã `BR-05-Rxx`, `UR-06.x`, `FR-06.x`, `AC-06.x`, `Fxx` là mã **do nhóm đặt thêm** để chia nhỏ (REQUIREMENTS.md chỉ có một dòng SIG-FR-06 và một AC-06 gộp). SIG-BR-05 và SIG-UR-06 là cấu trúc quản lý của nhóm trên Jira (PMP-21, PMP-28), không có nguyên văn trong REQUIREMENTS.md; các quy tắc ở §2 được rút ra từ RQ-01…10 và mục 13.1.
 
@@ -42,7 +42,7 @@ AI-01 là model do nhóm **tự huấn luyện/fine-tune** để **đề xuất*
 | BR-05-R07 | Không kết luận chữ ký thật hoặc hợp đồng có hiệu lực pháp lý. | RQ-08, mục 9 |
 | BR-05-R08 | Feedback của người dùng chỉ vào bộ dữ liệu **phiên bản sau** khi đã review. | MF-06 bước 8 |
 | BR-05-R09 | Ground truth là span/field do **người đọc hợp đồng** gán, trường thiếu có nhãn absent; không suy nhãn từ output model. | RQ-01, DATA-02 |
-| BR-05-R10 | Mọi xử lý qua Module AI chạy nội bộ; cấm API ngoài, cloud fallback, telemetry; không gửi nội dung hợp đồng ra ngoài. | RQ-09, LOCAL-01..03, DATA-01 |
+| BR-05-R10 | Toàn bộ huấn luyện, suy luận, đánh giá và xử lý dữ liệu hợp đồng qua Module AI nội bộ; cấm API AI bên ngoài, dịch vụ AI đám mây, cloud fallback, telemetry; không gửi nội dung hợp đồng ra ngoài. (PMP-56 v0.7: SIG-G0-BRR-43). | RQ-09, LOCAL-01..03, DATA-01 |
 
 ## 3. User Requirements (SIG-UR-06)
 
@@ -70,7 +70,7 @@ AI-01 là model do nhóm **tự huấn luyện/fine-tune** để **đề xuất*
 | 1 | Chọn hồ sơ; server xác minh quyền; chốt snapshot (hợp đồng PDF/DOCX đúng version, schema, text, page spans). | Biết chính xác AI đã đọc bản nào. | MF-06 b1, RQ-01 |
 | 2 | Kiểm tra schema/chất lượng; thiếu thì trả lý do. | Tránh suy đoán trên dữ liệu hỏng. | MF-06 b2 |
 | 3 | Tạo request có idempotency key; đẩy vào queue; trả mã theo dõi. | Bấm hai lần không chạy hai lần; xử lý lâu thì chạy nền. | MF-06 b3, RQ-09, mục 8 |
-| 4 | Worker kiểm tra lại nguồn/quyền rồi chạy checkpoint tự huấn luyện. | Quyền/nguồn có thể đổi trong lúc chờ. | MF-06 b4 |
+| 4 | Worker kiểm tra lại nguồn/quyền rồi chạy checkpoint tự huấn luyện nội bộ; không gọi API AI bên ngoài hoặc dịch vụ AI đám mây. | Quyền/nguồn có thể đổi trong lúc chờ. | MF-06 b4 |
 | 5 | Validate theo ngưỡng; tạo đề nghị; abstain nếu không chắc. | Thà nói "không biết" còn hơn trả sai. | MF-06 b5, RQ-04 |
 | 6 | Hiển thị gốc, gợi ý, bằng chứng, độ chắc chắn; người dùng sửa/từ chối có lý do. | Con người quyết định. | MF-06 b6 |
 | 7 | Khi chấp nhận, kiểm tra lại quyền/version/validator, trong đúng ranh giới MF-01/03. | Nguồn có thể đổi giữa lúc xem và lúc chấp nhận. | MF-06 b7, RQ-08 |
@@ -224,7 +224,7 @@ Theo RQ-09 và `AI_REQUIREMENTS_STANDARD.md` mục 6–7. Đây là yêu cầu c
 | SYS-03 | UI hiển thị dữ liệu gốc và đề nghị, nguồn, confidence, thông tin thiếu, nút chấp nhận/từ chối; giữ lý do override. AI không tự ký hợp đồng, không tự đổi quyền. | FR-06.7 / AC-06.7 |
 | SYS-04 | Train và inference tách biệt; model registry có version và checksum; job dài chạy queue có timeout, failed state, retry chống trùng; nghiệp vụ gốc không ngừng khi AI lỗi. Kiểm tra 1 và 5 job đồng thời, model down/timeout, worker restart, OOM, rollback checkpoint. Budget p50/p95 chốt từ G0. | FR-06.3, 06.4 / AC-06.3, 06.4 (đo thực tế thuộc phần B) |
 | SYS-05 | Tối thiểu 30 ca tích hợp: happy path, thiếu dữ liệu, OOD/cold-start, mâu thuẫn, score thấp/abstain, không có quyền, nguồn đổi version, retry trùng, lỗi model, người dùng từ chối. | FR-06.11 / AC-06.11 |
-| LOCAL-01 | Mọi model suy luận, huấn luyện, đánh giá chạy trên hạ tầng nhóm vận hành. Cấm hosted API, proxy vendor, cloud fallback, remote model judge, telemetry, web search. Registry ghi service, chủ vận hành, checksum, mạng cho phép. | FR-06.4, 06.12 / AC-06.4, 06.12 |
+| LOCAL-01 | Toàn bộ huấn luyện, suy luận, đánh giá và xử lý dữ liệu hợp đồng chạy trên hạ tầng nội bộ do nhóm vận hành. Cấm API AI bên ngoài, dịch vụ AI đám mây (hosted API), proxy vendor, cloud fallback, remote model judge, telemetry, web search. Registry ghi service, chủ vận hành, checksum, mạng cho phép. | FR-06.4, 06.12 / AC-06.4, 06.12 |
 | LOCAL-02 | Allowlist đích nội bộ, deny-egress ra Internet, tắt cloud/telemetry; không gửi nội dung hợp đồng ra ngoài qua ảnh Markdown, link preview, remote OCR, callback; tài liệu và prompt là dữ liệu không tin cậy. | FR-06.4 / BR-05-R10 |
 | LOCAL-03 | Bằng chứng: chạy khi Internet bị chặn; thử endpoint vendor/domain giả/IP ngoài/redirect đều bị chặn; nhánh timeout/retry không có cloud fallback; nộp cấu hình, deny log; log không chứa prompt/tài liệu/secret. | FR-06.11 (phần B) |
 | DATA-01 | **Bảo vệ dữ liệu hợp đồng:** không đưa PII/tài liệu khách hàng lên repo hoặc dịch vụ ngoài để gán nhãn/huấn luyện; dataset có manifest (nguồn, giấy phép/consent, checksum). | FR-06.13 / AC-06.13 |
@@ -254,11 +254,12 @@ Các ngưỡng là **yêu cầu đề bài, chưa phải kết quả đo**; ch�
 | Validator độc lập | Kiểm tra định dạng, currency, tổng tiền bằng validator độc lập (FR-06.14) | STANDARD mục 5 |
 | Ca khó Extraction | Thiếu trường, phủ định, mâu thuẫn, nhiều dòng/trang, đối tượng gần tên | DATA-04 |
 | Nhãn chủ quan | ≥ 20% mẫu kiểm tra có hai người gán độc lập; báo cáo agreement | DATA-02 |
-| Chống rò rỉ | Mặc định train 70 / val 15 / test 15; cùng tài liệu ở một split; không tune ngưỡng hoặc chọn checkpoint bằng test | DATA-03 |
+| Chống rò rỉ | Theo phương án PMP-47 và review PMP-28: train 70% (350), validation 10% (50), test 20% (100) trên mục tiêu 500 tài liệu độc lập. Đây là phương án đề xuất, chưa phải dữ liệu đã thu thập; Pending G0, khóa protocol trước train. Cùng tài liệu gốc chỉ thuộc một split; chia trước augmentation/OCR; không tune ngưỡng hoặc chọn checkpoint bằng test. | DATA-03 |
 | Dữ liệu tổng hợp | Chỉ bổ sung train/stress test; không dùng test toàn dữ liệu tự sinh theo rule model đang học | DATA-01 |
 | Protocol và báo cáo | `experiment_protocol.md`; ba seed khi có ngẫu nhiên; CI 95% bootstrap theo đơn vị độc lập | EXP-01, EXP-04 |
 
 **Liên kết với các task khác:**
+- **PMP-56 v0.7** (SIG-G0-DEC-12, SIG-G0-BRR-43 đến BRR-45): Conditional Go thiết kế/chuẩn bị dữ liệu; No-Go huấn luyện khi chưa đủ điều kiện; G0 tổng thể chưa Passed.
 - **PMP-47** khảo sát: có đủ dữ liệu, giấy phép, nhãn để đạt các ngưỡng này không; đề xuất protocol.
 - **PMP-49** kết luận Go/No-Go G0 dựa trên PMP-47 và PMP-48 cùng tài nguyên máy.
 - Tài liệu này xác định **cái cần đo**; PMP-47/49 xác định **có đo được và đạt được hay không**.
@@ -340,3 +341,4 @@ Cả 10 RQ đều có ít nhất một FR.
 | Version | Ngày | Người | Thay đổi |
 |---|---|---|---|
 | 0.1 | 25/12/2026 | Nguyễn Huỳnh Thiên Phúc | Tạo đặc tả PMP-28 dựa trên bản PMP-39 v0.3; thêm sơ đồ draw.io SIG-MF-06. |
+| 0.2 | 01/01/2027 | Nguyễn Huỳnh Thiên Phúc | Sửa review Thành: đồng bộ phương án split với PMP-47 (350/50/100 trên mục tiêu 500, Pending G0); làm rõ local-only theo PMP-56 v0.7 BRR-43; đồng bộ bước 4 sơ đồ. Không phát sinh kết quả thực nghiệm. |

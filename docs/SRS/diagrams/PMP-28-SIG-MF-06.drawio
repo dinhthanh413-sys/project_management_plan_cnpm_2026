@@ -1,6 +1,6 @@
 <mxfile host="app.diagrams.net">
   <diagram name="SIG-MF-06" id="mf06">
-    <mxGraphModel dx="1983" dy="809" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="0" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
+    <mxGraphModel dx="2342" dy="1513" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="0" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
       <root>
         <mxCell id="0" />
         <mxCell id="1" parent="0" />
@@ -73,7 +73,7 @@
         <mxCell id="exp" parent="1" style="rounded=1;arcSize=40;fillColor=#f8cecc;strokeColor=#b85450;whiteSpace=wrap;html=1;" value="EXPIRED: hủy đề nghị" vertex="1">
           <mxGeometry height="50" width="200" x="510" y="555" as="geometry" />
         </mxCell>
-        <mxCell id="run" parent="1" style="rounded=1;whiteSpace=wrap;html=1;" value="4. Chạy checkpoint tự huấn luyện" vertex="1">
+        <mxCell id="run" parent="1" style="rounded=1;whiteSpace=wrap;html=1;" value="4. Chạy checkpoint tự huấn luyện nội bộ; không API AI/cloud ngoài" vertex="1">
           <mxGeometry height="60" width="240" x="870" y="660" as="geometry" />
         </mxCell>
         <mxCell id="d4" parent="1" style="rhombus;whiteSpace=wrap;html=1;" value="Model chạy thành công?" vertex="1">
