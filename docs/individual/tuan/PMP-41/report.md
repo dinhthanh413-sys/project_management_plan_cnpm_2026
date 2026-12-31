@@ -6,12 +6,13 @@
 |---|---|
 | Mã nhiệm vụ | PMP-41 |
 | Tên nhiệm vụ | Technical Addon Bootstrap |
-| Phiên bản báo cáo | v0.2 |
+| Phiên bản báo cáo | v0.3 |
 | Trạng thái tài liệu | Internal Draft – Chờ rà soát |
-| Ngày cập nhật | 28/12/2026 |
+| Ngày cập nhật | 31/12/2026 |
 | Người thực hiện | Nguyễn Quốc Tuấn |
 | Reviewer | Trần Đình Thành |
-| Sprint | Sprint 2 |
+| Sprint thực hiện | Sprint 3 (theo thời điểm hoàn thành công việc) |
+| Sprint hiện tại trên Jira | Sprint 4 (được xếp lịch 06–13/01/2027) |
 | Repository | `dinhthanh413-sys/project_management_plan_cnpm_2026` |
 | Branch | `PMP-41-addon-bootstrap` |
 | Pull Request | PR #49 |
@@ -301,7 +302,7 @@ Không sử dụng ảnh minh họa hoặc ảnh không thuộc môi trường t
 | ACL scope | Làm rõ CRUD chỉ áp dụng cho model bootstrap thử nghiệm |
 | Evidence | Chuẩn hóa tên E01–E05 và đường dẫn lưu |
 | Version và Change Log | Bổ sung phiên bản báo cáo và lịch sử thay đổi |
-| Tested commit | Bổ sung Full SHA cần đối chiếu với commit trên PR |
+| Tested commit | Đối chiếu SHA với commit reviewer đã kiểm tra và head PR tại lần re-review |
 
 Các nội dung trên được cập nhật trong bản nháp nội bộ. Việc hoàn tất feedback chỉ được xác nhận sau khi reviewer kiểm tra lại thay đổi và chấp thuận PR.
 
@@ -338,38 +339,38 @@ Bản báo cáo này được lập ở trạng thái **Internal Draft**, phục
 
 `dinhthanh413-sys/project_management_plan_cnpm_2026`
 
-**Branch:**
+**Branch:** `PMP-41-addon-bootstrap`
 
-`PMP-41-addon-bootstrap`
-
-**Pull Request:**
-
-[PR #49 – PMP-41](https://github.com/dinhthanh413-sys/project_management_plan_cnpm_2026/pull/49)
+**Pull Request:** [PR #49 – PMP-41](https://github.com/dinhthanh413-sys/project_management_plan_cnpm_2026/pull/49)
 
 **File XML đã sửa:**
 
 `custom_addons/erp_sign_student/views/erp_sign_bootstrap_views.xml`
 
-**Full SHA lấy từ lệnh Git local:**
+**Commit mã nguồn được reviewer kiểm tra và xác nhận kỹ thuật:**
 
 ```text
-bee8983c7eb4dc2e917ee1e93052127823dd0686
+3c17044049b2c5bbfcc31b30a52813f8384b8035
 ```
 
-**Lệnh lấy SHA:**
+SHA trên trùng với head commit của PR #49 tại thời điểm reviewer re-review ngày 30/12/2026. Reviewer xác nhận commit này đã qua kiểm tra cú pháp Python/XML/CSV và kết quả Fresh Install, Upgrade phù hợp phạm vi technical bootstrap.
+
+Các commit tiếp theo (nếu có) trong lần hoàn thiện này chỉ cập nhật báo cáo và dọn minh chứng; không thay đổi mã nguồn addon đã được kiểm tra. Vì vậy, SHA nêu trên được giữ làm **tested source commit**, không nhầm với commit tài liệu/evidence mới.
+
+**Lệnh đối chiếu commit hiện tại:**
 
 ```powershell
+git rev-parse HEAD
 git log -1 --format="%H" -- custom_addons/erp_sign_student/views/erp_sign_bootstrap_views.xml
 ```
-
-**Lưu ý:** SHA trên là commit gần nhất thay đổi file XML theo lịch sử Git local tại thời điểm chạy lệnh. Cần đối chiếu với tab Commits của PR #49 để xác nhận commit đã được push lên GitHub và đúng là commit được sử dụng cho các lần kiểm thử được ghi nhận trong báo cáo.
 
 ## 13. Change Log
 
 | Phiên bản | Ngày | Nội dung |
 |---|---|---|
 | v0.1 | 28/12/2026 | Bản báo cáo ban đầu về cấu trúc addon và kết quả kiểm thử |
-| v0.2 | 28/12/2026 | Bổ sung feedback reviewer, lệnh Fresh Install/Upgrade, phạm vi ACL, danh sách E01–E05, thông tin commit và giới hạn kiểm thử |
+| v0.2 | 28/12/2026 | Bổ sung feedback reviewer, lệnh Fresh Install/Upgrade, phạm vi ACL, danh sách E01–E05 và giới hạn kiểm thử |
+| v0.3 | 31/12/2026 | Đối chiếu tested source commit với PR #49; làm rõ Sprint thực hiện (Sprint 3) và Sprint hiện tại trên Jira (Sprint 4); chuẩn hóa thông tin bàn giao và evidence |
 
 ---
 
