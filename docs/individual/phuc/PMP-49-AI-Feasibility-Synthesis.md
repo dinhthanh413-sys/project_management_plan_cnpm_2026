@@ -13,7 +13,7 @@
 | Tác giả bản gốc | Nguyễn Huỳnh Thiên Phúc |
 | Người tiếp nhận và cập nhật | Nguyễn Quốc Tuấn |
 | Reviewer | Trần Đình Thành |
-| Hạn theo kế hoạch | Theo Jira PMP-49 (bảng nhiệm vụ trong PMP-56 v0.2 ghi 23/12/2026; cần đối chiếu lại trên Jira) |
+| Hạn theo kế hoạch | Theo Jira PMP-49; không suy diễn từ bảng nhiệm vụ trong PMP-56 phiên bản cũ |
 | Ngày cập nhật | 31/12/2026 |
 | Phiên bản | v0.2 |
 | Trạng thái | Draft for Review |
@@ -55,10 +55,10 @@ Nhiệm vụ PMP-49 đối chiếu toàn bộ **20 yêu cầu kỹ thuật bắt
 
 | Tài liệu | Phiên bản / trạng thái | Ảnh hưởng đến PMP-49 |
 |---|---|---|
-| PMP-47 (AI-01) | v0.8 Draft for Review; PR #47 đang review | Kết luận Pending G0; đã chốt split 70/10/20 và Ablation 2 = bỏ entity linker |
-| PMP-48 (AI-02) | v0.4 Draft for Review; PR #32 đang review | Kết luận Pending G0; còn vài điểm cần đồng bộ (Mục 10) |
-| PMP-56 (chính sách G0) | Baseline đã merge vào main qua PR #20 ngày 30/12/2026 | 13/13 quyết định được Adopted for PoC; 0/13 có bằng chứng xác nhận bên ngoài; 13 PEN Resolved và 3 PEN Deferred (PEN-13/14/15); mọi nội dung phụ thuộc chính sách giữ trạng thái Pending |
-| PMP-40 (Fit-Gap) | Jira Done; PMP-56 v0.3 ghi chưa đối chiếu | Chỉ dùng như căn cứ tham khảo, chưa xem là đã tích hợp vào G0 |
+| PMP-47 (AI-01) | v0.8 Draft for Review; PR #47 đang review | Nguồn đầu vào để đối chiếu protocol AI-01; split 70/10/20 là phương án nhóm đề xuất; chưa coi tài liệu là đã nghiệm thu/merge |
+| PMP-48 (AI-02) | v0.4 Draft for Review; PR #32 đang review | Nguồn đầu vào để đối chiếu DATA-02, DATA-04, split, baseline/ablation và Local-only; chưa coi tài liệu là đã nghiệm thu/merge |
+| PMP-56 (chính sách G0) | Baseline đã merge vào main qua PR #20 ngày 30/12/2026 (merge commit `9297bb8c1cc4ac29ef986c76f402a6aecf20a759`) | 13/13 quyết định Adopted for PoC; 0/13 có bằng chứng xác nhận bên ngoài; 13 PEN Resolved và 3 PEN Deferred (PEN-13/14/15). Adopted for PoC không đồng nghĩa phê duyệt sản xuất hoặc xác nhận bên ngoài |
+| PMP-40 (Fit-Gap) | Jira Done | Chỉ dùng làm căn cứ kỹ thuật tham khảo; không mở rộng kết luận vượt quá bằng chứng đã có |
 
 Khi các tài liệu trên thay đổi, các mục liên quan của PMP-49 phải được cập nhật lại.
 
@@ -360,8 +360,8 @@ Vòng đời (SYS-01): `requested → queued → running → proposed / abstaine
 |---|---|---|---|---|
 | AI-01 | CUAD v1 | 510 hợp đồng tiếng Anh, hơn 13.000 nhãn, CC BY 4.0 | Một phần: không phải tiếng Việt, schema khác | Đã kiểm chứng |
 | AI-01 | VLSP 2016/2018, VLQA | NER và hỏi đáp pháp luật tiếng Việt, không phải hợp đồng | Thấp | Mô tả đã kiểm chứng; số lượng và giấy phép chưa |
-| AI-02 | ContractNLI | 607 hợp đồng và 17 giả thuyết theo mô tả nguồn chính thức | Một phần: tiếng Anh; nhãn không thay thế taxonomy lớp nghiệp vụ dự án | Cần xác minh theo nguồn chính thức/manifest |
-| AI-02 | MAUD v1 | 152 hợp đồng và hơn 47.000 nhãn theo mô tả nguồn chính thức | Một phần: tiếng Anh; không thay thế dữ liệu tiếng Việt của dự án | Cần xác minh theo nguồn chính thức/manifest |
+| AI-02 | [ContractNLI – Stanford NLP](https://stanfordnlp.github.io/contract-nli/) | 607 NDA và 17 giả thuyết; NLI ba lớp (Entailment, Contradiction, NotMentioned) | Một phần: tiếng Anh; không thay thế dữ liệu tiếng Việt hoặc taxonomy lớp nghiệp vụ dự án | Đã đối chiếu trang chính thức; quyền sử dụng phải kiểm tra trong manifest trước khi dùng |
+| AI-02 | [MAUD v1 – The Atticus Project](https://www.atticusprojectai.org/maud/) · [Zenodo](https://zenodo.org/records/7500064) | 152 hợp đồng M&A và hơn 47.000 nhãn | Một phần: tiếng Anh; tác vụ reading comprehension khác taxonomy của Odoo | Đã đối chiếu nguồn chính thức; quyền sử dụng phải kiểm tra trong manifest trước khi dùng |
 | Cả hai | Hợp đồng và playbook tiếng Việt của nhóm | 0 mẫu đã xác minh trong phạm vi khảo sát | Phù hợp nhất nếu có quyền sử dụng | Chưa có nguồn đủ điều kiện được xác minh tại thời điểm cập nhật |
 | Cả hai | Dữ liệu tổng hợp | Tùy nhóm | Chỉ bổ sung Train và stress test, không làm test chính | Ràng buộc DATA-01 |
 
