@@ -7,7 +7,7 @@
 | Dự án | CNPM 2026 – Odoo Sign ERP |
 | Phân hệ | Sign (Ký tên điện tử) |
 | Mã nhiệm vụ | PMP-49 |
-| Sprint | Sprint 2 |
+| Sprint | Sprint 3 |
 | Chức năng tổng hợp | SIG-AI-01 (Trích điều khoản và thông tin trước ký) & SIG-AI-02 (Phát hiện sai khác điều khoản so với Playbook) |
 | Liên quan | SIG-FR-06/07, SIG-MF-06/07, SIG-AC-06/07, SIG-AI-01-RQ-01..10, SIG-AI-02-RQ-01..10 |
 | Tác giả bản gốc | Nguyễn Huỳnh Thiên Phúc |
@@ -264,7 +264,7 @@ Cấu hình ghi nhận ngày 21/12/2026, khớp PMP-47 mục 9 và PMP-48 mục 
 |---|---|---|
 | CPU | Intel Core i3-1125G4 (4 nhân, 8 luồng, 2.0GHz) | Phù hợp phát triển, kiểm thử logic và thử suy luận quy mô nhỏ. |
 | RAM | 12 GB DDR4 | Cần theo dõi khi chạy đồng thời Odoo, PostgreSQL và model AI. |
-| GPU và VRAM | GPU tích hợp Intel UHD, bộ nhớ dùng chung khoảng 5,9 GB; không có VRAM  | Rủi ro cao: fine-tune encoder cỡ trăm triệu tham số hoàn toàn trên CPU có nguy cơ chậm và thiếu RAM. Chưa có số đo nên chưa kết luận không thể. |
+| GPU và VRAM | GPU tích hợp Intel UHD, bộ nhớ dùng chung khoảng 5,9 GB; không có VRAM rời | Rủi ro cao: fine-tune encoder cỡ trăm triệu tham số hoàn toàn trên CPU có nguy cơ chậm và thiếu RAM. Chưa có số đo nên chưa kết luận không thể. |
 | Ổ đĩa | Còn trống khoảng 89 GB | Đủ ở mức sơ bộ cho dữ liệu và checkpoint; cần kiểm tra thêm vì checkpoint kèm trạng thái optimizer lớn hơn tệp trọng số. |
 
 ### 6.2. Ước lượng bộ nhớ và thời gian (chưa đo)
@@ -391,7 +391,7 @@ Khảo sát không chứng minh các nguồn khác không tồn tại.
 | C-05 | Hướng dẫn gán nhãn, nhân sự gán nhãn, agreement | AI-01, AI-02 | Chốt hướng dẫn, nhân sự và hai người gán độc lập tối thiểu 20%; ngưỡng Kappa nếu dùng cần được duyệt | Leader | DATA-02 |
 | C-06 | Phần cứng huấn luyện chính thức chưa chốt, chưa benchmark | AI-01, AI-02 | Đo theo Mục 6.2 rồi chọn phương án ở Mục 6.3 | Leader | PEN-15 |
 | C-07 | Protocol và ngưỡng chưa được duyệt | AI-01, AI-02 | Leader duyệt Mục 4 và 5, khóa ngưỡng trước khi huấn luyện; tiêu chí thay thế nếu baseline gần trần | Leader, chủ nhiệm | PEN-15 |
-| C-08 | Giấy phép backbone (PhoBERT AGPL-3.0 so với giấy phép add-on) | AI-01, AI-02 | Leader xác nhận tính tương thích; XLM-R (MIT) là phương án đối chứng | Leader | PMP-47 rủi ro 7 |
+| C-08 | Giấy phép và điều kiện sử dụng của backbone, tokenizer, trọng số và thư viện phụ thuộc chưa được kiểm kê đầy đủ trong manifest | AI-01, AI-02 | Kiểm tra đúng model card, repository và license file của từng phiên bản trước khi tải/dùng; lưu URL, phiên bản, license và checksum. Không mặc định PhoBERT có AGPL-3.0 hoặc XLM-R có thể dùng mà không kiểm tra điều kiện phân phối | Leader/nhóm kỹ thuật | DATA-01; PMP-47 rủi ro license |
 | C-09 | Hạ tầng Local-only chưa hiện thực | AI-01, AI-02 | Hiện thực allowlist, deny-egress, registry và bằng chứng LOCAL-03 ở G3 | Nhóm kỹ thuật | G3–G4 |
 | C-10 | Model, baseline, ablation, 30 ca, 20 lỗi | AI-01, AI-02 | Thực hiện ở G1–G4 sau khi có dữ liệu | Nhóm kỹ thuật | G1–G4 |
 | C-11 | Thẩm quyền phê duyệt chính sách | AI-01, AI-02 | Xác định cá nhân hoặc đơn vị chịu trách nhiệm | Leader | PEN-16 |
@@ -475,9 +475,10 @@ Căn cứ: chưa có bằng chứng về 2.000 đối tượng độc lập ti�
 | Mã nhiệm vụ Jira | PMP-49 |
 | Tệp bàn giao | `docs/individual/phuc/PMP-49-AI-Feasibility-Synthesis.md` |
 | Branch | `PMP-49-AI-Feasibility-Update-Tuan` |
-| Commit đưa bản gốc sang branch | `7f7bae6ab650a318927422c95746492e3d804d88`; commit v0.2 sẽ được ghi sau khi GitHub xác nhận |
+| Commit đưa bản gốc sang branch | `7f7bae6ab650a318927422c95746492e3d804d88` |
+| Commit cập nhật nội dung v0.2 | `3a07b66d952ff30fead6acdef37ddaaa6dc26879` |
 | Pull Request | Chưa tạo; chờ tách phạm vi khỏi PR #34 và #36 |
-| Liên kết Jira | Gắn liên kết PR vào Jira PMP-49 |
+| Liên kết Jira | Chưa cập nhật PR mới; Jira PMP-49 đang In Progress |
 | Reviewer | Trần Đình Thành |
 
 Không sử dụng tên branch, mã commit hoặc liên kết PR chưa được xác minh. Chỉ chuyển Jira sang Done sau khi reviewer kiểm tra và xác nhận.
@@ -507,7 +508,9 @@ Không sử dụng tên branch, mã commit hoặc liên kết PR chưa được 
 - [x] Bảng đối chiếu điều kiện G0 (Mục 7.5).
 - [x] Đề xuất Go/No-Go/Pending cho từng chức năng (Mục 8).
 - [ ] Reviewer kiểm tra và xác nhận.
-- [ ] Branch, commit và Pull Request (Mục 9).
+- [x] Branch riêng đã tạo và file gốc đã được đưa sang branch cập nhật (Mục 9).
+- [x] Bản cập nhật v0.2 đã commit trên branch riêng.
+- [ ] Tách phạm vi PR #34/#36 và mở PR review riêng cho PMP-49.
 - [ ] Liên kết Pull Request vào Jira PMP-49.
 
 Hoàn thành checklist tài liệu không đồng nghĩa Gate G0 đã đạt hoặc các chính sách đã được xác nhận.
