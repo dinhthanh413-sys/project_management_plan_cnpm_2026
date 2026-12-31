@@ -10,14 +10,15 @@
 | Sprint | Sprint 2 |
 | Chức năng tổng hợp | SIG-AI-01 (Trích điều khoản và thông tin trước ký) & SIG-AI-02 (Phát hiện sai khác điều khoản so với Playbook) |
 | Liên quan | SIG-FR-06/07, SIG-MF-06/07, SIG-AC-06/07, SIG-AI-01-RQ-01..10, SIG-AI-02-RQ-01..10 |
-| Người thực hiện | Nguyễn Huỳnh Thiên Phúc |
+| Tác giả bản gốc | Nguyễn Huỳnh Thiên Phúc |
+| Người tiếp nhận và cập nhật | Nguyễn Quốc Tuấn |
 | Reviewer | Trần Đình Thành |
 | Hạn theo kế hoạch | Theo Jira PMP-49 (bảng nhiệm vụ trong PMP-56 v0.2 ghi 23/12/2026; cần đối chiếu lại trên Jira) |
-| Ngày tổng hợp | 22/12/2026 |
-| Phiên bản | v0.1 |
-| Trạng thái | Draft |
-| Kết luận đề xuất | Gate G0 – Pending (Cả hai chức năng AI-01 và AI-02) |
-| Đầu vào tổng hợp | PMP-47 (Khảo sát AI-01, v0.2), PMP-48 (Khảo sát AI-02, v0.1), PMP-39, PMP-38, PMP-40, PMP-56 (v0.3, Draft) |
+| Ngày cập nhật | 31/12/2026 |
+| Phiên bản | v0.2 |
+| Trạng thái | Draft for Review |
+| Kết luận theo PMP-56 | Conditional Go cho thiết kế và chuẩn bị dữ liệu; No-Go cho huấn luyện; Gate G0 chưa Passed |
+| Đầu vào tổng hợp | PMP-47 v0.8 Draft for Review (PR #47); PMP-48 v0.4 Draft for Review (PR #32); PMP-56 đã merge vào main qua PR #20 ngày 30/12/2026; PMP-39, PMP-38 và PMP-40 làm nguồn tham chiếu |
 
 > **Quy ước trạng thái nguồn tin và nguyên tắc đánh giá:**
 > - *Đã kiểm chứng*: Thông tin đọc trực tiếp từ tài liệu nguồn/nghiên cứu công khai tại ngày 21/12/2026.
@@ -46,7 +47,7 @@ Nhiệm vụ PMP-49 đối chiếu toàn bộ **20 yêu cầu kỹ thuật bắt
 | Đánh giá tài nguyên phần cứng, GPU, RAM, đĩa, khả năng chạy nội bộ | Có | Cấu hình máy của Phúc ghi nhận 21/12/2026; máy huấn luyện chính thức chưa chốt |
 | Thiết kế kiến trúc Local-only, Odoo Queue Job, Worker, Retry | Có | Tuân thủ SYS-01..05 và LOCAL-01..03 |
 | Đánh giá khoảng thiếu (Gap Analysis) và danh sách điều kiện cần | Có | Phân tích 0 mẫu dữ liệu hiện có so với chỉ tiêu sàn |
-| Đề xuất kết luận Go/No-Go/Pending độc lập cho AI-01 và AI-02 | Có | Áp dụng quy định dừng G0 (SIG-G0-BRR-44 và PMP-56 v0.3) |
+| Đề xuất kết luận Go/No-Go/Pending độc lập cho AI-01 và AI-02 | Có | Áp dụng quy định dừng G0 (SIG-G0-BRR-44 và PMP-56 baseline đã merge) |
 | Huấn luyện model thực tế, gán nhãn toàn bộ dữ liệu, đo F1 thực | Không | Nhiệm vụ G0 chỉ đánh giá khả thi, thuộc G1–G2 |
 
 
@@ -56,7 +57,7 @@ Nhiệm vụ PMP-49 đối chiếu toàn bộ **20 yêu cầu kỹ thuật bắt
 |---|---|---|
 | PMP-47 (AI-01) | v0.2, Draft; PMP-56 v0.3 ghi Jira In Review | Kết luận Pending G0; đã chốt split 70/10/20 và Ablation 2 = bỏ entity linker |
 | PMP-48 (AI-02) | v0.1, Draft; PMP-56 v0.3 ghi Jira In Review | Kết luận Pending G0; còn vài điểm cần đồng bộ (Mục 10) |
-| PMP-56 (chính sách G0) | v0.3, Draft, cập nhật 21/12/2026 | 13/13 quyết định (kể cả SIG-G0-DEC-12 và DEC-13) còn Pending, tỷ lệ xác nhận 0%; mọi nội dung phụ thuộc chính sách giữ trạng thái Pending |
+| PMP-56 (chính sách G0) | v0.3, Draft, cập nhật 21/12/2026 | 13/13 quyết định được Adopted for PoC; 0/13 có bằng chứng xác nhận bên ngoài; 13 PEN Resolved và 3 PEN Deferred (PEN-13/14/15); mọi nội dung phụ thuộc chính sách giữ trạng thái Pending |
 | PMP-40 (Fit-Gap) | Jira Done; PMP-56 v0.3 ghi chưa đối chiếu | Chỉ dùng như căn cứ tham khảo, chưa xem là đã tích hợp vào G0 |
 
 Khi các tài liệu trên thay đổi, các mục liên quan của PMP-49 phải được cập nhật lại.
@@ -126,7 +127,7 @@ Schema chính thức đề xuất (PMP-39) gồm 11 trường thông tin có c�
 
 ### 4.3. Phương án Chia Dữ liệu chống Rò rỉ (DATA-03)
 - **Phương pháp split:** Group Stratified Splitting theo `Contract_ID`.
-- **Tỷ lệ phân chia (đã chốt, thống nhất với PMP-47 v0.2):** **70/10/20** trên 500 tài liệu gốc: **Train 350**, **Validation 50**, **Test 100** tài liệu độc lập (đã gồm 5 biến thể chưa thấy). Không dùng 70/15/15 vì test chỉ còn khoảng 75 tài liệu, chưa đạt tối thiểu 100 đối tượng test của RQ-03. DATA-03 cho phép tỷ lệ khác mặc định nếu ghi trong protocol trước khi huấn luyện; nếu tổng số tài liệu thay đổi thì tập test vẫn phải ≥ 100 và phải cập nhật protocol trước khi huấn luyện.
+- **Tỷ lệ phân chia (phương án nhóm đề xuất, không phải tỷ lệ PMP-56 bắt buộc):** **70/10/20** trên 500 tài liệu gốc: **Train 350**, **Validation 50**, **Test 100** tài liệu độc lập (đã gồm 5 biến thể chưa thấy). Không dùng 70/15/15 vì test chỉ còn khoảng 75 tài liệu, chưa đạt tối thiểu 100 đối tượng test của RQ-03. DATA-03 cho phép tỷ lệ khác mặc định nếu ghi trong protocol trước khi huấn luyện; nếu tổng số tài liệu thay đổi thì tập test vẫn phải ≥ 100 và phải cập nhật protocol trước khi huấn luyện.
 - **Quy tắc rò rỉ:**
   1. Phân chia tập trước khi Augmentation, OCR hay Normalization.
   2. Loại bỏ hoàn toàn các file trùng hash MD5/SHA256.
@@ -357,8 +358,8 @@ Vòng đời (SYS-01): `requested → queued → running → proposed / abstaine
 |---|---|---|---|---|
 | AI-01 | CUAD v1 | 510 hợp đồng tiếng Anh, hơn 13.000 nhãn, CC BY 4.0 | Một phần: không phải tiếng Việt, schema khác | Đã kiểm chứng |
 | AI-01 | VLSP 2016/2018, VLQA | NER và hỏi đáp pháp luật tiếng Việt, không phải hợp đồng | Thấp | Mô tả đã kiểm chứng; số lượng và giấy phép chưa |
-| AI-02 | ContractNLI | 17 hợp đồng NDA, 10.279 cặp, CC BY 4.0 | Một phần: tiếng Anh, nhãn ba lớp khác bốn lớp | Đã kiểm chứng |
-| AI-02 | MAUD | 145 hợp đồng M&A, hơn 14.000 nhãn, CC BY 4.0 | Một phần: tiếng Anh | Đã kiểm chứng |
+| AI-02 | ContractNLI | 607 hợp đồng và 17 giả thuyết theo mô tả nguồn chính thức | Một phần: tiếng Anh; nhãn không thay thế taxonomy lớp nghiệp vụ dự án | Cần xác minh theo nguồn chính thức/manifest |
+| AI-02 | MAUD v1 | 152 hợp đồng và hơn 47.000 nhãn theo mô tả nguồn chính thức | Một phần: tiếng Anh; không thay thế dữ liệu tiếng Việt của dự án | Cần xác minh theo nguồn chính thức/manifest |
 | Cả hai | Hợp đồng và playbook tiếng Việt của nhóm | 0 | Phù hợp nhất nếu có | Chưa có nguồn tại 21/12/2026 |
 | Cả hai | Dữ liệu tổng hợp | Tùy nhóm | Chỉ bổ sung Train và stress test, không làm test chính | Ràng buộc DATA-01 |
 
@@ -392,7 +393,7 @@ Khảo sát không chứng minh các nguồn khác không tồn tại.
 | C-09 | Hạ tầng Local-only chưa hiện thực | AI-01, AI-02 | Hiện thực allowlist, deny-egress, registry và bằng chứng LOCAL-03 ở G3 | Nhóm kỹ thuật | G3–G4 |
 | C-10 | Model, baseline, ablation, 30 ca, 20 lỗi | AI-01, AI-02 | Thực hiện ở G1–G4 sau khi có dữ liệu | Nhóm kỹ thuật | G1–G4 |
 | C-11 | Thẩm quyền phê duyệt chính sách | AI-01, AI-02 | Xác định cá nhân hoặc đơn vị chịu trách nhiệm | Leader | PEN-16 |
-| C-12 | PMP-56 còn 13/13 quyết định Pending | AI-01, AI-02 | Cập nhật PMP-49 khi PMP-56 được xác nhận | Reviewer PMP-56 | PMP-56 v0.3 |
+| C-12 | PMP-56 có 13/13 quyết định Adopted for PoC, 0/13 có bằng chứng xác nhận bên ngoài, 13 PEN Resolved và 3 PEN Deferred | AI-01, AI-02 | Cập nhật PMP-49 khi PMP-56 được xác nhận | Reviewer PMP-56 | PMP-56 v0.3 |
 
 ### 7.4. Rủi ro
 
@@ -431,7 +432,7 @@ Các kết luận dưới đây là đề xuất của PMP-49 dựa trên bằng
 
 ### 8.1. SIG-AI-01 – Trích điều khoản và thông tin quan trọng trước ký
 
-**Đề xuất: PENDING G0 (chưa đủ bằng chứng để Go).**
+**Kết luận theo PMP-56: CONDITIONAL GO cho thiết kế và chuẩn bị dữ liệu; NO-GO cho huấn luyện tại thời điểm hiện tại. Gate G0 chưa Passed.**
 
 Căn cứ: chưa có nguồn dữ liệu hợp đồng tiếng Việt có nhãn, đủ số lượng và có giấy phép (0 trên 500 tài liệu); nguồn công khai duy nhất phù hợp loại tác vụ là CUAD nhưng bằng tiếng Anh và schema khác; loại hợp đồng và schema còn Pending (DEC-12); phần cứng huấn luyện chưa chốt và chưa đo; protocol và ngưỡng chưa được duyệt. Theo SIG-G0-BRR-44, thiếu dữ liệu đủ điều kiện thì dừng G0, không dựng test ngẫu nhiên để đạt số lượng.
 
@@ -453,8 +454,8 @@ Căn cứ: chưa có bộ hợp đồng và playbook tiếng Việt được xá
 
 | Chức năng | Đề xuất | Lý do chính | Cần quyết định |
 |---|---|---|---|
-| SIG-AI-01 | Pending G0 | 0 trên 500 tài liệu; DEC-12 Pending; phần cứng chưa chốt | Leader, chủ nghiệp vụ |
-| SIG-AI-02 | Pending G0 | 0 trên 2.000 cặp; chưa có playbook đã duyệt; DEC-13 Pending | Leader, người phê duyệt playbook |
+| SIG-AI-01 | Conditional Go cho thiết kế/chuẩn bị dữ liệu; No-Go cho huấn luyện | Chưa có dữ liệu đủ điều kiện; tiếp tục giải quyết điều kiện dữ liệu, quyền và hardware | Leader, chủ nghiệp vụ |
+| SIG-AI-02 | Conditional Go cho thiết kế/chuẩn bị dữ liệu; No-Go cho huấn luyện | Chưa chứng minh DATA-04; chưa có playbook/dataset đủ điều kiện | Leader, người phê duyệt playbook |
 
 ### 8.4. Điều kiện chung để xem xét chuyển sang G1 và G2
 
@@ -471,9 +472,9 @@ Căn cứ: chưa có bộ hợp đồng và playbook tiếng Việt được xá
 |---|---|
 | Mã nhiệm vụ Jira | PMP-49 |
 | Tệp bàn giao | `docs/individual/phuc/PMP-49-AI-Feasibility-Synthesis.md` |
-| Branch | Điền sau khi tạo (ví dụ nhánh hiện có: `PMP-47-AI01-Feasibility`) |
-| Commit | Điền mã commit sau khi commit |
-| Pull Request | Điền liên kết PR sau khi tạo |
+| Branch | `PMP-49-AI-Feasibility-Update-Tuan` |
+| Commit đưa bản gốc sang branch | `7f7bae6ab650a318927422c95746492e3d804d88`; commit v0.2 sẽ được ghi sau khi GitHub xác nhận |
+| Pull Request | Chưa tạo; chờ tách phạm vi khỏi PR #34 và #36 |
 | Liên kết Jira | Gắn liên kết PR vào Jira PMP-49 |
 | Reviewer | Trần Đình Thành |
 
@@ -515,4 +516,5 @@ Hoàn thành checklist tài liệu không đồng nghĩa Gate G0 đã đạt ho�
 
 | Phiên bản | Ngày | Người thực hiện | Nội dung | Trạng thái |
 |---|---|---|---|---|
-| v0.1 | 22/12/2026 | Nguyễn Huỳnh Thiên Phúc | Khởi tạo báo cáo tổng hợp khả thi G0 cho AI-01 và AI-02, đồng bộ split 70/10/20 và Ablation 2 của AI-01 với PMP-47 v0.2, bổ sung tài nguyên, Local-only, rủi ro, điều kiện chưa đáp ứng. | Draft |
+| v0.1 | 22/12/2026 | Nguyễn Huỳnh Thiên Phúc | Khởi tạo báo cáo tổng hợp khả thi G0 cho AI-01 và AI-02; xây dựng protocol, tài nguyên, Local-only, rủi ro và điều kiện chưa đáp ứng. | Draft |
+| v0.2 | 31/12/2026 | Nguyễn Quốc Tuấn – tiếp nhận cập nhật | Đồng bộ PMP-56 đã merge; cập nhật trạng thái quyết định/PEN và kết luận Conditional Go cho thiết kế, No-Go cho huấn luyện; làm rõ DATA-02, DATA-04 và lớp nghiệp vụ AI-02; cập nhật nguồn ContractNLI/MAUD, Local-only, phần cứng và truy vết branch. Giữ ghi nhận tác giả bản gốc của Phúc. | Draft for Review |
