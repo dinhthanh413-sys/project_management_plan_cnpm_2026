@@ -8,16 +8,16 @@
 | Jira | [PMP-19](https://dinhthanh413.atlassian.net/browse/PMP-19) |
 | Sprint | Sprint 2 |
 | Owner / Assignee | Trần Đình Thành |
-| Reviewer | Nguyễn Thiên Phúc |
+| Reviewer | Nguyễn Huỳnh Thiên Phúc |
 | Deadline | 27/12/2026 |
-| Phiên bản | v0.1 – Draft for Review |
-| Ngày lập | 27/12/2026 |
+| Phiên bản | v0.2 – Revised for Review |
+| Ngày cập nhật | 31/12/2026 |
 | Baseline | Odoo 19 Community; custom Sign dự kiến; không triển khai trong task này |
 | Yêu cầu | SIG-BR-03 → SIG-UR-04 → SIG-FR-04 → SIG-MF-04 → SIG-RQ-CORE-04 → SIG-AC-04 |
-| Chính sách | PMP-56 v0.6 – Adopted for PoC (baseline thiết kế), chưa Confirmed |
-| Gate G0 | Conditional Go cho Software Design; implementation nghiệp vụ Pending xác nhận chủ nghiệp vụ |
+| Chính sách | PMP-56 trên main, commit 9297bb8 ngày 30/12/2026. Baseline thống nhất nội bộ nhóm, chưa được chủ nghiệp vụ phê duyệt chính thức. |
+| Gate G0 | Sign Core: Go cho phân tích và thiết kế PoC. Triển khai nghiệp vụ chờ xác nhận. Gate G0 toàn dự án chưa Passed. |
 | Bàn giao dự kiến | docs/SRS/PMP-19-SIG-BR-03.md |
-| Trạng thái thực tế | Jira To Do tại thời điểm rà soát; bản nháp chưa được review, chưa commit/PR |
+| Trạng thái tài liệu | Revised for Review – PR #43 |
 
 ## 2. Bối cảnh, vấn đề và mục tiêu nghiệp vụ
 
@@ -75,19 +75,34 @@ Reviewer trong metadata là người nghiệm thu tài liệu; không tự đồ
 | Từ chối, hết hạn, thu hồi hoặc hủy | Không chuyển Completed; bàn giao MF-05, giữ quyết định đã commit; không chuyển chữ ký sang hồ sơ thay thế. |
 | Callback/retry trùng | Cùng sự kiện/key và payload trả kết quả đã có; không nhân đôi quyết định, lời mời, file, chứng cứ, hiệu ứng đồng bộ. Cùng key khác payload: conflict, không ghi đè. |
 | Cạnh tranh ký–thu hồi/hoàn tất | First-valid-commit theo DEC-09; kiểm lại quyền, trạng thái, version. Ký trước nhưng còn lượt thì vẫn có thể thu hồi hợp lệ; Completed trước thì không thu hồi lịch sử. |
-| Tạo/lưu file thất bại, bằng chứng thiếu hoặc hash sai trước hoàn tất | Không Completed, không công bố bản lỗi là kết quả; giữ lịch sử hợp lệ và lỗi có thể đối soát. |
-| Tích hợp lỗi, phân hệ tắt hoặc chưa xác nhận | Không báo đồng bộ thành công; giữ ID nguồn/sự kiện/version, trạng thái và lý do. Nếu xác nhận tích hợp là điều kiện bắt buộc của hồ sơ, chưa Completed; nếu không, giữ kết quả nghiệp vụ đã xác nhận và đối soát riêng. Việc phân loại điều kiện này thuộc PMP-55/chủ nghiệp vụ. |
+| Tạo/lưu file thất bại, chứng cứ thiếu hoặc hash sai trước hoàn tất | Giữ Signing nếu đã đủ lượt ký, không mở thêm lượt, không yêu cầu ký lại; đối soát phần còn thiếu khi hồ sơ còn hiệu lực. |
+| Tích hợp lỗi, phân hệ tắt hoặc chưa xác nhận | Theo dõi riêng trạng thái đồng bộ; không báo thành công khi chưa có xác nhận. Giữ mã nguồn, sự kiện, phiên bản và lý do lỗi để đối soát. Không tự thay đổi trạng thái Completed đã được xác nhận hợp lệ. |
 | Truy cập trái quyền/cross-company | Từ chối tại máy chủ, không tiết lộ tài liệu/chứng cứ qua URL trực tiếp, API/RPC, export hoặc job. |
 | Hash mismatch hoặc file không thể kiểm tra sau Completed | Cảnh báo sự cố và audit; không sửa hash để che sai lệch, không tự sửa lịch sử, chuyển đối soát theo quyền. |
 
+**Điều kiện Completed theo DEC-07**
+
+Hồ sơ chỉ chuyển Completed khi đồng thời đáp ứng:
+
+1. Tất cả lượt ký bắt buộc đã ký và được xác minh trên cùng phiên bản; không có quyết định từ chối hoặc trạng thái kết thúc khác.
+2. File kết quả mới được tạo và lưu thành công; giữ nguyên file gốc và tính SHA-256 riêng cho từng file.
+3. Bộ chứng cứ được lưu đầy đủ, liên kết đúng hồ sơ, phiên bản, quyết định ký và file kết quả.
+
+Nếu đủ lượt ký nhưng chưa lưu thành công file hoặc chứng cứ, hồ sơ giữ Signing, không mở thêm lượt và không yêu cầu ký lại. Chỉ đối soát và xử lý lại phần còn thiếu khi hồ sơ còn hiệu lực.
+
+Nếu yêu cầu thu hồi hợp lệ được commit trước khi hoàn tất thì chuyển Revoked. Nếu đến hạn mà chưa đáp ứng DEC-07 thì chuyển Expired. Bảo toàn các quyết định và chứng cứ đã ghi nhận theo DEC-09.
+
+Trạng thái hoàn tất nghiệp vụ độc lập với trạng thái đồng bộ tích hợp. Nếu chưa được bên nhận xác nhận thì không báo đồng bộ thành công, nhưng không tự bổ sung điều kiện Completed ngoài DEC-07.
+
+
 ## 6. Business Rules và quyết định liên quan
 
-Dùng mã gốc của PMP-56 (tiền tố SIG-G0-), không phát sinh register cạnh tranh. Các BRR dưới đây có trạng thái Specified; quyết định liên kết Adopted for PoC cho thiết kế, implementation vẫn Pending.
+Dùng mã gốc của PMP-56 (tiền tố SIG-G0-), không phát sinh register cạnh tranh. Các BRR dưới đây có trạng thái Specified; thống nhất nội bộ cho phân tích và thiết kế PoC, chưa được chủ nghiệp vụ phê duyệt chính thức.
 
 | BRR cấp dự án | Áp dụng vào SIG-BR-03 | DEC |
 |---|---|---|
 | BRR-19 | Xác minh kết quả lượt trước mở lượt sau hoặc hoàn thành | 03 |
-| BRR-20 | Chỉ hoàn tất đủ lượt bắt buộc và chứng cứ; không hoàn tất hồ sơ có từ chối | 03, 06 |
+| BRR-20 | Chỉ hoàn tất đủ lượt bắt buộc và chứng cứ; không hoàn tất hồ sơ có từ chối | 03, 06, 07 |
 | BRR-21 | Chứng cứ truy được phiên bản, quyết định, thời điểm, xác minh và file kết quả | 07 |
 | BRR-22 | Ghi nối tiếp ở tầng nghiệp vụ, bảo toàn chứng cứ theo chính sách | 07 |
 | BRR-23 | Callback lặp không tạo thêm chứng cứ hoặc gửi lại lượt tiếp theo | 09 |
@@ -101,7 +116,7 @@ Quy tắc giao thoa: BRR-03 (không thay file gốc, DEC-05); BRR-13/14 (đúng 
 
 ### Chính sách G0 áp dụng
 
-| Quyết định | Baseline v0.6 | Giới hạn cần bảo toàn |
+| Quyết định | Baseline PMP-56 Hiện  | Giới hạn cần bảo toàn |
 |---|---|---|
 | DEC-03 | Ký tuần tự; chỉ mở lượt kế hợp lệ | Song song/kết hợp ngoài PoC |
 | DEC-07 | Chứng cứ gắn hồ sơ/version, append-only nghiệp vụ, SHA-256, thời điểm UTC; lưu phương thức/kết quả OTP | Không lưu OTP rõ, token, secret; không tuyên bố bất biến tuyệt đối hoặc retention pháp lý; định dạng xuất/backup cần làm rõ |
@@ -111,6 +126,10 @@ Quy tắc giao thoa: BRR-03 (không thay file gốc, DEC-05); BRR-13/14 (đúng 
 
 DEC-01/02 quy định ký ảnh + OTP (cả nội bộ/ngoài); MF-04 chỉ tiêu thụ kết quả xác minh hợp lệ, không thực hiện OTP lại. DEC-04/05/06 xác định hiệu lực, phiên bản và terminal; DEC-10 loại trừ chữ ký số/chứng thư pháp lý và nhà cung cấp ký số khỏi PoC. Tất cả là baseline thiết kế, không phải chính sách Confirmed.
 
+
+Documents tiếp tục được xác định là Gap/Pending. Việc lưu file nội bộ qua ir.attachment không phải bằng chứng tích hợp Documents thành công. Chi tiết trao đổi dữ liệu và xác nhận từ hệ thống nhận thuộc PMP-55.
+
+Liên kết riêng cho người ký bên ngoài xem hoặc tải file hoàn tất là đề xuất Pending theo DEC-07, chưa phải chính sách được xác nhận. Không tái sử dụng liên kết ký đã bị vô hiệu.
 ## 7. Dữ liệu/chứng cứ tối thiểu ở mức nghiệp vụ
 
 | Thành phần kế thừa từ PMP-36 mục 12.2 | Dữ liệu cần truy vết |
@@ -193,5 +212,5 @@ Nhánh đề xuất: PMP-19-sig-br-03. Commit đề xuất: PMP-19: Define docum
 | Version | Ngày | Thay đổi | Trạng thái |
 |---|---|---|---|
 | v0.1 | 27/12/2026 | Bản nháp BR dựa trên yêu cầu nguồn, PMP-56 v0.6 và PMP-36 v0.1; RTM và chênh lệch baseline | Draft for Review |
-
+| v0.2 | 31/12/2026 | Đồng bộ PMP-56 đã merge; hoàn thiện điều kiện Completed, xử lý thiếu file/chứng cứ, phân biệt trạng thái đồng bộ tích hợp và cập nhật RTM theo feedback reviewer. | Revised for Review |
 Không có code, test runtime, commit, PR mới hoặc phê duyệt nghiệp vụ phát sinh từ việc soạn bản nháp.
