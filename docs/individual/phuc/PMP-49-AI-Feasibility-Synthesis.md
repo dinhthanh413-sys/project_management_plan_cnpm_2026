@@ -476,7 +476,7 @@ Căn cứ: chưa có bằng chứng về 2.000 đối tượng độc lập ti�
 | Tệp bàn giao | `docs/individual/phuc/PMP-49-AI-Feasibility-Synthesis.md` |
 | Branch | `PMP-49-AI-Feasibility-Update-Tuan` |
 | Commit đưa bản gốc sang branch | `7f7bae6ab650a318927422c95746492e3d804d88` |
-| Commit cập nhật nội dung v0.2 | `3a07b66d952ff30fead6acdef37ddaaa6dc26879` |
+| Commit cập nhật nội dung v0.2 (bản mới nhất) | `91308123d40709c18e232fb18a7e4dda431c5c84` |
 | Pull Request | Chưa tạo; chờ tách phạm vi khỏi PR #34 và #36 |
 | Liên kết Jira | Chưa cập nhật PR mới; Jira PMP-49 đang In Progress |
 | Reviewer | Trần Đình Thành |
