@@ -1,0 +1,137 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mxfile host="app.diagrams.net">
+  <diagram name="SIG-UR-02" id="pmp23ur02">
+    <mxGraphModel dx="1329" dy="1646" grid="1" gridSize="10" page="1" pageWidth="1329" pageHeight="1646">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="start" value="Bắt đầu" style="ellipse;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#444444;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="188.3312" y="35.05856000000016" width="240.0" height="62.666880000000006" />
+        </mxCell>
+        <mxCell id="req" value="Requester / Manager&lt;br&gt;Yêu cầu phát hành" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#444444;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="188.3312" y="151.0265600000002" width="240.0" height="62.666880000000006" />
+        </mxCell>
+        <mxCell id="valid" value="Hệ thống: đủ quyền&lt;br&gt;và hồ sơ hợp lệ?" style="rhombus;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#444444;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="126.9968" y="267.0512000000002" width="362.66880000000003" height="101.33760000000001" />
+        </mxCell>
+        <mxCell id="deny" value="Báo từ chối&lt;br&gt;Không tạo lời mời" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#444444;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="35.0" y="421.7465600000002" width="240.0" height="62.666880000000006" />
+        </mxCell>
+        <mxCell id="create" value="Hệ thống: tạo lời mời có hạn&lt;br&gt;Gắn đúng hồ sơ / phiên bản / lượt" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#444444;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="318.3296" y="421.7465600000002" width="289.3344" height="62.666880000000006" />
+        </mxCell>
+        <mxCell id="send" value="Gửi thành công?" style="rhombus;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#444444;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="334.95680000000004" y="537.7145600000002" width="256.08" height="62.666880000000006" />
+        </mxCell>
+        <mxCell id="err" value="Báo lỗi gửi&lt;br&gt;Gửi lại theo chính sách" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#444444;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="201.66559999999998" y="653.7017600000001" width="240.0" height="62.666880000000006" />
+        </mxCell>
+        <mxCell id="open" value="Signer mở lời mời&lt;br&gt;Sent chỉ là sự kiện gửi" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#444444;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="484.3376" y="653.7017600000001" width="240.0" height="62.666880000000006" />
+        </mxCell>
+        <mxCell id="live" value="Lời mời còn hiệu lực?" style="rhombus;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#444444;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="444.0128" y="769.6985600000002" width="320.6496" height="62.666880000000006" />
+        </mxCell>
+        <mxCell id="expired" value="Chặn truy cập&lt;br&gt;Không hồi sinh hồ sơ hết hạn" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#444444;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="323.66240000000005" y="905.0297600000002" width="254.6688" height="62.666880000000006" />
+        </mxCell>
+        <mxCell id="reissue" value="Requester / Manager: cấp lại đúng lượt&lt;br&gt;Đủ quyền, hồ sơ còn hạn&lt;br&gt;Token cũ vô hiệu" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#444444;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="284.3312" y="1040.3633600000003" width="333.33119999999997" height="67.99968" />
+        </mxCell>
+        <mxCell id="kind" value="Người ký nội bộ&lt;br&gt;hay bên ngoài?" style="rhombus;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#444444;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="621.6704" y="885.6944000000003" width="295.9968" height="101.33760000000001" />
+        </mxCell>
+        <mxCell id="internal" value="Nội bộ: đăng nhập Odoo" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#444444;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="568.3376000000001" y="1161.6953600000002" width="240.0" height="62.666880000000006" />
+        </mxCell>
+        <mxCell id="external" value="Bên ngoài: OTP đúng kênh&lt;br&gt;với lời mời hợp lệ" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#444444;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="864.3344" y="1043.0297600000004" width="240.0" height="62.666880000000006" />
+        </mxCell>
+        <mxCell id="verify" value="Xác minh thành công?" style="rhombus;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#444444;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="851.1103999999999" y="1161.6953600000002" width="338.4672" height="62.666880000000006" />
+        </mxCell>
+        <mxCell id="fail" value="Không cấp quyền&lt;br&gt;Thử lại theo giới hạn OTP" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#444444;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="945.6560000000001" y="1297.03616" width="240.0" height="62.666880000000006" />
+        </mxCell>
+        <mxCell id="access" value="Đúng người, quyền, lượt&lt;br&gt;và phiên bản?" style="rhombus;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#444444;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="473.67199999999997" y="1277.7008" width="429.33119999999997" height="101.33760000000001" />
+        </mxCell>
+        <mxCell id="noaccess" value="Không được xem / ký" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#444444;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="426.9968" y="1432.3673600000002" width="240.0" height="62.666880000000006" />
+        </mxCell>
+        <mxCell id="ok" value="Cấp quyền xem đúng lượt&lt;br&gt;Chuyển sang MF-03 để ký" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#444444;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="709.6687999999999" y="1432.3673600000002" width="240.0" height="62.666880000000006" />
+        </mxCell>
+        <mxCell id="end" value="Kết thúc UR-02" style="ellipse;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#444444;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="709.6687999999999" y="1548.3651200000002" width="240.0" height="62.666880000000006" />
+        </mxCell>
+        <mxCell id="e0" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="start" target="req">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="e1" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="req" target="valid">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="e2" value="Không" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="valid" target="deny">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="e3" value="Có" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="valid" target="create">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="e4" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="create" target="send">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="e5" value="Không" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="send" target="err">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="e6" value="Có" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="send" target="open">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="e7" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="open" target="live">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="e8" value="Không" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="live" target="expired">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="e9" value="Nếu đủ điều kiện" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="expired" target="reissue">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="e10" value="Lời mời mới" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="reissue" target="open">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="e11" value="Có" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="live" target="kind">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="e12" value="Nội bộ" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="kind" target="internal">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="e13" value="Bên ngoài" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="kind" target="external">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="e14" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="internal" target="access">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="e15" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="external" target="verify">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="e16" value="Không" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="verify" target="fail">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="e17" value="Xin OTP mới" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="fail" target="external">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="e18" value="Có" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="verify" target="access">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="e19" value="Không" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="access" target="noaccess">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="e20" value="Có" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="access" target="ok">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+        <mxCell id="e21" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="ok" target="end">
+          <mxGeometry as="geometry" relative="1" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
