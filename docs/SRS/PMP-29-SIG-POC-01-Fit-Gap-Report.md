@@ -69,7 +69,7 @@ PMP-29 tập trung vào khảo sát, tổng hợp và đề xuất phương án 
 | Đề xuất phạm vi PoC | Cung cấp dữ liệu | Thực hiện | Căn cứ triển khai |
 | Khởi tạo addon `erp_sign_student` | Không | Không | Có |
 | Tạo model, menu, view, ACL và cài addon | Không | Không | Có |
-| Quyết định sử dụng `sign_oca` | Không tự quyết định | Ghi nhận theo DEC-11: không chọn làm dependency baseline | Thực hiện theo quyết định được duyệt |
+| Quyết định sử dụng `sign_oca` | Không tự quyết định | Theo baseline PMP-56 hiện hành, `sign_oca` không nằm trong dependency baseline; giữ kết quả khảo sát làm tài liệu tham khảo | Thực hiện theo baseline `erp_sign_student` với `base`, `mail` |
 
 PMP-29 không thay thế PMP-40 và không thực hiện lại các thí nghiệm đã có trong PMP-40. PMP-29 không tạo hoặc commit mã nguồn addon; việc khởi tạo và triển khai addon thuộc PMP-41 và các nhiệm vụ Sprint 3 liên quan.
 
@@ -251,7 +251,7 @@ Bảng phân biệt thành phần ghi nhận từ runtime với thành phần ch
 
 ## 7. Ma trận truy vết Functional Requirements và Fit-Gap
 
-Mục này tổng hợp khả năng đáp ứng của Odoo 19 Community và module bên thứ ba `sign_oca` đối với bảy Functional Requirement của phân hệ Sign. Ma trận được xây dựng bằng cách đối chiếu yêu cầu nghiệp vụ, kết quả khảo sát PMP-40 và quan hệ truy vết chính sách trong PMP-56 v0.6.
+Mục này tổng hợp khả năng đáp ứng của Odoo 19 Community và module bên thứ ba `sign_oca` đối với bảy Functional Requirement của phân hệ Sign. Ma trận được xây dựng bằng cách đối chiếu yêu cầu nghiệp vụ, kết quả khảo sát PMP-40 và quan hệ truy vết chính sách trong PMP-56 hiện hành trên `main`. 
 
 **Nguồn đối chiếu:**
 
@@ -347,7 +347,7 @@ Không có nội dung nào trong PMP-29 tự chuyển quyết định sang trạ
 4. Các chính sách ảnh hưởng đến phương án kỹ thuật đã được chọn cho thiết kế PoC; vẫn phải được xác nhận trước implementation.
 5. Quan hệ BRR, DEC và PEN trong mục này phục vụ truy vết giữa yêu cầu và chính sách; nếu phát hiện khác biệt giữa Business Rules Register và RTM PMP-56, cần đồng bộ tài liệu nguồn trước khi xem ma trận là cơ sở chính thức.
 6. Ma trận này là phần tổng hợp Fit-Gap phục vụ PMP-29, không thay thế RTM chi tiết trong PMP-56 hoặc các tài liệu đặc tả UR tương ứng.
-7. Phương án kiến trúc theo DEC-11 là Adopted for PoC; không được xem là Confirmed hoặc G0 Passed.
+7. Stack kỹ thuật theo DEC-11 của PMP-56 hiện hành là baseline cho phân tích/thiết kế PoC; không đồng nghĩa implementation đã được xác nhận hoặc G0 đã Passed.
 
 
 ## 8. Danh sách Gap và Pending
@@ -363,7 +363,7 @@ Không có nội dung nào trong PMP-29 tự chuyển quyết định sang trạ
 | GAP-07 | Chưa chứng minh quyền truy cập file theo bản ghi | Cao | Kiểm thử ACL, record rule, RPC, export, download |
 | GAP-08 | `documents` và `queue_job` không có trong môi trường | Trung bình | Dùng attachment và cron nếu phù hợp; dependency bổ sung phải được duyệt |
 | GAP-09 | Phương thức ký đã chọn cho PoC nhưng chưa được xác nhận; giá trị pháp lý ngoài phạm vi | Cao | Theo DEC-01/10: ký ảnh có OTP SMS/Email, không tích hợp nhà cung cấp ký số; chờ xác nhận trước implementation |
-| GAP-10 | `sign_oca` có dependency và license khác định hướng addon nhóm | Trung bình | Theo DEC-11: không chọn làm dependency baseline; giữ làm tài liệu tham khảo |
+| GAP-10 | `sign_oca` có dependency và license khác định hướng addon nhóm | Trung bình | Theo baseline PMP-56 hiện hành: không chọn làm dependency baseline; giữ làm tài liệu tham khảo |
 | GAP-11 | Hai yêu cầu AI chưa được khảo sát kỹ thuật trong PMP-29 | Cao | Theo track AI riêng (PMP-32/47/48/49) |
 | GAP-12 | OTP SMS/Email theo DEC-01/02 chưa được khảo sát trong E1–E10 | Cao | Khảo sát gateway SMS, cấu hình email và kiểm thử từng kênh ở task triển khai |
 
@@ -408,7 +408,7 @@ Không có nội dung nào trong PMP-29 tự chuyển quyết định sang trạ
 | Thành phần kế thừa | Template, request, signer, portal theo source | ORM, mail, attachment, ACL |
 | Phần cần phát triển | Các Gap nghiệp vụ và bảo mật còn thiếu | Model, workflow, trạng thái, giao diện ký, portal, ghi nhận chữ ký trên PDF và cơ chế nghiệp vụ |
 | Rủi ro | Phụ thuộc module ngoài và license; hành vi chưa kiểm thử đầy đủ | Khối lượng phát triển và kiểm thử lớn |
-| Trạng thái theo DEC-11 | Không chọn làm dependency baseline | Adopted for PoC |
+| Trạng thái theo DEC-11 | Không nằm trong dependency baseline hiện hành | Odoo 19 Community + `erp_sign_student` (`base`, `mail`) |
 
 ### 10.2. Phương án theo baseline DEC-11
 
@@ -486,7 +486,7 @@ Cột cuối là đề xuất ánh xạ của PMP-29, không phải phạm vi đ
 | R6 | Phương án tự xây (DEC-11) có khối lượng lớn hơn dự kiến | Cao | Ước lượng giao diện ký, truy cập người ký, chữ ký PDF, OTP khi lập kế hoạch |
 | R7 | Dùng tài liệu Enterprise để suy luận Community | Cao | Phân biệt rõ edition và nguồn bằng chứng |
 | R8 | Thiếu minh chứng đối chiếu cho một số kết quả khảo sát | Trung bình | Dẫn chiếu minh chứng PMP-40, bổ sung khi có kiểm tra mới |
-| R9 | PMP-40 v0.4 ra trước PMP-56 v0.6; PMP-56 còn mở trên PR #20 và có thể thay đổi | Trung bình | PMP-40 chỉ dùng làm bằng chứng khảo sát; đối chiếu lại PMP-56 trước khi nghiệm thu |
+| R9 | Kết quả PMP-40 v0.4 là snapshot khảo sát trước baseline PMP-56 hiện hành | Trung bình | Giữ nguyên E1–E10 làm bằng chứng lịch sử; diễn giải Fit-Gap theo PMP-56 hiện hành, không chạy lại thí nghiệm nếu không có yêu cầu mới |
 
 ## 13. Giới hạn khảo sát
 
@@ -570,4 +570,5 @@ Các phiên bản v0.1–v0.4 là **bản nháp nội bộ** của người th�
 | v0.5 | 22/12/2026 | Nguyễn Quốc Tuấn | Đồng bộ ánh xạ DEC/PEN ở bảng FR với PMP-40 mục 11; dùng tên kỹ thuật nhóm quyền, liệt kê đủ 10 model `sign.oca.*`, sequence `SECUR_SIGN` ghi nhãn `[RUN]`, tách giá trị trạng thái nội bộ (source) khỏi nhãn hiển thị (giao diện); viết lại mục Sprint 3 theo đúng bàn giao ("thử nghiệm", PMP-44 đầy đủ, chưa đặt deadline, PMP-30/31 là mục cha); thêm mục kiểm chứng bổ sung 10.4, rủi ro R9, checklist PR; sửa lỗi vặt (nhãn nguồn, tên file Compose, header, license phương án B) | Bản đề nghị review |
 | v0.6 | 22/12/2026 | Nguyễn Quốc Tuấn | Cập nhật Sprint 2, đồng bộ đường dẫn tài liệu với tên file thực tế trong PR và điều chỉnh mô tả ranh giới PMP-29/PMP-41 theo Description Jira | Sửa theo feedback review PR #33 |
 | v0.7 | 28/12/2026 | Nguyễn Quốc Tuấn | Đồng bộ PMP-56 v0.6 tại mục 7, 9, 10, 12–16; phân biệt Adopted for PoC với Confirmed; cập nhật PMP-51/54/55; thêm GAP-12 (OTP); đồng bộ header với Change Log. Không thực hiện thêm thí nghiệm | Sửa theo feedback review PMP-29 |
+| v0.8 | 31/12/2026 | Nguyễn Quốc Tuấn | Đối chiếu lại baseline PMP-56 hiện hành trên `main`; cập nhật Sign Core thành Go cho phân tích/thiết kế PoC, AI thành Conditional Go thiết kế/chuẩn bị dữ liệu và No-Go huấn luyện; loại PEN v0.6 khỏi trạng thái hiện hành và ghi rõ tính lịch sử; cập nhật PMP-41 PR #49 và Sprint 3 theo Jira; giữ nguyên E1–E10, không chạy lại thí nghiệm | Sửa theo re-review PMP-29 ngày 30/12/2026 |
 | v0.8 | 31/12/2026 | Nguyễn Quốc Tuấn | Đối chiếu lại baseline PMP-56 hiện hành trên `main`; cập nhật Sign Core thành Go cho phân tích/thiết kế PoC, AI thành Conditional Go thiết kế/chuẩn bị dữ liệu và No-Go huấn luyện; loại PEN v0.6 khỏi trạng thái hiện hành và ghi rõ tính lịch sử; cập nhật PMP-41 PR #49 và Sprint 3 theo Jira; giữ nguyên E1–E10, không chạy lại thí nghiệm | Sửa theo re-review PMP-29 ngày 30/12/2026 |
