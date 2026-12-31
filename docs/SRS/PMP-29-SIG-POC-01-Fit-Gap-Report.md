@@ -4,19 +4,19 @@
 |---|---|
 | Mã nhiệm vụ | PMP-29 (SIG-POC-01) |
 | Dự án | Sign ERP – CNPM 2026 |
-| Sprint | Sprint 2 |
+| Sprint | Sprint 3 |
 | Người thực hiện | Nguyễn Quốc Tuấn |
 | Reviewer | Trần Đình Thành |
 | Nhiệm vụ liên quan | PMP-40 (Fit-Gap); PMP-50 (Docker Compose); PMP-41 (khởi tạo addon, Sprint 3); PMP-56 (Business Policy G0) |
 | Nền tảng | Odoo 19.0 Community, PostgreSQL 15, Docker Compose |
 | Nguồn khảo sát chính | PMP-40 v0.4 – Preliminary, branch `PMP-40-fit-gap` |
-| Nguồn chính sách | PMP-56 v0.6 (cập nhật 27/12/2026), PR #20 – Open, chờ review |
+| Nguồn chính sách | PMP-56 – baseline hiện hành trên `main`, PR #20 đã merged |
 | Tài liệu | `docs/SRS/PMP-29-SIG-POC-01-Fit-Gap-Report.md` |
-| Phiên bản tài liệu | v0.7 – Draft for Review |
-| Ngày cập nhật | 28/12/2026 |
-| Trạng thái G0 | Chưa Passed: Conditional Go cho Software Design; implementation Pending; AI training No-Go |
+| Phiên bản tài liệu | v0.8 – Draft for Review |
+| Ngày cập nhật | 31/12/2026 |
+| Trạng thái G0 | Sign Core: Go cho phân tích và thiết kế PoC; implementation chính thức chờ xác nhận. AI-01/AI-02: Conditional Go cho thiết kế và chuẩn bị dữ liệu, No-Go cho huấn luyện; Gate G0 toàn dự án chưa Passed. |
 
-> **Lưu ý về mức độ xác minh:** Báo cáo tổng hợp kết quả khảo sát PMP-40 và đối chiếu chính sách với PMP-56 v0.6. Các kết quả được phân biệt giữa kiểm tra thực tế `[RUN]`, đọc source `[SRC-ODOO]`/`[SRC-OCA]`, tài liệu yêu cầu `[YC]` và nội dung chính sách `[PMP-56]`. Không có kiểm tra bổ sung ngoài E1–E10 của PMP-40. **Adopted for PoC** là lựa chọn của Trưởng nhóm cho phạm vi thiết kế PoC, không phải **Confirmed** bởi chủ nghiệp vụ. Báo cáo không khẳng định phân hệ Sign đã được triển khai hoàn chỉnh hoặc có hiệu lực pháp lý.
+> **Lưu ý về mức độ xác minh:** Báo cáo tổng hợp kết quả khảo sát PMP-40 và đối chiếu chính sách với baseline PMP-56 hiện hành trên `main`. Các kết quả được phân biệt giữa kiểm tra thực tế `[RUN]`, đọc source `[SRC-ODOO]`/`[SRC-OCA]`, tài liệu yêu cầu `[YC]` và nội dung chính sách `[PMP-56]`. Không có kiểm tra bổ sung ngoài E1–E10 của PMP-40. **Adopted for PoC** là lựa chọn của Trưởng nhóm cho phạm vi thiết kế PoC, không phải **Confirmed** bởi chủ nghiệp vụ. Báo cáo không khẳng định phân hệ Sign đã được triển khai hoàn chỉnh hoặc có hiệu lực pháp lý.
 
 ---
 
@@ -127,7 +127,7 @@ Image Docker và tên file cấu hình Compose (`docker-compose.yml` theo PMP-40
 | `queue_job` | Không xuất hiện trong môi trường khảo sát | Dependency cần xem xét nếu có nhu cầu |
 | `sign_oca` | Installed để khảo sát | Module bên thứ ba thuộc OCA, không phải module native của Odoo |
 
-`sign_oca` được cài trong môi trường khảo sát để phục vụ PMP-40/PMP-29. Việc cài đặt không đồng nghĩa module được chọn cho sản phẩm hoặc được commit vào addon của nhóm. Theo DEC-11 (Adopted for PoC), `sign_oca` không được chọn làm dependency baseline do license AGPL-3, phụ thuộc `portal` và luồng nghiệp vụ cốt lõi chưa được kiểm chứng đầy đủ.
+`sign_oca` được cài trong môi trường khảo sát để phục vụ PMP-40/PMP-29. Việc cài đặt không đồng nghĩa module được chọn cho sản phẩm hoặc được commit vào addon của nhóm. Theo baseline PMP-56 hiện hành, stack cho Sign Core là Odoo 19 Community kết hợp addon `erp_sign_student` với dependencies `base` và `mail`. `sign_oca` được giữ làm tài liệu tham khảo khảo sát, không nằm trong dependency baseline.
 
 ### 4.2. Ghi chú vận hành phục vụ PMP-41
 
@@ -255,9 +255,8 @@ Mục này tổng hợp khả năng đáp ứng của Odoo 19 Community và modu
 
 **Nguồn đối chiếu:**
 
-- RTM tại mục 8 của PMP-56 v0.6 (PR #20): xác định quan hệ giữa DEC, UR, FR, MF, RQ và AC.
-- Business Rules Register tại mục 5 của PMP-56 v0.6: xác định các nhóm BRR theo luồng nghiệp vụ và quy tắc dùng chung.
-- Decision Log tại mục 7 và danh sách PEN tại mục 10 của PMP-56 v0.6: xác định quyết định đã chọn cho PoC, mục đã xử lý và mục Deferred.
+- PMP-56 hiện hành trên `main`: baseline chính sách DEC-01 đến DEC-13 và Business Rules Register BRR-01 đến BRR-45.
+- Các mã PEN và trạng thái Resolved/Deferred trong bản PMP-56 v0.6 chỉ được giữ như dữ liệu lịch sử phiên bản, không dùng làm trạng thái hiện hành.
 - PMP-40 v0.4 – Preliminary: cung cấp kết quả khảo sát E1–E10 và phân tích Fit-Gap.
 - `REQUIREMENTS.md`: cung cấp yêu cầu nghiệp vụ và yêu cầu AI của dự án.
 
@@ -267,7 +266,7 @@ Mục này tổng hợp khả năng đáp ứng của Odoo 19 Community và modu
 |---|---|
 | BRR | Business Rules Register; mã đầy đủ có tiền tố `SIG-G0-BRR-` |
 | DEC | Decision; mã đầy đủ có tiền tố `SIG-G0-DEC-` |
-| PEN | Pending Item; mã đầy đủ có tiền tố `SIG-G0-PEN-` |
+
 | UR | User Requirement |
 | FR | Functional Requirement |
 | MF | Main Flow |
@@ -280,24 +279,24 @@ Mục này tổng hợp khả năng đáp ứng của Odoo 19 Community và modu
 
 **Nguyên tắc truy vết:**
 
-1. Quan hệ BRR, DEC và PEN được giữ theo Business Rules Register và RTM của PMP-56 v0.6. PMP-29 không tự tạo, sửa hoặc phê duyệt quan hệ chính sách.
+1. Quan hệ BRR và DEC được đối chiếu với nội dung PMP-56 hiện hành trên `main`; PMP-29 không tự tạo, sửa hoặc phê duyệt chính sách.
 2. BRR được trình bày theo nhóm nghiệp vụ chính. Các BRR dùng chung được ghi riêng, không mặc nhiên gán toàn bộ vào từng FR.
-3. DEC và PEN trong ma trận thể hiện các quyết định và nội dung Pending có quan hệ truy vết với FR theo RTM. Đây không phải bằng chứng chức năng đã triển khai hoặc chính sách đã được phê duyệt.
-4. PEN được tổng hợp từ các DEC tương ứng theo PMP-56. PEN-16 là nội dung dùng chung về thẩm quyền phê duyệt, liên quan DEC-01 đến DEC-13.
-5. Các liên kết CORE trong FR-06 và FR-07 là quan hệ mở rộng được ghi nhận trong RTM PMP-56; không có nghĩa các chức năng AI đã được kiểm thử trong PMP-29.
-6. Nếu PMP-56 thay đổi sau v0.6, phải đối chiếu lại RTM và Business Rules Register trước khi phát hành bản PMP-29 tiếp theo.
+3. Cột DEC thể hiện các chính sách có liên quan về mặt nội dung; không phải bằng chứng chức năng đã triển khai hoặc chính sách đã được chủ nghiệp vụ phê duyệt.
+4. Các mã PEN và trạng thái PEN trong PMP-56 v0.6 là dữ liệu lịch sử; không sử dụng chúng như trạng thái hiện hành trong ma trận này.
+5. FR-06 và FR-07 được đối chiếu với DEC-12 và DEC-13; điều này không có nghĩa chức năng AI đã được kiểm thử trong PMP-29.
+6. Khi PMP-56 thay đổi, cần đối chiếu lại nội dung DEC và BRR trước khi phát hành bản PMP-29 tiếp theo.
 
 ### 7.2. Ma trận truy vết tổng hợp
 
-| Functional Requirement | UR / Main Flow | BRR theo luồng nghiệp vụ | BRR dùng chung / AI | RQ liên quan | AC liên quan | DEC theo RTM PMP-56 | PEN liên quan |
+| Functional Requirement | UR / Main Flow | BRR theo luồng nghiệp vụ | BRR dùng chung / AI | RQ liên quan | AC liên quan | DEC liên quan theo nội dung PMP-56 hiện hành |
 |---|---|---|---|---|---|---|---|
-| SIG-FR-01 – Chuẩn bị hồ sơ và tuyến ký | SIG-UR-01 / SIG-MF-01 | BRR-01 đến BRR-06 | BRR-30 đến BRR-35 là nhóm quy tắc dùng chung; không gán toàn bộ nhóm này riêng cho FR-01 | SIG-RQ-CORE-01 | SIG-AC-01 | DEC-02, DEC-03, DEC-04, DEC-05, DEC-08, DEC-10, DEC-11, DEC-12, DEC-13 | PEN-02, PEN-03, PEN-04, PEN-05, PEN-08, PEN-10, PEN-11, PEN-12, PEN-13, PEN-14, PEN-15; PEN-16 dùng chung |
-| SIG-FR-02 – Phát hành lời mời và xác minh người ký | SIG-UR-02 / SIG-MF-02 | BRR-07 đến BRR-12 | BRR-30 đến BRR-35 là nhóm quy tắc dùng chung; không gán toàn bộ nhóm này riêng cho FR-02 | SIG-RQ-CORE-02 | SIG-AC-02 | DEC-02, DEC-04, DEC-05, DEC-08, DEC-10, DEC-11 | PEN-02, PEN-04, PEN-05, PEN-08, PEN-10, PEN-11, PEN-12; PEN-16 dùng chung |
-| SIG-FR-03 – Xem hồ sơ và thực hiện quyết định ký | SIG-UR-03 / SIG-MF-03 | BRR-13 đến BRR-18 | BRR-30 đến BRR-35 là nhóm quy tắc dùng chung; không gán toàn bộ nhóm này riêng cho FR-03 | SIG-RQ-CORE-03 | SIG-AC-03 | DEC-01, DEC-02, DEC-03, DEC-05, DEC-08, DEC-09, DEC-10, DEC-11, DEC-12, DEC-13 | PEN-01, PEN-02, PEN-03, PEN-05, PEN-08, PEN-09, PEN-10, PEN-11, PEN-12, PEN-13, PEN-14, PEN-15; PEN-16 dùng chung |
-| SIG-FR-04 – Hoàn tất tuyến và lưu bộ chứng cứ | SIG-UR-04 / SIG-MF-04 | BRR-19 đến BRR-24 | BRR-30 đến BRR-35 là nhóm quy tắc dùng chung; không gán toàn bộ nhóm này riêng cho FR-04 | SIG-RQ-CORE-04 | SIG-AC-04 | DEC-01, DEC-03, DEC-06, DEC-07, DEC-08, DEC-09, DEC-10, DEC-11 | PEN-01, PEN-03, PEN-06, PEN-07, PEN-08, PEN-09, PEN-10, PEN-11, PEN-12; PEN-16 dùng chung |
-| SIG-FR-05 – Từ chối, hết hạn hoặc thu hồi hồ sơ ký | SIG-UR-05 / SIG-MF-05 | BRR-25 đến BRR-29 | BRR-30 đến BRR-35 là nhóm quy tắc dùng chung; không gán toàn bộ nhóm này riêng cho FR-05 | SIG-RQ-CORE-05 | SIG-AC-05 | DEC-04, DEC-05, DEC-06, DEC-07, DEC-08, DEC-09, DEC-10, DEC-11 | PEN-04, PEN-05, PEN-06, PEN-07, PEN-08, PEN-09, PEN-10, PEN-11, PEN-12; PEN-16 dùng chung |
-| SIG-FR-06 – AI-01: Trích điều khoản và thông tin quan trọng trước ký | SIG-UR-06 / SIG-MF-06 | BRR-36, BRR-37, BRR-40 đến BRR-45 | BRR-30 đến BRR-35 là nhóm quy tắc dùng chung cần đối chiếu theo phạm vi nghiệp vụ | SIG-AI-01-RQ-01 đến SIG-AI-01-RQ-10; liên kết CORE-01 và CORE-03 theo RTM | SIG-AC-06 | DEC-08, DEC-11, DEC-12 | PEN-08, PEN-12, PEN-13, PEN-15; PEN-16 dùng chung |
-| SIG-FR-07 – AI-02: Đánh dấu sai khác điều khoản so với playbook đã duyệt | SIG-UR-07 / SIG-MF-07 | BRR-38 đến BRR-45 | BRR-30 đến BRR-35 là nhóm quy tắc dùng chung cần đối chiếu theo phạm vi nghiệp vụ | SIG-AI-02-RQ-01 đến SIG-AI-02-RQ-10; liên kết CORE-01 và CORE-03 theo RTM | SIG-AC-07 | DEC-08, DEC-11, DEC-13 | PEN-08, PEN-12, PEN-14, PEN-15; PEN-16 dùng chung |
+| SIG-FR-01 – Chuẩn bị hồ sơ và tuyến ký | SIG-UR-01 / SIG-MF-01 | BRR-01 đến BRR-06 | BRR-30 đến BRR-35 là nhóm quy tắc dùng chung; không gán toàn bộ nhóm này riêng cho FR-01 | SIG-RQ-CORE-01 | SIG-AC-01 | DEC-03, DEC-05, DEC-07, DEC-08, DEC-11 |
+| SIG-FR-02 – Phát hành lời mời và xác minh người ký | SIG-UR-02 / SIG-MF-02 | BRR-07 đến BRR-12 | BRR-30 đến BRR-35 là nhóm quy tắc dùng chung; không gán toàn bộ nhóm này riêng cho FR-02 | SIG-RQ-CORE-02 | SIG-AC-02 | DEC-02, DEC-04, DEC-05, DEC-08 |
+| SIG-FR-03 – Xem hồ sơ và thực hiện quyết định ký | SIG-UR-03 / SIG-MF-03 | BRR-13 đến BRR-18 | BRR-30 đến BRR-35 là nhóm quy tắc dùng chung; không gán toàn bộ nhóm này riêng cho FR-03 | SIG-RQ-CORE-03 | SIG-AC-03 | DEC-01, DEC-02, DEC-03, DEC-06, DEC-07, DEC-08, DEC-09, DEC-10 |
+| SIG-FR-04 – Hoàn tất tuyến và lưu bộ chứng cứ | SIG-UR-04 / SIG-MF-04 | BRR-19 đến BRR-24 | BRR-30 đến BRR-35 là nhóm quy tắc dùng chung; không gán toàn bộ nhóm này riêng cho FR-04 | SIG-RQ-CORE-04 | SIG-AC-04 | DEC-06, DEC-07, DEC-09, DEC-11 |
+| SIG-FR-05 – Từ chối, hết hạn hoặc thu hồi hồ sơ ký | SIG-UR-05 / SIG-MF-05 | BRR-25 đến BRR-29 | BRR-30 đến BRR-35 là nhóm quy tắc dùng chung; không gán toàn bộ nhóm này riêng cho FR-05 | SIG-RQ-CORE-05 | SIG-AC-05 | DEC-04, DEC-05, DEC-06, DEC-08, DEC-09 |
+| SIG-FR-06 – AI-01: Trích điều khoản và thông tin quan trọng trước ký | SIG-UR-06 / SIG-MF-06 | BRR-36, BRR-37, BRR-40 đến BRR-45 | BRR-30 đến BRR-35 là nhóm quy tắc dùng chung cần đối chiếu theo phạm vi nghiệp vụ | SIG-AI-01-RQ-01 đến SIG-AI-01-RQ-10; liên kết CORE-01 và CORE-03 theo RTM | SIG-AC-06 | DEC-08, DEC-12 |
+| SIG-FR-07 – AI-02: Đánh dấu sai khác điều khoản so với playbook đã duyệt | SIG-UR-07 / SIG-MF-07 | BRR-38 đến BRR-45 | BRR-30 đến BRR-35 là nhóm quy tắc dùng chung cần đối chiếu theo phạm vi nghiệp vụ | SIG-AI-02-RQ-01 đến SIG-AI-02-RQ-10; liên kết CORE-01 và CORE-03 theo RTM | SIG-AC-07 | DEC-08, DEC-13 |
 
 **Giải thích phạm vi ma trận:**
 
@@ -305,8 +304,8 @@ Mục này tổng hợp khả năng đáp ứng của Odoo 19 Community và modu
 - BRR-30 đến BRR-35 là nhóm quy tắc dùng chung; phạm vi ảnh hưởng cần được đọc cùng nội dung từng BRR trong PMP-56.
 - BRR-36 đến BRR-45 liên quan các yêu cầu AI theo PMP-56.
 - DEC-12 và DEC-13 có liên kết mở rộng đến FR-01 và FR-03 trong RTM. Đây là quan hệ truy vết chính sách, không phải kết luận rằng AI đã được khảo sát hoặc kiểm thử trong PMP-29.
-- PEN-16 là nội dung dùng chung về thẩm quyền xác nhận, đã Resolved for PoC; xác nhận của chủ nghiệp vụ trước implementation vẫn còn thiếu.
-- Trạng thái theo PMP-56 v0.6: PEN-01..12 và PEN-16 là Resolved for PoC; PEN-13, PEN-14, PEN-15 là Deferred. DEC-01..13 là Adopted for PoC.
+- PMP-56 hiện hành không sử dụng bảng PEN v0.6 làm trạng thái hiện hành. Các PEN-01..16 và trạng thái Resolved/Deferred chỉ được xem là lịch sử của PMP-56 v0.6.
+- Baseline DEC-01..13 được dùng cho phân tích và thiết kế PoC theo PMP-56 hiện hành; chưa thay thế xác nhận chính thức của chủ nghiệp vụ.
 
 ### 7.3. Đánh giá khả năng đáp ứng theo Functional Requirement
 
@@ -330,15 +329,15 @@ Mục này tổng hợp khả năng đáp ứng của Odoo 19 Community và modu
 
 ### 7.4. Đối chiếu trạng thái chính sách và giới hạn kết luận
 
-Theo PMP-56 v0.6 (PR #20):
+Theo PMP-56 hiện hành trên nhánh `main`:
 
-- 13/13 quyết định `SIG-G0-DEC-01` đến `DEC-13` là **Adopted for PoC**; 0/13 có bằng chứng xác nhận của chủ nghiệp vụ bên ngoài.
-- 13/16 PEN là **Resolved for PoC** (PEN-01..12, PEN-16); PEN-13, 14, 15 **Deferred**.
-- Sign core: Conditional Go cho Software Design; implementation nghiệp vụ Pending xác nhận.
-- AI-01/AI-02: Conditional Go cho thiết kế và chuẩn bị dữ liệu; No-Go huấn luyện.
-- Gate G0 chưa Passed.
+- Sign Core: **Go cho phân tích và thiết kế trong phạm vi PoC**. Triển khai nghiệp vụ chính thức vẫn chờ xác nhận của chủ nghiệp vụ hoặc người được ủy quyền.
+- AI-01 và AI-02: **Conditional Go cho thiết kế và chuẩn bị dữ liệu; No-Go cho huấn luyện** khi chưa đáp ứng điều kiện dữ liệu và các Gate tương ứng.
+- 13 quyết định DEC-01 đến DEC-13 là baseline phân tích/thiết kế PoC trên cơ sở thống nhất nội bộ nhóm; chưa thay thế phê duyệt chính thức của chủ nghiệp vụ.
+- **Gate G0 toàn dự án chưa Passed.** Không suy diễn trạng thái Go/Conditional Go của từng phạm vi thành nghiệm thu toàn dự án.
+- PMP-56 hiện hành không dùng bảng PEN-01..16 của v0.6 làm trạng thái hiện hành. Nếu cần nhắc lại, các PEN cũ chỉ được ghi rõ là dữ liệu lịch sử của PMP-56 v0.6.
 
-Không có DEC nào được chuyển sang Confirmed trong báo cáo này. Phản hồi review PMP-29 dẫn PMP-56 v0.5; báo cáo dùng v0.6 vì mới hơn. Khác biệt đáng chú ý: PEN-07 và PEN-10 đã chuyển sang Resolved for PoC (tổng 13 Resolved / 3 Deferred).
+Không có nội dung nào trong PMP-29 tự chuyển quyết định sang trạng thái được chủ nghiệp vụ xác nhận. Việc PR được review/merge hoặc task chuyển Done không tự động chứng minh G0 đã Passed.
 
 ### 7.5. Kết luận Fit-Gap từ ma trận
 
@@ -370,27 +369,32 @@ Không có DEC nào được chuyển sang Confirmed trong báo cáo này. Phả
 
 ## 9. Baseline G0 và các nội dung còn cần xác nhận
 
-Theo PMP-56 v0.6, mục 7 và 10. PMP-29 không tự phê duyệt chính sách.
+Đối chiếu theo PMP-56 hiện hành trên `main`. PMP-29 tổng hợp chính sách phục vụ Fit-Gap và thiết kế PoC, không tự phê duyệt chính sách hoặc thay thế xác nhận của chủ nghiệp vụ.
 
-| Mã quyết định | Nội dung | Baseline cho thiết kế PoC | PEN (for PoC) | Trạng thái quyết định |
-|---|---|---|---|---|
-| SIG-G0-DEC-01 | Phương thức ký | Ký ảnh có OTP SMS hoặc Email; không gọi là chữ ký số | PEN-01: Resolved | Adopted for PoC; chưa Confirmed |
-| SIG-G0-DEC-02 | Mức xác minh | Nội bộ: Odoo + quyền hồ sơ + OTP; bên ngoài: lời mời + OTP (5 phút, 5 lần sai, gửi lại ≥ 60 giây) | PEN-02: Resolved | Adopted for PoC; chưa Confirmed |
-| SIG-G0-DEC-03 | Thứ tự ký | Chỉ ký tuần tự; ký song song ngoài PoC | PEN-03: Resolved | Adopted for PoC; chưa Confirmed |
-| SIG-G0-DEC-04 | Thời hạn | Lời mời 7 ngày, hồ sơ 30 ngày | PEN-04: Resolved | Adopted for PoC; chưa Confirmed |
-| SIG-G0-DEC-05 | Phát hành lại | Token cũ vô hiệu; đổi file tạo phiên bản/hồ sơ mới | PEN-05: Resolved | Adopted for PoC; chưa Confirmed |
-| SIG-G0-DEC-06 | Thu hồi, từ chối | Thu hồi khi chưa hoàn tất, có lý do; từ chối đúng lượt → Rejected | PEN-06: Resolved | Adopted for PoC; chưa Confirmed |
-| SIG-G0-DEC-07 | Bộ chứng cứ | Append-only, SHA-256; retention pháp lý ngoài PoC | PEN-07: Resolved | Adopted for PoC; chưa Confirmed |
-| SIG-G0-DEC-08 | Phân quyền | Requester, Signer, Manager, Administrator; default deny, kiểm tra server | PEN-08: Resolved | Adopted for PoC; chưa Confirmed |
-| SIG-G0-DEC-09 | Xung đột ký–thu hồi | First-valid-commit, kiểm lại state/version, idempotency | PEN-09: Resolved | Adopted for PoC; chưa Confirmed |
-| SIG-G0-DEC-10 | Pháp lý, nhà cung cấp | Không tuyên bố pháp lý, không tích hợp nhà cung cấp ký số | PEN-10, 11: Resolved | Adopted for PoC; chưa Confirmed |
-| SIG-G0-DEC-11 | Native/Custom | Odoo 19 Community + `erp_sign_student` (`base`, `mail`); không chọn `sign_oca` | PEN-12: Resolved | Adopted for PoC; chưa Confirmed |
-| SIG-G0-DEC-12 | AI-01 | Cho thiết kế/chuẩn bị; No-Go huấn luyện | PEN-13, 15: Deferred | Adopted for PoC; chưa Confirmed |
-| SIG-G0-DEC-13 | AI-02 và playbook | Cho thiết kế/chuẩn bị; No-Go huấn luyện | PEN-14, 15: Deferred | Adopted for PoC; chưa Confirmed |
+| Mã quyết định | Chủ đề | Baseline hiện hành dùng cho phân tích/thiết kế |
+|---|---|---|
+| SIG-G0-DEC-01 | Phương thức ký | Ký ảnh có xác minh OTP; không gọi là chữ ký số có chứng thư. |
+| SIG-G0-DEC-02 | Xác minh người ký | Xác minh theo vai trò và phương thức được cấu hình; kiểm tra quyền trước khi cho phép thao tác. |
+| SIG-G0-DEC-03 | Tuyến ký | Ký tuần tự theo thứ tự người ký đã xác định. |
+| SIG-G0-DEC-04 | Thời hạn | Quản lý thời hạn lời mời, OTP và hồ sơ theo chính sách hiện hành; hết hạn không tự tạo quyền ký mới. |
+| SIG-G0-DEC-05 | Cấp lại và thay đổi tài liệu | Phân biệt cấp lại lời mời với phát hành phiên bản/hồ sơ thay thế; token cũ không được dùng để ký lại. |
+| SIG-G0-DEC-06 | Vòng đời và thu hồi | Quản lý trạng thái, từ chối, hết hạn và thu hồi; lưu tác nhân, lý do và không mở lượt mới sau trạng thái kết thúc. |
+| SIG-G0-DEC-07 | Hoàn tất và chứng cứ | Chỉ hoàn tất khi đủ lượt ký và chứng cứ; ghi nối tiếp, bảo toàn lịch sử và hỗ trợ đối chiếu SHA-256. |
+| SIG-G0-DEC-08 | Phân quyền | Default deny; kiểm tra quyền tại server cho thao tác, URL trực tiếp, file, export và tác vụ nền. |
+| SIG-G0-DEC-09 | Xung đột và chống trùng | Xử lý nguyên tử các thao tác đồng thời; bảo đảm idempotency và đối soát khi kết quả giao dịch chưa rõ. |
+| SIG-G0-DEC-10 | Giới hạn pháp lý | Chỉ mô tả đúng phương thức ký ảnh có OTP; không tuyên bố định danh pháp lý, chữ ký số có chứng thư hoặc tuân thủ khi chưa có căn cứ. |
+| SIG-G0-DEC-11 | Lưu file và tích hợp | Dùng Odoo 19 Community với addon `erp_sign_student`, dependencies `base`, `mail`; lưu file nội bộ qua `ir.attachment`, SHA-256 riêng và quản lý trạng thái trao đổi với phân hệ nguồn. |
+| SIG-G0-DEC-12 | AI-01 | Chỉ trích xuất từ tài liệu được phép, đúng phiên bản; kết quả có trường/điều khoản, độ tin cậy và trang/đoạn nguồn; phân biệt absent với abstained. |
+| SIG-G0-DEC-13 | AI-02 | Chỉ đối chiếu với playbook đã được duyệt, còn hiệu lực và có phiên bản; kết quả có nhãn, căn cứ và độ tin cậy. |
 
-**Nội dung dùng chung:** `SIG-G0-PEN-16` (thẩm quyền xác nhận) đã Resolved for PoC: Trưởng nhóm chọn baseline thiết kế, chủ nghiệp vụ xác nhận trước implementation.
+**Trạng thái G0 hiện hành:**
 
-**Nguyên tắc:** Adopted for PoC khác Confirmed. PR được Approve hoặc task chuyển Done không đồng nghĩa chính sách đã Confirmed hay Gate G0 đã Passed.
+- Sign Core: Go cho phân tích và thiết kế trong phạm vi PoC; implementation chính thức chờ xác nhận.
+- AI-01/AI-02: Conditional Go cho thiết kế và chuẩn bị dữ liệu; No-Go cho huấn luyện khi chưa đủ điều kiện dữ liệu và Gate.
+- Gate G0 toàn dự án chưa Passed.
+- Các PEN-01..16 và trạng thái Resolved/Deferred được ghi trong PMP-56 v0.6 chỉ là dữ liệu lịch sử của phiên bản đó, không phải trạng thái hiện hành. Không dùng số liệu 13/16 Resolved và 3/16 Deferred để mô tả baseline PMP-56 hiện hành.
+
+**Nguyên tắc:** Baseline dùng cho PoC không đồng nghĩa với xác nhận chính thức của chủ nghiệp vụ. PR được Approve/Merge hoặc task chuyển Done không tự động đồng nghĩa Gate G0 đã Passed.
 
 ## 10. Phương án kỹ thuật và phạm vi PoC đề xuất
 
@@ -451,13 +455,13 @@ Các việc dưới đây là kiểm chứng đề xuất cho các task triển 
 
 ## 11. Đề xuất triển khai Sprint 3
 
-Trạng thái PMP-51, PMP-54, PMP-55 theo snapshot Jira ngày 26/12/2026 trong PMP-56 v0.6 mục 9.3. Các nhiệm vụ khác giữ người phụ trách theo bàn giao Sprint 2, chưa đối chiếu lại Jira. Báo cáo không thay đổi phân công hay lịch. Theo bàn giao, PMP-29 và PMP-32 là mục cha; PMP-30 và PMP-31 là mục cha của PMP-42–44 và PMP-45–46.
+Bảng dưới giữ các nhiệm vụ liên quan theo cấu trúc bàn giao trước đó; các trạng thái không được kiểm tra trực tiếp ở Jira trong lần cập nhật này được ghi là snapshot lịch sử, không dùng làm trạng thái hiện hành. PMP-29 hiện thuộc Sprint 3 theo Jira. PMP-41 hiện có PR #49 đang Open trên GitHub; Jira PMP-41 vẫn hiển thị In Progress tại thời điểm rà soát.
 
 | Nhiệm vụ | Người phụ trách | Trạng thái | Nội dung (theo bàn giao) | Gap/Pending liên quan (đề xuất) |
 |---|---|---|---|---|
 | PMP-30 (PoC-02) | Tuấn | Chưa đối chiếu Jira | Hồ sơ PDF, hai người duyệt, ACL, hạn/thu hồi; cha của PMP-42–44 | GAP-03, 04, 07 |
 | PMP-31 (PoC-03) | Thành | Chưa đối chiếu Jira | Checksum, snapshot, audit, idempotency, xung đột; cha của PMP-45–46 | GAP-02, 05, 06 |
-| PMP-41 | Tuấn | Chưa đối chiếu Jira | Khởi tạo addon `custom_addons/erp_sign_student`; `base`/`mail`, manifest, imports, model/menu/form/ACL, install/upgrade | GAP-10 (dependency, license) |
+| PMP-41 | Tuấn | Jira: In Progress; PR #49: Open, đang chờ review | Khởi tạo addon `custom_addons/erp_sign_student`; `base`/`mail`, manifest, imports, model/menu/form/ACL, install/upgrade | DEC-11; technical bootstrap, chưa phải Sign hoàn chỉnh |
 | PMP-42 | Tuấn | Chưa đối chiếu Jira | Thử nghiệm model hồ sơ và tuyến ký | GAP-03, 04 |
 | PMP-43 | Tuấn | Chưa đối chiếu Jira | Thử nghiệm workflow và giao diện duyệt | GAP-03, 05 |
 | PMP-44 | Tuấn | Chưa đối chiếu Jira | Phân quyền server, thứ tự ký, CRUD/RPC/export/download, multi-company, thu hồi group | GAP-04, 07; DEC-03, DEC-08 |
@@ -511,7 +515,7 @@ Cột cuối là đề xuất ánh xạ của PMP-29, không phải phạm vi đ
 | Xác định model, field, action đã xác minh | Đáp ứng một phần | Mục 6.3 phân biệt runtime và source; một số field/XML ID chưa xác minh |
 | Minh chứng khảo sát môi trường thực tế | Đáp ứng một phần | Đường dẫn minh chứng PMP-40 (mục 15); E7 chưa có ảnh log cài đặt |
 | Danh sách Gap, Pending và đề xuất Sprint 3 | Đáp ứng | Mục 8, 9, 11 |
-| Đối chiếu chính sách G0 với PMP-56 | Đã cập nhật, chờ reviewer | Mục 7.4, 9, 10: 13 DEC Adopted for PoC; 13/16 PEN Resolved for PoC, 3/16 Deferred |
+| Đối chiếu chính sách G0 với PMP-56 hiện hành | Đã cập nhật, chờ reviewer | Mục 7.4 và 9: Sign Core Go cho phân tích/thiết kế PoC; AI Conditional Go thiết kế/chuẩn bị dữ liệu, No-Go huấn luyện; G0 toàn dự án chưa Passed |
 
 ## 15. Minh chứng và tài liệu tham chiếu
 
@@ -538,20 +542,20 @@ Cột cuối là đề xuất ánh xạ của PMP-29, không phải phạm vi đ
 
 1. `Sign/REQUIREMENTS.md`, `CUSTOMIZATION.md`, `EXAMPLES.md`, `README.md`.
 2. PMP-40 v0.4 – Fit-Gap Odoo 19 Community, PR #24 (đã merge).
-3. PMP-56 v0.6 – Business Policy G0, PR #20, branch `PMP-56-business-policy-g0`.
+3. PMP-56 – Business Policy G0, bản hiện hành trên `main` (PR #20 đã merged); các trạng thái PEN trong v0.6 chỉ được tham chiếu lịch sử.
 4. Tài liệu bàn giao Sprint 2 và Project Context & AI Working Guide.
 5. OCA/sign, nhánh 19.0: https://github.com/OCA/sign/tree/19.0/sign_oca
 6. Odoo 19.0 source: https://github.com/odoo/odoo/tree/19.0
 
 ## 16. Kết luận
 
-Qua kết quả tổng hợp PMP-40 và đối chiếu với PMP-56 v0.6, Odoo 19 Community có các thành phần nền làm cơ sở phát triển giải pháp quản lý hồ sơ và quy trình ký nội bộ theo yêu cầu dự án. Tuy nhiên, tracking, cron, quyền file theo bản ghi và xử lý đồng thời chưa được xác minh đầy đủ.
+Qua kết quả tổng hợp PMP-40 và đối chiếu với PMP-56 hiện hành, Odoo 19 Community có các thành phần nền làm cơ sở phát triển giải pháp quản lý hồ sơ và quy trình ký nội bộ theo yêu cầu dự án. Tuy nhiên, tracking, cron, quyền file theo bản ghi và xử lý đồng thời chưa được xác minh đầy đủ.
 
 Module Sign chính thức không khả dụng trên môi trường khảo sát; kết luận edition Community được suy ra gián tiếp từ thông tin module và license trong E2. Module OCA `sign_oca` cài đặt thành công nhưng chưa đủ bằng chứng để kết luận đáp ứng toàn bộ yêu cầu nghiệp vụ, bảo mật và chính sách của dự án. Các yêu cầu về thứ tự ký, từ chối, hết hạn, thu hồi, SHA-256, audit, chống ký lặp, xử lý đồng thời và quyền truy cập file cần được thiết kế hoặc xác minh bổ sung.
 
-Theo DEC-11 (Adopted for PoC), phương án cho thiết kế là Odoo 19 Community kết hợp addon `erp_sign_student` với dependency `base`, `mail`; `sign_oca` không được chọn làm dependency baseline, kết quả khảo sát OCA được giữ để tham khảo.
+Theo DEC-11 của PMP-56 hiện hành, phương án nền cho Sign Core là Odoo 19 Community kết hợp addon `erp_sign_student` với dependencies `base` và `mail`. `sign_oca` được giữ làm tài liệu tham khảo khảo sát, không nằm trong dependency baseline.
 
-Theo PMP-56 v0.6: 13/13 DEC Adopted for PoC, 0/13 xác nhận bên ngoài; 13/16 PEN Resolved for PoC và 3/16 PEN Deferred; Sign core được Conditional Go cho Software Design, implementation còn Pending; AI No-Go huấn luyện; Gate G0 chưa Passed. PMP-29 tổng hợp khảo sát và đề xuất kỹ thuật; việc phát triển addon thuộc PMP-41 và các nhiệm vụ liên quan.
+Theo PMP-56 hiện hành: Sign Core Go cho phân tích và thiết kế PoC; implementation chính thức chờ xác nhận. AI-01/AI-02 Conditional Go cho thiết kế và chuẩn bị dữ liệu, No-Go cho huấn luyện khi chưa đủ điều kiện; Gate G0 toàn dự án chưa Passed. Các PEN trong PMP-56 v0.6 chỉ là dữ liệu lịch sử. PMP-29 tổng hợp khảo sát và đề xuất kỹ thuật; việc phát triển addon thuộc PMP-41 và các nhiệm vụ liên quan.
 
 ## 17. Version và Change Log
 
@@ -565,4 +569,5 @@ Các phiên bản v0.1–v0.4 là **bản nháp nội bộ** của người th�
 | v0.4 | 22/12/2026 | Nguyễn Quốc Tuấn | Bổ sung model, field, action và thành phần kỹ thuật đã xác minh; làm rõ Community là kết luận gián tiếp; đồng bộ DEC/PEN theo PMP-56 v0.3; cập nhật nhiệm vụ Sprint 3 theo bàn giao; làm rõ phương án PoC tạm thời và giới hạn bằng chứng | Bản nháp nội bộ |
 | v0.5 | 22/12/2026 | Nguyễn Quốc Tuấn | Đồng bộ ánh xạ DEC/PEN ở bảng FR với PMP-40 mục 11; dùng tên kỹ thuật nhóm quyền, liệt kê đủ 10 model `sign.oca.*`, sequence `SECUR_SIGN` ghi nhãn `[RUN]`, tách giá trị trạng thái nội bộ (source) khỏi nhãn hiển thị (giao diện); viết lại mục Sprint 3 theo đúng bàn giao ("thử nghiệm", PMP-44 đầy đủ, chưa đặt deadline, PMP-30/31 là mục cha); thêm mục kiểm chứng bổ sung 10.4, rủi ro R9, checklist PR; sửa lỗi vặt (nhãn nguồn, tên file Compose, header, license phương án B) | Bản đề nghị review |
 | v0.6 | 22/12/2026 | Nguyễn Quốc Tuấn | Cập nhật Sprint 2, đồng bộ đường dẫn tài liệu với tên file thực tế trong PR và điều chỉnh mô tả ranh giới PMP-29/PMP-41 theo Description Jira | Sửa theo feedback review PR #33 |
-| v0.7 | 28/12/2026 | Nguyễn Quốc Tuấn | Đồng bộ PMP-56 v0.6 tại mục 7, 9, 10, 12–16; phân biệt Adopted for PoC với Confirmed; kiến trúc theo DEC-11; cập nhật PMP-51/54/55; thêm GAP-12 (OTP); đồng bộ header với Change Log. Không thực hiện thêm thí nghiệm | Sửa theo feedback review PMP-29 |
+| v0.7 | 28/12/2026 | Nguyễn Quốc Tuấn | Đồng bộ PMP-56 v0.6 tại mục 7, 9, 10, 12–16; phân biệt Adopted for PoC với Confirmed; cập nhật PMP-51/54/55; thêm GAP-12 (OTP); đồng bộ header với Change Log. Không thực hiện thêm thí nghiệm | Sửa theo feedback review PMP-29 |
+| v0.8 | 31/12/2026 | Nguyễn Quốc Tuấn | Đối chiếu lại baseline PMP-56 hiện hành trên `main`; cập nhật Sign Core thành Go cho phân tích/thiết kế PoC, AI thành Conditional Go thiết kế/chuẩn bị dữ liệu và No-Go huấn luyện; loại PEN v0.6 khỏi trạng thái hiện hành và ghi rõ tính lịch sử; cập nhật PMP-41 PR #49 và Sprint 3 theo Jira; giữ nguyên E1–E10, không chạy lại thí nghiệm | Sửa theo re-review PMP-29 ngày 30/12/2026 |
