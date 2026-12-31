@@ -586,7 +586,7 @@ Nếu cần thay đổi tài liệu sau khi phát hành, phải thực hiện th
 ### 12.3. Quyền Manager và Administrator
 
 - Manager được quản lý hồ sơ trong phạm vi công ty hoặc được phân công.
-- Manager được Revoke hồ sơ Draft/Sent chưa hoàn tất nếu có quyền.
+- Manager được Revoke hồ sơ Draft/Sent chưa hoàn tất nếu có quyền; không mở rộng điều kiện này sang trạng thái Signing.
 - Administrator quản trị cấu hình kỹ thuật.
 - Administrator không mặc nhiên có quyền ký thay, từ chối thay hoặc thu hồi hồ sơ ngoài phạm vi được cấp.
 
@@ -781,7 +781,7 @@ Các tiêu chí dưới đây là nội dung chấp nhận nghiệp vụ cho UR-
 | Mã | Tiêu chí chấp nhận |
 |---|---|
 | AC-05-20 | Requester được thu hồi hồ sơ do mình tạo khi hồ sơ Draft/Sent chưa hoàn tất. |
-| AC-05-21 | Manager được thu hồi hồ sơ trong phạm vi công ty hoặc được phân công khi có quyền. |
+| AC-05-21 | Manager được thu hồi hồ sơ Draft/Sent chưa hoàn tất trong phạm vi công ty hoặc được phân công khi có quyền. |
 | AC-05-22 | Signer không được tự thu hồi hồ sơ nếu không có quyền quản lý tương ứng. |
 | AC-05-23 | Administrator không mặc nhiên có quyền Revoke thay Requester hoặc Manager. |
 | AC-05-24 | Hệ thống yêu cầu nhập lý do trước khi xác nhận Revoke. |
@@ -806,7 +806,7 @@ Các tiêu chí dưới đây là nội dung chấp nhận nghiệp vụ cho UR-
 
 | Mã | Tiêu chí chấp nhận |
 |---|---|
-| AC-05-36 | Khi ký và Revoke đồng thời, giao dịch hợp lệ commit đầu tiên quyết định trạng thái. |
+| AC-05-36 | Khi giao dịch ký và Revoke xảy ra đồng thời, giao dịch hợp lệ commit đầu tiên quyết định trạng thái; Revoke chỉ hợp lệ nếu hồ sơ vẫn ở Draft/Sent tại thời điểm kiểm tra và ghi nhận. |
 | AC-05-37 | Yêu cầu lặp không tạo quyết định hoặc sự kiện nghiệp vụ trùng. |
 | AC-05-38 | Sự kiện Reject, Expire và Revoke được ghi nối tiếp và không bị ghi đè. |
 | AC-05-39 | Khi giao dịch lỗi hoặc chưa xác định kết quả, hệ thống không báo thành công khi chưa có căn cứ xác nhận. |
@@ -843,13 +843,14 @@ Các tiêu chí dưới đây là nội dung chấp nhận nghiệp vụ cho UR-
 | BRR-05-18, 19 | FR-05-22 | 11.2 | AC-05-41 | DEC-01, DEC-07, DEC-10 | SEC-05-12 |
 | BRR-05-20 | FR-05-24 | 11.3 | AC-05-42 | DEC-12, DEC-13 | SEC-05-13 |
 | BRR-05-21 | FR-05-23 | AF-05-09 | AC-05-40 | DEC-04 | SEC-05-14 |
-
 | BRR-05-22 | FR-05-02 | 7.1, 7.2, 7.3 | AC-05-05, 18, 29 | DEC-06 | SEC-05-06 |
 | BRR-05-23 | FR-05-20 | 7.1, 7.2, 7.3 | AC-05-43 | DEC-06 | SEC-05-07 |
 
-**Quy tắc RTM:** Mỗi BRR truy vết được đến FR; mỗi FR có luồng và AC tương ứng. Quyết định PoC liên quan được dẫn bằng DEC; kiểm soát bảo mật truy vết tới yêu cầu kiểm thử server-side. RTM không dùng để khẳng định đã kiểm thử runtime.
+### 17.2. Quy tắc RTM
 
-### 17.1. Danh mục kiểm soát
+Mỗi BRR truy vết được đến FR; mỗi FR có luồng và AC tương ứng. Quyết định PoC liên quan được dẫn bằng DEC; kiểm soát bảo mật truy vết tới yêu cầu kiểm thử server-side. RTM không dùng để khẳng định đã kiểm thử runtime.
+
+### 17.3. Danh mục kiểm soát
 
 | Mã | Kiểm soát (yêu cầu, chưa kiểm thử) |
 |---|---|
