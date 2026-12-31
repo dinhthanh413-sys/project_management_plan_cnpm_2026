@@ -636,7 +636,6 @@ Ví dụ:
 - Nếu một lượt ký commit trước và hồ sơ vẫn ở Signing, yêu cầu Revoke đến sau vẫn có thể hợp lệ theo DEC-06; giữ nguyên lượt đã ký và chặn các lượt còn lại.
 - Nếu lượt ký làm hồ sơ Completed, yêu cầu Revoke đến sau bị chặn.
 - Nếu Revoke hợp lệ commit trước, yêu cầu ký đến sau bị chặn; mọi dữ liệu và lịch sử đã ghi nhận trước đó được bảo toàn.
-- Nếu Revoke hợp lệ commit trước, yêu cầu ký đến sau phải bị chặn.
 - Nếu Expire được ghi nhận trước, thao tác ký không còn hợp lệ phải bị từ chối.
 - Hai yêu cầu Reject giống nhau không được tạo hai quyết định độc lập.
 
