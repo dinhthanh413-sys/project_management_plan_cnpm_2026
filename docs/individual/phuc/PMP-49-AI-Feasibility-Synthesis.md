@@ -37,7 +37,7 @@ Tài liệu này thực hiện tổng hợp đánh giá tính khả thi tại C�
 
 Nhiệm vụ PMP-49 đối chiếu toàn bộ **20 yêu cầu kỹ thuật bắt buộc (SIG-AI-01-RQ-01..10 và SIG-AI-02-RQ-01..10)**, xây dựng **Experiment Protocol độc lập** cho từng chức năng theo bộ chuẩn `AI_REQUIREMENTS_STANDARD.md` (EXP-01..04), tổng hợp rủi ro tài nguyên phần cứng, thiết kế kiến trúc vận hành Local-only (queue, retry, timeout, idempotency), và đề xuất kết luận Go/No-Go/Pending chính thức cho từng chức năng tại Cổng G0.
 
-### 2.2. Phạm vi Thực hiện tại Sprint 2
+### 2.2. Phạm vi Thực hiện tại Sprint 3
 
 | Nội dung Tổng hợp | Có Thực hiện | Ghi chú / Căn cứ |
 |---|---|---|
@@ -422,7 +422,7 @@ Khảo sát không chứng minh các nguồn khác không tồn tại.
 | FR, MF, RQ | Đã đối chiếu RQ-01..10 (Mục 3.1) | Đã đối chiếu RQ-01..10 (Mục 3.2) | Đạt ở mức đối chiếu |
 | Nguồn cụ thể | CUAD (một phần) | ContractNLI, MAUD (một phần) | Một phần |
 | Chính sách chưa chốt | DEC-12 Adopted for PoC; PEN-13/14/15 Deferred hoặc các điều kiện liên quan chưa có bằng chứng hoàn tất | DEC-13 Adopted for PoC; cần xác minh playbook/điều kiện áp dụng và theo dõi PEN Deferred liên quan | Chưa đạt |
-| Data feasibility | 0 trên 500 tài liệu | 0 trên 2.000 cặp | Chưa đạt |
+| Data feasibility | 0/500 tài liệu tiếng Việt có nhãn, quyền sử dụng và manifest đã xác minh | Chưa có bằng chứng về 2.000 đối tượng độc lập; chưa xác minh taxonomy/phân bố lớp | Chưa đạt |
 | Protocol | Mục 4 (đề xuất) | Mục 5 (đề xuất) | Chưa được duyệt |
 | Ngưỡng và phần cứng được Leader hoặc chủ nhiệm duyệt | Chưa | Chưa | Chưa đạt |
 
@@ -436,7 +436,7 @@ Các kết luận dưới đây là đề xuất của PMP-49 dựa trên bằng
 
 **Kết luận theo PMP-56: CONDITIONAL GO cho thiết kế và chuẩn bị dữ liệu; NO-GO cho huấn luyện tại thời điểm hiện tại. Gate G0 chưa Passed.**
 
-Căn cứ: chưa có nguồn dữ liệu hợp đồng tiếng Việt có nhãn, đủ số lượng và có giấy phép (0 trên 500 tài liệu); nguồn công khai duy nhất phù hợp loại tác vụ là CUAD nhưng bằng tiếng Anh và schema khác; loại hợp đồng và schema còn Pending (DEC-12); phần cứng huấn luyện chưa chốt và chưa đo; protocol và ngưỡng chưa được duyệt. Theo SIG-G0-BRR-44, thiếu dữ liệu đủ điều kiện thì dừng G0, không dựng test ngẫu nhiên để đạt số lượng.
+Căn cứ: chưa có nguồn dữ liệu hợp đồng tiếng Việt có nhãn, đủ số lượng và có giấy phép (0 trên 500 tài liệu); nguồn công khai duy nhất phù hợp loại tác vụ là CUAD là nguồn tham khảo tiếng Anh, không thay thế dữ liệu tiếng Việt; DEC-12 được Adopted for PoC nhưng chưa có bằng chứng xác nhận bên ngoài và dữ liệu/quyền sử dụng vẫn cần được kiểm chứng; phần cứng huấn luyện chưa chốt và chưa đo; protocol và ngưỡng chưa được duyệt. Theo SIG-G0-BRR-44, thiếu dữ liệu đủ điều kiện thì dừng G0, không dựng test ngẫu nhiên để đạt số lượng.
 
 Điều kiện chuyển sang Go: (1) người có thẩm quyền chốt phương án dữ liệu và ngôn ngữ (C-01); (2) có manifest dữ liệu với giấy phép hoặc consent; (3) schema được duyệt và hướng dẫn gán nhãn được chốt; (4) đo thực tế thời gian và bộ nhớ huấn luyện và chốt máy huấn luyện; (5) protocol và ngưỡng được khóa tại G0.
 
@@ -513,7 +513,7 @@ Không sử dụng tên branch, mã commit hoặc liên kết PR chưa được 
 - [ ] Tách phạm vi PR #34/#36 và mở PR review riêng cho PMP-49.
 - [ ] Liên kết Pull Request vào Jira PMP-49.
 
-Hoàn thành checklist tài liệu không đồng nghĩa Gate G0 đã đạt hoặc các chính sách đã được xác nhận.
+Hoàn thành checklist tài liệu không đồng nghĩa Gate G0 đã Passed, dữ liệu đã đạt DATA-04 hoặc các quyết định đã có xác nhận bên ngoài.
 
 ---
 
