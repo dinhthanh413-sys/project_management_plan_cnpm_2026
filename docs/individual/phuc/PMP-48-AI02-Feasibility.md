@@ -12,10 +12,10 @@
 | Người thực hiện ban đầu | Nguyễn Huỳnh Thiên Phúc |
 | Người tiếp nhận và cập nhật | Nguyễn Quốc Tuấn |
 | Reviewer | Trần Đình Thành |
-| Phiên bản | **v0.3** |
+| Phiên bản | **v0.4** |
 | Trạng thái tài liệu | Draft for Review |
 | Gate | Conditional Go cho thiết kế và chuẩn bị dữ liệu; G0 AI chưa Passed |
-| Ngày cập nhật | 30/12/2026 |
+| Ngày cập nhật | **31/12/2026** |
 | Tài liệu phụ thuộc | PMP-38, PMP-40, PMP-56, `AI_REQUIREMENTS_STANDARD.md`, `REQUIREMENTS.md` |
 | Pull Request | PR #32 |
 | Nhiệm vụ liên quan tiếp theo | PMP-49 |
@@ -116,7 +116,7 @@ Kết quả AI không được dùng để:
 | SRC-09 | MAUD v1 | Dataset tham khảo cho đọc hiểu và phân tích hợp đồng M&A |
 | SRC-10 | CUAD v1 | Dataset tham khảo cho nhận diện và trích xuất điều khoản |
 
-**Căn cứ PMP-56:** Tại mục 9, chính sách AI-02 quy định tối thiểu 2.000 đối tượng độc lập, 100 mẫu mỗi lớp nghiệp vụ và 30 mẫu mỗi lớp trong tập kiểm thử. Đồng thời, ít nhất 20% mẫu chủ quan phải có hai người gán nhãn độc lập.
+**Căn cứ PMP-56:** Tại mục 9, chính sách AI-02 quy định tối thiểu 2.000 đối tượng độc lập, 100 mẫu mỗi lớp nghiệp vụ và 30 mẫu mỗi lớp trong tập kiểm thử. Đối với nhãn chủ quan, tối thiểu 20% mẫu kiểm thử phải được hai người gán nhãn độc lập.
 
 PMP-56 cũng xác định bốn nhãn đầu ra của AI-02 gồm `compliant`, `deviation`, `missing` và `insufficient-context`.
 
@@ -242,12 +242,12 @@ Schema đề xuất:
 
 Theo mục 9 của PMP-56, điều kiện dữ liệu tối thiểu cho AI-02 trước khi huấn luyện gồm:
 
-| Tiêu chí | Ngưỡng yêu cầu |
+| Tiêu chí | Điều kiện yêu cầu |
 |---|---|
 | Tổng quy mô | Tối thiểu 2.000 đối tượng độc lập |
 | Phân bố theo lớp nghiệp vụ | Tối thiểu 100 mẫu mỗi lớp nghiệp vụ |
 | Tập kiểm thử | Tối thiểu 30 mẫu mỗi lớp nghiệp vụ trong Test |
-| Gán nhãn kép | Ít nhất 20% mẫu chủ quan có hai người gán nhãn độc lập |
+| Gán nhãn kép (DATA-02) | Đối với nhãn chủ quan, tối thiểu 20% mẫu kiểm thử phải được hai người gán nhãn độc lập |
 
 Các ngưỡng này được sử dụng làm điều kiện đánh giá dữ liệu, không phải số lượng đã thu thập hoặc kết quả đã đạt.
 
@@ -292,7 +292,7 @@ Danh sách lớp nghiệp vụ và cách ánh xạ từng mẫu vào lớp phả
 | Tổng đối tượng độc lập | ≥ 2.000 | Chưa có 2.000 đối tượng tiếng Việt được xác minh | Chưa đáp ứng |
 | Số mẫu theo lớp nghiệp vụ | ≥ 100/lớp | Chưa có bảng phân bố theo lớp nghiệp vụ được xác minh | Chưa chứng minh |
 | Test theo lớp nghiệp vụ | ≥ 30/lớp | Chưa có Test độc lập và bảng phân bố theo lớp | Chưa chứng minh |
-| Mẫu chủ quan gán nhãn kép | ≥ 20% mẫu chủ quan | Chưa có dữ liệu và log gán nhãn thực tế | Chưa chứng minh |
+| Gán nhãn kép theo DATA-02 | Tối thiểu 20% mẫu kiểm thử phải được hai người gán nhãn độc lập đối với nhãn chủ quan | Chưa có dữ liệu và log gán nhãn thực tế; tập Test và tỷ lệ mẫu được chọn chưa được reviewer xác nhận | Chưa chứng minh |
 | Quyền sử dụng | Có căn cứ cho từng nguồn | Chưa có bộ dữ liệu nội bộ được xác nhận | Pending |
 | Chống leakage | Nguồn độc lập giữa các tập | Mới có phương án Group Splitting | Chưa thực hiện |
 
@@ -306,7 +306,7 @@ Danh sách lớp nghiệp vụ và cách ánh xạ từng mẫu vào lớp phả
 | Lớp nghiệp vụ | ≥ 100 mẫu/lớp | Chưa có phân bố được xác minh | Chưa chứng minh |
 | Test theo lớp nghiệp vụ | ≥ 30 mẫu/lớp | Chưa có Test độc lập được xác minh | Chưa đáp ứng |
 | Nhãn đầu ra | Có đủ bốn nhãn theo nghiệp vụ | Chưa có phân bố dữ liệu được xác minh | Chưa chứng minh |
-| Mẫu chủ quan | ≥ 20% được gán nhãn kép | Chưa có log gán nhãn thực tế | Chưa chứng minh |
+| Gán nhãn kép đối với nhãn chủ quan | Tối thiểu 20% mẫu kiểm thử phải được hai người gán nhãn độc lập theo DATA-02 | Chưa có log gán nhãn thực tế và xác nhận tập Test | Chưa chứng minh |
 | Quyền sử dụng | Có căn cứ cho từng nguồn | Chưa có bộ dữ liệu nội bộ được xác nhận | Pending |
 | Chống leakage | Có manifest và Group Split | Mới ở mức thiết kế | Chưa thực hiện |
 
@@ -353,17 +353,19 @@ Nguyên tắc:
 
 ### 6.3. Gán nhãn kép đối với mẫu chủ quan
 
-Theo DATA-02 được đối chiếu trong PMP-56, ít nhất 20% mẫu chủ quan phải có hai người gán nhãn độc lập.
+Theo DATA-02 trong PMP-56: **Đối với nhãn chủ quan, tối thiểu 20% mẫu kiểm thử phải được hai người gán nhãn độc lập.**
+
+Việc áp dụng yêu cầu này phải thực hiện trên tập Test đã được khóa trước khi đánh giá cuối cùng. Reviewer/người đánh giá phải xác nhận tập Test và tỷ lệ mẫu được chọn.
 
 Quy trình đề xuất:
 
-1. Xác định các mẫu có tính chủ quan hoặc có khả năng phát sinh bất đồng.
-2. Chọn tối thiểu 20% số mẫu chủ quan để gán nhãn kép.
-3. Hai người thực hiện độc lập, không xem nhãn của người còn lại trước khi hoàn tất.
-4. Ghi nhận kết quả gán nhãn ban đầu.
+1. Khóa tập Test trước khi thực hiện đánh giá cuối cùng.
+Xác định tỷ lệ mẫu kiểm thử thuộc phạm vi nhãn chủ quan cần được gán nhãn độc lập bởi hai người, bảo đảm tối thiểu 20% mẫu kiểm thử theo yêu cầu DATA-02 của PMP-56. Reviewer/người đánh giá phải xác nhận tập Test và tỷ lệ mẫu được chọn trước khi đánh giá cuối cùng.
+3. Hai người thực hiện gán nhãn độc lập, không xem nhãn của người còn lại trước khi hoàn tất.
+4. Lưu riêng kết quả gán nhãn ban đầu của từng người và thông tin người gán nhãn.
 5. Tính tỷ lệ đồng thuận và chỉ số phù hợp, chẳng hạn Cohen’s Kappa khi điều kiện áp dụng phù hợp.
-6. Lập danh sách mẫu bất đồng.
-7. Chuyển mẫu bất đồng cho người có chuyên môn phân xử.
+6. Lập danh sách các mẫu bất đồng và ghi nhận nguyên nhân.
+7. Chuyển các mẫu bất đồng cho người có chuyên môn phân xử; lưu lại kết quả phân xử.
 8. Cập nhật Labeling Guideline nếu phát hiện cách hiểu chưa thống nhất.
 
 Công thức Cohen’s Kappa:
@@ -404,7 +406,9 @@ Các Group Key cần xem xét:
 
 Các mẫu có quan hệ nguồn gốc phải được gom nhóm trước khi chia. Không để bản sao hoặc biến thể gần giống của cùng hợp đồng xuất hiện đồng thời trong Train và Test.
 
-Tỷ lệ 70/15/15 là phương án thiết kế. Sau khi áp dụng Group Splitting, phải kiểm tra lại số mẫu thực tế theo từng lớp nghiệp vụ và nhãn đầu ra. Không được điều chỉnh dữ liệu chỉ để tạo ra số lượng đẹp trên bảng.
+Tỷ lệ 70/15/15 là phương án chia dữ liệu do nhóm đề xuất, không phải tỷ lệ được PMP-56 quy định trực tiếp. Sau khi áp dụng Group Splitting, phải kiểm tra số lượng thực tế theo từng lớp nghiệp vụ và nhãn đầu ra, đồng thời đánh giá khả năng đáp ứng DATA-04: tối thiểu 2.000 đối tượng độc lập, 100 mẫu mỗi lớp nghiệp vụ và 30 mẫu mỗi lớp nghiệp vụ trong tập Test.
+
+Nếu phương án chia nhóm không đáp ứng các ngưỡng trên, phải ghi nhận rõ phần thiếu hụt và đánh giá lại tính khả thi. Không được tự ý chuyển mẫu giữa các tập hoặc điều chỉnh dữ liệu chỉ để đạt ngưỡng trên bảng.
 
 ### 7.2. Kiểm soát Leakage
 
@@ -415,11 +419,13 @@ Tỷ lệ 70/15/15 là phương án thiết kế. Sau khi áp dụng Group Split
 5. Chỉ fit các bước tiền xử lý có học tham số trên Train.
 6. Không dùng Test để điều chỉnh threshold, hyperparameter hoặc checkpoint.
 7. Lưu manifest của từng tập.
-8. Khóa Test sau khi xác nhận phân chia.
+8. Khóa tập Test sau khi xác nhận phân chia; tập Test và tỷ lệ mẫu được chọn để gán nhãn kép phải được reviewer/người đánh giá xác nhận trước khi thực hiện đánh giá cuối cùng.
 9. Lưu phiên bản dataset, script chia dữ liệu và seed.
 10. Kiểm tra không có Group Key trùng giữa Train, Validation và Test.
 11. Báo cáo số lượng theo cả lớp nghiệp vụ và nhãn đầu ra.
 12. Không dùng dữ liệu tổng hợp để bù số lượng Test độc lập.
+13. Theo DATA-02 của PMP-56, đối với nhãn chủ quan, tối thiểu 20% mẫu kiểm thử phải được hai người gán nhãn độc lập. Reviewer/người đánh giá xác nhận tập Test và tỷ lệ mẫu được chọn.
+14. Lưu kết quả gán nhãn độc lập, mức độ đồng thuận, các trường hợp bất đồng và kết quả phân xử để phục vụ kiểm tra, truy vết.
 
 ### 7.3. Manifest đề xuất
 
@@ -439,6 +445,13 @@ Tỷ lệ 70/15/15 là phương án thiết kế. Sau khi áp dụng Group Split
 | `Annotator_ID` | Người gán nhãn |
 | `Double_Annotated` | Có/không gán nhãn kép |
 | `Dataset_Version` | Phiên bản dataset |
+| `Annotator_1_ID` | Người gán nhãn thứ nhất |
+| `Annotator_2_ID` | Người gán nhãn thứ hai |
+| `Annotation_Agreement` | Kết quả hoặc mức độ đồng thuận giữa hai người |
+| `Disagreement_Status` | Trạng thái bất đồng giữa hai người gán nhãn |
+| `Adjudication_Result` | Kết quả phân xử đối với mẫu bất đồng |
+| `Annotation_Timestamp` | Thời điểm hoàn tất gán nhãn |
+| `Adjudicator_ID` | Người thực hiện phân xử mẫu bất đồng |
 
 **Trạng thái G0:** Đây là phương án thiết kế; chưa có manifest hoặc kết quả audit leakage thực tế.
 
@@ -526,7 +539,7 @@ Chỉ các thí nghiệm thực sự khác biệt về cấu hình mới đượ
 | Business Class | Nhóm nghiệp vụ được xác định theo phạm vi dữ liệu thực tế |
 | Feature | Nội dung Clause, nội dung Policy, thông tin phiên bản và metadata đã được phép |
 | Cutoff | Snapshot dữ liệu và Playbook tại thời điểm đánh giá; không dùng thông tin phát sinh sau cutoff |
-| Split | Group Split 70/15/15 |
+| Split | Group Splitting; tỷ lệ 70/15/15 là phương án do nhóm đề xuất tại mục 7.1, không phải tỷ lệ bắt buộc theo PMP-56 |
 | Hash | SHA-256 cho dataset, manifest, checkpoint và artifact |
 | Baseline 1 | Keyword & Rule Engine |
 | Baseline 2 | Frozen Encoder + Trained Classification Head |
@@ -535,7 +548,7 @@ Chỉ các thí nghiệm thực sự khác biệt về cấu hình mới đượ
 | Metric chính | Macro-F1 |
 | Metric phụ | Precision, Recall, F1 từng nhãn, PR-AUC, Brier Score, ECE, Coverage |
 | Kiểm định | Confusion Matrix, CI 95%, hard slices |
-| Seed | Tối thiểu 3 seed khi quy trình có yếu tố ngẫu nhiên và tài nguyên cho phép |
+| Seed | Tối thiểu 3 seed khi quy trình có yếu tố ngẫu nhiên. Nếu tài nguyên không đủ để thực hiện, phải ghi nhận rõ blocker, cấu hình đã thử và ảnh hưởng đến khả năng tái lập; không tự ý hạ yêu cầu. |
 | Tuning | Chỉ sử dụng Train và Validation |
 | Test | Khóa trước khi đánh giá cuối cùng |
 | Reviewer | Reviewer/Leader được dự án chỉ định |
@@ -570,7 +583,9 @@ Trước khi thực nghiệm cần:
 4. Xác định giới hạn thời gian và số lần chạy được Leader chấp thuận.
 5. Ghi nhận cấu hình thực tế trong báo cáo thực nghiệm.
 
-Không mặc định Google Colab, Kaggle hoặc Cloud GPU là môi trường được phép.
+Toàn bộ hoạt động huấn luyện, suy luận, đánh giá mô hình và xử lý tài liệu phải thực hiện trên hạ tầng nội bộ được dự án xác định. Nghiêm cấm sử dụng API AI của bên thứ ba hoặc dịch vụ AI đám mây cho các hoạt động này, bao gồm Google Colab, Kaggle và Cloud AI. Không đặt ra ngoại lệ thông qua phê duyệt riêng. Việc sử dụng máy chủ hoặc GPU phải tuân thủ LOCAL-01 và các kiểm soát bảo mật liên quan.
+
+Yêu cầu tối thiểu ba seed là yêu cầu của protocol khi quy trình có yếu tố ngẫu nhiên. Trường hợp không đủ tài nguyên, nhóm phải ghi nhận blocker và báo cáo reviewer/Leader; không được tự coi việc chạy một seed là đã đáp ứng EXP-01.
 
 ### 8.5. Quy tắc báo cáo kết quả
 
@@ -628,7 +643,7 @@ ECE=\sum_{m=1}^{M}\frac{|B_m|}{N}|acc(B_m)-conf(B_m)|
 
 Mục tiêu đối chiếu: ECE ≤ 0,10 nếu xuất xác suất.
 
-Các ngưỡng trên là mục tiêu đánh giá, không phải kết quả mô hình đã đạt.
+Các ngưỡng trên là mục tiêu kỹ thuật đề xuất để phục vụ đánh giá mô hình, không phải kết quả mô hình đã đạt và không được xem là ngưỡng nghiệm thu chính thức của PMP-56 nếu chưa có quyết định xác nhận từ Leader/reviewer. Hiện chưa có kết quả thực nghiệm để kết luận mô hình đáp ứng các ngưỡng này.
 
 ### 9.2. Đánh giá khả năng đạt ngưỡng
 
@@ -667,18 +682,19 @@ Không kết luận máy không thể fine-tune chỉ từ cấu hình. Phải c
 
 ### 10.2. Yêu cầu LOCAL-01 đến LOCAL-03
 
-Nguyên tắc vận hành:
+1. Toàn bộ hoạt động huấn luyện, suy luận, đánh giá mô hình và xử lý tài liệu phải được thực hiện trên hạ tầng nội bộ được dự án xác định.
+2. Nghiêm cấm sử dụng API AI của bên thứ ba hoặc dịch vụ AI đám mây cho hoạt động huấn luyện, suy luận, đánh giá mô hình và xử lý tài liệu.
+3. Không gửi hợp đồng, điều khoản, Playbook, dữ liệu cá nhân hoặc dữ liệu dự án đến các dịch vụ AI bên ngoài.
+4. Không sử dụng Google Colab, Kaggle hoặc dịch vụ Cloud AI cho các hoạt động nêu trên.
+5. Không đặt ra ngoại lệ cho việc sử dụng API AI bên thứ ba hoặc Cloud AI thông qua phê duyệt riêng.
+6. Phải có allowlist để giới hạn kết nối ra ngoài theo chính sách vận hành nội bộ.
+7. Phải có deny-egress đối với các kết nối không được phép.
+8. Lưu bằng chứng kiểm tra kết nối mạng ở giai đoạn triển khai.
+9. Lưu log phục vụ truy vết nhưng không làm lộ nội dung hợp đồng nhạy cảm.
+10. Khi AI Job lỗi, phải có trạng thái lỗi, mã theo dõi và cơ chế retry có giới hạn.
+11. Lỗi AI không được làm gián đoạn luồng xem hợp đồng và luồng ký gốc.
 
-1. Huấn luyện, suy luận và đánh giá phải được nhóm tự vận hành trên hạ tầng nội bộ được xác định và phê duyệt.
-2. Không gửi nội dung hợp đồng nội bộ, dữ liệu cá nhân hoặc thông tin mật đến Cloud API bên thứ ba.
-3. Không mặc định Google Colab, Kaggle hoặc dịch vụ Cloud là môi trường được phép.
-4. Mọi ngoại lệ về môi trường phải được phê duyệt trước khi sử dụng.
-5. Phải có allowlist để giới hạn kết nối ra ngoài theo chính sách.
-6. Phải có deny-egress đối với các kết nối không được phép.
-7. Lưu bằng chứng kiểm tra kết nối mạng ở giai đoạn triển khai.
-8. Lưu log phục vụ truy vết nhưng không làm lộ nội dung hợp đồng nhạy cảm.
-9. Khi AI Job lỗi, phải có trạng thái lỗi, mã theo dõi và cơ chế retry có giới hạn.
-10. Lỗi AI không được làm gián đoạn luồng xem hợp đồng và luồng ký gốc.
+**Trạng thái G0:** Mới xác định yêu cầu và phương án kiểm soát. Chưa có bằng chứng allowlist/deny-egress hoặc triển khai môi trường nội bộ được nghiệm thu.
 
 ### 10.3. Bằng chứng vận hành cần có ở giai đoạn triển khai
 
@@ -693,7 +709,7 @@ Nguyên tắc vận hành:
 | Model Registry | Phiên bản model và checkpoint |
 | Data Provenance | Nguồn, phiên bản và checksum dữ liệu |
 
-**Trạng thái G0:** Mới xác định yêu cầu và phương án kiểm soát. Chưa có bằng chứng allowlist/deny-egress hoặc triển khai air-gapped được nghiệm thu.
+**Trạng thái G0:** Mới xác định yêu cầu và phương án kiểm soát. Chưa có bằng chứng allowlist/deny-egress hoặc môi trường nội bộ được nghiệm thu.
 
 ---
 
@@ -736,7 +752,7 @@ Không yêu cầu hoàn thành thực nghiệm G2 trước khi chuyển sang G1.
 | Tổng số đối tượng độc lập | DATA-04 – ≥ 2.000 | Chưa đáp ứng/chưa có bằng chứng |
 | Phân bố theo lớp nghiệp vụ | DATA-04 – ≥ 100 mẫu/lớp | Chưa có bảng phân bố được xác minh |
 | Test theo lớp nghiệp vụ | DATA-04 – ≥ 30 mẫu/lớp | Chưa có bằng chứng |
-| Gán nhãn kép | DATA-02 – ≥ 20% mẫu chủ quan | Chưa có log thực tế |
+| Gán nhãn kép | DATA-02 – Đối với nhãn chủ quan, tối thiểu 20% mẫu kiểm thử phải được hai người gán nhãn độc lập | Chưa có log thực tế; tập Test và tỷ lệ mẫu được chọn chưa được reviewer xác nhận |
 | Danh sách lớp nghiệp vụ | Phạm vi hợp đồng và Playbook áp dụng | Cần xác định từ phạm vi dữ liệu |
 | Quyền sử dụng dữ liệu | Chính sách dữ liệu dự án | Pending |
 | Labeling Guideline | Quy trình gán nhãn được duyệt | Đề xuất, chưa nghiệm thu |
@@ -812,16 +828,17 @@ Chỉ thực hiện sau khi có phê duyệt phù hợp:
 
 ### 12.3. Trạng thái bàn giao
 
-Bản v0.3 là bản cập nhật tiếp theo của tài liệu PMP-48, kế thừa nội dung v0.2 và đồng bộ yêu cầu dữ liệu với PMP-56.
+Bản v0.4 là bản cập nhật tiếp theo của tài liệu PMP-48, kế thừa nội dung v0.3 và tiếp tục đồng bộ các yêu cầu dữ liệu, thực nghiệm và vận hành theo PMP-56 cùng feedback review.
 
-Các nội dung được cập nhật gồm:
+Các nội dung được cập nhật trong v0.4 gồm:
 
-- Chuẩn hóa DATA-04 theo ngưỡng trong PMP-56.
-- Phân biệt lớp nghiệp vụ với bốn nhãn đầu ra.
-- Loại bỏ bảng phân bổ 500 mẫu cho mỗi nhãn khi chưa có căn cứ xác định nhãn là lớp nghiệp vụ.
-- Đồng bộ yêu cầu gán nhãn kép theo DATA-02.
-- Cập nhật Gap Analysis và điều kiện chuyển gate.
-- Bổ sung theo dõi phân bố dữ liệu theo hai chiều: lớp nghiệp vụ và nhãn đầu ra.
+- Đồng bộ DATA-02 theo đúng cách diễn đạt trong PMP-56 và làm rõ mẫu số áp dụng trên tập Test.
+- Bổ sung yêu cầu reviewer/người đánh giá xác nhận tập Test và tỷ lệ mẫu được gán nhãn kép.
+- Chuẩn hóa yêu cầu LOCAL-01 đến LOCAL-03, nghiêm cấm sử dụng API AI bên thứ ba và Cloud AI cho huấn luyện, suy luận, đánh giá mô hình và xử lý tài liệu.
+- Điều chỉnh EXP-01: yêu cầu tối thiểu ba seed khi quy trình có yếu tố ngẫu nhiên; trường hợp thiếu tài nguyên phải ghi nhận blocker.
+- Làm rõ tỷ lệ Group Splitting 70/15/15 là phương án nhóm đề xuất, không phải tỷ lệ bắt buộc từ PMP-56.
+- Bổ sung thông tin manifest phục vụ truy vết gán nhãn và phân xử.
+- Cập nhật trạng thái bàn giao, bảo đảm phân biệt nội dung tài liệu với trạng thái thực tế của PR và Jira.
 
 Trạng thái GitHub chỉ được xem là cập nhật sau khi nội dung được thay trong repository và commit thành công. Nội dung báo cáo này không tự chứng minh rằng file đã được push, PR đã được approve hoặc đã merge.
 
@@ -834,6 +851,7 @@ Trạng thái GitHub chỉ được xem là cập nhật sau khi nội dung đư
 | v0.1 | 21/12/2026 | Nguyễn Huỳnh Thiên Phúc | Bản khảo sát nguồn dữ liệu và đánh giá tính khả thi ban đầu |
 | v0.2 | 30/12/2026 | Nguyễn Quốc Tuấn – tiếp nhận cập nhật | Sửa quy mô ContractNLI/MAUD; bổ sung nguồn tham chiếu; rà soát DATA-04; đề xuất Group Split; loại bỏ cấu hình Baseline/Ablation trùng; bổ sung EXP-01; làm rõ LOCAL-01..03 và các gate |
 | **v0.3** | **30/12/2026** | **Nguyễn Quốc Tuấn** | **Đồng bộ DATA-04 và DATA-02 theo PMP-56; phân biệt lớp nghiệp vụ với nhãn đầu ra; loại bỏ phân bổ 500 mẫu/nhãn chưa có căn cứ; cập nhật Gap Analysis, quy trình gán nhãn, điều kiện dữ liệu và kết luận G0.** |
+| **v0.4** | **31/12/2026** | **Nguyễn Quốc Tuấn** | **Đồng bộ DATA-02 theo PMP-56; làm rõ xác nhận tập Test; chuẩn hóa LOCAL-01 đến LOCAL-03; điều chỉnh EXP-01 về yêu cầu tối thiểu ba seed và ghi nhận blocker khi thiếu tài nguyên; cập nhật Group Splitting, manifest và trạng thái bàn giao.** |
 
 ---
 
@@ -841,7 +859,9 @@ Trạng thái GitHub chỉ được xem là cập nhật sau khi nội dung đư
 
 PMP-48 đã xác định được hướng tiếp cận kỹ thuật phù hợp cho SIG-AI-02 ở mức khảo sát: sử dụng Clause–Policy Pair Classification, tham khảo Natural Language Inference, áp dụng bốn nhãn đầu ra theo PMP-56, sử dụng Group Splitting, xây dựng Baseline/Ablation và đánh giá bằng các chỉ số phân loại, calibration cùng cơ chế người có thẩm quyền xem xét kết quả.
 
-Qua đối chiếu PMP-56, điều kiện DATA-04 được xác định rõ ở mức ngưỡng: tối thiểu 2.000 đối tượng độc lập, 100 mẫu mỗi lớp nghiệp vụ và 30 mẫu mỗi lớp trong Test. Đồng thời, ít nhất 20% mẫu chủ quan phải có hai người gán nhãn độc lập theo DATA-02.
+Qua đối chiếu PMP-56, điều kiện DATA-04 được xác định rõ ở mức ngưỡng: tối thiểu 2.000 đối tượng độc lập, 100 mẫu cho mỗi lớp nghiệp vụ và 30 mẫu cho mỗi lớp trong tập Test.
+
+Đồng thời, theo DATA-02, đối với nhãn chủ quan, tối thiểu 20% mẫu kiểm thử phải được hai người gán nhãn độc lập. Tập Test phải được khóa trước khi thực hiện đánh giá cuối cùng và được reviewer/người đánh giá xác nhận. Nhóm cần lưu đầy đủ kết quả gán nhãn độc lập của từng người, mức độ đồng thuận, danh sách các trường hợp bất đồng và kết quả phân xử để phục vụ kiểm tra, truy vết.
 
 Báo cáo phân biệt rõ bốn nhãn đầu ra của AI-02 với lớp nghiệp vụ dùng để tính ngưỡng DATA-04. Vì vậy, không sử dụng phép chia 500 mẫu cho mỗi nhãn làm căn cứ kết luận đáp ứng yêu cầu phân lớp nghiệp vụ.
 
