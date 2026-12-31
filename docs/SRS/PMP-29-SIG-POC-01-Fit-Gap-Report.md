@@ -51,7 +51,7 @@ PMP-29 tập trung vào khảo sát, tổng hợp và đề xuất phương án 
 | Xác định model, field, action và thành phần kỹ thuật | Có; phân biệt runtime và source |
 | Tổng hợp kết quả PMP-40 | Có |
 | Xác định Gap và Pending | Có |
-| Đề xuất phạm vi PoC | Có; theo baseline Adopted for PoC, chờ xác nhận trước implementation |
+| Đề xuất phạm vi PoC | Có; theo baseline phân tích/thiết kế PoC của PMP-56, chờ xác nhận trước implementation chính thức |
 | Đề xuất hướng triển khai Sprint 3 | Có |
 | Khởi tạo và triển khai addon hoàn chỉnh | Không |
 | Xây dựng đầy đủ workflow ký thực tế | Không |
@@ -87,7 +87,7 @@ Việc khởi tạo addon `custom_addons/erp_sign_student`, xây dựng model, m
 | `[SRC-OCA]` | Source OCA/sign nhánh 19.0, module `sign_oca` | Tham khảo cách module bên thứ ba triển khai; không phải kiểm thử runtime |
 | `[DOC-E]` | Tài liệu Odoo Sign Enterprise | Chỉ tham khảo hành vi Enterprise, không dùng làm bằng chứng Community |
 | `[PMP-40]` | Báo cáo Fit-Gap PMP-40 v0.4 | Nguồn tổng hợp kết quả khảo sát |
-| `[PMP-56]` | Business Policy G0 v0.6, PR #20 | Nguồn mã DEC/PEN, baseline G0 và trạng thái chính sách |
+| `[PMP-56]` | Business Policy G0 hiện hành trên `main`, PR #20 đã merged | Nguồn DEC, BRR và baseline G0 hiện hành |
 
 **Nguyên tắc đánh giá:**
 
