@@ -394,23 +394,24 @@ flowchart TD
     E -->|Expire| X1["System kiểm tra hạn lời mời và hạn hồ sơ riêng"]
     E -->|Revoke| V1["Requester sở hữu hoặc Manager được phân quyền"]
     E -->|Hủy nháp| D1["Requester sở hữu hoặc Manager được phân quyền"]
-    D1 --> D2["Chỉ Draft; bắt buộc lý do; chuyển Cancelled"]
-    D2 --> T
+    D1 --> D2{"Draft và có lý do?"}
+    D2 -->|Có| T["Ghi sự kiện và cập nhật trạng thái trong transaction"]
+    D2 -->|Không| B["Chặn thao tác; không đổi dữ liệu"]
     R1 --> R2["Bắt buộc lý do; kiểm tra lại quyền, lượt, token và phiên bản"]
     X1 --> X2{"Đối tượng hết hạn?"}
-    X2 -->|Chỉ lời mời| X3["Vô hiệu lời mời/token; hồ sơ vẫn giữ trạng thái"]
-    X2 -->|Hồ sơ ký| X4["Kiểm tra hồ sơ ở Waiting/Signing và chưa kết thúc"]
-    V1 --> V2["Bắt buộc lý do; chỉ cho phép Waiting/Signing chưa Completed"]
-    R2 --> T["Ghi sự kiện và cập nhật trạng thái trong transaction"]
+    X2 -->|Chỉ lời mời| X3["Vô hiệu lời mời/token; giữ trạng thái hồ sơ"]
+    X2 -->|Hồ sơ ký| X4["Kiểm tra Waiting/Signing và chưa kết thúc"]
+    V1 --> V2["Bắt buộc lý do; chỉ Waiting/Signing chưa Completed"]
+    R2 --> T
     X4 --> T
     V2 --> T
-    X3 --> A["Ghi lịch sử sự kiện hết hạn lời mời"]
+    X3 --> A["Ghi sự kiện hết hạn lời mời"]
     T --> C{"Commit thành công?"}
-    D2 --> C
     C -->|Không| RB["Rollback; không báo thành công"]
-    C -->|Có| N["Commit; vô hiệu token liên quan và thông báo đúng một lần"]
+    C -->|Có| N["Commit; ghi lịch sử; thông báo đúng một lần"]
     A --> N
     RB --> F([Kết thúc không thay đổi dữ liệu])
+    B --> F
     N --> Z([Kết thúc])
 ```
 
@@ -469,7 +470,7 @@ Không đưa quy trình phê duyệt Revoke hoặc nhánh Revoke Completed vào 
 | SIG-FR-05-06 | Giới hạn thử OTP | Tối đa 5 lần nhập sai; gửi lại cách nhau tối thiểu 60 giây |
 | SIG-FR-05-07 | Vô hiệu token cũ | Token cũ không còn sử dụng được khi cấp token mới |
 | SIG-FR-05-08 | Kiểm tra quyền Revoke | Chỉ Requester hoặc Manager được phân quyền mới được thu hồi |
-| SIG-FR-05-09 | Kiểm tra trạng thái Revoke | Chỉ cho phép thu hồi hồ sơ Draft/Sent chưa hoàn tất |
+| SIG-FR-05-09 | Kiểm tra trạng thái Revoke | Chỉ cho phép thu hồi hồ sơ đã phát hành ở Waiting/Signing (PMP-37: Sent/Signing) chưa Completed |
 | SIG-FR-05-10 | Bắt buộc lý do Revoke | Yêu cầu lý do trước khi xác nhận |
 | SIG-FR-05-11 | Bảo toàn lượt đã ký | Không sửa hoặc xóa lượt Signed |
 | SIG-FR-05-12 | Chặn lượt chưa hoàn thành | Không cho các lượt chưa hoàn thành tiếp tục ký sau Revoke |
@@ -490,7 +491,7 @@ Không đưa quy trình phê duyệt Revoke hoặc nhánh Revoke Completed vào 
 
 ### 10.1. Thời hạn lời mời
 
-- Lời mời mặc định có hiệu lực 7 ngày.
+- Lời mời mặc định có hiệu lực 7 ngày và không kéo dài quá thời hạn hồ sơ.
 - Thời điểm hết hạn được tính từ thời điểm phát hành lời mời.
 - Lời mời hết hạn không được dùng để tiếp tục xác minh hoặc ký.
 - Việc cấp lại lời mời phải kiểm tra quyền và ghi lịch sử.
@@ -530,7 +531,7 @@ PMP-56 hiện hành còn nêu đề xuất bổ sung giới hạn gửi lại t�
 
 | Loại | Giá trị | Phạm vi |
 |---|---:|---|
-| Lời mời | 7 ngày | Liên kết mời người ký |
+| Lời mời | 7 ngày, tối đa đến hạn hồ sơ | Liên kết mời người ký |
 | Hồ sơ | 30 ngày | Toàn bộ hồ sơ kể từ khi phát hành |
 | OTP | 5 phút | Một mã xác minh |
 
@@ -738,7 +739,7 @@ Lưu ý: DEC-11 chọn custom addon, không dùng OCA sign_oca làm dependency b
 
 ### 15.3. Điều kiện chưa được xem là hoàn tất
 
-Dù các quyết định đã Baseline nội bộ PoC, những nội dung sau vẫn cần thực hiện ở nhiệm vụ triển khai:
+Dù DEC-01 đến DEC-13 được dùng làm baseline nội bộ cho phân tích/thiết kế PoC, những nội dung sau vẫn cần thực hiện ở nhiệm vụ triển khai:
 
 - Kiểm thử OTP SMS và Email riêng.
 - Kiểm thử thời hạn lời mời, hồ sơ và OTP.
