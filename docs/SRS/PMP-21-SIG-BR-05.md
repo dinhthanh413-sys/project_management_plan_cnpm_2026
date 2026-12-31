@@ -31,8 +31,8 @@ Tài liệu ở cấp yêu cầu nghiệp vụ. Tài liệu không huấn luyệ
 | Nguồn | Vai trò | Ghi chú |
 |---|---|---|
 | `Odoo/Sign/REQUIREMENTS.md` mục 5, 13.1, 13.2 | Nguồn yêu cầu chính | Bản chuyển thể 16/12/2026 |
-| `AI_REQUIREMENTS_STANDARD.md` | Chuẩn dữ liệu, model, đánh giá, vận hành AI | Chưa có trong bộ tài liệu dùng để soạn; chưa đối chiếu trực tiếp |
-| PMP-56 v0.6, DEC-12, DEC-13, mục 9.5 | Chính sách và trạng thái G0 | Task dẫn v0.5; dùng v0.6 vì mới hơn |
+| `Odoo/AI_REQUIREMENTS_STANDARD.md` | Chuẩn dữ liệu, model, đánh giá, vận hành AI | Được PMP-47 dẫn chiếu; file chưa hiện diện trong cây `main` tại lần rà soát này nên các ngưỡng metric vẫn cần đối chiếu trực tiếp trước khi khóa |
+| `docs/SRS/PMP-56-Business-Policy-G0.md` (PR #20, merged vào `main` ngày 30/12/2026) | Baseline chính sách hiện hành, DEC-12/13 và điều kiện dữ liệu AI | Dùng bản đã merge; không giữ tham chiếu v0.5/v0.6 cũ |
 | PMP-27, PMP-28 (PR #42, #41) | Tài liệu liên quan MF-06, MF-07 | Số PR theo mô tả task; chưa đối chiếu nội dung |
 | PMP-38, PMP-39 (PR #27, #23) | Đặc tả AI-02 và AI-01 | Merged theo snapshot 26/12/2026 trong PMP-56 |
 | PR #36 | Bàn giao công việc | Số PR theo mô tả task, chưa đối chiếu nội dung; Tuấn tiếp nhận từ Phúc, giữ nguyên tác giả artifact đã hoàn thành |
@@ -80,7 +80,7 @@ Rà soát thủ công trước ký tốn thời gian và phụ thuộc kinh nghi
 | BR-05-AI01-01 | Đầu vào là hợp đồng PDF/DOCX đúng phiên bản, schema bên ký/ngày/giá trị/nghĩa vụ đã duyệt, text và page span. Người yêu cầu phải có quyền với nguồn. |
 | BR-05-AI01-02 | Trích các bên và vai trò, ngày ký, ngày hiệu lực, giá trị, nghĩa vụ, điều khoản quan trọng. Tách vai trò của bên với tên thực thể. |
 | BR-05-AI01-03 | Mỗi kết quả có trường hoặc điều khoản, page/span và confidence. |
-| BR-05-AI01-04 | Cảnh báo thiếu hoặc mâu thuẫn. Trường dữ liệu không xuất hiện trong tài liệu được đánh dấu absent. Khi không đủ căn cứ để dự đoán, hệ thống trả trạng thái abstained; abstained không đồng nghĩa với absent. |
+| BR-05-AI01-04 | Cảnh báo thiếu hoặc mâu thuẫn. Trường không xuất hiện được đánh dấu `absent`; khi không đủ căn cứ dự đoán thì `abstained`. Nếu không có đoạn trích, kết quả phải ghi rõ phạm vi đã kiểm tra (ví dụ trang, mục hoặc phần văn bản đã xử lý) và lý do không trích xuất được; không suy diễn `absent` từ việc không tìm thấy đoạn trích. |
 | BR-05-AI01-05 | Xử lý được nhiều bên, phụ lục sửa điều khoản, số tiền bằng chữ khác bằng số, ngày ký khác ngày hiệu lực, bản quét kém, kể cả khi ít nhất hai điều kiện khó cùng xuất hiện. |
 
 ## 7. Yêu cầu AI-02 – Đối chiếu playbook (SIG-UR-07, SIG-FR-07)
@@ -90,8 +90,8 @@ Rà soát thủ công trước ký tốn thời gian và phụ thuộc kinh nghi
 | BR-05-AI02-01 | Đầu vào là điều khoản và playbook có phiên bản, loại hợp đồng, điều kiện kiểm tra do người có thẩm quyền xác nhận. Không áp dụng playbook chưa duyệt hoặc hết hiệu lực. |
 | BR-05-AI02-02 | Mỗi điều kiện được gán một trong bốn nhãn ở bảng dưới. |
 | BR-05-AI02-03 | Mỗi kết quả có điều kiện, nhãn dự đoán, đoạn hợp đồng nguồn, playbook span và confidence. |
-| BR-05-AI02-04 | Khi playbook không áp dụng hoặc không đủ căn cứ, hệ thống không đưa ra kết luận phân loại đáng tin cậy. Kết quả có thể mang nhãn Insufficient-context khi xác định được trường hợp thiếu ngữ cảnh; nếu không đủ điều kiện dự đoán, tác vụ chuyển trạng thái abstained và yêu cầu rà soát thủ công. |
-| BR-05-AI02-05 | Xử lý được phủ định kép, ngoại lệ trong phụ lục, diễn đạt tương đương, playbook hết hiệu lực, thiếu ngữ cảnh, kể cả khi ít nhất hai điều kiện khó cùng xuất hiện. |
+| BR-05-AI02-04 | Khi playbook không áp dụng hoặc không đủ căn cứ, hệ thống không đưa ra kết luận phân loại đáng tin cậy. Kết quả có thể mang nhãn `Insufficient-context` khi xác định được trường hợp thiếu ngữ cảnh; nếu không đủ điều kiện dự đoán, tác vụ chuyển `abstained` và yêu cầu rà soát thủ công. Phải nêu rõ điều kiện/playbook đã kiểm tra và lý do không thể kết luận. |
+| BR-05-AI02-05 | Xử lý được phủ định kép, ngoại lệ trong phụ lục, diễn đạt tương đương, playbook hết hiệu lực hoặc đổi phiên bản, thiếu ngữ cảnh, kể cả khi ít nhất hai điều kiện khó cùng xuất hiện. Khi phiên bản playbook thay đổi, kết quả AI-02 gắn với phiên bản cũ phải chuyển `expired`, không được chấp nhận hoặc áp dụng; muốn có kết quả mới phải tạo yêu cầu trên phiên bản playbook hiện hành. |
 
 | Nhãn | Ý nghĩa |
 |---|---|
@@ -109,8 +109,8 @@ Rà soát thủ công trước ký tốn thời gian và phụ thuộc kinh nghi
 | BRR-05-03 | Kết quả AI chỉ là đề nghị, lưu tách biệt với chứng từ gốc. |
 | BRR-05-04 | Áp dụng kết quả phải qua kiểm tra quyền, phiên bản, validator và xác nhận của người được ủy quyền. |
 | BRR-05-05 | AI không tự ký, từ chối, thêm người ký, sửa hợp đồng hoặc tư vấn pháp lý. |
-| BRR-05-06 | Nguồn thay đổi hoặc quyền bị thu hồi thì đề nghị cũ chuyển expired. Đề nghị expired không được chấp nhận hoặc áp dụng; muốn có kết quả mới phải tạo yêu cầu trên nguồn và quyền hiện hành. |
-| BRR-05-07 | Model lỗi, timeout hoặc hết bộ nhớ thì tác vụ chuyển failed; quy trình cốt lõi vẫn dùng được. |
+| BRR-05-06 | Khi tài liệu nguồn, phiên bản playbook áp dụng hoặc quyền truy cập thay đổi/bị thu hồi, đề nghị AI cũ chuyển `expired`. Đề nghị `expired` không được chấp nhận hoặc áp dụng; muốn có kết quả mới phải tạo yêu cầu trên snapshot tài liệu, phiên bản playbook và quyền hiện hành. |
+| BRR-05-07 | Model lỗi, timeout hoặc hết bộ nhớ thì tác vụ chuyển `failed`, lưu mã/lý do lỗi và thông tin truy vết phù hợp; thông báo không được trình bày như kết quả phân tích hợp lệ. Quy trình cốt lõi vẫn dùng được và người dùng có thể tiếp tục rà soát thủ công. |
 | BRR-05-08 | Gửi lại hoặc retry không tạo hiệu ứng nghiệp vụ trùng; chấp nhận đồng thời chỉ áp dụng một lần. |
 | BRR-05-09 | Người dùng từ chối hoặc sửa gợi ý phải ghi nhận lý do và người thực hiện. Phản hồi chỉ được đưa vào tập dữ liệu huấn luyện có phiên bản sau khi được kiểm tra quyền sử dụng, rà soát nội dung, xác nhận nhãn và phê duyệt theo quy trình quản lý dữ liệu. |
 | BRR-05-10 | Model do nhóm tự huấn luyện hoặc fine-tune; train, infer, evaluate bắt buộc chạy nội bộ; không dùng API bên ngoài thay phần học. |
@@ -130,7 +130,7 @@ Các số liệu dưới đây là **yêu cầu phải đạt, chưa phải số
 | Tập test | ≥ 100 đối tượng, gồm ≥ 5 biến thể chưa thấy | ≥ 30 mẫu mỗi lớp nghiệp vụ | AI-01: AI-01-RQ-03; AI-02: PMP-56 mục 6.13, 9.5 |
 | Cách chia | Theo tài liệu gốc/hồ sơ, trước augment và OCR | Theo đối tượng nguồn; theo thời gian nếu có kết quả tương lai | AI-01-RQ-03, AI-02-RQ-03 |
 | Nhãn | Span/field do người đọc hợp đồng gán; có absent | Bốn nhãn trên từng điều kiện, có rationale/source | AI-01-RQ-01, AI-02-RQ-01 |
-| Gán đôi độc lập | Chưa thấy quy định riêng trong nguồn đã đối chiếu | ≥ 20% mẫu chủ quan | PMP-56 mục 7.4 (DEC-13), 9.5 |
+| Gán đôi độc lập (DATA-02) | Đối với nhãn chủ quan, tối thiểu 20% mẫu kiểm thử phải được hai người gán nhãn độc lập; tỷ lệ tính trên các mẫu Test thuộc phạm vi nhãn chủ quan, sau khi Test được khóa. Lưu nhãn độc lập, agreement, bất đồng và phân xử. | PMP-56 hiện hành, mục 9 (DATA-02) |
 
 Định nghĩa lớp nghiệp vụ, đơn vị đối tượng và cách ánh xạ bốn nhãn phải được xác nhận trước khi train.
 
@@ -138,14 +138,14 @@ Các số liệu dưới đây là **yêu cầu phải đạt, chưa phải số
 
 | Metric | Ngưỡng | Nguồn |
 |---|---|---|
-| AI-01: Macro field/span F1 | ≥ 0,85 | PMP-56 mục 6.12, dòng Đánh giá |
-| AI-01: cell F1, kèm row alignment accuracy (nếu có bảng nhiều dòng) | cell F1 ≥ 0,75 | PMP-56 mục 6.12 |
-| AI-02: Macro-F1 | ≥ 0,75 | PMP-56 mục 6.13, dòng Đánh giá |
-| AI-02: recall từng lớp nghiệp vụ | ≥ 0,60 | PMP-56 mục 6.13 |
-| AI-02: ECE (nếu công bố xác suất) | ≤ 0,10 | PMP-56 mục 6.13 |
-| Cả hai: so với baseline mạnh nhất đã khóa | Cải thiện ≥ 5 điểm phần trăm | PMP-56 mục 6.12, 6.13 |
+| AI-01: Macro field/span F1 | ≥ 0,85 | Ngưỡng được dẫn từ yêu cầu/chuẩn AI; chưa xác minh trực tiếp trong file chuẩn trên `main` |
+| AI-01: cell F1, kèm row alignment accuracy (nếu có bảng nhiều dòng) | cell F1 ≥ 0,75 | Ngưỡng tham chiếu; cần đối chiếu trực tiếp chuẩn AI trước khi khóa |
+| AI-02: Macro-F1 | ≥ 0,75 | Ngưỡng được dẫn từ yêu cầu/chuẩn AI; chưa xác minh trực tiếp trong file chuẩn trên `main` |
+| AI-02: recall từng lớp nghiệp vụ | ≥ 0,60 | Ngưỡng tham chiếu; cần đối chiếu trực tiếp chuẩn AI trước khi khóa |
+| AI-02: ECE (nếu công bố xác suất) | ≤ 0,10 | Ngưỡng tham chiếu; cần đối chiếu trực tiếp chuẩn AI trước khi khóa |
+| Cả hai: so với baseline mạnh nhất đã khóa | Cải thiện ≥ 5 điểm phần trăm | Ngưỡng tham chiếu; cần đối chiếu trực tiếp chuẩn AI trước khi khóa |
 
-`REQUIREMENTS.md` (RQ-07) dẫn về mục 5 của chuẩn AI. Các giá trị trên được PMP-56 ghi lại, còn chờ đối chiếu trực tiếp với chuẩn đó. Bảng quyết định DEC-12/13 không tự quy định các ngưỡng này.
+`REQUIREMENTS.md` (RQ-07) dẫn về mục 5 của chuẩn AI. Các giá trị trên không được xem là ngưỡng đã được xác nhận chỉ vì có nhắc trong tài liệu liên quan; cần đối chiếu trực tiếp bản `Odoo/AI_REQUIREMENTS_STANDARD.md` và ghi nhận phiên bản/commit nguồn trước khi khóa. Bản chuẩn chưa hiện diện trong cây `main` tại lần rà soát này. DEC-12/13 trong PMP-56 hiện hành quy định baseline nghiệp vụ và điều kiện dữ liệu, không thay thế việc xác minh nguồn metric.
 
 Báo cáo kèm: CI, slices, calibration/coverage; riêng AI-02 thêm PR-AUC lớp hiếm và Brier/ECE.
 
@@ -165,13 +165,13 @@ Dữ liệu phải có nguồn gốc, giấy phép hoặc sự đồng ý; khôn
 |---|---|---|
 | Thiết kế, chuẩn bị dữ liệu | Conditional Go | Conditional Go |
 | Huấn luyện | **No-Go** | **No-Go** |
-| Dữ liệu đủ điều kiện đã xác minh | **0/500** | **0/2.000** |
+| Tình trạng dữ liệu theo nguồn khảo sát | **PMP-47 v0.8: 0/500 đã xác minh tại snapshot khảo sát nguồn công khai ngày 21/12/2026; không phải số liệu live hiện tại.** | **PMP-48 v0.4: chưa có dataset tiếng Việt được xác minh đáp ứng DATA-04; tài liệu không xác lập con số hiện trạng 0/2.000.** |
 | Blocker khác | Chưa khóa schema, quyền dữ liệu, ngưỡng, protocol, máy | **Chưa có playbook tiếng Việt được duyệt**; chưa khóa lớp, quyền, protocol, compute |
 
-- DEC-12 và DEC-13 là Adopted for PoC, chưa Confirmed. PMP-56 ghi 0/13 quyết định có xác nhận của chủ nghiệp vụ bên ngoài.
+- DEC-12 và DEC-13 là baseline phân tích/thiết kế PoC theo PMP-56 hiện hành, chưa thay thế phê duyệt chính thức của chủ nghiệp vụ. Gate G0 toàn dự án chưa Passed.
 - Implementation nghiệp vụ còn Pending xác nhận của chủ nghiệp vụ.
 - Gate G0 chưa Passed.
-- Số 0 là số đối tượng đã xác minh đủ đồng thời các điều kiện, không có nghĩa là không tồn tại nguồn dữ liệu nào.
+- Với AI-01, `0/500` chỉ là số đối tượng đủ điều kiện đã xác minh trong snapshot khảo sát nguồn công khai ngày 21/12/2026 được PMP-47 v0.8 ghi nhận; không được diễn giải thành số liệu hiện tại nếu chưa cập nhật manifest/snapshot mới. Với AI-02, PMP-48 v0.4 chỉ kết luận chưa có dataset tiếng Việt được xác minh đáp ứng DATA-04, không có căn cứ để ghi `0/2.000` như một phép đếm hiện trạng. Hai kết luận đều không có nghĩa là ngoài thực tế không tồn tại nguồn dữ liệu.
 
 ## 11. Tiêu chí chấp nhận
 
@@ -253,3 +253,4 @@ Mã viết tắt AI01-xx, AI02-xx trong bảng tương ứng BR-05-AI01-xx, BR-0
 | v0.2 | 28/12/2026 | Nguyễn Quốc Tuấn | Bản nháp nội bộ: bổ sung RTM, MF-01/03, blocker dữ liệu và playbook, ngưỡng tham chiếu theo PMP-56, confidence của AI-01, baseline, ca tích hợp và trạng thái expired. |
 | v0.3 | 28/12/2026 | Nguyễn Quốc Tuấn | Bản nháp nội bộ: hoàn thiện phân loại dữ liệu và tập test, bổ sung nguồn ngưỡng, yêu cầu bằng chứng cho RQ-02/06/10, điều kiện gán nhãn đôi AI-02, trạng thái expired và thông tin snapshot nguồn. |
 | v0.4 | 28/12/2026 | Nguyễn Quốc Tuấn | Bản Draft for Review: hoàn thiện điều kiện sử dụng phản hồi làm dữ liệu huấn luyện; phân biệt absent, abstained và Insufficient-context; làm rõ điều kiện baseline theo RQ-06; tách truy vết đầu vào và nhãn tại RQ-01 của AI-02. |
+| v0.5 | 31/12/2026 | Nguyễn Quốc Tuấn | Rà soát theo feedback PMP-21: cập nhật baseline PMP-56 đã merge; làm rõ DATA-02, hiệu lực kết quả khi playbook đổi phiên bản, phạm vi/lý do khi AI-01 không có đoạn trích và xử lý lỗi; sửa cách diễn giải nguồn số liệu 0/500 và loại bỏ phép ghi 0/2.000 chưa có căn cứ. |
