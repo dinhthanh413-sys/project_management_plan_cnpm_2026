@@ -206,7 +206,7 @@ PoC chỉ hỗ trợ tuyến ký tuần tự theo DEC-03. Không sử dụng nh�
 | Trạng thái hiện tại | Sự kiện | Điều kiện | Trạng thái đích |
 |---|---|---|---|
 | Draft | Phát hành | Hồ sơ hợp lệ | Waiting |
-| Waiting | Bắt đầu ký | Đến lượt đầu tiên | Signing |
+| Waiting | Ghi nhận chữ ký hợp lệ đầu tiên | Người ký đúng lượt, đã xác minh | Signing |
 | Signing | Ký thành công | Lượt hợp lệ, đủ xác minh | Signing hoặc Completed |
 | Waiting/Signing | Từ chối | Người ký đúng lượt | Rejected |
 | Waiting/Signing | Hết hạn hồ sơ | Đã vượt thời hạn 30 ngày | Expired |
@@ -223,7 +223,7 @@ Khi thu hồi, trạng thái các lượt đã Signed không bị thay đổi. C
 stateDiagram-v2
     [*] --> Draft
     Draft --> Waiting: Phát hành
-    Waiting --> Signing: Bắt đầu ký
+    Waiting --> Signing: Ghi nhận chữ ký hợp lệ đầu tiên
     Signing --> Completed: Đủ lượt bắt buộc
     Waiting --> Rejected: Từ chối
     Signing --> Rejected: Từ chối
