@@ -89,7 +89,7 @@ Bảng dưới đây tổng hợp kết quả đối chiếu toàn bộ 20 yêu 
 |---|---|---|---|
 | **SIG-AI-02-RQ-01** | **Dữ liệu & Nhãn:** Input cặp Clause–Policy có phiên bản. Ground truth 4 nhãn (`compliant`, `deviation`, `missing`, `insufficient-context`) do người gán. | Schema 4 nhãn đã thiết kế tại PMP-38. Hiện có **0 mẫu tiếng Việt có nhãn**. | Chưa đáp ứng |
 | **SIG-AI-02-RQ-02** | **Model tự học:** Fine-tune Clause–Policy Pair Classifier/NLI, calibration & reject. Nộp mã train, loss, config, seed, checksum, checkpoint. | Đề xuất phương án Cross-Encoder NLI trên PhoBERT/XLM-R tại Mục 5. Chưa huấn luyện. | Đề xuất |
-| **SIG-AI-02-RQ-03** | **Quy mô & Split:** Sàn ≥2.000 cặp độc lập, ≥100 mẫu/lớp tổng, ≥30 test/lớp (định nghĩa "lớp nghiệp vụ" theo DATA-04 cần Leader xác nhận). Group split theo Contract_ID. Phải dừng G0 nếu chưa đủ. | **Khuyết toàn bộ 2.000 cặp tiếng Việt có nhãn**. Bắt buộc báo cáo Pending G0 theo DATA-04. | Chưa đáp ứng |
+| **SIG-AI-02-RQ-03** | **Quy mô & Split:** Sàn ≥2.000 đối tượng độc lập, ≥100 mẫu cho mỗi lớp nghiệp vụ và ≥30 mẫu cho mỗi lớp nghiệp vụ trong Test; cần xác nhận taxonomy lớp nghiệp vụ và quy tắc đếm độc lập. Group split theo Contract_ID/nguồn. | Chưa có bằng chứng về 2.000 đối tượng độc lập có nhãn; chưa có bảng phân bố lớp nghiệp vụ hoặc Test đủ ngưỡng. Không đồng nhất bốn nhãn đầu ra với lớp nghiệp vụ. | Chưa đáp ứng |
 | **SIG-AI-02-RQ-04** | **Output & Giải thích:** Output gồm predicted label, source clause span, playbook span, confidence score, input_snapshot, state abstained. | Đã đặc tả chi tiết cấu trúc JSON tại PMP-38. | Đã đặc tả |
 | **SIG-AI-02-RQ-05** | **Độ khó bắt buộc:** Xử lý phủ định kép, ngoại lệ phụ lục, từ ngữ tương đương, playbook hết hạn, thiếu ngữ cảnh; ≥2 điều kiện khó xuất hiện cùng lúc. | Đã xây dựng ma trận ca khó (SIG-WRN-07-01..06) tại PMP-38. | Đã thiết kế |
 | **SIG-AI-02-RQ-06** | **So sánh công bằng:** Tối thiểu 2 baseline (Keyword Rule Engine & Frozen NLI) và 2 ablation theo EXP-02/03. | Đề xuất 2 baseline và 3 ablation tại Mục 5.5; chưa triển khai. | Đề xuất |
@@ -127,7 +127,7 @@ Schema chính thức đề xuất (PMP-39) gồm 11 trường thông tin có c�
 
 ### 4.3. Phương án Chia Dữ liệu chống Rò rỉ (DATA-03)
 - **Phương pháp split:** Group Stratified Splitting theo `Contract_ID`.
-- **Tỷ lệ phân chia (phương án nhóm đề xuất, không phải tỷ lệ PMP-56 bắt buộc):** **70/10/20** trên 500 tài liệu gốc: **Train 350**, **Validation 50**, **Test 100** tài liệu độc lập (đã gồm 5 biến thể chưa thấy). Không dùng 70/15/15 vì test chỉ còn khoảng 75 tài liệu, chưa đạt tối thiểu 100 đối tượng test của RQ-03. DATA-03 cho phép tỷ lệ khác mặc định nếu ghi trong protocol trước khi huấn luyện; nếu tổng số tài liệu thay đổi thì tập test vẫn phải ≥ 100 và phải cập nhật protocol trước khi huấn luyện.
+- **Tỷ lệ phân chia (phương án nhóm đề xuất, không phải tỷ lệ PMP-56 bắt buộc):** **70/10/20** trên 500 tài liệu gốc: **Train 350**, **Validation 50**, **Test 100** tài liệu độc lập (đã gồm 5 biến thể chưa thấy). Không dùng 70/15/15 trong phương án 500 tài liệu vì Test chỉ còn 75 tài liệu, chưa đạt tối thiểu 100 đối tượng Test của RQ-03. Tỷ lệ 70/10/20 là phương án nhóm đề xuất, không phải tỷ lệ được PMP-56 quy định trực tiếp. Nếu tổng số tài liệu thay đổi, phải tính lại split để Test vẫn có ít nhất 100 tài liệu độc lập và cập nhật protocol trước khi huấn luyện.
 - **Quy tắc rò rỉ:**
   1. Phân chia tập trước khi Augmentation, OCR hay Normalization.
   2. Loại bỏ hoàn toàn các file trùng hash MD5/SHA256.
@@ -385,8 +385,8 @@ Khảo sát không chứng minh các nguồn khác không tồn tại.
 | ID | Điều kiện chưa đáp ứng | Chức năng | Phương án xử lý đề xuất | Người quyết định | Liên kết |
 |---|---|---|---|---|---|
 | C-01 | Dữ liệu tiếng Việt có nhãn, đủ quy mô | AI-01, AI-02 | (A) Thu thập từ nguồn có giấy phép hoặc consent và tự gán nhãn. (B) Dùng dữ liệu tiếng Anh nếu được duyệt đổi ngôn ngữ mục tiêu trước khi huấn luyện. (C) Kết hợp A và B với vai trò từng nguồn tách rõ. (D) Điều chỉnh ngưỡng hoặc phạm vi bằng tiêu chí thay thế được duyệt trước khi huấn luyện | Leader, chủ nhiệm | PEN-13, PEN-14, PEN-16 |
-| C-02 | Loại hợp đồng và schema AI-01 chưa duyệt | AI-01 | Chốt SIG-G0-DEC-12 trước khi gán nhãn | Chủ nghiệp vụ | DEC-12 |
-| C-03 | Playbook có phiên bản, người phê duyệt, danh sách điều kiện kiểm tra | AI-02 | Chốt nguồn playbook, người phê duyệt, quy trình quản lý phiên bản; số lượng theo phạm vi được duyệt | Người phê duyệt playbook | DEC-13, PEN-14 |
+| C-02 | Loại hợp đồng/schema AI-01 cần xác nhận phạm vi áp dụng và quyền dữ liệu | AI-01 | Dùng DEC-12 như baseline PoC; ghi nhận rõ phần chưa có xác nhận bên ngoài và xin xác nhận theo thẩm quyền trước khi huấn luyện | Chủ nghiệp vụ/Leader | DEC-12 |
+| C-03 | Playbook có phiên bản, người phê duyệt và danh sách điều kiện kiểm tra | AI-02 | Dùng DEC-13 làm baseline PoC; xác định playbook cụ thể, người phê duyệt và phiên bản được phép trước khi tạo dữ liệu/huấn luyện | Người phê duyệt playbook | DEC-13, PEN-14 |
 | C-04 | Manifest, giấy phép hoặc consent, checksum | AI-01, AI-02 | Lập manifest theo DATA-01 cho từng nguồn; ẩn danh hóa dữ liệu cá nhân; không đưa dữ liệu hạn chế lên repo hay dịch vụ ngoài | Nhóm dữ liệu | DEC-12, DEC-13 |
 | C-05 | Hướng dẫn gán nhãn, nhân sự gán nhãn, agreement | AI-01, AI-02 | Chốt hướng dẫn, nhân sự và hai người gán độc lập tối thiểu 20%; ngưỡng Kappa nếu dùng cần được duyệt | Leader | DATA-02 |
 | C-06 | Phần cứng huấn luyện chính thức chưa chốt, chưa benchmark | AI-01, AI-02 | Đo theo Mục 6.2 rồi chọn phương án ở Mục 6.3 | Leader | PEN-15 |
@@ -395,7 +395,7 @@ Khảo sát không chứng minh các nguồn khác không tồn tại.
 | C-09 | Hạ tầng Local-only chưa hiện thực | AI-01, AI-02 | Hiện thực allowlist, deny-egress, registry và bằng chứng LOCAL-03 ở G3 | Nhóm kỹ thuật | G3–G4 |
 | C-10 | Model, baseline, ablation, 30 ca, 20 lỗi | AI-01, AI-02 | Thực hiện ở G1–G4 sau khi có dữ liệu | Nhóm kỹ thuật | G1–G4 |
 | C-11 | Thẩm quyền phê duyệt chính sách | AI-01, AI-02 | Xác định cá nhân hoặc đơn vị chịu trách nhiệm | Leader | PEN-16 |
-| C-12 | PMP-56 có 13/13 quyết định Adopted for PoC, 0/13 có bằng chứng xác nhận bên ngoài, 13 PEN Resolved và 3 PEN Deferred | AI-01, AI-02 | Cập nhật PMP-49 khi PMP-56 được xác nhận | Reviewer PMP-56 | PMP-56 v0.3 |
+| C-12 | Trạng thái xác nhận bên ngoài và PEN Deferred của PMP-56 | AI-01, AI-02 | Duy trì phân biệt 13/13 Adopted for PoC với 0/13 có bằng chứng xác nhận bên ngoài; theo dõi PEN-13/14/15 ở trạng thái Deferred, không tự chuyển Confirmed | Leader/reviewer | PMP-56 đã merge qua PR #20 |
 
 ### 7.4. Rủi ro
 
@@ -411,7 +411,7 @@ Khảo sát không chứng minh các nguồn khác không tồn tại.
 | R-08 | Phần cứng không có GPU rời, chưa benchmark | AI-01, AI-02 | Cao | Đo thử (Mục 6.2); chọn phương án (Mục 6.3) |
 | R-09 | Giấy phép backbone không tương thích | AI-01, AI-02 | Trung bình | Leader xác nhận trước khi chọn |
 | R-10 | Không đạt ngưỡng Macro-F1 | AI-01, AI-02 | Chưa đánh giá được | Chốt tiêu chí thay thế tại G0 trước khi huấn luyện |
-| R-11 | Chính sách G0 chưa xác nhận (0/13) | AI-01, AI-02 | Cao | Giữ Pending; cập nhật khi có biên bản xác nhận |
+| R-11 | Chưa có bằng chứng xác nhận bên ngoài cho 13/13 quyết định; 3 PEN vẫn Deferred | AI-01, AI-02 | Cao | Phân biệt baseline Adopted for PoC với xác nhận bên ngoài; không tự chuyển PEN Deferred sang Confirmed |
 | R-12 | Dữ liệu hợp đồng chứa thông tin cá nhân hoặc mật | AI-01, AI-02 | Cao | Ẩn danh hóa, xử lý nội bộ, không đưa lên repo công khai |
 | R-13 | Thiếu thời gian gán nhãn và huấn luyện so với lịch sprint | AI-01, AI-02 | Cao | Đo gán thử và chạy thử; điều chỉnh phạm vi qua G0 |
 
@@ -421,7 +421,7 @@ Khảo sát không chứng minh các nguồn khác không tồn tại.
 |---|---|---|---|
 | FR, MF, RQ | Đã đối chiếu RQ-01..10 (Mục 3.1) | Đã đối chiếu RQ-01..10 (Mục 3.2) | Đạt ở mức đối chiếu |
 | Nguồn cụ thể | CUAD (một phần) | ContractNLI, MAUD (một phần) | Một phần |
-| Chính sách chưa chốt | DEC-12 Pending; PEN-13, PEN-15, PEN-16 | DEC-13 Pending; PEN-14, PEN-15, PEN-16 | Chưa đạt |
+| Chính sách chưa chốt | DEC-12 Adopted for PoC; PEN-13/14/15 Deferred hoặc các điều kiện liên quan chưa có bằng chứng hoàn tất | DEC-13 Adopted for PoC; cần xác minh playbook/điều kiện áp dụng và theo dõi PEN Deferred liên quan | Chưa đạt |
 | Data feasibility | 0 trên 500 tài liệu | 0 trên 2.000 cặp | Chưa đạt |
 | Protocol | Mục 4 (đề xuất) | Mục 5 (đề xuất) | Chưa được duyệt |
 | Ngưỡng và phần cứng được Leader hoặc chủ nhiệm duyệt | Chưa | Chưa | Chưa đạt |
@@ -488,7 +488,7 @@ Không sử dụng tên branch, mã commit hoặc liên kết PR chưa được 
 
 | STT | Nội dung | Đề xuất |
 |---|---|---|
-| 1 | PMP-48 mục 8.2 (Baseline 2 = frozen encoder và head được huấn luyện) trùng cấu hình với Ablation 1 (mục 8.3) | PMP-49 dùng Baseline 2 là model nền chưa fine-tune; cân nhắc sửa PMP-48 cho khớp |
+| 1 | PMP-48 v0.4 Baseline 2 và Ablation 1 | Đối chiếu theo đúng v0.4; Baseline 2 là model nền chưa fine-tune, khác Ablation 1 có học output head |
 | 2 | Tỷ lệ split: AI-01 70/10/20, AI-02 70/15/15 | 70/10/20 (AI-01) và 70/15/15 (AI-02) là phương án nhóm đề xuất, không phải tỷ lệ bắt buộc do PMP-56 quy định; khóa protocol trước huấn luyện và bảo đảm đủ mẫu Test |
 | 3 | PMP-48 mục 12.1 ghi vị trí tệp `docs/SRS/` | Cập nhật theo vị trí thực tế sau khi chuyển |
 | 4 | PMP-48 mục 5.3 ghi tối thiểu 3 loại hợp đồng có playbook (PMP-56) nhưng mục 11.2 nói không mặc định đúng 3, và PMP-56 baseline đã merge không được diễn giải thành một số lượng loại hợp đồng mặc định | Sửa mục 5.3 của PMP-48 |
