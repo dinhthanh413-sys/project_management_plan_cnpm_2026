@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <record id="view_erp_sign_bootstrap_list" model="ir.ui.view">
+        <field name="name">erp.sign.bootstrap.list</field>
+        <field name="model">erp.sign.bootstrap</field>
+        <field name="arch" type="xml">
+            <list string="Bootstrap Records">
+                <field name="name"/>
+                <field name="description"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_erp_sign_bootstrap_form" model="ir.ui.view">
+        <field name="name">erp.sign.bootstrap.form</field>
+        <field name="model">erp.sign.bootstrap</field>
+        <field name="arch" type="xml">
+            <form string="Bootstrap Record">
+                <sheet>
+                    <group>
+                        <field name="name"/>
+                        <field name="description"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_erp_sign_bootstrap"
+            model="ir.actions.act_window">
+        <field name="name">Bootstrap Records</field>
+        <field name="res_model">erp.sign.bootstrap</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <menuitem id="menu_erp_sign_student_root"
+              name="ERP Sign Student"
+              sequence="50"/>
+
+    <menuitem id="menu_erp_sign_bootstrap"
+              name="Bootstrap Records"
+              parent="menu_erp_sign_student_root"
+              action="action_erp_sign_bootstrap"
+              sequence="10"/>
+</odoo>
