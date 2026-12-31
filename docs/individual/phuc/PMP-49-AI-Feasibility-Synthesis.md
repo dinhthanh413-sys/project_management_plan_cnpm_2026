@@ -55,9 +55,9 @@ Nhiệm vụ PMP-49 đối chiếu toàn bộ **20 yêu cầu kỹ thuật bắt
 
 | Tài liệu | Phiên bản / trạng thái | Ảnh hưởng đến PMP-49 |
 |---|---|---|
-| PMP-47 (AI-01) | v0.2, Draft; PMP-56 v0.3 ghi Jira In Review | Kết luận Pending G0; đã chốt split 70/10/20 và Ablation 2 = bỏ entity linker |
-| PMP-48 (AI-02) | v0.1, Draft; PMP-56 v0.3 ghi Jira In Review | Kết luận Pending G0; còn vài điểm cần đồng bộ (Mục 10) |
-| PMP-56 (chính sách G0) | v0.3, Draft, cập nhật 21/12/2026 | 13/13 quyết định được Adopted for PoC; 0/13 có bằng chứng xác nhận bên ngoài; 13 PEN Resolved và 3 PEN Deferred (PEN-13/14/15); mọi nội dung phụ thuộc chính sách giữ trạng thái Pending |
+| PMP-47 (AI-01) | v0.8 Draft for Review; PR #47 đang review | Kết luận Pending G0; đã chốt split 70/10/20 và Ablation 2 = bỏ entity linker |
+| PMP-48 (AI-02) | v0.4 Draft for Review; PR #32 đang review | Kết luận Pending G0; còn vài điểm cần đồng bộ (Mục 10) |
+| PMP-56 (chính sách G0) | Baseline đã merge vào main qua PR #20 ngày 30/12/2026 | 13/13 quyết định được Adopted for PoC; 0/13 có bằng chứng xác nhận bên ngoài; 13 PEN Resolved và 3 PEN Deferred (PEN-13/14/15); mọi nội dung phụ thuộc chính sách giữ trạng thái Pending |
 | PMP-40 (Fit-Gap) | Jira Done; PMP-56 v0.3 ghi chưa đối chiếu | Chỉ dùng như căn cứ tham khảo, chưa xem là đã tích hợp vào G0 |
 
 Khi các tài liệu trên thay đổi, các mục liên quan của PMP-49 phải được cập nhật lại.
@@ -184,8 +184,8 @@ Nếu AI-01 và AI-02 dùng chung backbone thì mỗi chức năng vẫn có tar
 
 ### 5.1. Định nghĩa Bài toán & Đơn vị Dự đoán
 - **Bài toán (Task Formulation):** Pair Classification / Natural Language Inference (NLI) giữa điều khoản hợp đồng và điều kiện Playbook.
-- **Đơn vị mẫu độc lập:** Cặp $(Clause_i, PolicyCondition_j)$ xuất phát từ Hợp đồng nguồn độc lập ($Contract_k$) hoặc Playbook độc lập ($Playbook_m$).
-- **Quy mô sàn (DATA-04):** Tối thiểu **2.000 cặp độc lập**; với đa lớp, ít nhất 100 đối tượng mỗi lớp nghiệp vụ và 30 mỗi lớp trong test. PMP-48 lưu ý bốn nhãn của AI-02 không mặc định là "lớp nghiệp vụ"; định nghĩa lớp theo DATA-04 cần Leader xác nhận. Với test 300 cặp, mỗi nhãn trung bình phải chiếm ít nhất 10% test để đạt 30 mẫu, nên cần kiểm tra phân bố nhãn khi thu thập.
+- **Đơn vị nguồn độc lập và đơn vị mẫu:** Một hợp đồng nguồn có mã `Contract_ID` duy nhất được tính là một đối tượng nguồn; phiên bản Playbook được định danh riêng. Các cặp `(Clause, PolicyCondition)` được sinh từ cùng một hợp đồng hoặc cùng một bộ nguồn không tự động trở thành các đối tượng độc lập. Phải lưu `Contract_ID`, `Playbook_ID`, `Playbook_Version`, `Clause_ID` và `PolicyCondition_ID`; các cặp cùng hợp đồng/nguồn phải được gom nhóm khi split và khi kiểm tra độc lập. Không nhân nhiều cặp từ một hợp đồng hoặc một Playbook để làm tăng giả tạo số lượng 2.000. Cách đếm cuối cùng và định nghĩa đối tượng độc lập phải được Leader/reviewer xác nhận trước khi thu thập và khóa manifest.
+- **Quy mô sàn (DATA-04):** Tối thiểu **2.000 đối tượng độc lập**, ít nhất **100 mẫu cho mỗi lớp nghiệp vụ** và **30 mẫu cho mỗi lớp nghiệp vụ trong tập Test**. Taxonomy lớp nghiệp vụ phải được xác định từ phạm vi hợp đồng/Playbook và được Leader/reviewer xác nhận. Bốn nhãn đầu ra `compliant`, `deviation`, `missing`, `insufficient-context` là nhãn dự đoán, không mặc định là lớp nghiệp vụ. Không dùng tỷ lệ trung bình 10% cho mỗi nhãn đầu ra để chứng minh DATA-04.
 
 ### 5.2. Nhãn Nghiệp vụ & Quy trình Đánh giá Nhãn Chủ quan (DATA-02)
 Tập nhãn ground truth gồm 4 lớp phân loại:
@@ -195,15 +195,15 @@ Tập nhãn ground truth gồm 4 lớp phân loại:
 4. `insufficient-context`: Không đủ dữ kiện văn bản để đưa ra kết luận.
 
 #### Quy trình Kiểm soát Nhãn Chủ quan 20% (DATA-02):
-- **Phân bổ gán nhãn:** Tối thiểu 20% mẫu (400 trong 2.000 cặp) do hai người gán nhãn độc lập (A₁ và A₂); phần còn lại gán theo hướng dẫn gán nhãn đã thống nhất. Nhân sự gán nhãn và người phân xử chưa xác định (PMP-56 mục 6.13 còn Pending).
+- **Phân bổ gán nhãn:** Theo DATA-02 của PMP-56, đối với nhãn chủ quan, tối thiểu 20% mẫu kiểm thử phải được hai người gán nhãn độc lập (A₁ và A₂). Với phương án Test gồm 300 mẫu, mức 20% tương ứng tối thiểu 60 mẫu Test được chọn để gán nhãn kép; đây là phép tính theo phương án split, không phải bằng chứng đã có 60 mẫu. Reviewer/người đánh giá phải xác nhận tập Test đã khóa và tỷ lệ/mẫu được chọn. Không tính 20% trên toàn bộ 2.000 mẫu Train+Validation+Test. Nhân sự gán nhãn và người phân xử phải được xác định theo thẩm quyền, hiện chưa ghi nhận là đã được chỉ định.
 - **Hệ số đồng thuận:** Tính Cohen's Kappa trên nhóm mẫu gán độc lập:
   $$\kappa = \frac{P_o - P_e}{1 - P_e}$$
-  DATA-02 yêu cầu báo cáo agreement và xử lý bất đồng nhưng không quy định ngưỡng Kappa. Ngưỡng (ví dụ 0,70) nếu dùng chỉ là tiêu chí đề xuất, cần Leader xác nhận trước khi gán nhãn (PMP-48 mục 6.2).
+  DATA-02 yêu cầu báo cáo agreement và xử lý bất đồng nhưng không quy định ngưỡng Kappa. Ngưỡng (ví dụ 0,70) nếu dùng chỉ là tiêu chí đề xuất, cần Leader xác nhận trước khi gán nhãn. Không ghi nhận một ngưỡng Kappa như chính sách đã được duyệt.
 - **Xử lý bất đồng:** Mẫu có A₁ ≠ A₂ chuyển cho người có trách nhiệm chuyên môn phân xử, chốt nhãn cuối và cập nhật hướng dẫn gán nhãn. Tập test phải do người đánh giá xác nhận; nhãn do model sinh mà chưa được con người kiểm tra không phải ground truth.
 
 ### 5.3. Phương án Chia Dữ liệu chống Rò rỉ (DATA-03)
 - **Phương pháp split:** Group Stratified Splitting theo `Contract_ID` hoặc `Template_ID`.
-- **Tỷ lệ phân chia:** **Train 70%** (1.400 cặp), **Validation 15%** (300 cặp), **Test 15%** (300 cặp), là tỷ lệ mặc định của DATA-03; con số áp dụng cho quy mô sàn 2.000 cặp, chưa phải kết quả chia thực tế.
+- **Tỷ lệ phân chia (phương án nhóm đề xuất):** **Train 70%** (1.400 cặp), **Validation 15%** (300 cặp), **Test 15%** (300 cặp), áp dụng minh họa cho quy mô sàn 2.000 cặp; đây không phải tỷ lệ được PMP-56 quy định bắt buộc và chưa phải kết quả chia thực tế. Split cuối cùng phải được ghi trước huấn luyện, giữ đủ số lượng tối thiểu theo DATA-04 và được reviewer xác nhận.
 - Toàn bộ các cặp sinh ra từ cùng một hợp đồng nguồn $C_k$ (hoặc cùng mẫu văn bản) bắt buộc nằm trọn trong một tập split.
 - **Kiểm soát rò rỉ:** chia trước augmentation, oversampling và paraphrase; vocabulary và normalizer chỉ học trên Train; loại trùng hash và kiểm tra thêm văn bản gần giống; mọi đặc trưng có cutoff (không dùng playbook hoặc thông tin sau thời điểm đánh giá); khóa tập Test, không dùng để tune, chọn ngưỡng hay chọn checkpoint; lưu manifest gồm mã mẫu, hợp đồng nguồn, nhóm, tập được phân bổ và phiên bản dữ liệu.
 - Dữ liệu tổng hợp chỉ bổ sung Train và stress test, không làm tập Test chính (DATA-01).
@@ -286,9 +286,11 @@ Chuẩn AI yêu cầu chốt ngân sách thời gian và phần cứng từ G0, 
 | P1 | Máy của nhóm có GPU rời (nếu có) | Chưa có thông tin về máy nào của nhóm có GPU rời; cần khảo sát |
 | P2 | Hạ tầng GPU nội bộ (ví dụ phòng lab) do nhóm vận hành | Cần được phê duyệt; dữ liệu không rời hạ tầng nội bộ |
 | P3 | CPU-only trên máy hiện có: giảm độ dài đầu vào và batch, đóng băng phần lớn encoder | Rủi ro thời gian; phần học bị thu hẹp nên cần chứng minh đóng góp qua ablation; cần đo |
-| P4 | Dịch vụ cloud (Colab, Kaggle) | LOCAL-01 yêu cầu huấn luyện và đánh giá của Module AI chạy trên hạ tầng do nhóm vận hành. Chỉ xem xét với dữ liệu công khai hoặc dữ liệu tổng hợp đã kiểm tra quyền, cần Leader xác nhận có được phép hay không; không dùng cho dữ liệu hợp đồng thật |
+| P4 | Google Colab, Kaggle và Cloud AI | Không thuộc môi trường được phép cho huấn luyện, suy luận, đánh giá mô hình hoặc xử lý tài liệu. Không có ngoại lệ chỉ vì dữ liệu công khai hay dữ liệu tổng hợp; phải dùng hạ tầng nội bộ do nhóm vận hành, theo LOCAL-01..03 |
 
-Chưa cố định yêu cầu VRAM (ví dụ 16 GB) khi chưa có benchmark hoặc căn cứ kỹ thuật được phê duyệt (PMP-48 mục 11.2).
+**Cấu hình máy của Tuấn (người tiếp nhận):** ASUS Zenbook UX3402VA, Intel Core i5-13500H, RAM 16 GB LPDDR5, Intel Iris Xe Graphics tích hợp. Đây là cấu hình máy cá nhân được ghi nhận để tham khảo, chưa phải hạ tầng huấn luyện chính thức và chưa có benchmark. Iris Xe là GPU tích hợp, bộ nhớ đồ họa dùng chung không phải VRAM rời. Không kết luận thời gian huấn luyện hoặc khả năng fine-tune nếu chưa đo. Cấu hình máy của Phúc ở Mục 6.1 cũng chưa được xác nhận là hạ tầng dự án. Leader cần xác định máy/máy chủ nội bộ được phép sử dụng và phê duyệt kết quả benchmark.
+
+Chưa cố định yêu cầu VRAM (ví dụ 16 GB) khi chưa có benchmark hoặc căn cứ kỹ thuật được phê duyệt.
 
 ### 6.4. Checkpoint, registry và khả năng tái lập
 
@@ -360,7 +362,7 @@ Vòng đời (SYS-01): `requested → queued → running → proposed / abstaine
 | AI-01 | VLSP 2016/2018, VLQA | NER và hỏi đáp pháp luật tiếng Việt, không phải hợp đồng | Thấp | Mô tả đã kiểm chứng; số lượng và giấy phép chưa |
 | AI-02 | ContractNLI | 607 hợp đồng và 17 giả thuyết theo mô tả nguồn chính thức | Một phần: tiếng Anh; nhãn không thay thế taxonomy lớp nghiệp vụ dự án | Cần xác minh theo nguồn chính thức/manifest |
 | AI-02 | MAUD v1 | 152 hợp đồng và hơn 47.000 nhãn theo mô tả nguồn chính thức | Một phần: tiếng Anh; không thay thế dữ liệu tiếng Việt của dự án | Cần xác minh theo nguồn chính thức/manifest |
-| Cả hai | Hợp đồng và playbook tiếng Việt của nhóm | 0 | Phù hợp nhất nếu có | Chưa có nguồn tại 21/12/2026 |
+| Cả hai | Hợp đồng và playbook tiếng Việt của nhóm | 0 mẫu đã xác minh trong phạm vi khảo sát | Phù hợp nhất nếu có quyền sử dụng | Chưa có nguồn đủ điều kiện được xác minh tại thời điểm cập nhật |
 | Cả hai | Dữ liệu tổng hợp | Tùy nhóm | Chỉ bổ sung Train và stress test, không làm test chính | Ràng buộc DATA-01 |
 
 Khảo sát không chứng minh các nguồn khác không tồn tại.
@@ -370,7 +372,7 @@ Khảo sát không chứng minh các nguồn khác không tồn tại.
 | Hạng mục | Chỉ tiêu sàn | Hiện có đã xác minh (tiếng Việt, hợp pháp, có nhãn) | Khoảng thiếu |
 |---|---|---|---|
 | Dữ liệu AI-01 | 500 tài liệu độc lập, 20 biến thể, 100 test gồm 5 biến thể chưa thấy | 0 | 500 tài liệu |
-| Dữ liệu AI-02 | 2.000 cặp độc lập; theo DATA-04 cho phân loại | 0 | 2.000 cặp |
+| Dữ liệu AI-02 | 2.000 đối tượng độc lập; ≥100 mẫu/lớp nghiệp vụ và ≥30 mẫu/lớp trong Test | Chưa có bộ dữ liệu đủ điều kiện được xác minh | Chưa xác định được khoảng thiếu theo lớp khi taxonomy/đơn vị đếm chưa được duyệt |
 | Playbook có phiên bản đã duyệt | Số lượng theo phạm vi được duyệt (không mặc định 3) | 0 | Chưa xác định |
 | Manifest, giấy phép, consent | Có, theo DATA-01 | Chưa có | Toàn bộ |
 | Hướng dẫn gán nhãn và agreement | Có, theo DATA-02 | Chưa có | Toàn bộ |
@@ -442,9 +444,9 @@ Căn cứ: chưa có nguồn dữ liệu hợp đồng tiếng Việt có nhãn,
 
 ### 8.2. SIG-AI-02 – Đánh dấu sai khác điều khoản so với playbook đã duyệt
 
-**Đề xuất: PENDING G0 (chưa đủ bằng chứng để Go).**
+**Kết luận theo baseline PMP-56: CONDITIONAL GO cho thiết kế và chuẩn bị dữ liệu; NO-GO cho huấn luyện tại thời điểm hiện tại. Gate G0 chưa Passed.**
 
-Căn cứ: chưa có bộ hợp đồng và playbook tiếng Việt được xác nhận (0 trên 2.000 cặp); chưa có playbook có phiên bản đã duyệt; các nguồn công khai đã kiểm chứng (ContractNLI, MAUD) là tiếng Anh và nhãn không khớp bốn nhãn của Odoo; nguồn playbook, người phê duyệt và danh sách điều kiện còn Pending (DEC-13); nhãn chủ quan cần quy trình hai người gán độc lập; phần cứng và protocol chưa chốt. Mức rủi ro dữ liệu của AI-02 cao hơn AI-01 vì ngoài hợp đồng còn cần playbook đã duyệt.
+Căn cứ: chưa có bằng chứng về 2.000 đối tượng độc lập tiếng Việt có nhãn; chưa có bảng phân bố ≥100 mẫu cho mỗi lớp nghiệp vụ và ≥30 mẫu cho mỗi lớp trong Test; chưa xác nhận quy tắc đếm độc lập và taxonomy lớp nghiệp vụ; chưa có playbook tiếng Việt có phiên bản và người phê duyệt được xác nhận; ContractNLI và MAUD là nguồn tiếng Anh với bài toán/nhãn khác, chỉ tham khảo phương pháp; nhãn chủ quan cần quy trình gán nhãn kép theo DATA-02; phần cứng và protocol chưa được benchmark/phê duyệt. Mức rủi ro dữ liệu của AI-02 cao hơn AI-01 vì ngoài hợp đồng còn cần playbook đã duyệt.
 
 Điều kiện chuyển sang Go: (1) chốt nguồn playbook, người phê duyệt và danh sách điều kiện kiểm tra; (2) chốt phương án dữ liệu và có manifest; (3) hoàn thiện hướng dẫn gán nhãn và quy trình gán nhãn độc lập; (4) chốt phần cứng sau khi đo; (5) protocol và ngưỡng được khóa tại G0.
 
@@ -487,10 +489,10 @@ Không sử dụng tên branch, mã commit hoặc liên kết PR chưa được 
 | STT | Nội dung | Đề xuất |
 |---|---|---|
 | 1 | PMP-48 mục 8.2 (Baseline 2 = frozen encoder và head được huấn luyện) trùng cấu hình với Ablation 1 (mục 8.3) | PMP-49 dùng Baseline 2 là model nền chưa fine-tune; cân nhắc sửa PMP-48 cho khớp |
-| 2 | Tỷ lệ split: AI-01 70/10/20, AI-02 70/15/15 | Cả hai hợp lệ; mỗi protocol ghi rõ tỷ lệ trước khi huấn luyện |
+| 2 | Tỷ lệ split: AI-01 70/10/20, AI-02 70/15/15 | 70/10/20 (AI-01) và 70/15/15 (AI-02) là phương án nhóm đề xuất, không phải tỷ lệ bắt buộc do PMP-56 quy định; khóa protocol trước huấn luyện và bảo đảm đủ mẫu Test |
 | 3 | PMP-48 mục 12.1 ghi vị trí tệp `docs/SRS/` | Cập nhật theo vị trí thực tế sau khi chuyển |
-| 4 | PMP-48 mục 5.3 ghi tối thiểu 3 loại hợp đồng có playbook (PMP-56) nhưng mục 11.2 nói không mặc định đúng 3, và PMP-56 v0.3 không nêu số này | Sửa mục 5.3 của PMP-48 |
-| 5 | PMP-48 mục 10.2 cho phép Colab hoặc Kaggle với dữ liệu công khai, trong khi LOCAL-01 yêu cầu huấn luyện trên hạ tầng nhóm vận hành | Leader xác nhận (Mục 6.3, P4) |
+| 4 | PMP-48 mục 5.3 ghi tối thiểu 3 loại hợp đồng có playbook (PMP-56) nhưng mục 11.2 nói không mặc định đúng 3, và PMP-56 baseline đã merge không được diễn giải thành một số lượng loại hợp đồng mặc định | Sửa mục 5.3 của PMP-48 |
+| 5 | PMP-48 mục 10.2 cho phép Colab hoặc Kaggle với dữ liệu công khai, trong khi LOCAL-01 yêu cầu huấn luyện trên hạ tầng nhóm vận hành | Không dùng Colab/Kaggle/Cloud AI; tuân thủ LOCAL-01..03, không tạo ngoại lệ |
 | 6 | PMP-48 mục 4 (RQ-09) ghi "Đảm bảo 100% air-gapped" | Đổi thành mục tiêu thiết kế, chưa có bằng chứng |
 
 ---
