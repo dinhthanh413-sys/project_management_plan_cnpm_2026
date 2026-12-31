@@ -9,10 +9,10 @@
 | Owner luồng (MF-05) | Nguyễn Huỳnh Thiên Phúc |
 | Reviewer | Nguyễn Quốc Tuấn |
 | Tích hợp | Leader |
-| Phiên bản | v1.2 |
-| Ngày cập nhật | 29/12/2026 |
+| Phiên bản | v1.3 |
+| Ngày cập nhật | 31/12/2026 |
 | Trạng thái | Draft – chờ review |
-| Baseline chính sách | PMP-56 v0.6 (cập nhật 27/12/2026, chờ review). Đề bài ghi v0.5 |
+| Baseline chính sách | PMP-56 v0.7, bản trên main ngày 30/12/2026 (thống nhất nội bộ nhóm; G0 chưa Passed) |
 
 Tài liệu ở cấp nghiệp vụ. Các DEC ở trạng thái **Adopted for PoC**, còn chờ chủ nghiệp vụ xác nhận trước khi lập trình. Chưa có nội dung nào được kiểm thử runtime.
 
@@ -45,7 +45,7 @@ Tài liệu ở cấp nghiệp vụ. Các DEC ở trạng thái **Adopted for Po
 |---|---|---|---|
 | Bản chất | Người ký bác bỏ | Đến hạn hồ sơ | Người có quyền rút hồ sơ chưa hoàn tất |
 | Tác nhân | Signer đúng lượt, đủ xác minh | Hệ thống | Requester sở hữu hoặc Manager được phân quyền |
-| Trạng thái nguồn | Waiting/Sent, Signing | Waiting/Sent, Signing | Waiting/Sent, Signing |
+| Trạng thái nguồn | Waiting, Signing | Waiting, Signing | Waiting, Signing |
 | Điều kiện | Đúng lượt, đúng phiên bản, lời mời còn hiệu lực | Đến hạn hồ sơ (mặc định 30 ngày từ phát hành, tính cả gia hạn hợp lệ) | Hồ sơ chưa Completed |
 | Lý do | Bắt buộc | Hệ thống ghi nguyên nhân hết hạn | Bắt buộc |
 | Lượt đã ký | Giữ nguyên | Giữ nguyên | Giữ nguyên |
@@ -54,7 +54,8 @@ Tài liệu ở cấp nghiệp vụ. Các DEC ở trạng thái **Adopted for Po
 | Trạng thái đích | Rejected | Expired | Revoked |
 
 - **Draft:** Requester sở hữu hoặc Manager hủy nháp với lý do, thành **Cancelled**, không phải Revoked.
-- **Completed:** không thu hồi, không sửa hay xóa lịch sử. Cần thay đổi thì tạo hồ sơ mới.
+- **Completed:** chỉ chuyển sang khi đồng thời (DEC-07): (1) mọi lượt bắt buộc đã ký và được xác minh trên cùng phiên bản, không có từ chối hoặc trạng thái kết thúc khác; (2) file kết quả đã được tạo, lưu thành công, giữ nguyên file gốc và tính SHA-256 riêng cho từng file; (3) bộ chứng cứ đã lưu, liên kết đúng hồ sơ, phiên bản, quyết định ký và file kết quả. Thiếu một điều kiện thì giữ Signing và đối soát.
+- **Hồ sơ đã Completed:** không thu hồi, không sửa hay xóa lịch sử. Cần thay đổi thì tạo hồ sơ mới.
 - **Rejected, Expired, Revoked, Cancelled** là trạng thái kết thúc, không mở lại.
 - Không có bước phê duyệt thu hồi bổ sung trong baseline PoC. Bước “duyệt nếu cần” ở SIG-MF-05 không được triển khai thành luồng mặc định (DEC-06).
 - Tên trạng thái là trạng thái nghiệp vụ, chưa khẳng định Odoo có field tương ứng.
@@ -63,15 +64,15 @@ File nguồn sơ đồ: [PMP-20-SIG-BR-04-Diagram.drawio](diagrams/PMP-20-SIG-BR
 
 ```mermaid
 stateDiagram-v2
-    Draft --> Waiting_Sent: Phát hành
+    Draft --> Waiting: Phát hành
     Draft --> Cancelled: Hủy nháp, có lý do
-    Waiting_Sent --> Signing: Bắt đầu ký
-    Signing --> Completed: Đủ lượt bắt buộc
-    Waiting_Sent --> Rejected: Signer đúng lượt từ chối
+    Waiting --> Signing: Bắt đầu ký
+    Signing --> Completed: Đủ mọi điều kiện DEC-07
+    Waiting --> Rejected: Signer đúng lượt từ chối
     Signing --> Rejected: Signer đúng lượt từ chối
-    Waiting_Sent --> Expired: Đến hạn hồ sơ
+    Waiting --> Expired: Đến hạn hồ sơ
     Signing --> Expired: Đến hạn hồ sơ
-    Waiting_Sent --> Revoked: Thu hồi, có lý do
+    Waiting --> Revoked: Thu hồi, có lý do
     Signing --> Revoked: Thu hồi, có lý do
 ```
 
@@ -147,7 +148,7 @@ Giao dịch hợp lệ commit đầu tiên chi phối; giao dịch sau phải ki
 | SIG-BR-04 | BRR-32 | 11 | SIG-UR-05 | SIG-FR-05 | SIG-MF-05 | SIG-RQ-CORE-05 | SIG-AC-05 |
 | SIG-BR-04 | BRR-08, 11 | 04, 05 | SIG-UR-05 | SIG-FR-05 | SIG-MF-05 | SIG-RQ-CORE-05 | SIG-AC-05 |
 
-### 9.1. Đối chiếu với PMP-37 v0.6
+### 9.1. Đối chiếu với PMP-37 v0.7
 
 Mã `05-xx` dưới đây là mã cục bộ của PMP-37 (`SIG-BRR-05-xx`, `SIG-FR-05-xx`, `AC-05-xx`).
 
@@ -171,15 +172,12 @@ Mã `05-xx` dưới đây là mã cục bộ của PMP-37 (`SIG-BRR-05-xx`, `SIG
 
 **Thông báo:** sau từ chối, hết hạn, thu hồi, các bên liên quan được thông báo đúng một lần cho mỗi sự kiện.
 
-**Tên trạng thái:** `Waiting/Sent` ở tài liệu này tương ứng `Sent` trong PMP-37.
+**Tên trạng thái:** dùng `Waiting` thống nhất với PMP-56 và PMP-37 v0.7; `Sent` chỉ là sự kiện gửi lời mời.
 
 ## 10. Pending và Deferred
 
-- **Khác PMP-37 – hủy nháp:** PMP-37 (mục 5.3, 7.3) cho Draft thành Revoked; tài liệu này dùng Cancelled theo bảng lifecycle PMP-56 v0.6. Cần reviewer chốt.
-- **PMP-37 cần làm rõ:** BRR-05-09, FR-05-09, AC-05-20 ghi Draft/Sent, trong khi mục 4.3, 5.5 hiểu gồm cả Signing. Tài liệu này cho thu hồi khi Signing theo DEC-06.
-- **PMP-37 cần làm rõ:** mục 4.4 gộp hết hạn lời mời vào Expire; mục 7.2 xác định chỉ hạn hồ sơ mới chuyển Expired. Tài liệu này theo mục 7.2.
-- PMP-26: **Pending**, chưa có nội dung.
-- Phiên bản PMP-56 chuẩn (v0.5 theo đề hay v0.6): cần Leader xác nhận.
+- Hủy nháp (Cancelled), thu hồi ở Waiting/Signing và hết hạn theo hạn hồ sơ đã thống nhất với PMP-37 v0.7.
+- PMP-26 (PR #52): đang chờ review, đối chiếu lại sau khi duyệt.
 - Độ dài, danh mục lý do từ chối; OTP riêng cho từ chối; giới hạn cấp lại; nhắc hạn, mức gia hạn tối đa, timezone: chờ chủ nghiệp vụ.
 - Giới hạn retry, đối soát và kiểm thử race: thực hiện ở giai đoạn triển khai.
 - Lưu chứng cứ pháp lý dài hạn: Deferred.
@@ -187,8 +185,8 @@ Mã `05-xx` dưới đây là mã cục bộ của PMP-37 (`SIG-BRR-05-xx`, `SIG
 ## 11. Tài liệu tham chiếu
 
 - `Odoo/Sign/REQUIREMENTS.md`: mục 3–6, 12; SIG-FR-05, SIG-MF-05, SIG-AC-05.
-- PMP-56 v0.6: DEC-02, 04–09, 11; BRR-08, 11, 25–32.
-- PMP-37 v0.6 (baseline PMP-56 v0.5): mục 4–7, 16, 17.
+- PMP-56 v0.7: DEC-02, 04–09, 11; BRR-08, 11, 25–32.
+- PMP-37 v0.7 (PR #29): mục 4–7, 16, 17.
 - PMP-34 v0.3: xác định từ chối, hết hạn, thu hồi thuộc PMP-37.
 
 ## 12. Change Log
@@ -200,3 +198,4 @@ Mã `05-xx` dưới đây là mã cục bộ của PMP-37 (`SIG-BRR-05-xx`, `SIG
 | v1.0 | 29/12/2026 | Nguyễn Huỳnh Thiên Phúc | Bổ sung RTM và sơ đồ |
 | v1.1 | 29/12/2026 | Nguyễn Huỳnh Thiên Phúc | Sửa luồng Revoke, hạn lời mời, mã BRR, lượt đã ký khi Reject; thêm Cancelled, hồ sơ thay thế, sự kiện muộn; chuyển trạng thái về Draft |
 | v1.2 | 29/12/2026 | Nguyễn Huỳnh Thiên Phúc | Đối chiếu PMP-37 v0.6, bổ sung mã truy vết, thông báo và các điểm khác biệt |
+| v1.3 | 31/12/2026 | Nguyễn Huỳnh Thiên Phúc | Bỏ trạng thái Waiting/Sent, bổ sung điều kiện Completed (DEC-07), đồng bộ PMP-37 v0.7 và PMP-56 mới nhất; cập nhật sơ đồ |
