@@ -14,8 +14,8 @@
 | Người tiếp nhận và cập nhật | Nguyễn Quốc Tuấn |
 | Reviewer | Trần Đình Thành |
 | Hạn theo kế hoạch | Theo Jira PMP-49; không suy diễn từ bảng nhiệm vụ trong PMP-56 phiên bản cũ |
-| Ngày cập nhật | 31/12/2026 |
-| Phiên bản | v0.2 |
+| Ngày cập nhật | 01/01/2027 |
+| Phiên bản | v0.3 |
 | Trạng thái | Draft for Review |
 | Kết luận theo PMP-56 | Conditional Go cho thiết kế và chuẩn bị dữ liệu; No-Go cho huấn luyện; Gate G0 chưa Passed |
 | Đầu vào tổng hợp | PMP-47 v0.8 Draft for Review (PR #47); PMP-48 v0.4 Draft for Review (PR #32); PMP-56 đã merge vào main qua PR #20 ngày 30/12/2026; PMP-39, PMP-38 và PMP-40 làm nguồn tham chiếu |
@@ -201,12 +201,17 @@ Tập nhãn ground truth gồm 4 lớp phân loại:
   DATA-02 yêu cầu báo cáo agreement và xử lý bất đồng nhưng không quy định ngưỡng Kappa. Ngưỡng (ví dụ 0,70) nếu dùng chỉ là tiêu chí đề xuất, cần Leader xác nhận trước khi gán nhãn. Không ghi nhận một ngưỡng Kappa như chính sách đã được duyệt.
 - **Xử lý bất đồng:** Mẫu có A₁ ≠ A₂ chuyển cho người có trách nhiệm chuyên môn phân xử, chốt nhãn cuối và cập nhật hướng dẫn gán nhãn. Tập test phải do người đánh giá xác nhận; nhãn do model sinh mà chưa được con người kiểm tra không phải ground truth.
 
-### 5.3. Phương án Chia Dữ liệu chống Rò rỉ (DATA-03)
-- **Phương pháp split:** Group Stratified Splitting theo `Contract_ID` hoặc `Template_ID`.
-- **Tỷ lệ phân chia (phương án nhóm đề xuất):** **Train 70%** (1.400 cặp), **Validation 15%** (300 cặp), **Test 15%** (300 cặp), áp dụng minh họa cho quy mô sàn 2.000 cặp; đây không phải tỷ lệ được PMP-56 quy định bắt buộc và chưa phải kết quả chia thực tế. Split cuối cùng phải được ghi trước huấn luyện, giữ đủ số lượng tối thiểu theo DATA-04 và được reviewer xác nhận.
-- Toàn bộ các cặp sinh ra từ cùng một hợp đồng nguồn $C_k$ (hoặc cùng mẫu văn bản) bắt buộc nằm trọn trong một tập split.
-- **Kiểm soát rò rỉ:** chia trước augmentation, oversampling và paraphrase; vocabulary và normalizer chỉ học trên Train; loại trùng hash và kiểm tra thêm văn bản gần giống; mọi đặc trưng có cutoff (không dùng playbook hoặc thông tin sau thời điểm đánh giá); khóa tập Test, không dùng để tune, chọn ngưỡng hay chọn checkpoint; lưu manifest gồm mã mẫu, hợp đồng nguồn, nhóm, tập được phân bổ và phiên bản dữ liệu.
-- Dữ liệu tổng hợp chỉ bổ sung Train và stress test, không làm tập Test chính (DATA-01).
+### 5.3. Phương án Chia Dữ liệu chống Rò rỉ (DATA-03, DATA-04)
+
+- **Đơn vị tính DATA-04:** Mục tiêu tối thiểu 2.000 là **đối tượng độc lập**, không phải 2.000 cặp Clause–Policy. Một hợp đồng nguồn có thể sinh nhiều cặp đối chiếu, nhưng các cặp đó không tự động trở thành nhiều đối tượng độc lập.
+- **Group key:** Sử dụng tối thiểu `Source_ID`, `Contract_ID` và `Template_ID` để xác định quan hệ nguồn gốc. Các mẫu cùng hợp đồng nguồn hoặc cùng nhóm nguồn có nguy cơ phụ thuộc phải được gom vào cùng một split. `Playbook_ID` và `Playbook_Version` được lưu để truy vết điều kiện đối chiếu; không tự coi mỗi phiên bản Playbook là một hợp đồng độc lập.
+- **Tỷ lệ phân chia đề xuất:** Train 70%, Validation 15%, Test 15%. Nếu quy mô tối thiểu 2.000 đối tượng độc lập được xác minh và tỷ lệ này áp dụng được sau Group Splitting, số lượng mục tiêu tương ứng là 1.400 / 300 / 300 **đối tượng độc lập**. Đây là phép tính kế hoạch, không phải số liệu đã thu thập hoặc kết quả split thực tế.
+- **Kiểm tra DATA-04 sau split:** Phải xác minh đồng thời tối thiểu 100 mẫu cho mỗi lớp nghiệp vụ và tối thiểu 30 mẫu cho mỗi lớp nghiệp vụ trong Test. Không dùng bốn nhãn đầu ra `compliant`, `deviation`, `missing`, `insufficient-context` thay cho lớp nghiệp vụ; không suy ra đủ điều kiện chỉ từ tổng số đối tượng hoặc số cặp.
+- **Chống rò rỉ:** Chia nhóm theo nguồn trước augmentation, oversampling hoặc paraphrase; loại trùng hash và kiểm tra văn bản gần giống; chỉ fit vocabulary/normalizer trên Train; khóa Test, không dùng Test để tune, chọn ngưỡng hoặc checkpoint.
+- **Manifest:** Lưu `Sample_ID`, `Source_ID`, `Contract_ID`, `Template_ID`, `Playbook_ID`, `Playbook_Version`, `Clause_ID`, `PolicyCondition_ID`, lớp nghiệp vụ đã được xác định, nhãn đầu ra, split, quyền sử dụng, checksum và phiên bản dữ liệu.
+- **Điều kiện xác nhận:** Cách tính đối tượng độc lập và taxonomy lớp nghiệp vụ phải được Leader/reviewer xác nhận trước khi khóa manifest. Nếu sau Group Splitting không đáp ứng số lượng tối thiểu theo từng lớp, phải ghi nhận thiếu hụt; không nhân số cặp từ cùng nguồn để bù số lượng.
+
+**Trạng thái:** Đây là phương án split và kiểm soát leakage ở mức thiết kế. Hiện chưa có dataset tiếng Việt đủ điều kiện, manifest đã khóa hoặc kết quả split thực tế; không tuyên bố DATA-04 đã đạt.
 
 ### 5.4. Kiến trúc Model & Objective Function
 - **Mô hình đề xuất:** Cross-Encoder Pair Classifier dựa trên `vinai/phobert-base-v2` hoặc `FacebookAI/xlm-roberta-base`.
@@ -485,16 +490,31 @@ Không sử dụng tên branch, mã commit hoặc liên kết PR chưa được 
 
 ---
 
-## 10. Điểm cần đồng bộ giữa PMP-47, PMP-48 và PMP-49
+## 10. Đồng bộ đầu vào PMP-47, PMP-48 và PMP-56
 
-| STT | Nội dung | Đề xuất |
-|---|---|---|
-| 1 | PMP-48 v0.4 Baseline 2 và Ablation 1 | Đối chiếu theo đúng v0.4; Baseline 2 là model nền chưa fine-tune, khác Ablation 1 có học output head |
-| 2 | Tỷ lệ split: AI-01 70/10/20, AI-02 70/15/15 | 70/10/20 (AI-01) và 70/15/15 (AI-02) là phương án nhóm đề xuất, không phải tỷ lệ bắt buộc do PMP-56 quy định; khóa protocol trước huấn luyện và bảo đảm đủ mẫu Test |
-| 3 | PMP-48 mục 12.1 ghi vị trí tệp `docs/SRS/` | Cập nhật theo vị trí thực tế sau khi chuyển |
-| 4 | PMP-48 mục 5.3 ghi tối thiểu 3 loại hợp đồng có playbook (PMP-56) nhưng mục 11.2 nói không mặc định đúng 3, và PMP-56 baseline đã merge không được diễn giải thành một số lượng loại hợp đồng mặc định | Sửa mục 5.3 của PMP-48 |
-| 5 | PMP-48 mục 10.2 cho phép Colab hoặc Kaggle với dữ liệu công khai, trong khi LOCAL-01 yêu cầu huấn luyện trên hạ tầng nhóm vận hành | Không dùng Colab/Kaggle/Cloud AI; tuân thủ LOCAL-01..03, không tạo ngoại lệ |
-| 6 | PMP-48 mục 4 (RQ-09) ghi "Đảm bảo 100% air-gapped" | Đổi thành mục tiêu thiết kế, chưa có bằng chứng |
+Mục này ghi nhận trạng thái tài liệu nguồn tại ngày cập nhật PMP-49. Nội dung nguồn được dùng đúng phiên bản; không mô tả nhận xét cũ đã xử lý như lỗi còn tồn tại.
+
+| Tài liệu nguồn | Phiên bản/căn cứ hiện hành | Nội dung PMP-49 cần kế thừa | Trạng thái và giới hạn |
+|---|---|---|---|
+| PMP-47 – SIG-AI-01 | v0.8 Draft for Review; PR #47 | Dùng làm đầu vào cho protocol AI-01, nguồn dữ liệu, phần cứng và đánh giá khả thi | Chưa coi là nghiệm thu/merge nếu chưa có xác nhận tương ứng; cập nhật lại khi phiên bản nguồn thay đổi |
+| PMP-48 – SIG-AI-02 | v0.4 Draft for Review; PR #32 đã merge ngày 31/12/2026 vào nhánh base `PMP-48-AI02-Feasibility` | Kế thừa định nghĩa đối tượng độc lập, phân biệt lớp nghiệp vụ với nhãn đầu ra, DATA-04, Group Splitting, gán nhãn kép và Local-only | Không ghi PR #32 là merge vào `main`; trạng thái merge được xác định theo base branch của PR |
+| PMP-56 – Business Policy G0 | Baseline đã merge vào `main` qua PR #20 ngày 30/12/2026 | 13/13 quyết định Adopted for PoC; 0/13 có bằng chứng xác nhận bên ngoài; 13 PEN Resolved và 3 PEN Deferred (PEN-13/14/15) | Adopted for PoC không đồng nghĩa phê duyệt sản xuất hoặc xác nhận bên ngoài; Gate G0 chưa Passed |
+
+### 10.1. Các điểm đồng bộ bắt buộc từ PMP-48 v0.4
+
+1. **Đơn vị DATA-04:** Tối thiểu 2.000 đối tượng độc lập. Không tính nhiều cặp Clause–Policy sinh từ cùng hợp đồng/nguồn thành nhiều đối tượng độc lập một cách mặc định.
+2. **Phân bố:** Theo dõi riêng tối thiểu 100 mẫu mỗi lớp nghiệp vụ và 30 mẫu mỗi lớp nghiệp vụ trong Test. Bốn nhãn đầu ra AI-02 không mặc nhiên là lớp nghiệp vụ.
+3. **Gán nhãn chủ quan:** Tối thiểu 20% mẫu kiểm thử thuộc phạm vi nhãn chủ quan phải được hai người gán nhãn độc lập theo DATA-02; tập Test và tỷ lệ mẫu được chọn cần được reviewer/người đánh giá xác nhận.
+4. **Split:** 70/15/15 là phương án nhóm đề xuất, không phải tỷ lệ bắt buộc do PMP-56 quy định. Group Splitting phải giữ các mẫu cùng nguồn trong cùng một tập và kiểm tra lại số lượng theo lớp sau split.
+5. **Baseline/Ablation:** Baseline 2 và Ablation 1 phải được mô tả theo cấu hình thực tế, bảo đảm không trùng lặp; chỉ ghi nhận một ablation riêng khi thành phần bị loại bỏ khác rõ ràng so với đối chứng.
+6. **Local-only:** Huấn luyện, suy luận, đánh giá mô hình và xử lý tài liệu phải trên hạ tầng nội bộ được xác định; không sử dụng API AI bên thứ ba, Google Colab, Kaggle hoặc Cloud AI cho các hoạt động này. Chưa có bằng chứng triển khai allowlist/deny-egress tại thời điểm G0.
+
+### 10.2. Nguyên tắc cập nhật liên tài liệu
+
+- Khi PMP-47 hoặc PMP-48 được cập nhật, đối chiếu lại phiên bản, trạng thái PR và nội dung thay đổi trước khi sửa PMP-49.
+- Không ghi nhận tài liệu nguồn đã nghiệm thu chỉ dựa trên việc có PR hoặc có commit; phải căn cứ trạng thái review/merge thực tế.
+- Các kết luận về dữ liệu, phần cứng, protocol và G0 trong PMP-49 phải giữ nguyên mức độ bằng chứng của tài liệu nguồn; không nâng đề xuất thành quyết định đã phê duyệt.
+- Không yêu cầu viết lại toàn bộ báo cáo khi chỉ có thay đổi cục bộ ở tài liệu nguồn; cập nhật đúng mục bị ảnh hưởng và ghi Change Log.
 
 ---
 
@@ -522,4 +542,4 @@ Hoàn thành checklist tài liệu không đồng nghĩa Gate G0 đã Passed, d�
 | Phiên bản | Ngày | Người thực hiện | Nội dung | Trạng thái |
 |---|---|---|---|---|
 | v0.1 | 22/12/2026 | Nguyễn Huỳnh Thiên Phúc | Khởi tạo báo cáo tổng hợp khả thi G0 cho AI-01 và AI-02; xây dựng protocol, tài nguyên, Local-only, rủi ro và điều kiện chưa đáp ứng. | Draft |
-| v0.2 | 31/12/2026 | Nguyễn Quốc Tuấn – tiếp nhận cập nhật | Đồng bộ PMP-56 đã merge; cập nhật trạng thái quyết định/PEN và kết luận Conditional Go cho thiết kế, No-Go cho huấn luyện; làm rõ DATA-02, DATA-04 và lớp nghiệp vụ AI-02; cập nhật nguồn ContractNLI/MAUD, Local-only, phần cứng và truy vết branch. Giữ ghi nhận tác giả bản gốc của Phúc. | Draft for Review |
+| v0.2 | 31/12/2026 | Nguyễn Quốc Tuấn – tiếp nhận cập nhật | Đồng bộ PMP-56 đã merge; cập nhật trạng thái quyết định/PEN và kết luận Conditional Go cho thiết kế, No-Go cho huấn luyện; làm rõ DATA-02, DATA-04 và lớp nghiệp vụ AI-02; cập nhật nguồn ContractNLI/MAUD, Local-only, phần cứng và truy vết branch. Giữ ghi nhận tác giả bản gốc của Phúc. | Draft for Review |\n| v0.3 | 01/01/2027 | Nguyễn Quốc Tuấn – cập nhật theo feedback review | Làm rõ 2.000 đối tượng độc lập không đồng nghĩa 2.000 cặp Clause–Policy; sửa cách tính mục tiêu 70/15/15 theo đối tượng độc lập, bổ sung kiểm tra DATA-04 sau Group Splitting; thay Mục 10 bằng trạng thái và các điểm kế thừa chính xác từ PMP-47/PMP-48 v0.4/PMP-56, ghi rõ PR #32 merge vào nhánh base chứ không khẳng định merge vào main. | Draft for Review |
