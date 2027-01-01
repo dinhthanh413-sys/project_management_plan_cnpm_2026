@@ -352,7 +352,7 @@ Nguồn: REQUIREMENTS.md, mục 5.
 | Acceptance Criteria | SIG-AC-01-03, SIG-AC-01-06, SIG-AC-01-07 |
 | Nguồn | SIG-MF-01, SIG-AC-01, SIG-RQ-CORE-01 |
 
-SHA-256 được xác định theo DEC-03/11 cho baseline PoC; không chỉ dựa vào SHA-1 của tệp đính kèm. Cách tính và lưu giá trị thuộc giai đoạn thiết kế, chưa được kiểm chứng runtime.
+SHA-256 được xác định theo DEC-05/11 cho baseline PoC: DEC-05 là căn cứ về phiên bản/checksum, DEC-11 là căn cứ về lưu trữ file và liên kết kết quả với hồ sơ nguồn. Không chỉ dựa vào SHA-1 của tệp đính kèm. Cách tính và lưu giá trị thuộc giai đoạn thiết kế, chưa được kiểm chứng runtime.
 
 ### 8.5. SIG-FR-01-03 – Thiết lập người ký, vai trò và thứ tự
 
