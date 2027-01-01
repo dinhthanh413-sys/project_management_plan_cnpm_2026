@@ -18,8 +18,8 @@
 | Baseline nghiệp vụ | PMP-56 hiện hành trên main – DEC-01 đến DEC-13 (đối chiếu 31/12/2026) |
 | Nền tảng kỹ thuật | Odoo 19 Community |
 | Add-on dự kiến | `erp_sign_student` |
-| Phiên bản tài liệu | v0.7 – Revised after reviewer feedback |
-| Ngày cập nhật | 31/12/2026 |
+| Phiên bản tài liệu | v0.8 – Final review revisions |
+| Ngày cập nhật | 01/01/2027 |
 | Trạng thái | Draft for Review |
 | Phạm vi | Đặc tả yêu cầu; không xác nhận chức năng đã triển khai hoặc kiểm thử runtime |
 
@@ -278,10 +278,9 @@ Hồ sơ chỉ rời Draft, Waiting, Signing sang trạng thái kết thúc. `Co
 **Tiền điều kiện**
 
 - Hồ sơ ở trạng thái Waiting hoặc Signing.
-- Người ký đáp ứng điều kiện xác minh theo DEC-02: nội bộ đăng nhập Odoo, có quyền, đúng lượt/phiên bản và không cần OTP bổ sung khi Từ chối; bên ngoài có lời mời hợp lệ và OTP còn hiệu lực.
-- Người ký đang ở đúng lượt Ready.
-- Token và lời mời còn hiệu lực.
-- Hồ sơ chưa Completed, Expired hoặc Revoked.
+- Người ký nội bộ: phải đăng nhập Odoo, có quyền thực hiện, đúng người được giao, đúng lượt `Ready` và đúng phiên bản tài liệu; khi Từ chối không yêu cầu OTP bổ sung.
+- Người ký bên ngoài: phải sử dụng lời mời hợp lệ gắn đúng người, hồ sơ và phiên bản; kết quả xác minh OTP phải còn hiệu lực tại thời điểm Từ chối.
+- Hồ sơ ở `Waiting` hoặc `Signing`; lượt ký đang được giao cho người thực hiện. Không cho phép thao tác nếu hồ sơ đã ở trạng thái kết thúc (`Completed`, `Rejected`, `Expired`, `Revoked` hoặc `Cancelled`).
 
 **Luồng xử lý**
 
@@ -293,11 +292,12 @@ Hồ sơ chỉ rời Draft, Waiting, Signing sang trạng thái kết thúc. `Co
 6. Hệ thống bắt buộc người ký nhập lý do từ chối.
 7. Signer xác nhận từ chối.
 8. Hệ thống khóa hoặc kiểm tra lại bản ghi để tránh xung đột.
-9. Hệ thống kiểm tra quyền, trạng thái, token và phiên bản.
-10. Hệ thống ghi nhận quyết định Reject, người thực hiện, thời điểm và thông tin liên quan.
-11. Hệ thống cập nhật trạng thái hồ sơ/lượt ký theo quy tắc.
-12. Hệ thống vô hiệu token không còn hợp lệ và ghi lịch sử.
-13. Hệ thống thông báo kết quả.
+9. Hệ thống kiểm tra lại quyền, trạng thái, đúng người ký, đúng lượt và đúng phiên bản.
+10. Với người ký bên ngoài, hệ thống kiểm tra lời mời và OTP còn hiệu lực; với người ký nội bộ, xác thực phiên đăng nhập Odoo và quyền nghiệp vụ, không yêu cầu OTP bổ sung.
+11. Hệ thống ghi nhận quyết định Reject, người thực hiện, thời điểm và thông tin liên quan.
+12. Hệ thống cập nhật trạng thái hồ sơ/lượt ký theo quy tắc.
+13. Hệ thống vô hiệu token không còn hợp lệ và ghi lịch sử.
+14. Hệ thống thông báo kết quả.
 
 **Hậu điều kiện**
 
@@ -320,13 +320,12 @@ Hồ sơ chỉ rời Draft, Waiting, Signing sang trạng thái kết thúc. `Co
 2. System phân biệt thời hạn lời mời 7 ngày với thời hạn hồ sơ 30 ngày.
 3. Nếu chỉ lời mời hết hạn, hệ thống chặn token/lời mời đó; hồ sơ vẫn ở trạng thái hiện tại nếu chưa đến hạn hồ sơ.
 4. Nếu hồ sơ chưa hết hạn, việc hết hạn lời mời không tự động làm hồ sơ chuyển Expired.
-5. Nếu thời điểm hiện tại đã đến/vượt hạn hiệu lực thực tế hiện tại của hồ sơ (bao gồm hạn mới sau gia hạn hợp lệ), hệ thống kiểm tra lại trạng thái hồ sơ.
-6. Hệ thống chỉ cho chuyển `Waiting` hoặc `Signing` sang `Expired`; các trạng thái `Completed`, `Rejected`, `Revoked`, `Cancelled` không bị đổi.
-7. Hệ thống ghi nhận sự kiện hết hạn.
-8. Hệ thống cập nhật trạng thái Expired nếu điều kiện hợp lệ.
-9. Hệ thống vô hiệu các token và lời mời liên quan.
-10. Hệ thống chặn các lượt ký chưa hoàn thành.
-11. Hệ thống ghi lịch sử và thông báo cho các bên liên quan.
+5. Hệ thống lấy thời điểm hết hạn hiệu lực thực tế hiện tại (`expires_at`) sau khi áp dụng mọi gia hạn hợp lệ đã được ghi audit; không mặc định kết luận hết hạn chỉ vì đã qua 30 ngày tính từ ngày phát hành ban đầu nếu hồ sơ đã được gia hạn hợp lệ.
+6. Chỉ khi thời điểm hiện tại đã đến/vượt `expires_at` và trạng thái hiện tại vẫn là `Waiting` hoặc `Signing`, hệ thống mới được chuyển hồ sơ sang `Expired`.
+7. Các trạng thái terminal (`Completed`, `Rejected`, `Expired`, `Revoked`, `Cancelled`) không được chuyển tiếp hoặc ghi đè bởi tác vụ hết hạn.
+8. Hệ thống ghi nhận sự kiện hết hạn và nguyên nhân.
+9. Trong cùng giao dịch, hệ thống cập nhật `Expired`, vô hiệu lời mời/token liên quan và chặn các lượt chưa hoàn thành.
+10. Chỉ sau khi giao dịch hợp lệ commit thành công, hệ thống xác nhận kết quả, ghi/hoàn tất thông báo cho các bên liên quan theo cơ chế idempotent.
 
 **Hậu điều kiện**
 
@@ -353,20 +352,17 @@ Hồ sơ chỉ rời Draft, Waiting, Signing sang trạng thái kết thúc. `Co
 6. Hệ thống yêu cầu nhập lý do thu hồi.
 7. Người thực hiện xác nhận thao tác.
 8. Hệ thống khóa hoặc kiểm tra lại bản ghi để tránh xung đột.
-9. Hệ thống kiểm tra lại quyền và trạng thái hiện tại.
-10. Hệ thống ghi nhận tác nhân, lý do và thời điểm thu hồi.
-11. Hệ thống chuyển hồ sơ sang Revoked.
-12. Hệ thống bảo toàn tất cả lượt đã Signed.
-13. Hệ thống chặn các lượt chưa hoàn thành.
-14. Hệ thống vô hiệu lời mời và token liên quan.
-15. Hệ thống ghi nối tiếp sự kiện vào lịch sử.
-16. Hệ thống thông báo kết quả cho các bên liên quan.
+9. Hệ thống kiểm tra lại quyền, trạng thái hiện tại, phiên bản và điều kiện cạnh tranh ngay trước khi commit.
+10. Trong cùng transaction, hệ thống chuẩn bị ghi tác nhân, lý do, thời điểm thu hồi; bảo toàn lượt đã `Signed`; chặn lượt chưa hoàn thành; vô hiệu lời mời/token liên quan và ghi nối tiếp sự kiện.
+11. Chỉ khi transaction hợp lệ commit thành công, trạng thái `Revoked` mới có hiệu lực; sau commit hệ thống mới xác nhận thành công và thông báo các bên liên quan đúng một lần.
+12. Nếu transaction rollback hoặc chưa xác định kết quả commit, không thông báo thành công, không hiển thị `Revoked`; phải đối soát trạng thái trước khi thử lại để tránh sự kiện trùng.
 
 **Hậu điều kiện**
 
-- Hồ sơ chuyển Revoked.
+- Chỉ sau commit thành công, hồ sơ mới được xem là `Revoked`.
 - Lượt đã ký được giữ nguyên; các lượt còn lại bị chặn.
-- Người liên quan được thông báo.
+- Người liên quan được thông báo sau commit.
+- Nếu rollback hoặc kết quả commit chưa xác định, không xác nhận thành công/`Revoked` trước khi đối soát.
 - Hồ sơ Completed không bị sửa hoặc xóa.
 
 ### 7.4. Hủy hồ sơ nháp
@@ -925,12 +921,13 @@ Trước khi nghiệm thu chức năng, nhiệm vụ triển khai cần có:
 | v0.5 | 25/12/2026 | Nguyễn Quốc Tuấn | Cập nhật theo feedback review và baseline PMP-56 v0.5: thời hạn 7/30 ngày, OTP, Revoke Draft/Sent, bỏ ACT-05 và Revoke Completed, ký tuần tự, ma trận quyền DEC-08, xử lý đồng thời DEC-09, phương thức ký ảnh OTP, chứng cứ và RTM | Bản nháp nội bộ |
 | v0.6 | 25/12/2026 | Nguyễn Quốc Tuấn | Sửa RTM và danh mục SEC; làm rõ Revoke khi Signing; bắt buộc lý do từ chối; bổ sung gia hạn, AC-05-40 đến AC-05-44; bổ sung sơ đồ và ánh xạ trạng thái | Bản cập nhật sau feedback review |
 | v0.7 | 31/12/2026 | Nguyễn Quốc Tuấn | Đối chiếu lại PMP-56 hiện hành trên main; tách hủy Draft sang Cancelled khỏi Revoke Waiting/Signing sang Revoked; đồng bộ quyền, thời hạn, OTP, xử lý đồng thời, RTM và sơ đồ theo baseline hiện hành và feedback reviewer | Draft for Review |
+| v0.8 | 01/01/2027 | Nguyễn Quốc Tuấn | Hoàn thiện final review: Completed chỉ sau khi đủ lượt bắt buộc, lưu file kết quả và toàn bộ chứng cứ; Expired dựa trên `expires_at` thực tế sau gia hạn và chỉ từ Waiting/Signing; làm rõ điều kiện Reject nội bộ/bên ngoài; Revoke chỉ có hiệu lực sau commit thành công; đồng bộ hai sơ đồ | Draft for Review |
 
 ---
 
 ## Kết luận
 
-Phiên bản v0.7 cập nhật đặc tả SIG-UR-05 theo PMP-56 hiện hành trên `main`, phân biệt hủy Draft với Revoke Waiting/Signing theo DEC-06 và giữ rõ ranh giới giữa thống nhất nội bộ, phê duyệt chính thức và kiểm chứng kỹ thuật.
+Phiên bản v0.8 hoàn thiện bốn điểm final review của SIG-UR-05 theo PMP-56 v0.6 hiện hành trên `main`, giữ nguyên các nội dung đã đạt ở v0.7 và không khẳng định chức năng đã triển khai hoặc kiểm thử runtime.
 
 Các thay đổi trọng yếu gồm:
 
@@ -946,4 +943,4 @@ Các thay đổi trọng yếu gồm:
 - Ghi nối tiếp bộ chứng cứ, không tuyên bố ký ảnh OTP là chữ ký số.
 - Phân biệt baseline PoC với xác nhận pháp lý và kiểm chứng kỹ thuật.
 
-Tài liệu này đủ làm bản đặc tả cập nhật để reviewer kiểm tra lại. Việc chấp thuận tài liệu không đồng nghĩa chức năng đã được triển khai hoặc kiểm thử thành công trên Odoo.
+Tài liệu v0.8 được cập nhật theo bốn điểm final review để reviewer kiểm tra lại. Việc chấp thuận tài liệu không đồng nghĩa chức năng đã được triển khai hoặc kiểm thử thành công trên Odoo. Việc chấp thuận tài liệu không đồng nghĩa chức năng đã được triển khai hoặc kiểm thử thành công trên Odoo.
