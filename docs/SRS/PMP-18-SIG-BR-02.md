@@ -169,17 +169,18 @@ flowchart TD
 |---|---|---|---|
 | **SIG-G0-BRR-07** | Chỉ phát hành lời mời khi hồ sơ đủ dữ liệu bắt buộc, phát hành đúng quyền (Requester/Manager) và đã cấu hình kênh xác minh. | REQ MF-02; DEC-02, 08 | Thiếu dữ liệu bắt buộc hoặc không đúng quyền thì hệ thống không phát hành lời mời, hồ sơ giữ nguyên trạng thái Nháp. |
 | **SIG-G0-BRR-08** | Lời mời ký phải có thời hạn hiệu lực (mặc định 7 ngày), không được vượt quá thời hạn chung của hồ sơ (30 ngày). | REQ MF-02, CORE-02; DEC-04 | Lời mời quá 7 ngày bị chặn truy cập. **Các tham số 5 phút / 60s của OTP không áp dụng cho thời hạn lời mời**. |
-| **SIG-G0-BRR-09** | Người bên ngoài có URL lời mời không thể thực hiện thao tác nếu chưa vượt qua bước xác minh danh tính theo DEC-02. | REQ AC-02; DEC-01, DEC-02 | Người dùng mở URL nhưng không xác minh được OTP thì không được xem tài liệu hay thực hiện quyết định. **Thiết kế chi tiết số lần OTP riêng khi xem và khi ký chưa chốt**. |
-| **SIG-G0-BRR-10** | Xác minh OTP có thời hạn 5 phút, tối đa 5 lần nhập sai và gửi lại cách tối thiểu 60 giây. | REQ MF-02; DEC-02 | Nhập sai lần thứ 5 thì mã OTP bị hủy. **Chính sách khóa/reset tài khoản/phiên sau khi sai 5 lần giữ Pending**. |
+| **SIG-G0-BRR-09** | Người bên ngoài có URL lời mời không thể thực hiện thao tác nếu chưa vượt qua bước xác minh danh tính theo DEC-02. | REQ AC-02; DEC-02, DEC-08 | Người dùng mở URL nhưng không xác minh được OTP thì không được xem tài liệu hay thực hiện quyết định. **Thiết kế chi tiết số lần OTP riêng khi xem và khi ký chưa chốt**. |
+| **SIG-G0-BRR-10** | Xác minh OTP có thời hạn 5 phút, tối đa 5 lần nhập sai và gửi lại cách tối thiểu 60 giây. | REQ MF-02; DEC-02, DEC-04 | Nhập sai lần thứ 5 thì mã OTP bị hủy. **Chính sách khóa/reset tài khoản/phiên sau khi sai 5 lần giữ Pending**. |
 | **SIG-G0-BRR-11** | Token hết hạn, đã sử dụng hoặc bị vô hiệu không thể dùng để ký lại. Mọi secret (OTP, Token) tuyệt đối không ghi vào log. | REQ CORE-02; DEC-04, DEC-05 | Sử dụng lại token cũ bị máy chủ từ chối. Log hệ thống không chứa mã OTP hay secret token. |
 | **SIG-G0-BRR-12** | Cấp lại lời mời phải do người có quyền thực hiện, giữ nguyên lượt ký và vô hiệu hóa ngay token cũ. | REQ MF-02, CORE-02; DEC-05 | Cấp lại lời mời tạo token mới, token cũ bị chặn lập tức. **Giới hạn số lần resend lời mời & xác nhận thông tin liên hệ giữ Pending**. |
-| **SIG-G0-BRR-13** | Chỉ người ký được phân công, đúng lượt tuần tự và đủ mức xác minh mới được thực hiện quyết định Đồng ý hoặc Từ chối. | REQ mục 5, MF-03; DEC-02, DEC-03 | Người chưa đến lượt (lượt trước chưa Signed) hoặc chưa xác minh không thể bấm Đồng ý hay Từ chối. |
-| **SIG-G0-BRR-14** | Quyết định ký/từ chối phải gắn cố định với danh tính người ký, vị trí lượt ký và phiên bản/checksum tài liệu tại thời điểm phát hành. | REQ MF-03, CORE-03; DEC-01, DEC-02, DEC-05 | Thay đổi checksum tài liệu khiến mọi thao tác ký trên phiên bản cũ bị máy chủ từ chối. |
+| **SIG-G0-BRR-13** | Chỉ người ký được phân công, đúng lượt tuần tự và đủ mức xác minh mới được thực hiện quyết định Đồng ý hoặc Từ chối. | REQ mục 5, MF-03; DEC-02, DEC-03, DEC-06 | Người chưa đến lượt (lượt trước chưa Signed) hoặc chưa xác minh không thể bấm Đồng ý hay Từ chối. |
+| **SIG-G0-BRR-14** | Quyết định ký/từ chối phải gắn cố định với danh tính người ký, vị trí lượt ký và phiên bản/checksum tài liệu tại thời điểm phát hành. | REQ MF-03, CORE-03; DEC-01, DEC-02 | Thay đổi checksum tài liệu khiến mọi thao tác ký trên phiên bản cũ bị máy chủ từ chối. |
 | **SIG-G0-BRR-15** | Không cho ghi nhận Đồng ý/ký khi thiếu trường bắt buộc hoặc checksum tài liệu thay đổi. | REQ MF-03, CORE-03; DEC-01, DEC-05 | Thiếu trường bắt buộc hoặc checksum không khớp phiên bản đã phát hành thì máy chủ chặn ghi nhận quyết định ký. |
 | **SIG-G0-BRR-16** | Gửi lặp lại cùng một quyết định không tạo ra lượt ký trùng hay hiệu ứng phụ. | REQ AC-03, CORE-03; DEC-09 | Gửi 2 lần cùng một request ký chỉ ghi nhận 1 kết quả Signed duy nhất (Idempotency). |
-| **SIG-G0-BRR-17** | Khi chưa xác định được kết quả giao dịch (mất kết nối), hệ thống phải giữ trạng thái chờ đối soát, không báo thành công giả. | REQ MF-03, mục 7; DEC-09, DEC-10 | Khi mất mạng và chưa xác định được kết quả, không báo Signed hoặc mở lượt kế tiếp trước khi xác nhận kết quả. |
+| **SIG-G0-BRR-17** | Khi chưa xác định được kết quả giao dịch (mất kết nối), hệ thống phải giữ trạng thái chờ đối soát, không báo thành công giả. | REQ MF-03, mục 7; DEC-09, DEC-11 | Khi mất mạng và chưa xác định được kết quả, không báo Signed hoặc mở lượt kế tiếp trước khi xác nhận kết quả. |
 | **SIG-G0-BRR-18** | Giao diện hiển thị rõ phương thức "Ký ảnh xác thực OTP" và kênh xác minh, tuyệt đối không mạo danh chữ ký số. | REQ mục 5, 9; DEC-01, DEC-10 | Màn hình ký và bản xuất chứng cứ ghi rõ "Ký ảnh xác thực OTP", không chứa từ ngữ "Chữ ký số PKI". |
 | **SIG-G0-BRR-30** | Mọi quyền truy cập và thao tác phải được kiểm tra phía máy chủ (Server-side ACL / Record rules), không phụ thuộc ẩn nút giao diện. | REQ mục 3, 8; DEC-08 | Gọi API/RPC trực tiếp khi không đủ quyền sẽ bị máy chủ từ chối ngay lập tức. |
+| **SIG-G0-BRR-31** | Hành động nhạy cảm phải truy vết được người thao tác, thời điểm, trạng thái trước/sau và lý do. | REQ mục 8; DEC-07 | Có thể xác định ai thực hiện, thực hiện khi nào, trạng thái thay đổi ra sao và lý do nếu có. |
 | **SIG-G0-BRR-33** | Không hiển thị giá trị secret của token hoặc OTP trong log, giao diện hay bản xuất dữ liệu; không tiết lộ token thô ngoài luồng truy cập được phép; môi trường vận hành bắt buộc dùng HTTPS/TLS. | REQ mục 8; DEC-08, DEC-10 | Rà soát bản xuất dữ liệu và HTTP response không chứa secret. |
 | **SIG-G0-BRR-34** | Không tuyên bố xem duyệt hay ảnh chữ ký OTP là chữ ký số có chứng thư pháp lý khi chưa có căn cứ. | REQ mục 9, 11; DEC-01, DEC-10 | Tài liệu và giao diện tuân thủ đúng ranh giới pháp lý của PoC. |
 
@@ -218,9 +219,10 @@ flowchart TD
 | **SIG-BR-02** | BRR-14 | DEC-01, 02, 05 | SIG-UR-03 (PMP-35) | SIG-FR-03 | SIG-MF-03 | CORE-03 | SIG-AC-03 | EX-06 |
 | **SIG-BR-02** | BRR-15 | DEC-01, 05 | SIG-UR-03 (PMP-35) | SIG-FR-03 | SIG-MF-03 | CORE-03 | SIG-AC-03 | EX-06 |
 | **SIG-BR-02** | BRR-16 | DEC-09 | SIG-UR-03 (PMP-35) | SIG-FR-03 | SIG-MF-03 | CORE-03 | SIG-AC-03 | EX-07, EX-09 |
-| **SIG-BR-02** | BRR-17 | DEC-10 | SIG-UR-03 (PMP-35) | SIG-FR-03 | SIG-MF-03 | CORE-03 | SIG-AC-03 | EX-08 |
+| **SIG-BR-02** | BRR-17 | DEC-09, 11 | SIG-UR-03 (PMP-35) | SIG-FR-03 | SIG-MF-03 | CORE-03 | SIG-AC-03 | EX-08 |
 | **SIG-BR-02** | BRR-18 | DEC-01, 10 | SIG-UR-03 (PMP-35; bản được cung cấp v0.9, PR cần kiểm tra) | SIG-FR-03 | SIG-MF-03 | CORE-03 | SIG-AC-03 | — |
 | **SIG-BR-02** | BRR-30 | DEC-08 | SIG-UR-02 (PMP-23/PMP-34), SIG-UR-03 (PMP-35) | SIG-FR-02, 03 | SIG-MF-02, 03 | CORE-02, 03 | SIG-AC-02, 03 | — |
+| **SIG-BR-02** | BRR-31 | DEC-07 | SIG-UR-02 (PMP-23/PMP-34) | SIG-FR-02 | SIG-MF-02 | CORE-02 | SIG-AC-02 | — |
 | **SIG-BR-02** | BRR-33 | DEC-08, 10 | SIG-UR-02 (PMP-23/PMP-34), SIG-UR-03 (PMP-35) | SIG-FR-02, 03 | SIG-MF-02, 03 | CORE-02, 03 | SIG-AC-02, 03 | — |
 | **SIG-BR-02** | BRR-34 | DEC-01, 10 | SIG-UR-02 (PMP-23/PMP-34), SIG-UR-03 (PMP-35) | SIG-FR-02, 03 | SIG-MF-02, 03 | CORE-02, 03 | SIG-AC-02, 03 | — |
 
@@ -255,7 +257,7 @@ flowchart TD
 | Nguồn tài liệu | Phiên bản / PR đối chiếu | Phần nội dung sử dụng cho PMP-18 |
 |---|---|---|
 | `Odoo/Sign/REQUIREMENTS.md` | Bản gốc | Mục 3–6, 8, 9, 12: Yêu cầu chung về lời mời, xác minh, phân quyền và chứng cứ |
-| **PMP-56** | **v0.7 (baseline hiện hành trên main; nhóm thống nhất ngày 29/12/2026)** | Baseline chính sách: DEC-01 đến DEC-10; Business Rules Register SIG-G0-BRR-07 đến 18, 25 (tham chiếu chéo), 30, 33, 34 |
+| **PMP-56** | **v0.7 (baseline hiện hành trên main; nhóm thống nhất ngày 29/12/2026)** | Baseline chính sách: DEC-01 đến DEC-11; Business Rules Register SIG-G0-BRR-07 đến 18, 25 (tham chiếu chéo), 30, 31, 33, 34 |
 | **PMP-34** | **v0.4 (PR #21)** | Đặc tả hành vi hệ thống chi tiết cho SIG-UR-02 / SIG-MF-02: phát hành lời mời, xác minh và ngoại lệ |
 | **PMP-23** | **v0.3 (31/12/2026; PR #51)** | User stories và Acceptance Criteria cấp SIG-UR-02; PMP-23 dẫn chiếu PMP-34, không thay thế đặc tả hệ thống chi tiết |
 | **PMP-35** | **v0.9 được cung cấp; PR chưa kiểm chứng** | SIG-UR-03: Luồng xem tài liệu, thực hiện quyết định ký/từ chối và xử lý giao dịch MF-03 |
