@@ -207,9 +207,9 @@ PoC chỉ hỗ trợ tuyến ký tuần tự theo DEC-03. Không sử dụng nh�
 |---|---|---|---|
 | Draft | Phát hành | Hồ sơ hợp lệ | Waiting |
 | Waiting | Ghi nhận chữ ký hợp lệ đầu tiên | Người ký đúng lượt, đã xác minh | Signing |
-| Signing | Ký thành công | Lượt hợp lệ, đủ xác minh | Signing hoặc Completed |
+| Signing | Ký thành công | Lượt hợp lệ, đủ xác minh; chỉ khi tất cả lượt bắt buộc đã ký, file kết quả mới được lưu thành công và bộ chứng cứ liên kết đầy đủ | Signing hoặc Completed |
 | Waiting/Signing | Từ chối | Người ký đúng lượt | Rejected |
-| Waiting/Signing | Hết hạn hồ sơ | Đã vượt thời hạn 30 ngày | Expired |
+| Waiting/Signing | Hết hạn hồ sơ | Đã đến/vượt thời điểm hết hạn hiệu lực thực tế hiện tại (`expires_at`), sau khi áp dụng gia hạn hợp lệ; chỉ kiểm tra khi hồ sơ còn Waiting/Signing | Expired |
 | Draft | Hủy nháp | Requester sở hữu hoặc Manager được phân quyền, có lý do | Cancelled |
 | Waiting/Signing | Thu hồi | Requester sở hữu hoặc Manager được phân quyền, có lý do, chưa Completed | Revoked |
 | Completed | Yêu cầu Revoke | Không hợp lệ | Giữ nguyên Completed |
@@ -224,11 +224,11 @@ stateDiagram-v2
     [*] --> Draft
     Draft --> Waiting: Phát hành
     Waiting --> Signing: Ghi nhận chữ ký hợp lệ đầu tiên
-    Signing --> Completed: Đủ lượt bắt buộc
+    Signing --> Completed: Đủ lượt bắt buộc + lưu file kết quả + lưu đủ chứng cứ
     Waiting --> Rejected: Từ chối
     Signing --> Rejected: Từ chối
-    Waiting --> Expired: Quá hạn hồ sơ
-    Signing --> Expired: Quá hạn hồ sơ
+    Waiting --> Expired: Đến hạn hiệu lực thực tế
+    Signing --> Expired: Đến hạn hiệu lực thực tế
     Draft --> Cancelled: Hủy nháp
     Waiting --> Revoked: Thu hồi
     Signing --> Revoked: Thu hồi
@@ -238,7 +238,7 @@ stateDiagram-v2
     Revoked --> [*]
 ```
 
-Hồ sơ chỉ rời Draft, Waiting, Signing sang trạng thái kết thúc; Completed, Rejected, Expired, Revoked và Cancelled không chuyển tiếp.
+Hồ sơ chỉ rời Draft, Waiting, Signing sang trạng thái kết thúc. `Completed` chỉ được ghi khi đủ lượt bắt buộc, file kết quả và bộ chứng cứ đã lưu thành công; nếu thiếu file/chứng cứ hoặc lưu thất bại, giữ `Signing`, không mở thêm lượt và không yêu cầu ký lại. `Expired` chỉ áp dụng cho `Waiting`/`Signing` khi đến hạn hiệu lực thực tế sau gia hạn hợp lệ. `Completed`, `Rejected`, `Expired`, `Revoked` và `Cancelled` không chuyển tiếp.
 
 ### 5.5. Chuẩn hóa tên trạng thái
 
@@ -278,7 +278,7 @@ Hồ sơ chỉ rời Draft, Waiting, Signing sang trạng thái kết thúc; Com
 **Tiền điều kiện**
 
 - Hồ sơ ở trạng thái Waiting hoặc Signing.
-- Người ký đã xác minh theo chính sách.
+- Người ký đáp ứng điều kiện xác minh theo DEC-02: nội bộ đăng nhập Odoo, có quyền, đúng lượt/phiên bản và không cần OTP bổ sung khi Từ chối; bên ngoài có lời mời hợp lệ và OTP còn hiệu lực.
 - Người ký đang ở đúng lượt Ready.
 - Token và lời mời còn hiệu lực.
 - Hồ sơ chưa Completed, Expired hoặc Revoked.
@@ -320,8 +320,8 @@ Hồ sơ chỉ rời Draft, Waiting, Signing sang trạng thái kết thúc; Com
 2. System phân biệt thời hạn lời mời 7 ngày với thời hạn hồ sơ 30 ngày.
 3. Nếu chỉ lời mời hết hạn, hệ thống chặn token/lời mời đó; hồ sơ vẫn ở trạng thái hiện tại nếu chưa đến hạn hồ sơ.
 4. Nếu hồ sơ chưa hết hạn, việc hết hạn lời mời không tự động làm hồ sơ chuyển Expired.
-5. Nếu hồ sơ vượt thời hạn 30 ngày, hệ thống kiểm tra lại trạng thái hồ sơ.
-6. Hệ thống kiểm tra hồ sơ chưa Completed, Rejected hoặc Revoked.
+5. Nếu thời điểm hiện tại đã đến/vượt hạn hiệu lực thực tế hiện tại của hồ sơ (bao gồm hạn mới sau gia hạn hợp lệ), hệ thống kiểm tra lại trạng thái hồ sơ.
+6. Hệ thống chỉ cho chuyển `Waiting` hoặc `Signing` sang `Expired`; các trạng thái `Completed`, `Rejected`, `Revoked`, `Cancelled` không bị đổi.
 7. Hệ thống ghi nhận sự kiện hết hạn.
 8. Hệ thống cập nhật trạng thái Expired nếu điều kiện hợp lệ.
 9. Hệ thống vô hiệu các token và lời mời liên quan.
@@ -795,7 +795,7 @@ Các tiêu chí dưới đây là nội dung chấp nhận nghiệp vụ cho UR-
 | AC-05-27 | Khi Revoke, các lượt chưa hoàn thành bị chặn và không thể tiếp tục ký. |
 | AC-05-28 | Token và lời mời liên quan bị vô hiệu theo chính sách. |
 | AC-05-29 | Hệ thống ghi nhận tác nhân, lý do và thời điểm Revoke. |
-| AC-05-30 | Revoke hợp lệ có hiệu lực ngay khi người có quyền xác nhận. |
+| AC-05-30 | Revoke chỉ có hiệu lực sau khi giao dịch hợp lệ đã commit thành công; trước commit không thông báo thành công hoặc hiển thị trạng thái Revoked. |
 | AC-05-31 | Hồ sơ Completed không được sửa hoặc xóa; thay đổi phải tạo hồ sơ mới. |
 
 ### 16.5. Token, phiên bản và quyền
