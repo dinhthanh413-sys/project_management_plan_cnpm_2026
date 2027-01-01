@@ -13,7 +13,7 @@
 | Pull Request | PR #35 |
 | Tài liệu yêu cầu | `REQUIREMENTS.md` |
 | Tài liệu đối chiếu | PMP-35 – SIG-UR-03 |
-| Baseline chính sách | PMP-56 v0.5 |
+| Baseline chính sách | PMP-56 hiện hành trên `main` (DEC-01–DEC-13) |
 | Business Requirement | SIG-BR-02 |
 | Functional Requirement | SIG-FR-03 |
 | Main Flow | SIG-MF-03 |
@@ -32,7 +32,7 @@ Các mục tiêu cụ thể:
 - Làm rõ điều kiện xác minh danh tính và quyền thực hiện quyết định.
 - Đối chiếu quy tắc Đồng ý, Từ chối và xử lý các request gửi lặp hoặc đồng thời.
 - Làm rõ tính duy nhất của quyết định trong một lượt ký.
-- Đối chiếu chính sách ký, xác thực và giới hạn pháp lý theo PMP-56 v0.5.
+- Đối chiếu chính sách ký, xác thực và giới hạn pháp lý theo PMP-56 hiện hành trên `main`.
 - Xây dựng ma trận kiểm thử để phục vụ xác minh kỹ thuật ở các bước tiếp theo.
 
 Báo cáo tập trung vào việc nghiệm thu nội dung đặc tả và mức độ đầy đủ của truy vết yêu cầu. Báo cáo không thay thế bằng chứng triển khai, kiểm thử tích hợp hoặc kiểm thử vận hành thực tế.
@@ -50,7 +50,7 @@ Báo cáo tập trung vào việc nghiệm thu nội dung đặc tả và mức 
 - Ghi nhận trạng thái và kết quả quyết định.
 - Bảo đảm quyết định của một phiên bản không tự động chuyển sang phiên bản tài liệu mới.
 - Đối chiếu quyền của các vai trò Requester, Signer, Manager và Administrator.
-- Đối chiếu phương thức ký PoC theo baseline PMP-56 v0.5.
+- Đối chiếu phương thức ký PoC theo baseline PMP-56 hiện hành trên `main`.
 
 ### 3.2. Ngoài phạm vi
 
@@ -70,7 +70,7 @@ Báo cáo tập trung vào việc nghiệm thu nội dung đặc tả và mức 
 |---|---|
 | `REQUIREMENTS.md` | Nguồn yêu cầu nghiệp vụ và yêu cầu chức năng |
 | PMP-35 – SIG-UR-03 | Đặc tả chi tiết Story UR-03, quy tắc xử lý và Acceptance Criteria |
-| PMP-56 v0.5 | Baseline chính sách và các quyết định của PoC |
+| PMP-56 hiện hành trên `main` (DEC-01–DEC-13) | Baseline chính sách và các quyết định của PoC |
 | PMP-37 – SIG-UR-05 | Đối chiếu các tình huống Từ chối, Hết hạn và Thu hồi có liên quan |
 | Tài liệu Odoo 19 Community | Đối chiếu nền tảng kỹ thuật |
 | Tài liệu khảo sát OCA `sign_oca` | Tham khảo khả năng và giới hạn của module có sẵn |
@@ -79,7 +79,7 @@ Báo cáo tập trung vào việc nghiệm thu nội dung đặc tả và mức 
 
 - Yêu cầu gốc được truy vết theo mã BR, FR, MF, AC và RQ tương ứng.
 - Các AC phân rã trong PMP-35 được sử dụng để làm rõ cách kiểm tra yêu cầu, không thay thế mã yêu cầu gốc.
-- PMP-56 v0.5 được sử dụng làm baseline chính sách PoC.
+- PMP-56 hiện hành trên `main` được sử dụng làm baseline chính sách PoC.
 - Nội dung đã thống nhất về chính sách không đồng nghĩa với việc chức năng đã được triển khai hoặc kiểm thử thành công.
 - Kết quả kiểm thử chỉ được đánh dấu đạt khi có bằng chứng chạy thực tế.
 - Nội dung chưa có bằng chứng phải giữ trạng thái Chưa kiểm thử hoặc Chưa kiểm chứng.
@@ -162,7 +162,9 @@ Chuỗi truy vết: SIG-AC-03 (tiêu chí nguồn) → SIG-BRR-03-07 (quy tắc 
 ### 7.1. Quy tắc người ký và quyền quyết định
 
 - Người thực hiện quyết định phải đúng người ký được giao.
-- Người ký phải đáp ứng điều kiện xác thực và quyền thực hiện.
+- Người ký phải đáp ứng điều kiện xác thực và quyền thực hiện theo DEC-02.
+- Người ký nội bộ phải đăng nhập Odoo, có quyền, đúng lượt và phiên bản; khi Đồng ý/ký ảnh vẫn phải xác minh OTP thành công. Không yêu cầu OTP bổ sung khi Từ chối.
+- Người ký bên ngoài phải có lời mời hợp lệ; khi Đồng ý hoặc Từ chối phải có kết quả xác minh OTP còn hiệu lực, gắn đúng người, hồ sơ, phiên bản và lượt.
 - Người ký chỉ được quyết định khi đến lượt trong luồng ký tuần tự.
 - Không cho phép bất kỳ ai, kể cả Administrator, quyết định thay người ký.
 
@@ -207,7 +209,7 @@ Idempotency Key không thay thế quy tắc duy nhất của quyết định. Kh
 - Kết quả AI không thay thế quyết định của người ký.
 - Không tự động coi kết quả AI là bằng chứng xác thực danh tính.
 - Không tự động chuyển kết quả AI thành quyết định Đồng ý hoặc Từ chối.
-- Các chính sách AI phải tuân theo baseline PMP-56 v0.5 và trạng thái kiểm chứng riêng.
+- Các chính sách AI phải tuân theo baseline PMP-56 hiện hành trên `main` và trạng thái kiểm chứng riêng.
 
 ## 8. Ma trận kiểm thử
 
@@ -241,6 +243,10 @@ Các trường hợp dưới đây là ma trận kiểm thử dự kiến để 
 | TC-24-22 | Đồng ý khi thiếu trường bắt buộc | Chặn ký và chỉ rõ trường thiếu | Chưa kiểm thử |
 | TC-24-23 | Checksum thay đổi trước khi ký | Chặn ký, ghi nhật ký | Chưa kiểm thử |
 | TC-24-24 | Token hết hạn hoặc đã dùng | Máy chủ từ chối, không tạo quyết định | Chưa kiểm thử |
+| TC-24-25 | Người ký nội bộ chưa xác minh OTP nhưng chọn Đồng ý/ký ảnh | Chặn quyết định; không ghi nhận chữ ký | Chưa kiểm thử |
+| TC-24-26 | Người ký nội bộ đăng nhập Odoo, có quyền và đúng lượt/phiên bản, OTP hợp lệ rồi Đồng ý | Cho phép ghi nhận đúng một quyết định cho đúng lượt và phiên bản | Chưa kiểm thử |
+| TC-24-27 | Người ký nội bộ OTP hết hạn hoặc đã sử dụng trước khi Đồng ý/ký ảnh | Yêu cầu xác minh lại; không ghi nhận quyết định | Chưa kiểm thử |
+| TC-24-28 | Người ký nội bộ Từ chối khi đã đăng nhập Odoo, có quyền và đúng lượt/phiên bản | Cho phép Từ chối không cần OTP bổ sung; bắt buộc lý do và kết thúc hồ sơ ở Rejected | Chưa kiểm thử |
 
 ### 8.2. Đối chiếu các trường hợp Idempotency
 
@@ -272,7 +278,7 @@ Các trường hợp dưới đây là ma trận kiểm thử dự kiến để 
 - Module native `sign` của Odoo Community không được xem là chức năng sẵn có đã đáp ứng đầy đủ yêu cầu của dự án.
 - OCA `sign_oca` chỉ dùng để khảo sát, không được chọn làm dependency baseline (DEC-11).
 - Việc khảo sát module có sẵn không đồng nghĩa với việc kiến trúc cuối cùng sử dụng module đó.
-- Theo baseline PMP-56 v0.5, phương thức ký trong phạm vi PoC là chữ ký dạng hình ảnh kết hợp xác thực OTP qua SMS hoặc Email, áp dụng theo luồng ký tuần tự. Phương thức này không được xem là chữ ký số và báo cáo không khẳng định giá trị pháp lý của chữ ký khi chưa có căn cứ xác nhận tương ứng.
+- Theo baseline PMP-56 hiện hành trên `main`, phương thức ký trong phạm vi PoC là chữ ký dạng hình ảnh kết hợp xác thực OTP qua SMS hoặc Email, áp dụng theo luồng ký tuần tự. Phương thức này không được xem là chữ ký số và báo cáo không khẳng định giá trị pháp lý của chữ ký khi chưa có căn cứ xác nhận tương ứng.
 
 ### 9.3. Đối soát yêu cầu và khả năng kiểm chứng
 
@@ -308,18 +314,18 @@ Các quyết định được phân loại theo trạng thái chính sách của
 | Mã DEC | Nội dung quyết định | Trạng thái chính sách | Trạng thái kiểm chứng |
 |---|---|---|---|
 | DEC-01 | Phương thức PoC: ký ảnh kết hợp xác thực OTP SMS/Email, ký tuần tự | Adopted for PoC | Chưa xác nhận triển khai và kiểm thử đầy đủ |
-| DEC-02 | Người nội bộ đăng nhập Odoo và được kiểm tra quyền; người ngoài dùng lời mời kết hợp OTP (5 phút, tối đa 5 lần sai, gửi lại sau 60 giây) | Adopted for PoC | Chưa xác nhận triển khai và kiểm thử đầy đủ |
+| DEC-02 | Người nội bộ đăng nhập Odoo, có quyền và đúng lượt/phiên bản; khi Đồng ý/ký ảnh phải xác minh OTP thành công. Người ngoài cần lời mời hợp lệ và OTP còn hiệu lực. Khi Từ chối: nội bộ không cần OTP bổ sung; bên ngoài cần lời mời hợp lệ và OTP còn hiệu lực. | Adopted for PoC | Chưa xác nhận triển khai và kiểm thử đầy đủ |
 | DEC-03 | Áp dụng luồng ký tuần tự | Adopted for PoC | Chưa xác nhận triển khai và kiểm thử đầy đủ |
 | DEC-04 | Lời mời 7 ngày, hồ sơ ký 30 ngày từ khi phát hành | Adopted for PoC | Chưa kiểm chứng |
 | DEC-05 | Cấp token mới làm token cũ mất hiệu lực; tài liệu đổi thì tạo phiên bản/hồ sơ mới | Adopted for PoC | Chưa kiểm chứng |
-| DEC-06 | Thu hồi hồ sơ chưa hoàn tất theo quyền, bắt buộc lý do | Adopted for PoC | Chưa kiểm chứng |
+| DEC-06 | Người ký đúng lượt có thể Từ chối, bắt buộc lý do; hồ sơ chuyển `Rejected`, kết thúc luồng và chặn các lượt còn lại, bảo toàn lịch sử. Revoke do Requester sở hữu/Manager được phân quyền, chỉ khi chưa hoàn tất và có lý do. | Adopted for PoC | Chưa kiểm chứng |
 | DEC-07 | Bộ chứng cứ ghi nối tiếp; lưu trữ pháp lý dài hạn ngoài PoC | Adopted for PoC | Chưa kiểm chứng |
 | DEC-08 | Bốn vai trò Requester, Signer, Manager, Administrator; không cho phép bất kỳ ai, kể cả Administrator, quyết định thay người ký | Adopted for PoC | Chưa kiểm chứng đầy đủ |
 | DEC-09 | Giao dịch hợp lệ commit đầu tiên quyết định trạng thái; transaction, khóa hoặc version check, idempotency | Adopted for PoC | Chưa kiểm chứng |
 | DEC-10 | Không tuyên bố chữ ký số, giá trị pháp lý hay chứng nhận | Adopted for PoC | Không phải xác nhận pháp lý |
 | DEC-11 | OCA `sign_oca` chỉ dùng để khảo sát, không chọn làm dependency baseline; sử dụng kiến trúc custom `erp_sign_student` | Adopted for PoC | Chưa xác nhận triển khai đầy đủ |
-| DEC-12 | Chính sách AI-01 theo PMP-56 v0.5 | Adopted for PoC | Chưa kiểm chứng; huấn luyện model đang No-Go |
-| DEC-13 | Chính sách AI-02/playbook theo PMP-56 v0.5 | Adopted for PoC | Chưa kiểm chứng; huấn luyện model đang No-Go |
+| DEC-12 | Chính sách AI-01 theo PMP-56 hiện hành trên `main` | Adopted for PoC | Chưa kiểm chứng; huấn luyện model đang No-Go |
+| DEC-13 | Chính sách AI-02/playbook theo PMP-56 hiện hành trên `main` | Adopted for PoC | Chưa kiểm chứng; huấn luyện model đang No-Go |
 
 ### 10.3. Nội dung Deferred
 
@@ -338,7 +344,7 @@ Các nội dung Deferred không được xem là điều kiện để kết lu�
 | Làm rõ các AC phân rã về Idempotency | Đã bổ sung |
 | Làm rõ quy tắc phiên bản tài liệu | Đã bổ sung |
 | Làm rõ quy tắc người ký và quyền quyết định | Đã bổ sung |
-| Đối chiếu phương thức ký PoC | Đã đồng bộ PMP-56 v0.5 |
+| Đối chiếu phương thức ký PoC | Đã đồng bộ PMP-56 hiện hành trên `main` |
 | Phân loại các quyết định chính sách | Đã bổ sung |
 | Ma trận kiểm thử | Đã xây dựng |
 | Bằng chứng kiểm thử thực tế | Chưa có đầy đủ |
@@ -353,7 +359,7 @@ Các nội dung Deferred không được xem là điều kiện để kết lu�
 
 ### 11.3. Kết quả chung
 
-Báo cáo đã làm rõ các yêu cầu, quy tắc nghiệp vụ, quan hệ truy vết, các tình huống xử lý request lặp và đồng thời, đồng thời đồng bộ các quyết định chính sách theo PMP-56 v0.5.
+Báo cáo đã làm rõ các yêu cầu, quy tắc nghiệp vụ, quan hệ truy vết, các tình huống xử lý request lặp và đồng thời, đồng thời đồng bộ các quyết định chính sách theo PMP-56 hiện hành trên `main`.
 
 Tuy nhiên, kết quả hiện tại chỉ xác nhận mức độ hoàn thiện của tài liệu và việc đối chiếu chính sách. Chưa đủ cơ sở để xác nhận triển khai kỹ thuật hoặc nghiệm thu kết quả kiểm thử thực tế.
 
@@ -394,6 +400,7 @@ Báo cáo đã làm rõ:
 |---|---|---|---|
 | v0.1 | 23/12/2026 | Nguyễn Quốc Tuấn | Bản báo cáo ban đầu cho PMP-24 – Story UR-03 |
 | v0.2 | 25/12/2026 | Nguyễn Quốc Tuấn | Cập nhật theo feedback review; hoàn thiện truy vết SIG-AC-03 và các AC phân rã; bổ sung các tình huống Idempotency và TC-24-20 đến TC-24-24; đồng bộ baseline PMP-56 v0.5; bổ sung DEC-04 đến DEC-07, DEC-09, DEC-10; phân loại Deferred; cập nhật quy tắc checksum, trường ký bắt buộc và thông tin PR #35 |
+| v0.3 | 01/01/2027 | Nguyễn Quốc Tuấn | Đồng bộ PMP-56 hiện hành trên `main`; làm rõ OTP nội bộ khi Đồng ý/ký ảnh và Từ chối; bổ sung TC-24-25 đến TC-24-28; làm rõ DEC-06 về trạng thái `Rejected`, lý do, chặn lượt còn lại và bảo toàn lịch sử. |
 
 ---
 
