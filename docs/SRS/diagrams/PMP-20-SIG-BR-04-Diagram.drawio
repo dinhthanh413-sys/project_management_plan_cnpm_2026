@@ -40,22 +40,31 @@
         <mxCell id="l0" edge="1" parent="1" source="d" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=classic;labelBackgroundColor=#ffffff;" target="w" value="Phát hành">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="l1" edge="1" parent="1" source="w" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=classic;labelBackgroundColor=#ffffff;" target="s" value="Bắt đầu ký">
+        <mxCell id="l1" edge="1" parent="1" source="w" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=classic;labelBackgroundColor=#ffffff;" target="s" value="Có chữ ký hợp lệ đầu tiên">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="l2" edge="1" parent="1" source="s" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=classic;labelBackgroundColor=#ffffff;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" target="c" value="Đủ DEC-07">
+        <mxCell id="l2" edge="1" parent="1" source="s" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=classic;labelBackgroundColor=#ffffff;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" target="c" value="Đủ mọi điều kiện DEC-07">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
         <mxCell id="l3" edge="1" parent="1" source="d" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=classic;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" target="x" value="Hủy nháp, có lý do">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="l4" edge="1" parent="1" source="g" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=classic;labelBackgroundColor=#ffffff;exitX=0.13;exitY=1;entryX=0.5;entryY=0;" target="r" value="Từ chối">
+        <mxCell id="l4w" edge="1" parent="1" source="w" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=classic;labelBackgroundColor=#ffffff;" target="r" value="Từ chối">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="l5" edge="1" parent="1" source="g" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=classic;labelBackgroundColor=#ffffff;exitX=0.67;exitY=1;entryX=0.5;entryY=0;" target="e" value="Hết hạn">
+        <mxCell id="l4s" edge="1" parent="1" source="s" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=classic;labelBackgroundColor=#ffffff;" target="r" value="Từ chối">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="l6" edge="1" parent="1" source="g" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=classic;labelBackgroundColor=#ffffff;exitX=0.92;exitY=1;entryX=0.5;entryY=0;" target="v" value="Thu hồi">
+        <mxCell id="l5w" edge="1" parent="1" source="w" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=classic;labelBackgroundColor=#ffffff;" target="e" value="Hết hạn hồ sơ">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="l5s" edge="1" parent="1" source="s" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=classic;labelBackgroundColor=#ffffff;" target="e" value="Hết hạn hồ sơ">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="l6w" edge="1" parent="1" source="w" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=classic;labelBackgroundColor=#ffffff;" target="v" value="Thu hồi">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="l6s" edge="1" parent="1" source="s" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=classic;labelBackgroundColor=#ffffff;" target="v" value="Thu hồi">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
       </root>

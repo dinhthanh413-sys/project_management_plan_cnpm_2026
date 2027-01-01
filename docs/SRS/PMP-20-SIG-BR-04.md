@@ -66,7 +66,7 @@ File nguồn sơ đồ: [PMP-20-SIG-BR-04-Diagram.drawio](diagrams/PMP-20-SIG-BR
 stateDiagram-v2
     Draft --> Waiting: Phát hành
     Draft --> Cancelled: Hủy nháp, có lý do
-    Waiting --> Signing: Bắt đầu ký
+    Waiting --> Signing: Có chữ ký hợp lệ đầu tiên
     Signing --> Completed: Đủ mọi điều kiện DEC-07
     Waiting --> Rejected: Signer đúng lượt từ chối
     Signing --> Rejected: Signer đúng lượt từ chối
