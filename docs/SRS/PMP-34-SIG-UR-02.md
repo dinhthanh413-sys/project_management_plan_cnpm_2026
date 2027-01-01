@@ -19,11 +19,11 @@
 | Sprint | Sprint 2 |
 | Deadline | 20/12/2026 |
 | Ngày lập bản nháp | 18/12/2026 |
-| Phiên bản | v0.4 |
-| Ngày cập nhật | 28/12/2026 |
+| Phiên bản | v0.5 |
+| Ngày cập nhật | 01/01/2027 |
 | Trạng thái | Draft |
 | Baseline kỹ thuật | Odoo 19.0 Community |
-| Gate | G0 thiết kế Core — Conditional Go. Implementation — Pending. AI Training — No-Go. |
+| Gate | Sign Core: Go cho phân tích và thiết kế PoC; AI: Conditional Go cho thiết kế và chuẩn bị dữ liệu, No-Go cho huấn luyện khi chưa đủ điều kiện; triển khai nghiệp vụ chính thức chờ xác nhận; Gate G0 chưa Passed. |
 | Phạm vi | Software Requirements |
 
 ---
@@ -75,7 +75,7 @@ SIG-UR-02 được phân tích nhằm kiểm soát các rủi ro trên trước 
 | SRC-01 | Sign/REQUIREMENTS.md | Nguồn yêu cầu chính của phân hệ Sign |
 | SRC-02 | Jira PMP-34 | Phạm vi, sản phẩm bàn giao và điều kiện nghiệm thu |
 | SRC-03 | PMP-33 — SIG-UR-01 | Đầu vào hồ sơ và tuyến ký |
-| SRC-04 | [PMP-56 v0.6, 27/12/2026](https://github.com/dinhthanh413-sys/project_management_plan_cnpm_2026/blob/fd430e1512a3707039ab9a7440146ce12e10b847/docs/SRS/PMP-56-Business-Policy-G0.md) | Quyết định thiết kế PoC và giới hạn triển khai |
+| SRC-04 | [PMP-56 — baseline G0 đã merge PR #20, 30/12/2026](https://github.com/dinhthanh413-sys/project_management_plan_cnpm_2026/blob/9297bb8c1cc4ac29ef986c76f402a6aecf20a759/docs/SRS/PMP-56-Business-Policy-G0.md) | Quyết định phân tích và thiết kế PoC, các đề xuất Pending và giới hạn triển khai |
 | SRC-05 | Odoo 18 — Sign Documentation | Nguồn tham khảo được dẫn trong REQUIREMENTS.md |
 | SRC-06 | CUSTOMIZATION_GUIDE.md | Hướng dẫn triển khai custom cần đối chiếu ở giai đoạn thiết kế |
 
@@ -192,7 +192,7 @@ Người dùng có danh tính hợp lệ vẫn phải được kiểm tra quyề
 | Mã | Tác nhân | Trách nhiệm |
 | --- | --- | --- |
 | ACT-01 | Người khởi tạo | Phát hành lời mời theo quyền được cấp |
-| ACT-02 | Người ký | Truy cập lời mời và thực hiện xác minh |
+| ACT-02 | Người ký | Nội bộ đăng nhập Odoo; bên ngoài truy cập lời mời hợp lệ và xác minh OTP trước khi xem; thực hiện quyết định đúng lượt theo DEC-02/06 |
 | ACT-03 | Quản lý hồ sơ | Theo dõi và xử lý nghiệp vụ theo chính sách |
 | SYS-01 | Hệ thống Odoo Sign | Kiểm tra điều kiện, phát hành lời mời và kiểm soát quyền |
 | EXT-01 | Dịch vụ xác minh hoặc thông báo | Tác nhân hỗ trợ nếu được lựa chọn tại G0 |
@@ -226,7 +226,7 @@ Nội dung trên là diễn giải nghiệp vụ phục vụ PMP-34, cần đố
 
 Người khởi tạo cần phát hành lời mời ký cho các đối tượng đã được xác định trong tuyến ký.
 
-Người ký cần truy cập lời mời và thực hiện xác minh danh tính để được xem tài liệu và thực hiện thao tác phù hợp với quyền và lượt ký.
+Người ký nội bộ đăng nhập Odoo, có quyền trên hồ sơ, đúng lượt và phiên bản để xem; người ký bên ngoài sử dụng lời mời còn hiệu lực và xác minh OTP trước khi xem. Quyết định ký hoặc từ chối phải tuân theo DEC-02/06 và điều kiện tại mục 10.8.
 
 ### 7.3. Giá trị nghiệp vụ
 
@@ -262,18 +262,18 @@ Các mã này được tạo để phân rã và truy vết yêu cầu, không t
 | --- | --- | --- | --- |
 | SIG-BRR-02-01 | Chỉ người có quyền mới được phát hành lời mời ký. | SRC-01, mục 3 và 6 | Specified |
 | SIG-BRR-02-02 | Hồ sơ phải hoàn chỉnh và phương thức xác minh đã được cấu hình trước khi phát hành. | SRC-01, mục 6 | Specified |
-| SIG-BRR-02-03 | Lời mời phải gắn với hồ sơ, phiên bản tài liệu và người ký tương ứng. | SRC-01, mục 4, 5 và 12 | Derived |
+| SIG-BRR-02-03 | Lời mời phải gắn đúng hồ sơ, phiên bản tài liệu, người ký và lượt ký. | SRC-01, mục 4, 5 và 12; DEC-02/05 | Derived |
 | SIG-BRR-02-04 | Hồ sơ được chuyển sang trạng thái chờ ký trong quy trình phát hành. | SRC-01, mục 6 | Specified |
 | SIG-BRR-02-05 | Lời mời hoặc liên kết phải có thời hạn hiệu lực. | SRC-01, mục 6 và 12 | Specified |
 | SIG-BRR-02-06 | Người ký phải được xác minh theo phương thức đã được xác nhận. | SRC-01, mục 6 và 12 | Specified |
-| SIG-BRR-02-07 | Việc biết URL hồ sơ không đủ để thực hiện ký trái danh tính. | SRC-01, SIG-AC-02 | Specified |
-| SIG-BRR-02-08 | Khi xác minh danh tính thất bại, hệ thống không được cấp quyền ký dựa trên lần xác minh đó. Việc thử lại phải tuân thủ giới hạn số lần sai theo DEC-02 (mục 17). Thời gian khóa cần xác nhận riêng. | SRC-01, mục 6, SIG-MF-02 | Specified |
-| SIG-BRR-02-09 | Lời mời hết hạn không được sử dụng để ký. Hiệu lực lời mời phải được kiểm tra tại máy chủ trước khi cấp quyền ký và khi thực hiện thao tác ký. Việc cấp lại phải tuân thủ quyền và điều kiện tại DEC-04/05/08. | SRC-01, mục 12, SIG-RQ-CORE-02 | Specified |
+| SIG-BRR-02-07 | Biết URL hoặc token không đủ để được cấp quyền xem hay thực hiện quyết định ký; áp dụng điều kiện theo loại người ký. | SRC-01, SIG-AC-02; DEC-02/08 | Specified |
+| SIG-BRR-02-08 | Xác minh thất bại không cấp quyền thao tác từ lần xác minh đó; giới hạn thử theo DEC-04. Người ngoài chưa xác minh thành công không được xem tài liệu. Thời gian khóa và đặt lại bộ đếm là Pending. | SRC-01, mục 6, SIG-MF-02; DEC-02/04 | Specified |
+| SIG-BRR-02-09 | Lời mời hết hạn không được cấp quyền xem hoặc thực hiện quyết định từ lời mời, kể cả đã xác minh trước đó. Máy chủ kiểm tra tại thời điểm thao tác; cấp lại theo DEC-04/05/08. | SRC-01, mục 12, SIG-RQ-CORE-02 | Specified |
 | SIG-BRR-02-10 | Token đã sử dụng để ký không được sử dụng để ghi nhận quyết định ký lần nữa. | SRC-01, mục 12 | Specified |
 | SIG-BRR-02-11 | Việc cấp lại lời mời phải được thực hiện theo quyền. | SRC-01, mục 6 | Specified |
-| SIG-BRR-02-12 | Phát hành lại lời mời phải tham chiếu đúng hồ sơ, phiên bản tài liệu và người ký hiện có; không được tạo người ký trùng hoặc làm phát sinh quyết định ký trùng. Khi cấp token mới phải vô hiệu token cũ theo DEC-05. | SRC-01, mục 12, SIG-RQ-CORE-02 | Specified |
+| SIG-BRR-02-12 | Cấp lại chỉ khi hồ sơ còn hiệu lực, đúng lượt đang mở, giữ nguyên hồ sơ, phiên bản, người ký và lượt; vô hiệu token cũ khi cấp mới, không tạo người ký hoặc quyết định trùng. | SRC-01, mục 12, SIG-RQ-CORE-02; DEC-05 | Specified |
 | SIG-BRR-02-13 | Không ghi token, mật khẩu hoặc secret vào log. | SRC-01, mục 8 và 12 | Specified |
-| SIG-BRR-02-14 | Chỉ người đúng lượt và đủ xác minh mới được thực hiện quyết định ký. | SRC-01, mục 5 | Specified |
+| SIG-BRR-02-14 | Chỉ người đúng lượt, đúng phiên bản, đủ quyền và đáp ứng mức xác minh theo loại quyết định được ký hoặc từ chối (DEC-02/03/06). | SRC-01, mục 5; DEC-02/03/06 | Specified |
 | SIG-BRR-02-15 | Quyền truy cập phải được kiểm tra tại máy chủ, kể cả khi mở URL trực tiếp. | SRC-01, mục 3 và 8 | Specified |
 | SIG-BRR-02-16 | Không áp dụng lời mời hoặc quyết định ký của phiên bản cũ cho phiên bản tài liệu mới. | SRC-01, mục 5 và RQ-CORE-01 | Derived |
 | SIG-BRR-02-17 | Gửi lại cùng yêu cầu không được tạo thêm tác động nghiệp vụ ngoài ý muốn. | SRC-01, mục 8 | Specified |
@@ -306,7 +306,7 @@ Specified không đồng nghĩa với việc mọi tham số chính sách liên 
 | BRR-02-18 | Truy vết thao tác |
 | BRR-02-19 | Giới hạn pháp lý |
 
-Các nhóm quy tắc cần được đối chiếu mã BRR cụ thể với bản PMP-56 sau khi tài liệu đó được nghiệm thu.
+Đối chiếu mã BRR cụ thể theo SRC-04: BRR-07–15 (phát hành, xác minh, thời hạn và quyết định), BRR-25–28 (vòng đời, cấp lại và hồ sơ thay thế), BRR-30–35 (quyền, bảo mật). Các đề xuất Pending không được coi là quy tắc đã chốt.
 
 ---
 
@@ -338,7 +338,7 @@ Các nhóm quy tắc cần được đối chiếu mã BRR cụ thể với bả
 | OUT-03 | Invitation Reference | Tham chiếu lời mời |
 | OUT-04 | Invitation Expiration | Thời điểm hết hiệu lực |
 | OUT-05 | Notification Result | Kết quả gửi hoặc cung cấp lời mời |
-| OUT-06 | Verification Result | Kết quả xác minh danh tính |
+| OUT-06 | Verification Result | Kết quả xác minh gắn đúng người, hồ sơ, phiên bản, lượt; hiệu lực không vượt hạn OTP tương ứng |
 | OUT-07 | Access Decision | Kết quả kiểm tra quyền truy cập |
 | OUT-08 | Reissue Result | Kết quả phát hành lại |
 | OUT-09 | Audit Information | Thông tin truy vết theo chính sách |
@@ -387,7 +387,7 @@ Theo mục 6 của Sign/REQUIREMENTS.md:
 
 [File Draw.io gốc](diagrams/PMP-34-SIG-MF-02.drawio)
 
-Sơ đồ được xây dựng theo mô hình Swimlane, phân chia trách nhiệm giữa ba tác nhân: Người khởi tạo, Hệ thống Odoo Sign và Người ký.
+Sơ đồ Swimlane mô tả nhánh truy cập bằng lời mời (người ký bên ngoài) với ba tác nhân: Người khởi tạo, Hệ thống Odoo Sign và Người ký. Nhánh nội bộ đăng nhập Odoo áp dụng S04–S05 theo DEC-02 và không cần OTP để xem. Nhánh “Chỉ xem/Không cho ký” chỉ áp dụng nếu có quyền xem độc lập hợp lệ theo DEC-08; không cấp quyền xem cho Signer chưa đến lượt chỉ vì có lời mời. Điều kiện chi tiết tại mục 10.7–10.8 có giá trị áp dụng.
 
 Sơ đồ thể hiện:
 
@@ -402,7 +402,7 @@ Sơ đồ thể hiện:
 
 Các luồng ngoại lệ được đặc tả chi tiết tại Mục 11.
 
-Theo DEC-01–05 và DEC-08, chỉ mở lượt tuần tự khi đủ quyền và đúng phiên bản. Xác minh truy cập không thay thế OTP gắn với hành động ký tại MF-03. Xem tham số tại mục 17.
+Theo DEC-01–05 và DEC-08, chỉ mở lượt tuần tự khi đủ quyền, đúng phiên bản. Người nội bộ xác minh OTP khi ký; người ngoài có thể dùng kết quả OTP đã xác minh khi xem cho một quyết định đúng lượt nếu còn hiệu lực, không nhập lại mã đã dùng. Xem mục 17 và SIG-MF-03.
 
 ### 10.4. Đặc tả bước S01
 
@@ -458,9 +458,9 @@ Theo DEC-01–05 và DEC-08, chỉ mở lượt tuần tự khi đủ quyền v�
 **Xử lý:**
 
 1. Kiểm tra lại trạng thái và phiên bản.
-2. Thực hiện chuyển trạng thái nghiệp vụ phù hợp.
+2. Chuyển Draft sang Waiting khi phát hành hợp lệ, mở lượt đầu theo DEC-03.
 3. Bảo đảm quá trình phát hành không áp dụng sai phiên bản.
-4. Kiểm soát lỗi giữa bước chuyển trạng thái và tạo lời mời.
+4. Kiểm soát lỗi giữa bước chuyển trạng thái và tạo lời mời; gửi thông báo lỗi là sự kiện riêng, không tự thay đổi trạng thái, có thể cấp lại theo DEC-05.
 
 **Output:** Hồ sơ được chuyển sang trạng thái Waiting trong quy trình phát hành thành công.
 
@@ -495,10 +495,10 @@ Cơ chế transaction, rollback và xử lý lỗi chi tiết được xác đ�
 
 1. Xác định đối tượng nhận lời mời.
 2. Tạo lời mời hoặc liên kết gắn đúng hồ sơ.
-3. Gắn lời mời với phiên bản tài liệu và người ký.
-4. Xác định thời hạn hiệu lực theo policy.
+3. Gắn lời mời với phiên bản tài liệu, người ký và đúng lượt; chỉ cấp quyền thao tác cho lượt đang mở.
+4. Xác định hạn lời mời mặc định 7 ngày từ phát hành lời mời, không vượt hạn hồ sơ (mặc định 30 ngày từ phát hành hồ sơ).
 5. Gửi hoặc cung cấp lời mời qua phương thức được duyệt.
-6. Ghi nhận kết quả phát hành và thông báo.
+6. Ghi nhận kết quả phát hành và thông báo; Sent chỉ là sự kiện gửi, không phải trạng thái hồ sơ. Gửi lỗi không tự thay đổi trạng thái.
 7. Bảo vệ token và thông tin xác thực.
 
 **Output:**
@@ -525,25 +525,25 @@ Cơ chế transaction, rollback và xử lý lỗi chi tiết được xác đ�
 
 **Input:**
 
-- Invitation Token.
+- Phiên đăng nhập Odoo (nội bộ) hoặc Invitation Token (bên ngoài).
 - Recipient Identity Reference.
 - Authentication Policy.
 - Dữ liệu xác minh.
 
 **Xử lý:**
 
-1. Người ký truy cập lời mời.
-2. Hệ thống kiểm tra hiệu lực lời mời tại máy chủ.
-3. Kiểm tra lời mời có thuộc đúng hồ sơ, phiên bản tài liệu và người ký được chỉ định hay không.
-4. Kiểm tra tình trạng hết hạn, đã sử dụng để ký hoặc không còn hiệu lực theo chính sách.
-5. Nếu lời mời không hợp lệ, chuyển sang luồng ngoại lệ tương ứng và không cấp quyền ký.
-6. Thực hiện xác minh theo phương thức được xác nhận.
-7. Đối chiếu danh tính đã xác minh với người được chỉ định.
-8. Ghi nhận kết quả xác minh.
-9. Nếu xác minh thất bại, chuyển sang SIG-AF-02-09 và không cấp quyền dựa trên lần xác minh thất bại.
-10. Nếu xác minh thành công, chuyển sang S05 để kiểm tra điều kiện cấp quyền.
+1. Phân loại người ký: nội bộ đăng nhập Odoo; bên ngoài truy cập qua lời mời.
+2. Nội bộ: kiểm tra phiên đăng nhập và quyền trên hồ sơ. Bên ngoài: kiểm tra lời mời tại máy chủ.
+3. Kiểm tra đúng người, hồ sơ, phiên bản và lượt ký; người ngoài phải có lời mời gắn với các thông tin này.
+4. Kiểm tra hồ sơ còn hiệu lực, đúng lượt đang mở; với lời mời, kiểm tra thời hạn, trạng thái đã dùng hoặc bị vô hiệu.
+5. Nếu không hợp lệ, chuyển luồng ngoại lệ tương ứng và không cấp quyền từ yêu cầu đó.
+6. Nội bộ: đăng nhập và kiểm tra quyền đủ cho điều kiện xác minh khi xem; OTP chỉ bắt buộc khi ký. Bên ngoài: xác minh OTP theo kênh khai báo trước khi xem.
+7. Đối chiếu danh tính với người được chỉ định; OTP và kết quả xác minh phải gắn đúng người, hồ sơ, phiên bản, lượt ký.
+8. Ghi nhận kết quả xác minh, không ghi OTP rõ hoặc token vào log; kết quả OTP không vượt thời hạn mã tương ứng.
+9. Nếu xác minh thất bại, chuyển SIG-AF-02-09; không cấp quyền từ lần xác minh thất bại.
+10. Khi đáp ứng điều kiện xác minh theo loại người ký, chuyển S05 để kiểm tra cấp quyền.
 
-**Output:** Kết quả xác minh danh tính trong phạm vi hồ sơ.
+**Output:** Kết quả kiểm tra đăng nhập hoặc kết quả xác minh OTP theo loại người ký, gắn phạm vi hồ sơ và lượt.
 
 **Ngoại lệ:**
 
@@ -575,15 +575,15 @@ Cơ chế transaction, rollback và xử lý lỗi chi tiết được xác đ�
 
 **Xử lý:**
 
-1. Kiểm tra kết quả xác minh và hiệu lực của kết quả xác minh.
-2. Kiểm tra lại hiệu lực lời mời tại máy chủ.
-3. Kiểm tra người dùng có quyền đối với hồ sơ.
-4. Kiểm tra phiên bản và trạng thái hiện tại.
-5. Kiểm tra thứ tự ký.
-6. Xác định quyền xem tài liệu.
-7. Xác định quyền thực hiện thao tác ký.
-8. Từ chối thao tác không đáp ứng điều kiện.
-9. Khi người ký thực hiện thao tác ký, hệ thống phải kiểm tra lại các điều kiện về quyền, hiệu lực lời mời, phiên bản, trạng thái hồ sơ và lượt ký trước khi ghi nhận quyết định theo SIG-MF-03.
+1. Kiểm tra loại người ký, quyền trên hồ sơ, phiên bản, trạng thái còn hiệu lực và đúng lượt đang mở.
+2. Nội bộ: kiểm tra đăng nhập Odoo; bên ngoài: kiểm tra lời mời còn hiệu lực, đúng người, hồ sơ, phiên bản, lượt và OTP đã xác minh thành công trước khi cấp quyền xem.
+3. Kiểm tra quyền tại máy chủ, kể cả truy cập URL trực tiếp hoặc API.
+4. Cấp quyền xem theo DEC-02/08; không mặc nhiên cấp quyền quyết định từ quyền xem.
+5. Khi ký, nội bộ phải xác minh OTP thành công; bên ngoài phải có kết quả OTP còn hiệu lực cho đúng lượt. Kết quả OTP khi xem có thể dùng cho một quyết định đúng lượt nếu còn hiệu lực; không nhập lại mã đã dùng.
+6. Khi từ chối, nội bộ đăng nhập đủ quyền, đúng lượt và phiên bản, không cần OTP bổ sung; bên ngoài cần lời mời hợp lệ và kết quả OTP còn hiệu lực đúng lượt. Bắt buộc lý do, không yêu cầu điền trường dành riêng cho đồng ý ký.
+7. Khi ký hoặc khi người bên ngoài từ chối, xác minh lại nếu kết quả OTP hết hiệu lực hoặc thông tin gắn với kết quả đã thay đổi. Không vượt thời hạn hiệu lực của mã OTP tương ứng.
+8. Chặn thao tác nếu thiếu quyền, sai lượt, sai phiên bản, hồ sơ hết hạn hoặc đã kết thúc; khi ký, chặn thêm nếu thiếu trường bắt buộc, checksum thay đổi hoặc xác minh thất bại.
+9. Máy chủ kiểm tra lại điều kiện tại thời điểm ghi quyết định theo MF-03/DEC-06. Sau khi ghi quyết định, đóng lượt, vô hiệu liên kết và quyền xác minh tương ứng; không ghi trùng quyết định.
 
 **Output:** Kết quả cấp quyền xem và thao tác theo phạm vi được phép.
 
@@ -596,7 +596,7 @@ Cơ chế transaction, rollback và xử lý lỗi chi tiết được xác đ�
 
 **Kết quả:** Người ký được xác minh trong phạm vi hồ sơ và chỉ được thực hiện thao tác phù hợp.
 
-Kiểm tra riêng quyền xem và quyền ký ở máy chủ. Theo DEC-03 và DEC-08, mặc định từ chối nếu thiếu quyền trên hồ sơ hoặc lượt được giao. Không cho ký trước lượt.
+Kiểm tra riêng quyền xem và quyết định tại máy chủ. Đề xuất Pending về phiên xem tối đa 30 phút không phải chính sách đã chốt; xem mục 17.3.2. Theo DEC-03/08, mặc định từ chối nếu thiếu quyền trên hồ sơ hoặc lượt được giao.
 
 ---
 
@@ -616,7 +616,7 @@ Kiểm tra riêng quyền xem và quyền ký ở máy chủ. Theo DEC-03 và DE
 | SIG-AF-02-08 | Token đã sử dụng để ký | S04 | Không cho phép ký lại |
 | SIG-AF-02-09 | Xác minh thất bại | S04 | Giới hạn thử, không cấp quyền |
 | SIG-AF-02-10 | Danh tính không phù hợp | S04 | Không cấp quyền trái danh tính |
-| SIG-AF-02-11 | Người ký chưa đến lượt | S05 | Không cho phép thực hiện ký |
+| SIG-AF-02-11 | Người ký chưa đến lượt | S05 | Không cấp quyền xem hoặc quyết định theo vai trò Signer của lượt chưa mở; quyền xem độc lập phải được kiểm tra riêng |
 | SIG-AF-02-12 | Không có quyền truy cập | S05 | Từ chối thao tác |
 | SIG-AF-02-13 | Phiên bản tài liệu thay đổi | S04, S05 | Không áp dụng lời mời cũ cho bản mới |
 | SIG-AF-02-14 | Gửi lại yêu cầu hoặc phát hành lại | S03, S04 | Không tạo người ký trùng |
@@ -634,17 +634,17 @@ Các ngoại lệ ngoài hai nhánh gốc của SIG-MF-02 được phân tích b
 
 1. Hệ thống kiểm tra thời hạn hiệu lực của lời mời tại máy chủ.
 2. Xác định lời mời đã hết hiệu lực.
-3. Từ chối cấp quyền ký hoặc thực hiện thao tác ký bằng lời mời đó.
+3. Từ chối cấp quyền xem hoặc thực hiện quyết định từ lời mời đó.
 4. Không ghi nhận quyết định ký từ yêu cầu không hợp lệ.
 5. Thông báo tình trạng hết hạn.
 6. Hướng dẫn yêu cầu cấp lại theo quy trình và quyền được xác nhận.
 7. Nếu có yêu cầu cấp lại hợp lệ, chuyển sang SIG-AF-02-14.
 
-**Hậu điều kiện:** Lời mời hết hạn không được sử dụng để thực hiện quyết định ký, kể cả khi người ký đã xác minh thành công trước thời điểm hết hạn.
+**Hậu điều kiện:** Lời mời hết hạn không được dùng để xem hoặc thực hiện quyết định, kể cả đã xác minh thành công trước đó.
 
 Việc lời mời hết hạn không mặc nhiên làm thay đổi trạng thái toàn bộ hồ sơ ký.
 
-Theo DEC-04, lời mời mặc định có hạn 7 ngày và không vượt hạn hồ sơ (mặc định 30 ngày từ phát hành). Chỉ cấp lại khi hồ sơ còn hiệu lực và người yêu cầu đủ quyền. Hồ sơ hết hạn chuyển Expired.
+Theo DEC-04, lời mời mặc định 7 ngày từ khi phát hành lời mời, không vượt hạn hồ sơ (mặc định 30 ngày từ phát hành hồ sơ). Chỉ cấp lại khi hồ sơ còn hiệu lực, đúng lượt đang mở và đủ quyền. Hồ sơ Waiting/Signing hết hạn chuyển Expired; chặn thao tác ngay tại hoặc sau mốc hết hạn, kể cả tác vụ cập nhật trạng thái chưa chạy.
 
 ### 11.3. Luồng xác minh thất bại
 
@@ -655,17 +655,17 @@ Theo DEC-04, lời mời mặc định có hạn 7 ngày và không vượt hạ
 **Xử lý:**
 
 1. Ghi nhận kết quả xác minh thất bại.
-2. Không cấp quyền ký dựa trên lần xác minh thất bại.
-3. Kiểm tra hiệu lực hiện tại của lời mời.
+2. Không cấp quyền thao tác từ lần xác minh thất bại; bên ngoài chưa xác minh thành công không được xem tài liệu.
+3. Kiểm tra hồ sơ, lượt ký và (đối với bên ngoài) hiệu lực hiện tại của lời mời.
 4. Kiểm tra số lần thử và điều kiện hạn chế theo chính sách.
-5. Nếu lời mời còn hiệu lực và chính sách cho phép thử lại, quay về S04 để thực hiện xác minh.
-6. Nếu lời mời đã hết hạn, chuyển sang SIG-AF-02-07.
+5. Nếu hồ sơ còn hiệu lực, đúng lượt, lời mời còn hiệu lực khi áp dụng và chính sách cho phép, quay về bước xác minh OTP tương ứng.
+6. Nếu lời mời đã hết hạn, chuyển SIG-AF-02-07.
 7. Nếu không còn được phép thử lại, từ chối yêu cầu hoặc áp dụng biện pháp hạn chế theo chính sách.
 8. Ghi nhận kết quả xử lý phục vụ truy vết, không lưu thông tin xác minh nhạy cảm trái quy định.
 
-**Hậu điều kiện:** Người chưa xác minh thành công không được cấp quyền ký trái chính sách. Không phát sinh quyết định ký từ lần xác minh thất bại.
+**Hậu điều kiện:** Không phát sinh quyết định từ lần xác minh thất bại; người ngoài chưa xác minh thành công không được cấp quyền xem.
 
-Theo DEC-02, OTP có hiệu lực 5 phút, tối đa 5 lần sai, gửi lại sau ít nhất 60 giây. Mã mới vô hiệu mã cũ. Thời gian khóa và điều kiện đặt lại bộ đếm cần xác nhận riêng.
+Theo DEC-04, OTP hiệu lực 5 phút, tối đa 5 lần sai (chặn mã đó), gửi lại cách lần gửi trước ít nhất 60 giây; mã mới vô hiệu mã cũ. Đề xuất Pending về 3 lần gửi lại/15 phút, cộng dồn 5 lần sai/15 phút, khóa và đặt lại bộ đếm được nêu tại mục 17.3.2; không coi là chính sách đã chốt.
 
 ### 11.4. Luồng phát hành lại lời mời
 
@@ -676,21 +676,21 @@ Theo DEC-02, OTP có hiệu lực 5 phút, tối đa 5 lần sai, gửi lại sa
 **Xử lý:**
 
 1. Kiểm tra quyền của người yêu cầu tại máy chủ.
-2. Kiểm tra hồ sơ, phiên bản tài liệu và trạng thái lượt ký.
+2. Kiểm tra hồ sơ còn hiệu lực ở Waiting/Signing, đúng phiên bản và đúng lượt đang mở.
 3. Xác định đúng người ký hiện có và lời mời cần cấp lại.
 4. Kiểm tra quyền và điều kiện phát hành lại theo DEC-04/05/08.
 5. Nếu không đáp ứng điều kiện, từ chối yêu cầu và không làm thay đổi dữ liệu nghiệp vụ ngoài phạm vi cho phép.
-6. Nếu đáp ứng điều kiện, tạo hoặc cập nhật lời mời theo phương án được xác nhận.
-7. Xử lý hiệu lực lời mời cũ và thời hạn lời mời mới theo chính sách.
+6. Nếu hợp lệ, chủ hồ sơ hoặc quản lý có quyền cấp lại lời mời cho cùng người ký và lượt.
+7. Vô hiệu token cũ khi cấp token mới, giới hạn hạn lời mời mới không vượt hạn hồ sơ.
 8. Bảo đảm không tạo người ký trùng, không làm thay đổi trái phép tuyến ký và không phát sinh quyết định ký trùng.
 9. Kiểm soát các yêu cầu phát hành lại được gửi lặp để tránh tác động nghiệp vụ ngoài ý muốn.
 10. Ghi nhận kết quả xử lý và thông tin truy vết.
 
-**Hậu điều kiện:** Lời mời được cấp lại hợp lệ, gắn với đúng hồ sơ, phiên bản tài liệu và người ký hiện có.
+**Hậu điều kiện:** Lời mời mới hợp lệ, giữ nguyên hồ sơ, phiên bản, người ký và lượt đang mở.
 
 Việc phát hành lại lời mời không được sử dụng để bỏ qua yêu cầu xác minh danh tính, điều kiện phân quyền hoặc thứ tự ký.
 
-Theo DEC-04/05, giữ nguyên hồ sơ, phiên bản và người ký khi cấp lại. Vô hiệu token cũ ngay khi cấp token mới. Hạn mới không vượt hạn hồ sơ. Nếu đổi nội dung, tạo phiên bản hoặc hồ sơ mới và phát hành lại tuyến ký.
+Theo DEC-04/05, giữ nguyên hồ sơ, phiên bản, người ký và lượt khi cấp lại. Hạn mới không vượt hạn hồ sơ, token cũ bị vô hiệu ngay khi cấp mới. Nếu đổi nội dung sau phát hành, thu hồi hồ sơ còn hiệu lực, tạo phiên bản mới và hồ sơ thay thế liên kết bản gốc, thiết lập lại tuyến ký và lời mời. Hồ sơ đã kết thúc không được cấp lại; cần ký lại thì lập hồ sơ mới liên kết bản gốc.
 
 ---
 
@@ -726,13 +726,13 @@ Nguồn: Sign/REQUIREMENTS.md, mục 5.
 | --- | --- | --- | --- | --- | --- |
 | FR-02-01 | Hồ sơ, người phát hành | request_ref, issuer_ref, version_ref | Kiểm tra quyền, dữ liệu và cấu hình | Kết quả kiểm tra | AC-02-01, 02 |
 | FR-02-02 | Hồ sơ hợp lệ | request_ref, state, version_ref | Chuyển trạng thái nhất quán, không ghi đè sai phiên bản | Trạng thái hồ sơ | AC-02-03, 14 |
-| FR-02-03 | Hồ sơ, người ký, policy | signer_ref, expiry_policy, version_ref | Tạo lời mời đúng người, đúng bản, có hạn | Tham chiếu lời mời | AC-02-04 |
+| FR-02-03 | Hồ sơ, người ký, policy | signer_ref, expiry_policy, version_ref, turn_ref | Tạo lời mời đúng người, hồ sơ, bản, lượt; hạn lời mời không vượt hạn hồ sơ | Tham chiếu lời mời | AC-02-04 |
 | FR-02-04 | Lời mời, người nhận | invitation_ref, recipient_ref, channel_policy | Gửi hoặc cung cấp theo phương thức được duyệt | Kết quả thông báo | AC-02-05 |
 | FR-02-05 | Token, hồ sơ | invitation_token, request_ref, version_ref, signer_ref, current_time | Kiểm tra tại máy chủ về hiệu lực, thời hạn, trạng thái sử dụng và phạm vi lời mời; từ chối lời mời không hợp lệ hoặc hết hạn | Kết quả hiệu lực | AC-02-06, 07, 08, 14 |
-| FR-02-06 | Dữ liệu xác minh | identity_ref, auth_policy, verification_input | Xác minh và đối chiếu đúng danh tính | Kết quả xác minh | AC-02-09, 13, 20 |
-| FR-02-07 | Kết quả xác minh lỗi | attempt_state, retry_policy, invitation_ref | Không cấp quyền ký khi xác minh thất bại; kiểm tra hiệu lực lời mời, giới hạn số lần thử và điều kiện thử lại theo chính sách G0 | Kết quả hạn chế hoặc cho phép thử lại | AC-02-07, 10 |
-| FR-02-08 | Danh tính, hồ sơ, lời mời, lượt ký | actor_ref, invitation_ref, verification_result, order, state, version_ref | Kiểm tra quyền tại máy chủ, phân biệt quyền xem và quyền ký; kiểm tra lại hiệu lực lời mời, kết quả xác minh, phiên bản, trạng thái và lượt ký trước khi ghi nhận quyết định theo SIG-MF-03 | Quyết định cấp quyền hoặc từ chối thao tác | AC-02-07, 10, 11, 12, 13, 14, 20 |
-| FR-02-09 | Yêu cầu cấp lại | invitation_ref, issuer_ref, request_ref, signer_ref, version_ref, reissue_policy | Kiểm tra quyền, hồ sơ, phiên bản và người ký hiện có; vô hiệu token cũ khi cấp mới và giới hạn thời hạn lời mời theo hạn hồ sơ; không tạo người ký trùng hoặc làm thay đổi trái phép tuyến ký | Kết quả cấp lại hoặc từ chối | AC-02-15, 16, 17 |
+| FR-02-06 | Phiên đăng nhập hoặc dữ liệu OTP | identity_ref, auth_policy, verification_input, turn_ref | Nội bộ kiểm tra đăng nhập để xem, OTP khi ký; bên ngoài OTP trước khi xem, kết quả gắn đúng người, hồ sơ, phiên bản, lượt và không vượt hạn OTP | Kết quả xác minh | AC-02-09, 13, 20 |
+| FR-02-07 | Kết quả xác minh lỗi | attempt_state, retry_policy, invitation_ref | Không cấp quyền từ lần xác minh thất bại; người ngoài chưa xác minh không được xem; thử lại theo DEC-04 và hiệu lực lời mời nếu áp dụng | Kết quả hạn chế hoặc cho phép thử lại | AC-02-07, 10 |
+| FR-02-08 | Danh tính, hồ sơ, lượt, lời mời nếu áp dụng | actor_ref, invitation_ref, verification_result, order, state, version_ref | Kiểm tra quyền xem, ký và từ chối theo DEC-02/06/08 và mục 10.8; kiểm tra lại tại máy chủ, chặn kết quả hết hiệu lực và vô hiệu sau quyết định | Quyết định cấp quyền hoặc từ chối thao tác | AC-02-07, 10, 11, 12, 13, 14, 20 |
+| FR-02-09 | Yêu cầu cấp lại | invitation_ref, issuer_ref, request_ref, signer_ref, version_ref, turn_ref, reissue_policy | Chỉ chủ hồ sơ hoặc quản lý có quyền, hồ sơ còn hiệu lực, đúng lượt đang mở; giữ nguyên người ký, hồ sơ, phiên bản, lượt; vô hiệu token cũ, hạn mới không vượt hạn hồ sơ, không tạo dữ liệu trùng | Kết quả cấp lại hoặc từ chối | AC-02-15, 16, 17 |
 | FR-02-10 | Yêu cầu lặp hoặc token đã dùng | request_key, token_state, invitation_ref, signer_ref | Kiểm soát yêu cầu phát hành và phát hành lại được gửi lặp; ngăn tạo người ký trùng, quyết định ký trùng và sử dụng lại token trái quy định | Kết quả xử lý nhất quán, không phát sinh tác động nghiệp vụ trùng | AC-02-08, 16, 17 |
 | FR-02-11 | Sự kiện nghiệp vụ | actor_ref, event_time, result | Truy vết theo policy, không ghi secret | Audit Information | AC-02-18, 19 |
 
@@ -750,15 +750,16 @@ Tên tham số chỉ là định danh logic phục vụ phân tích, không ph�
 | --- | --- |
 | Draft | Hồ sơ nháp |
 | Waiting | Hồ sơ chờ ký |
-| Signing | Hồ sơ đang ký |
+| Signing | Đã ghi nhận chữ ký đầu tiên, chưa hoàn tất |
 | Completed | Hồ sơ hoàn tất |
 | Rejected | Hồ sơ bị từ chối |
 | Expired | Hồ sơ hết hạn |
 | Revoked | Hồ sơ bị thu hồi |
+| Cancelled | Hồ sơ nháp bị hủy có lý do |
 
 PMP-34 tập trung vào quá trình phát hành hồ sơ từ Draft sang Waiting.
 
-Các trạng thái Signing, Completed, Rejected, Expired và Revoked được sử dụng để xác định điều kiện truy cập nhưng không thuộc phạm vi triển khai đầy đủ của PMP-34.
+Signing, Completed, Rejected, Expired, Revoked và Cancelled dùng để xác định điều kiện truy cập; xử lý vòng đời chi tiết thuộc PMP-37. Sent chỉ là sự kiện gửi lời mời, không phải trạng thái hồ sơ. Gửi lỗi, gửi lại, mở liên kết hoặc xác minh OTP không làm đổi trạng thái hồ sơ.
 
 ### 13.2. Trạng thái lượt ký
 
@@ -777,7 +778,7 @@ Việc xác định Ready phải tuân theo thứ tự ký và chính sách đư
 | --- | --- |
 | Valid | Lời mời còn hiệu lực |
 | Expired | Lời mời đã hết hạn |
-| Used | Token đã sử dụng để thực hiện ký |
+| Used | Token đã sử dụng để ghi nhận quyết định trên lượt |
 | Invalid | Lời mời không đáp ứng điều kiện hợp lệ |
 
 Đây là các tình trạng logic phục vụ phân tích.
@@ -835,19 +836,19 @@ Nguồn: Sign/REQUIREMENTS.md, mục 6.
 | SIG-AC-02-01 | Người không có quyền yêu cầu phát hành | Hệ thống từ chối |
 | SIG-AC-02-02 | Hồ sơ thiếu dữ liệu hoặc cấu hình xác minh | Không phát hành thành công |
 | SIG-AC-02-03 | Hồ sơ hợp lệ được phát hành | Chuyển sang chờ ký nhất quán với kết quả phát hành |
-| SIG-AC-02-04 | Tạo lời mời hợp lệ | Gắn đúng hồ sơ, phiên bản, người ký và thời hạn |
+| SIG-AC-02-04 | Tạo lời mời hợp lệ | Gắn đúng hồ sơ, phiên bản, người ký, lượt; hạn lời mời mặc định 7 ngày từ phát hành, không vượt hạn hồ sơ mặc định 30 ngày |
 | SIG-AC-02-05 | Gửi hoặc cung cấp lời mời | Kết quả được ghi nhận đúng, không báo thành công giả |
 | SIG-AC-02-06 | Truy cập lời mời không hợp lệ | Không cấp quyền từ lời mời |
-| SIG-AC-02-07 | Truy cập hoặc thực hiện ký bằng lời mời hết hạn, kể cả trường hợp đã xác minh thành công trước đó | Máy chủ từ chối cấp quyền ký hoặc thực hiện thao tác ký; không ghi nhận quyết định ký từ lời mời hết hạn |
+| SIG-AC-02-07 | Dùng lời mời hết hạn, kể cả đã xác minh trước đó | Không cấp quyền xem hoặc thực hiện quyết định từ lời mời hết hạn; không chuyển hồ sơ sang Expired chỉ vì lời mời hoặc OTP hết hạn |
 | SIG-AC-02-08 | Sử dụng token đã dùng để ký | Không ghi nhận thêm quyết định ký |
-| SIG-AC-02-09 | Người khác có URL nhưng sai danh tính | Không được ký thay người được chỉ định |
-| SIG-AC-02-10 | Xác minh danh tính thất bại hoặc không đúng người được chỉ định | Không cấp quyền ký; chỉ cho phép thử lại khi lời mời còn hiệu lực và chính sách cho phép; áp dụng biện pháp hạn chế khi đạt giới hạn thử |
-| SIG-AC-02-11 | Người đúng danh tính nhưng chưa đến lượt | Không được thực hiện ký |
+| SIG-AC-02-09 | Người khác có URL nhưng sai danh tính hoặc chưa xác minh OTP nếu là người ngoài | Không được xem hoặc thực hiện quyết định trái quyền |
+| SIG-AC-02-10 | Xác minh OTP thất bại hoặc sai danh tính | Không cấp quyền từ lần xác minh thất bại; người ngoài chưa xác minh không được xem; thử lại theo giới hạn DEC-04, chặn mã sau 5 lần sai |
+| SIG-AC-02-11 | Người đúng danh tính nhưng chưa đến lượt | Không được cấp quyền xem theo vai trò Signer của lượt chưa mở hoặc thực hiện quyết định |
 | SIG-AC-02-12 | Truy cập trực tiếp khi không có quyền | Máy chủ từ chối thao tác |
-| SIG-AC-02-13 | Người ký đáp ứng điều kiện xác minh, hiệu lực lời mời, quyền truy cập, phiên bản, trạng thái hồ sơ và lượt ký | Được cấp quyền phù hợp; máy chủ kiểm tra lại các điều kiện liên quan trước khi ghi nhận quyết định ký |
+| SIG-AC-02-13 | Người ký yêu cầu xem, ký hoặc từ chối | Áp dụng đúng điều kiện theo loại người ký và loại quyết định tại mục 10.8; kiểm tra lại hiệu lực, quyền, lượt, phiên bản tại máy chủ; không tái sử dụng kết quả sau quyết định |
 | SIG-AC-02-14 | Phiên bản thay đổi hoặc xử lý phát hành bị lỗi | Không áp dụng lời mời sai bản hoặc báo thành công sai |
 | SIG-AC-02-15 | Người không có quyền hoặc yêu cầu cấp lại không đáp ứng điều kiện nghiệp vụ | Máy chủ từ chối phát hành lại và không làm thay đổi dữ liệu nghiệp vụ ngoài phạm vi cho phép |
-| SIG-AC-02-16 | Phát hành lại lời mời hợp lệ | Lời mời được gắn với đúng hồ sơ, phiên bản và người ký hiện có; không tạo người ký trùng, không thay đổi trái phép tuyến ký; vô hiệu token cũ khi cấp mới và giới hạn thời hạn lời mời theo hạn hồ sơ |
+| SIG-AC-02-16 | Phát hành lại lời mời hợp lệ | Giữ nguyên hồ sơ, phiên bản, người ký và lượt đang mở; vô hiệu token cũ, hạn mới không vượt hạn hồ sơ, không tạo người ký hoặc quyết định trùng |
 | SIG-AC-02-17 | Gửi lặp cùng yêu cầu phát hành hoặc phát hành lại lời mời | Không tạo người ký trùng, không ghi nhận quyết định ký trùng và không phát sinh tác động nghiệp vụ ngoài ý muốn |
 | SIG-AC-02-18 | Kiểm tra log và dữ liệu xuất | Không có secret bị lộ |
 | SIG-AC-02-19 | Thao tác nhạy cảm cần truy vết | Có thông tin truy vết theo chính sách được xác nhận |
@@ -861,7 +862,7 @@ Given: Người khởi tạo có quyền, hồ sơ hoàn chỉnh và cấu hình
 
 When: Người khởi tạo yêu cầu phát hành.
 
-Then: Hồ sơ được chuyển sang chờ ký và lời mời có thời hạn được tạo đúng đối tượng.
+Then: Hồ sơ chuyển Draft sang Waiting, mở lượt đầu và tạo lời mời có thời hạn đúng đối tượng; Sent chỉ là sự kiện gửi.
 
 **Tình huống 2 — Truy cập sai danh tính**
 
@@ -869,7 +870,7 @@ Given: Một người không thuộc đối tượng được chỉ định có 
 
 When: Người đó truy cập và yêu cầu thực hiện ký.
 
-Then: Hệ thống không cho phép ký trái danh tính.
+Then: Hệ thống không cấp quyền xem hoặc quyết định trái danh tính; người ngoài phải xác minh OTP trước khi xem.
 
 **Tình huống 3 — Lời mời hết hạn**
 
@@ -877,7 +878,7 @@ Given: Người ký có lời mời đã hết thời hạn hiệu lực hoặc 
 
 When: Người ký truy cập hoặc gửi yêu cầu thực hiện thao tác ký.
 
-Then: Máy chủ từ chối cấp quyền ký hoặc thực hiện thao tác ký bằng lời mời hết hạn; không ghi nhận quyết định ký và hướng dẫn xử lý cấp lại theo quyền.
+Then: Máy chủ từ chối quyền xem hoặc thực hiện quyết định từ lời mời hết hạn, không ghi nhận quyết định và hướng dẫn cấp lại theo quyền.
 
 Acceptance Criteria liên quan: SIG-AC-02-07, SIG-AC-02-13.
 
@@ -895,9 +896,9 @@ Given: Người ký có lời mời hợp lệ nhưng kết quả xác minh khô
 
 When: Người ký thực hiện xác minh danh tính.
 
-Then: Hệ thống không cấp quyền ký dựa trên lần xác minh thất bại; chỉ cho phép thử lại khi lời mời còn hiệu lực và chưa vượt giới hạn theo chính sách.
+Then: Hệ thống không cấp quyền thao tác từ lần xác minh thất bại; người ngoài chưa xác minh không được xem; chỉ cho thử lại nếu đủ điều kiện và chưa vượt giới hạn.
 
-Sau 5 lần sai, không cấp quyền từ lần xác minh thất bại. Kiểm tra riêng thời gian khóa và quy trình mở lại khi có quyết định triển khai.
+Sau 5 lần sai, chặn xác minh bằng mã đó, không cấp quyền ký. Việc khóa cộng dồn và đặt lại bộ đếm theo đề xuất Pending tại mục 17.3.2.
 
 Acceptance Criteria liên quan: SIG-AC-02-09, SIG-AC-02-10.
 
@@ -907,7 +908,7 @@ Given: Người ký có danh tính hợp lệ nhưng chưa đến lượt.
 
 When: Người ký yêu cầu thực hiện thao tác ký.
 
-Then: Hệ thống từ chối thao tác ký.
+Then: Không cấp quyền xem theo vai trò Signer của lượt chưa mở và không cho thực hiện quyết định.
 
 **Tình huống 7 — Phát hành lại lời mời**
 
@@ -918,19 +919,31 @@ When: Hệ thống tiếp nhận và xử lý yêu cầu phát hành lại.
 Then:
 
 - Nếu người yêu cầu không có quyền hoặc không đáp ứng điều kiện nghiệp vụ, hệ thống từ chối.
-- Nếu yêu cầu hợp lệ, lời mời được cấp lại cho đúng người ký, hồ sơ và phiên bản tài liệu.
+- Nếu yêu cầu hợp lệ, lời mời được cấp lại cho đúng người ký, hồ sơ, phiên bản và lượt đang mở.
 - Không tạo người ký trùng hoặc làm thay đổi trái phép tuyến ký.
 - Thử token cũ sau cấp lại phải bị từ chối. Lời mời mới không vượt hạn hồ sơ và không tạo thêm người ký.
 - Nếu cùng yêu cầu được gửi lặp, không phát sinh tác động nghiệp vụ trùng.
 
 Acceptance Criteria liên quan: SIG-AC-02-15, SIG-AC-02-16, SIG-AC-02-17.
 
+**Tình huống 8 — Người ký nội bộ và bên ngoài (AC-02-09, 10, 11, 12, 13)**
+
+- Nội bộ: đăng nhập Odoo, đúng quyền, phiên bản và lượt thì được xem; ký phải có OTP thành công; từ chối phải có lý do nhưng không cần OTP bổ sung.
+- Bên ngoài: lời mời hợp lệ nhưng chưa OTP thì không được xem; đã xác minh được xem đúng lượt. Khi ký hoặc từ chối, kết quả OTP còn hiệu lực có thể dùng cho một quyết định đúng lượt; không nhập lại mã đã dùng. Nếu hết hiệu lực hoặc thông tin gắn với kết quả thay đổi, xác minh lại và kiểm tra đầy đủ điều kiện.
+- Khi từ chối, cả hai loại người ký phải nêu lý do, không yêu cầu điền trường dành riêng cho đồng ý ký. Sau quyết định, vô hiệu liên kết và quyền xác minh tương ứng.
+
+**Tình huống 9 — Thời hạn và giới hạn OTP (AC-02-04, 07, 10, 13, 15, 16)**
+
+- OTP có hạn 5 phút; kết quả xác minh không vượt hạn OTP; 5 lần sai chặn mã đó; gửi lại trước 60 giây bị từ chối, mã mới vô hiệu mã cũ.
+- Lời mời mặc định 7 ngày từ phát hành, hồ sơ mặc định 30 ngày từ phát hành; lời mời không vượt hạn hồ sơ, hết hạn OTP/lời mời không tự làm hồ sơ Expired.
+- Chỉ chủ hồ sơ hoặc quản lý đủ quyền gia hạn trước hạn khi Waiting/Signing; không tự gia hạn lời mời. Tại hoặc sau hạn hồ sơ, chặn thao tác ngay và chuyển Expired theo DEC-06.
+- Kiểm tra các đề xuất phiên xem, giới hạn cộng dồn và khóa riêng sau khi được xác nhận; không coi chúng là AC chính thức đã chốt.
 
 **Lưu ý về điều kiện nghiệm thu:**
 
 Các Acceptance Criteria và tình huống nghiệm thu trên mô tả hành vi hệ thống cần đáp ứng, không phải kết quả kiểm thử thực tế.
 
-Kiểm tra các ngưỡng mặc định tại DEC-02/04 và việc vô hiệu token tại DEC-05. Ghi riêng các điểm còn chờ xác nhận gồm giới hạn gửi lại lời mời, khóa và đặt lại bộ đếm. Khoảng 60 giây chỉ áp dụng cho gửi lại OTP.
+Kiểm tra ngưỡng mặc định tại DEC-02/04 và việc vô hiệu token tại DEC-05. Tách các đề xuất Pending về phiên xem, giới hạn gửi lại OTP, số lần sai cộng dồn, khóa và đặt lại bộ đếm tại mục 17.3.2. Khoảng 60 giây chỉ áp dụng cho gửi lại OTP.
 
 Sau khi chính sách được xác nhận, các điều kiện nghiệm thu phải được cập nhật đồng bộ với Business Rules, Functional Requirements, Main Flow, Alternative Flow và Requirements Traceability Matrix.
 
@@ -1023,29 +1036,29 @@ Kết quả chỉnh sửa cần được reviewer kiểm tra lại trước khi 
 
 ### 17.1. Căn cứ cập nhật
 
-Căn cứ đối chiếu là PMP-56 v0.6 ngày 27/12/2026 (SRC-04). Có 13/13 DEC (SIG-G0-DEC-01 đến SIG-G0-DEC-13) Adopted for PoC, 13 PEN Resolved và 3 PEN Deferred. Thiết kế Core ở mức Conditional Go, triển khai Pending và huấn luyện AI No-Go.
+Căn cứ là PMP-56 tại commit merge PR #20 ngày 30/12/2026 (SRC-04). 13 quyết định DEC-01–13 được sử dụng làm baseline phân tích, thiết kế PoC trên cơ sở thống nhất nội bộ nhóm. Sign Core: Go cho phân tích và thiết kế PoC; AI: Conditional Go cho thiết kế và chuẩn bị dữ liệu, No-Go cho huấn luyện khi chưa đủ điều kiện. Triển khai nghiệp vụ chính thức còn chờ xác nhận; Gate G0 toàn dự án chưa Passed.
 
 Các quyết định này áp dụng cho thiết kế PoC. Các ngưỡng chưa được nêu rõ phải tiếp tục theo dõi riêng.
 
-Việc Adopted for PoC xác lập baseline nghiệp vụ và phạm vi triển khai của nhóm, không đồng nghĩa với xác nhận pháp lý, phê duyệt của giảng viên hoặc kết quả kiểm chứng runtime.
+Việc thống nhất nội bộ baseline không thay thế phê duyệt chính thức của chủ nghiệp vụ, xác nhận pháp lý, phê duyệt của giảng viên hoặc kết quả kiểm chứng runtime. Đề xuất bổ sung chưa thống nhất giữ Pending.
 
 ### 17.2. Bảng đối chiếu chính sách
 
 | Mã | Nội dung chính sách | Quyết định PMP-56 | Trạng thái áp dụng |
 |---|---|---|---|
-| SIG-P34-P01 | Phương thức ký | DEC-01 | Adopted for PoC |
-| SIG-P34-P02 | Phương thức và mức xác minh danh tính | DEC-02 | Adopted for PoC |
-| SIG-P34-P03 | Thứ tự ký | DEC-03 | Adopted for PoC |
-| SIG-P34-P04 | Thời hạn lời mời và hồ sơ | DEC-04 | Adopted for PoC |
-| SIG-P34-P05 | Điều kiện phát hành lại lời mời | DEC-05 | Adopted for PoC |
-| SIG-P34-P06 | Hiệu lực lời mời cũ sau khi cấp lại | DEC-05 | Adopted for PoC |
-| SIG-P34-P07 | Số lần sai và khoảng cách gửi lại OTP | DEC-02 | Adopted for PoC |
-| SIG-P34-P08 | Quyền xem tài liệu khi chưa đến lượt ký | DEC-08 | Adopted for PoC |
-| SIG-P34-P09 | Phạm vi quyền phát hành, xem và thao tác | DEC-08 | Adopted for PoC |
-| SIG-P34-P10 | Phương thức gửi và cung cấp lời mời | DEC-01, DEC-02 | Adopted về nguyên tắc; kiểm chứng tích hợp riêng |
+| SIG-P34-P01 | Phương thức ký | DEC-01 | Baseline phân tích/thiết kế PoC |
+| SIG-P34-P02 | Phương thức và mức xác minh danh tính | DEC-02 | Baseline phân tích/thiết kế PoC |
+| SIG-P34-P03 | Thứ tự ký | DEC-03 | Baseline phân tích/thiết kế PoC |
+| SIG-P34-P04 | Thời hạn lời mời và hồ sơ | DEC-04 | Baseline phân tích/thiết kế PoC |
+| SIG-P34-P05 | Điều kiện phát hành lại lời mời | DEC-05 | Baseline phân tích/thiết kế PoC |
+| SIG-P34-P06 | Hiệu lực lời mời cũ sau khi cấp lại | DEC-05 | Baseline phân tích/thiết kế PoC |
+| SIG-P34-P07 | Số lần sai và khoảng cách gửi lại OTP | DEC-02 | Baseline phân tích/thiết kế PoC |
+| SIG-P34-P08 | Quyền xem theo đúng lượt, loại người ký và quyền độc lập được cấp | DEC-02, DEC-08 | Baseline phân tích/thiết kế PoC |
+| SIG-P34-P09 | Phạm vi quyền phát hành, xem và thao tác | DEC-08 | Baseline phân tích/thiết kế PoC |
+| SIG-P34-P10 | Phương thức gửi và cung cấp lời mời | DEC-01, DEC-02 | Baseline về nguyên tắc; kiểm chứng từng kênh riêng |
 | SIG-P34-P11 | Nhà cung cấp xác minh hoặc chữ ký số | DEC-10 | Không thuộc phạm vi tích hợp chữ ký số của PoC |
-| SIG-P34-P12 | Phân loại Native, Custom và Integration | DEC-11 | Adopted for PoC |
-| SIG-P34-P13 | Phạm vi dữ liệu audit và thời gian lưu | DEC-07 | Adopted for PoC; lưu trữ pháp lý dài hạn ngoài phạm vi |
+| SIG-P34-P12 | Baseline addon, lưu file nội bộ và tích hợp nguồn | DEC-11 | Baseline phân tích/thiết kế PoC |
+| SIG-P34-P13 | Phạm vi dữ liệu audit và thời gian lưu | DEC-07 | Baseline phân tích/thiết kế PoC; lưu trữ pháp lý dài hạn ngoài phạm vi |
 
 ### 17.3. Chi tiết chính sách áp dụng
 
@@ -1055,15 +1068,15 @@ PoC sử dụng phương thức ký ảnh có xác thực OTP qua SMS hoặc Ema
 
 Người khởi tạo lựa chọn kênh theo thông tin liên hệ của người ký. Hai kênh phải được kiểm thử riêng và không tự động chuyển đổi kênh.
 
-Nếu chưa có SMS gateway thực tế, PoC sử dụng Email OTP để demo và ghi nhận rõ giới hạn. Chỉ xác nhận SMS hoạt động sau khi tích hợp và kiểm thử gateway thực tế.
+Chỉ trình diễn giao dịch thật qua từng kênh SMS hoặc Email sau khi chính kênh đó đã được kiểm thử thành công và có minh chứng. Không tự động đổi kênh; chưa có minh chứng thì ghi rõ giới hạn.
 
 Phương thức này không được tuyên bố là chữ ký số.
 
 **17.3.2. Xác minh danh tính – DEC-02**
 
-Người ký nội bộ đăng nhập Odoo, được kiểm tra quyền theo hồ sơ và đúng lượt. Khi đồng ý ký ảnh tại MF-03 vẫn phải xác minh OTP. Phiên đăng nhập không thay thế OTP.
+Người ký nội bộ đăng nhập Odoo, có quyền trên hồ sơ, đúng lượt và phiên bản để xem. Khi đồng ý ký ảnh tại MF-03 phải xác minh OTP thành công; khi từ chối áp dụng DEC-06, không cần OTP bổ sung.
 
-Đối với người ký bên ngoài, hệ thống sử dụng lời mời gắn với hồ sơ và người ký, kết hợp OTP gửi đến kênh đã khai báo.
+Người ký bên ngoài phải có lời mời còn hiệu lực, đúng người, hồ sơ, phiên bản, lượt và xác minh OTP thành công trước khi xem. Kết quả xác minh có thể sử dụng cho một quyết định đúng lượt nếu còn hiệu lực; không yêu cầu nhập lại cùng mã đã dùng.
 
 OTP có các tham số mặc định cho PoC:
 
@@ -1071,9 +1084,14 @@ OTP có các tham số mặc định cho PoC:
 - Số lần nhập sai tối đa: 5 lần.
 - Thời gian chờ tối thiểu giữa hai lần gửi lại: 60 giây.
 
-OTP chỉ dùng một lần. Cấp mã mới làm mất hiệu lực mã cũ. Các tham số phải cấu hình được và cần kiểm thử. Số lần xác minh riêng giữa truy cập bên ngoài và ký còn chờ xác nhận. Không dùng lại mã đã tiêu thụ.
+OTP dùng một lần; cấp mã mới vô hiệu mã cũ. Kết quả xác minh không vượt quá hạn OTP tương ứng. Nếu hết hiệu lực hoặc thông tin gắn với kết quả thay đổi, phải xác minh lại trước khi ký hoặc khi người ngoài từ chối. Các giá trị mặc định có thể cấu hình.
 
-OTP phải gắn với người ký, hồ sơ, phiên bản tài liệu và hành động ký tương ứng.
+OTP và kết quả xác minh phải gắn đúng người ký, hồ sơ, phiên bản và lượt ký. Sau khi ghi quyết định, đóng lượt, vô hiệu liên kết và quyền xác minh tương ứng.
+
+**Đề xuất chờ xác nhận (Pending), không phải chính sách đã chốt:**
+
+- Tách phiên xem tài liệu khỏi hiệu lực xác minh quyết định: tối đa 30 phút từ xác minh thành công, không vượt hạn lời mời hoặc hồ sơ. Khi ký hoặc người ngoài từ chối, kết quả OTP hết hiệu lực thì xác minh lại. Phiên xem vô hiệu khi quyền bị thu hồi, phiên bản thay đổi hoặc lượt kết thúc.
+- Tối đa 3 lần gửi lại OTP trong 15 phút, mỗi lần cách ít nhất 60 giây; tối đa 5 lần sai cộng dồn trong 15 phút trên cùng người ký, hồ sơ, phiên bản, lượt. Mã hoặc liên kết mới không đặt lại bộ đếm; vượt giới hạn thì tạm khóa đến khi đủ điều kiện thử lại. Cần xác nhận điều kiện khóa/mở trước khi triển khai.
 
 OTP chỉ chứng minh quyền kiểm soát kênh liên lạc tại thời điểm xác minh, không thay thế KYC hoặc xác nhận danh tính pháp lý.
 
@@ -1089,29 +1107,29 @@ Ký song song và tuyến ký kết hợp được hoãn ngoài phạm vi PoC. H
 
 Thời hạn mặc định cho PoC:
 
-- Lời mời: 7 ngày kể từ khi phát hành.
+- Lời mời: 7 ngày kể từ khi phát hành lời mời, tối đa đến hạn hồ sơ.
 - Hồ sơ ký: 30 ngày kể từ khi phát hành.
 - OTP: 5 phút theo DEC-02.
 
 Các giá trị phải cấu hình được.
 
-Người khởi tạo hoặc quản lý được phân quyền có thể gia hạn trước khi hết hạn. Mọi thay đổi phải được ghi nhận trong audit.
+Chỉ chủ hồ sơ hoặc quản lý có quyền được gia hạn hồ sơ khi đang ở Waiting hoặc Signing và chưa đến hạn. Ghi hạn cũ, mới, người thực hiện và thời điểm. Gia hạn hồ sơ không tự gia hạn lời mời. Tại hoặc sau hạn hồ sơ, chặn thao tác ngay cả khi tác vụ cập nhật trạng thái chưa chạy; chỉ hồ sơ Waiting/Signing hết hạn mới chuyển Expired. Hết hạn OTP hoặc lời mời không tự làm hồ sơ hết hạn.
 
 **17.3.5. Phát hành lại lời mời – DEC-05**
 
-Việc gửi lại lời mời cho cùng hồ sơ không được tạo người ký mới.
+Chỉ chủ hồ sơ hoặc quản lý có quyền cấp lại lời mời khi hồ sơ còn hiệu lực và đúng lượt đang mở; giữ nguyên hồ sơ, phiên bản, người ký và lượt, không tạo người ký hoặc quyết định mới.
 
 Khi cấp token mới, token cũ phải bị vô hiệu hóa.
 
-Nếu nội dung tài liệu thay đổi, hệ thống phải tạo phiên bản hoặc hồ sơ mới và phát hành lại tuyến ký tương ứng.
+Nếu nội dung thay đổi sau phát hành, chặn ký khi checksum sai; thu hồi hồ sơ còn hiệu lực theo DEC-06, tạo phiên bản mới và hồ sơ thay thế liên kết bản gốc, thiết lập lại tuyến ký và phát hành lời mời mới.
 
-Chữ ký của phiên bản cũ không được chuyển sang phiên bản mới.
+Không chuyển chữ ký hoặc chứng cứ cũ để xác nhận bản mới. Hồ sơ đã kết thúc không được cấp lại lời mời; cần ký lại thì lập hồ sơ mới có liên kết bản gốc, giữ lịch sử.
 
 Kiểm tra quyền và ghi nhận lịch sử khi phát hành lại.
 
 **Tác động của DEC-06 đến lời mời**
 
-Khi người ký đúng lượt từ chối có lý do hoặc hồ sơ bị thu hồi hợp lệ, vô hiệu token, chặn các lượt còn lại, thông báo và giữ chứng cứ đã ghi. Không thu hồi lịch sử Completed. OTP riêng khi từ chối và độ dài, danh mục lý do còn chờ xác nhận.
+Khi từ chối, nội bộ đăng nhập Odoo, đủ quyền, đúng lượt, đúng phiên bản, không cần OTP bổ sung; bên ngoài có lời mời hợp lệ và kết quả OTP còn hiệu lực đúng lượt. Cả hai phải nêu lý do, không cần điền trường dành riêng cho đồng ý ký. Khi từ chối hoặc thu hồi hợp lệ, vô hiệu liên kết, chặn lượt còn lại, thông báo và giữ chứng cứ đã ghi. Không thu hồi hồ sơ Completed để sửa lịch sử.
 
 Theo DEC-08, mặc định từ chối khi thiếu quyền. Kiểm tra phía máy chủ kể cả khi truy cập trực tiếp qua URL hoặc API.
 
@@ -1124,13 +1142,13 @@ PoC áp dụng bốn vai trò:
 - Manager: quản lý trong phạm vi công ty hoặc phạm vi được phân công.
 - Administrator: quản trị cấu hình kỹ thuật, không mặc nhiên có quyền ký thay.
 
-Mọi quyền phải được kiểm tra phía máy chủ thông qua ACL và Record Rules.
+Mọi quyền phải được kiểm tra tại máy chủ, gồm vai trò, công ty, hồ sơ, phiên bản, lượt và phạm vi ủy quyền; ACL, Record Rules và kiểm tra nghiệp vụ là cơ chế thiết kế cần kiểm chứng.
 
 Không chỉ dựa vào việc ẩn nút trên giao diện để bảo vệ dữ liệu.
 
 **17.3.7. Lời mời và tích hợp – DEC-01, DEC-02, DEC-10**
 
-Lời mời phải gắn với đúng hồ sơ và người ký.
+Lời mời phải gắn đúng hồ sơ, phiên bản, người ký và lượt.
 
 Kênh OTP thực hiện theo chính sách DEC-01 và DEC-02. Việc gửi thông báo thành công phải được phân biệt với việc tạo lời mời thành công.
 
@@ -1146,7 +1164,7 @@ Baseline triển khai:
 - Addon custom: `erp_sign_student`.
 - Dependencies định hướng: `base`, `mail`.
 
-Không đưa OCA `sign_oca` vào dependency baseline do vấn đề giấy phép AGPL-3, phụ thuộc portal và luồng nghiệp vụ chưa được kiểm chứng đầy đủ.
+Có thể lưu file nội bộ qua `ir.attachment`, kiểm tra toàn vẹn bằng SHA-256 riêng. Lưu nội bộ không tự xác nhận tích hợp Documents hoặc phân hệ nguồn. Không đưa OCA `sign_oca` vào dependency baseline; đánh giá phương án thay thế thuộc Fit-Gap.
 
 Việc phân loại Native, Custom và Integration phải phù hợp với kết quả Fit-Gap tại PMP-40.
 
@@ -1191,7 +1209,7 @@ Sau khi cập nhật chính sách từ PMP-56, các thành phần liên quan c�
 
 Việc đồng bộ phải giữ nguyên mã định danh các yêu cầu hiện có để bảo đảm khả năng truy vết giữa các tài liệu.
 
-Các quyết định Adopted for PoC không đồng nghĩa với việc các Acceptance Criteria đã được kiểm thử đạt hoặc Gate G0 đã được xác nhận Passed.
+Baseline phân tích và thiết kế PoC không đồng nghĩa các Acceptance Criteria đã được kiểm thử đạt, chủ nghiệp vụ đã phê duyệt hoặc Gate G0 đã Passed.
 
 ## 18. Phụ thuộc và liên kết nhiệm vụ
 
@@ -1267,23 +1285,23 @@ Chưa xác nhận khả năng triển khai đầy đủ của từng thành ph�
 | Input, Output và tham số | Đã cập nhật bản Draft |
 | Acceptance Criteria | Đã cập nhật theo feedback review |
 | Requirements Traceability Matrix | Đã cập nhật theo feedback review |
-| Chính sách thiết kế | Adopted for PoC theo mục 17. Chờ xác nhận triển khai. |
+| Chính sách thiết kế | Baseline phân tích/thiết kế PoC theo mục 17; các đề xuất bổ sung Pending, triển khai chính thức chờ xác nhận. |
 | Main Flow Diagram Draw.io | Đã hiệu chỉnh bản Draft |
 | Main Flow Diagram SVG | Đã xuất lại từ sơ đồ hiệu chỉnh |
 | Liên kết sơ đồ trong Markdown | Đã bổ sung |
 | Kiểm soát phát hành lại lời mời | Đã rà soát và cập nhật |
 | Kiểm soát xác minh danh tính thất bại | Đã rà soát và cập nhật |
 | Kiểm soát lời mời hết hạn | Đã rà soát và cập nhật |
-| Đối chiếu mã chi tiết PMP-56 | DEC-01–06, DEC-08 và DEC-10 theo v0.6, chờ review |
+| Đối chiếu mã chi tiết PMP-56 | DEC-01–06, DEC-08, DEC-10 và các quy tắc liên quan theo bản merge PR #20; chờ reviewer xác nhận |
 | Người thực hiện tự rà soát | Đang thực hiện |
-| Reviewer xác nhận bản v0.4 | Pending |
+| Reviewer xác nhận bản v0.5 | Pending |
 | Rà soát liên kết FR-02-09 và Acceptance Criteria | Đã cập nhật |
 | Runtime Odoo | Ngoài phạm vi |
 | Gate G0 Passed | Chưa xác nhận |
 
-Tài liệu hiện ở phiên bản Draft v0.4, cập nhật ngày 28/12/2026. Các nội dung đặc tả đã được cập nhật theo feedback review; việc hoàn thiện bản Draft không đồng nghĩa với nghiệm thu cuối cùng hoặc xác nhận Gate G0.
+Tài liệu Draft v0.5, cập nhật ngày 01/01/2027, đồng bộ chính sách từ PMP-56 đã merge; chưa được nghiệm thu cuối cùng và Gate G0 chưa Passed.
 
-Chưa có nghiệm thu cuối cùng cho bản v0.4. Việc chọn chính sách cho PoC không thay thế xác nhận của chủ nghiệp vụ.
+Chưa có nghiệm thu cuối cùng cho bản v0.5. Thống nhất nội bộ chính sách PoC không thay thế xác nhận của chủ nghiệp vụ.
 
 ---
 
@@ -1300,13 +1318,13 @@ Phạm vi tài liệu bao gồm:
 - 20 Acceptance Criteria.
 - 19 dòng Requirements Traceability Matrix.
 
-Bản Draft v0.4 đã tiếp thu feedback review ngày 19/12, 20/12 và 21/12/2026, tập trung vào kiểm soát phát hành lại lời mời, xác minh danh tính thất bại, hiệu lực lời mời hết hạn và tính nhất quán giữa Functional Requirements, Acceptance Criteria và Requirements Traceability Matrix.
+Bản Draft v0.5 kế thừa các chỉnh sửa review trước và cập nhật đồng bộ điều kiện xem, ký, từ chối, OTP, phát hành lại, thời hạn và truy vết theo baseline G0 hiện hành.
 
 Main Flow Diagram được lưu dưới hai định dạng Draw.io và SVG, liên kết tại Mục 10.3.
 
-Bản v0.4 cập nhật quy tắc phát hành lại, giới hạn OTP, thời hạn và phân quyền theo PMP-56 v0.6. Đây là đặc tả thiết kế, chưa có kết luận kiểm thử runtime.
+Bản v0.5 đối chiếu PMP-56 đã merge PR #20, giữ đề xuất bổ sung ở Pending và giữ nguyên mã yêu cầu. Đây là đặc tả phân tích/thiết kế, chưa có kết luận kiểm thử runtime.
 
-Tài liệu Draft v0.4 đang chờ reviewer xác nhận nghiệm thu cuối cùng. Chưa xác nhận Gate G0 Passed, triển khai runtime, kết quả kiểm thử, hiệu lực pháp lý hoặc khả năng tích hợp nhà cung cấp.
+Tài liệu Draft v0.5 chờ reviewer nghiệm thu. Chưa xác nhận Gate G0 Passed, triển khai runtime, kết quả kiểm thử, hiệu lực pháp lý hoặc khả năng tích hợp nhà cung cấp.
 
 ## 23. Change Log
 
@@ -1322,3 +1340,5 @@ Tài liệu Draft v0.4 đang chờ reviewer xác nhận nghiệm thu cuối cùn
 | v0.3 | 20/12/2026 | Trần Đình Thành | Hiệu chỉnh liên kết FR-02-09, Acceptance Criteria và RTM theo feedback review lần 2; giữ nguyên Pending G0 | Draft |
 | v0.3 | 21/12/2026 | Trần Đình Thành | Đồng bộ Mục 21 và Mục 22 theo feedback review lần 3; hoàn thiện kết luận phiên bản v0.3, giữ Pending G0 | Draft - Pending Review |
 | v0.4 | 28/12/2026 | Bản đề xuất để Thành rà soát | Đồng bộ PMP-56 v0.6 theo góp ý PR #21. Giữ nguyên sơ đồ và mã yêu cầu. | Draft |
+| v0.5 | 01/01/2027 | Bản đề xuất để Thành rà soát | Đồng bộ baseline PMP-56 đã merge PR #20; phân biệt người ký nội bộ/bên ngoài, OTP khi ký/từ chối, thời hạn và cấp lại; giữ mã truy vết và các đề xuất Pending. | Draft |
+
