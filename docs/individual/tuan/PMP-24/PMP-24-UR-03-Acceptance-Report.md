@@ -13,7 +13,8 @@
 | Pull Request | PR #35 |
 | Tài liệu yêu cầu | `REQUIREMENTS.md` |
 | Tài liệu đối chiếu | PMP-35 – SIG-UR-03 |
-| Baseline chính sách | PMP-56 hiện hành trên `main` (DEC-01–DEC-13) |
+| Phiên bản báo cáo | v0.4 |
+| Baseline chính sách | PMP-56 v0.6 – bản hiện hành trên `main` (DEC-01–DEC-13) |
 | Business Requirement | SIG-BR-02 |
 | Functional Requirement | SIG-FR-03 |
 | Main Flow | SIG-MF-03 |
@@ -79,7 +80,7 @@ Báo cáo tập trung vào việc nghiệm thu nội dung đặc tả và mức 
 
 - Yêu cầu gốc được truy vết theo mã BR, FR, MF, AC và RQ tương ứng.
 - Các AC phân rã trong PMP-35 được sử dụng để làm rõ cách kiểm tra yêu cầu, không thay thế mã yêu cầu gốc.
-- PMP-56 hiện hành trên `main` được sử dụng làm baseline chính sách PoC.
+- PMP-56 v0.6 trên `main` được sử dụng làm baseline chính sách PoC; 13 quyết định DEC-01–DEC-13 là baseline phân tích và thiết kế nội bộ, không thay thế phê duyệt chính thức của chủ nghiệp vụ.
 - Nội dung đã thống nhất về chính sách không đồng nghĩa với việc chức năng đã được triển khai hoặc kiểm thử thành công.
 - Kết quả kiểm thử chỉ được đánh dấu đạt khi có bằng chứng chạy thực tế.
 - Nội dung chưa có bằng chứng phải giữ trạng thái Chưa kiểm thử hoặc Chưa kiểm chứng.
@@ -179,12 +180,12 @@ Chuỗi truy vết: SIG-AC-03 (tiêu chí nguồn) → SIG-BRR-03-07 (quy tắc 
 
 ### 7.3. Quy tắc Idempotency
 
-Mỗi lượt ký của một người trên một phiên bản chỉ có tối đa một quyết định. Idempotency Key gắn với nội dung request, gồm cả quyết định; cùng key nhưng khác nội dung thì trả lỗi xung đột.
+Mỗi lượt ký của một người trên một phiên bản chỉ có tối đa một quyết định. Idempotency Key gắn với người ký, hồ sơ, phiên bản, lượt ký và payload quyết định. Khi cùng người ký + hồ sơ + phiên bản + lượt ký gửi lại cùng key và cùng payload, hệ thống chỉ trả kết quả đã lưu (nếu người yêu cầu vẫn đủ quyền truy cập) hoặc trạng thái đang xử lý; không tạo quyết định mới và không gọi lại nhà cung cấp. Cùng key nhưng payload khác (ví dụ Đồng ý rồi Từ chối) phải trả lỗi xung đột.
 
 Cần phân biệt hai nguyên tắc:
 
-1. **Idempotency của request:** cùng khóa và cùng nội dung request được xử lý như một thao tác đã gửi trước đó; hệ thống trả kết quả đã lưu hoặc trạng thái đang xử lý.
-2. **Tính duy nhất của quyết định:** một người ký trên một phiên bản và một lượt ký chỉ có tối đa một quyết định được ghi nhận.
+1. **Retry cùng giao dịch:** cùng người ký, hồ sơ, phiên bản, lượt ký, Idempotency Key và payload được coi là lần gửi lại của giao dịch cũ. Sau khi kiểm tra lại quyền, hệ thống trả kết quả đã lưu hoặc trạng thái đang xử lý; không ghi thêm quyết định, không tạo lượt ký mới và không gọi lại nhà cung cấp.
+2. **Token đã tiêu thụ:** OTP/token xác minh đã dùng không được tái sử dụng để khởi tạo một giao dịch ký mới. Đây không phải retry hợp lệ của giao dịch cũ. Tính duy nhất của quyết định vẫn áp dụng kể cả khi request mới dùng Idempotency Key khác.
 
 Idempotency Key không thay thế quy tắc duy nhất của quyết định. Khi request có khóa khác nhưng lượt ký đã có quyết định hợp lệ, hệ thống vẫn phải kiểm tra trạng thái lượt ký và từ chối quyết định tiếp theo.
 
@@ -198,7 +199,9 @@ Idempotency Key không thay thế quy tắc duy nhất của quyết định. Kh
 
 ### 7.5. Quy tắc Từ chối và Thu hồi
 
-- Từ chối là một quyết định của người ký tại lượt ký được giao.
+- Từ chối là quyết định của người ký đúng lượt, đúng phiên bản và đủ quyền; người nội bộ phải đăng nhập Odoo nhưng không cần OTP bổ sung, người bên ngoài phải có lời mời hợp lệ và OTP còn hiệu lực.
+- Người từ chối bắt buộc nhập lý do; hồ sơ chuyển `Rejected`, kết thúc luồng, chặn các lượt còn lại và giữ nguyên lịch sử quyết định đã ghi.
+- Từ chối là quyết định của người ký, không đồng nhất với thu hồi do Requester sở hữu hồ sơ hoặc Manager được phân quyền thực hiện.
 - Việc thu hồi hồ sơ chưa hoàn tất phải tuân theo quyền được cấp.
 - Khi thu hồi phải bắt buộc nhập lý do.
 - Không được nhầm lẫn Từ chối với Thu hồi hoặc Hết hạn.
@@ -228,8 +231,8 @@ Các trường hợp dưới đây là ma trận kiểm thử dự kiến để 
 | TC-24-07 | Người có quyền thu hồi hồ sơ chưa hoàn tất | Chỉ cho phép thu hồi khi đúng quyền và bắt buộc lý do | Chưa kiểm thử |
 | TC-24-08 | Người ký chọn Từ chối | Ghi nhận quyết định Từ chối và trạng thái tương ứng; bắt buộc lý do | Chưa kiểm thử |
 | TC-24-09 | Người ký gửi quyết định trên lượt ký đã kết thúc | Không tạo quyết định mới | Chưa kiểm thử |
-| TC-24-10 | Gửi lại cùng quyết định với cùng Idempotency Key và cùng nội dung | Trả kết quả đã lưu, không tạo quyết định mới | Chưa kiểm thử |
-| TC-24-11 | Dùng cùng Idempotency Key nhưng thay đổi nội dung quyết định | Trả lỗi xung đột, không ghi nhận request sau | Chưa kiểm thử |
+| TC-24-10 | Cùng người ký gửi lại cùng quyết định trên cùng hồ sơ, phiên bản và lượt ký, với cùng Idempotency Key và payload | Sau khi kiểm tra lại quyền, trả kết quả đã lưu hoặc trạng thái đang xử lý; không tạo quyết định/lượt ký mới và không gọi nhà cung cấp lần nữa | Chưa kiểm thử |
+| TC-24-11 | Cùng người ký, hồ sơ, phiên bản và lượt ký; dùng cùng Idempotency Key nhưng đổi payload từ Đồng ý sang Từ chối (hoặc ngược lại) | Trả lỗi xung đột; không ghi nhận quyết định thứ hai và không ghi đè kết quả đã lưu | Chưa kiểm thử |
 | TC-24-12 | Hai request cùng quyết định, cùng khóa được gửi đồng thời | Chỉ một quyết định được ghi; request còn lại nhận kết quả đã ghi hoặc trạng thái phù hợp | Chưa kiểm thử |
 | TC-24-13 | Request đầu đang xử lý, request thứ hai đến | Trả trạng thái đang xử lý hoặc kết quả đã lưu; không tạo quyết định trùng | Chưa kiểm thử |
 | TC-24-14 | Hai giao dịch cạnh tranh trên cùng lượt ký | Giao dịch hợp lệ commit đầu tiên quyết định trạng thái (DEC-09); request sau kiểm tra lại và bị từ chối nếu không còn hợp lệ | Chưa kiểm thử |
@@ -242,11 +245,12 @@ Các trường hợp dưới đây là ma trận kiểm thử dự kiến để 
 | TC-24-21 | Người ký Đồng ý khi đủ điều kiện | Ghi một quyết định, gắn đúng người, lượt và phiên bản | Chưa kiểm thử |
 | TC-24-22 | Đồng ý khi thiếu trường bắt buộc | Chặn ký và chỉ rõ trường thiếu | Chưa kiểm thử |
 | TC-24-23 | Checksum thay đổi trước khi ký | Chặn ký, ghi nhật ký | Chưa kiểm thử |
-| TC-24-24 | Token hết hạn hoặc đã dùng | Máy chủ từ chối, không tạo quyết định | Chưa kiểm thử |
+| TC-24-24 | Dùng lại OTP/token xác minh đã hết hạn hoặc đã tiêu thụ để khởi tạo một giao dịch ký mới | Máy chủ từ chối xác minh và không tạo quyết định mới. Phân biệt với retry cùng giao dịch tại TC-24-10, chỉ được trả kết quả đã lưu sau khi kiểm tra lại quyền | Chưa kiểm thử |
 | TC-24-25 | Người ký nội bộ chưa xác minh OTP nhưng chọn Đồng ý/ký ảnh | Chặn quyết định; không ghi nhận chữ ký | Chưa kiểm thử |
 | TC-24-26 | Người ký nội bộ đăng nhập Odoo, có quyền và đúng lượt/phiên bản, OTP hợp lệ rồi Đồng ý | Cho phép ghi nhận đúng một quyết định cho đúng lượt và phiên bản | Chưa kiểm thử |
 | TC-24-27 | Người ký nội bộ OTP hết hạn hoặc đã sử dụng trước khi Đồng ý/ký ảnh | Yêu cầu xác minh lại; không ghi nhận quyết định | Chưa kiểm thử |
-| TC-24-28 | Người ký nội bộ Từ chối khi đã đăng nhập Odoo, có quyền và đúng lượt/phiên bản | Cho phép Từ chối không cần OTP bổ sung; bắt buộc lý do và kết thúc hồ sơ ở Rejected | Chưa kiểm thử |
+| TC-24-28 | Người ký nội bộ Từ chối khi đã đăng nhập Odoo, có quyền và đúng lượt/phiên bản | Cho phép Từ chối không cần OTP bổ sung; bắt buộc lý do, chuyển hồ sơ sang `Rejected`, chặn lượt còn lại và giữ lịch sử | Chưa kiểm thử |
+| TC-24-29 | Người ký bên ngoài Từ chối với lời mời hợp lệ và OTP còn hiệu lực, đúng người/hồ sơ/phiên bản/lượt | Cho phép Từ chối sau khi xác minh; bắt buộc lý do, chuyển hồ sơ sang `Rejected`, chặn lượt còn lại và giữ lịch sử | Chưa kiểm thử |
 
 ### 8.2. Đối chiếu các trường hợp Idempotency
 
@@ -329,6 +333,8 @@ Các quyết định được phân loại theo trạng thái chính sách của
 
 ### 10.3. Nội dung Deferred
 
+**Kết luận trạng thái G0 theo PMP-56 v0.6:** Sign Core được Go cho phân tích và thiết kế trong phạm vi PoC; triển khai nghiệp vụ chính thức vẫn Pending xác nhận của chủ nghiệp vụ. AI-01/AI-02 Conditional Go cho thiết kế và chuẩn bị dữ liệu; AI Training No-Go khi chưa đủ điều kiện dữ liệu và các gate. Gate G0 toàn dự án chưa Passed. Trạng thái này không phủ định việc 13 DEC đã được Adopted for PoC; cũng không chứng minh chức năng đã triển khai hoặc kiểm thử Pass.
+
 **Deferred, ngoài phạm vi PoC:** xác nhận giá trị pháp lý; chứng thư số và nhà cung cấp chữ ký số bên ngoài; lưu trữ pháp lý dài hạn; ký song song; KYC.
 
 Các nội dung Deferred không được xem là điều kiện để kết luận PoC đã hoàn tất. Việc đưa các nội dung này vào phạm vi chỉ thực hiện khi có thay đổi phạm vi và quyết định tương ứng.
@@ -354,7 +360,7 @@ Các nội dung Deferred không được xem là điều kiện để kết lu�
 - Chưa có đủ bằng chứng để kết luận toàn bộ chức năng UR-03 đã được triển khai hoàn chỉnh.
 - Các trường hợp trong Mục 8 hiện là ma trận kiểm thử, chưa được xác nhận Pass.
 - Các quyết định Adopted for PoC là chính sách được chọn, không đồng nghĩa với việc đã triển khai thành công.
-- Các nội dung AI-01 và AI-02 chưa được kiểm chứng; huấn luyện model đang ở trạng thái No-Go.
+- AI-01 và AI-02 Conditional Go cho thiết kế/chuẩn bị dữ liệu; AI Training No-Go cho đến khi đáp ứng điều kiện dữ liệu và gate. Chưa có kết luận triển khai AI hoặc kiểm thử Pass.
 - Các nội dung Deferred chỉ mở lại khi phạm vi thay đổi.
 
 ### 11.3. Kết quả chung
@@ -374,14 +380,16 @@ Báo cáo đã làm rõ:
 - Người ký phải xem đúng phiên bản tài liệu và đúng lượt ký.
 - Quyết định chỉ được thực hiện bởi đúng người ký sau khi đáp ứng điều kiện xác minh.
 - Một người ký trên một phiên bản và một lượt ký chỉ có tối đa một quyết định.
-- Idempotency Key được gắn với nội dung request; cùng khóa nhưng khác nội dung phải trả lỗi xung đột.
+- Retry cùng giao dịch phải giữ nguyên người ký, hồ sơ, phiên bản, lượt ký, Idempotency Key và payload; chỉ trả kết quả đã lưu/trạng thái đang xử lý sau khi kiểm tra lại quyền. Cùng key nhưng khác payload phải trả lỗi xung đột.
+- OTP/token đã tiêu thụ không được dùng để khởi tạo giao dịch ký mới.
 - Request đồng thời phải được kiểm soát bằng giao dịch và kiểm tra trạng thái theo DEC-09.
 - Phương thức ký PoC là chữ ký hình ảnh kết hợp OTP SMS/Email theo luồng ký tuần tự, không tuyên bố là chữ ký số hoặc khẳng định giá trị pháp lý.
 - Các quyết định chính sách được phân loại rõ giữa Adopted for PoC và Deferred.
 
 ### 12.2. Giới hạn và điều kiện tiếp theo
 
-- Chưa xác nhận toàn bộ chức năng UR-03 đã được triển khai và kiểm thử thành công.
+- Sign Core: Go cho phân tích và thiết kế PoC; triển khai nghiệp vụ chính thức Pending xác nhận của chủ nghiệp vụ. Gate G0 toàn dự án chưa Passed.
+- AI-01/AI-02: Conditional Go cho thiết kế và chuẩn bị dữ liệu; AI Training No-Go khi chưa đủ điều kiện.
 - Các TC trong Mục 8 vẫn giữ trạng thái Chưa kiểm thử khi chưa có bằng chứng chạy thực tế.
 - Các DEC Adopted for PoC vẫn cần xác minh kỹ thuật tương ứng.
 - Nội dung Deferred chỉ mở lại khi phạm vi thay đổi.
@@ -401,6 +409,7 @@ Báo cáo đã làm rõ:
 | v0.1 | 23/12/2026 | Nguyễn Quốc Tuấn | Bản báo cáo ban đầu cho PMP-24 – Story UR-03 |
 | v0.2 | 25/12/2026 | Nguyễn Quốc Tuấn | Cập nhật theo feedback review; hoàn thiện truy vết SIG-AC-03 và các AC phân rã; bổ sung các tình huống Idempotency và TC-24-20 đến TC-24-24; đồng bộ baseline PMP-56 v0.5; bổ sung DEC-04 đến DEC-07, DEC-09, DEC-10; phân loại Deferred; cập nhật quy tắc checksum, trường ký bắt buộc và thông tin PR #35 |
 | v0.3 | 01/01/2027 | Nguyễn Quốc Tuấn | Đồng bộ PMP-56 hiện hành trên `main`; làm rõ OTP nội bộ khi Đồng ý/ký ảnh và Từ chối; bổ sung TC-24-25 đến TC-24-28; làm rõ DEC-06 về trạng thái `Rejected`, lý do, chặn lượt còn lại và bảo toàn lịch sử. |
+| v0.4 | 01/01/2027 | Nguyễn Quốc Tuấn | Đồng bộ baseline PMP-56 v0.6; phân biệt retry cùng giao dịch với tái sử dụng OTP/token đã tiêu thụ; làm rõ điều kiện và kết quả Từ chối cho người nội bộ/bên ngoài; bổ sung TC-24-29; cập nhật kết luận G0 theo trạng thái Sign Core, AI và Implementation. |
 
 ---
 
