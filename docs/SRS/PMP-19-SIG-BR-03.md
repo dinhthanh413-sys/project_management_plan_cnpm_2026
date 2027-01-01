@@ -181,16 +181,16 @@ Chỉ số theo dõi đề xuất (chưa đo, không SLA): số hồ sơ Complet
 
 | Vấn đề | Cách xử lý / nơi theo dõi |
 |---|---|
-| Jira PMP-19/PMP-25 dẫn v0.5 | Dùng PMP-56 hiện hành tại PR #20 (commit 9297bb8) làm baseline mới nhất | PMP-36 v0.1 còn nhánh song song S03/AF-04-05/AC-04-06 | Chỉ tuần tự cho PoC; giữ nhánh nguồn như phương án ngoài PoC; cần owner/reviewer đồng bộ SRS và sơ đồ tại vòng thay đổi được duyệt. |
+| Jira PMP-19/PMP-25 còn dẫn baseline cũ | Sử dụng PMP-56 hiện hành trên main, commit 9297bb8. |
+| PMP-36 v0.1 còn nhánh ký song song S03/AF-04-05/AC-04-06 | PoC chỉ hỗ trợ ký tuần tự; giữ ký song song ngoài phạm vi PoC. |
 | PMP-36 ghi DEC/PEN Pending | Tách thống nhất nội bộ nhóm về thiết kế khỏi Pending xác nhận chủ nghiệp vụ/implementation; không tự đóng PEN chi tiết. |
 | Documents là đích nguồn nhưng Community gap | Lưu nội bộ qua attachment là phương án thiết kế, không chứng minh Documents end-to-end; PMP-55 xác nhận contract/ACK và điều kiện hoàn tất bắt buộc. |
-| Quyền, retention, backup, race/retry | Chủ nghiệp vụ, PMP-54/55 và các task thiết kế/kiểm thử làm rõ; không tự chọn thời hạn pháp lý hay số retry. |
+| PMP-36 và PMP-56 đã merge vào main | Sử dụng tài liệu đã tích hợp làm căn cứ đối chiếu; không đồng nhất nghiệm thu tài liệu với kiểm thử runtime. |
 | PMP-36 PR #26 được Phúc merge; PMP-56 PR #20 đã merge |
 
 ## 11. Nguồn tham chiếu
 
-- Odoo.zip do nhóm cung cấp: Odoo/Sign/REQUIREMENTS.md, bản chuyển thể 16/12/2026, mục 3–9, 12 (SIG-RQ-CORE-04), 14.
-[- [PMP-56 v0.6, commit fd430e1](https://github.com/dinhthanh413-sys/project_management_plan_cnpm_2026/blob/fd430e1512a3707039ab9a7440146ce12e10b847/docs/SRS/PMP-56-Business-Policy-G0.md), mục 3.5, 5.4, 5.5, 5.6, 6.3, 6.7–6.9, 6.11, 7.4, 8; [PR #20]](https://github.com/dinhthanh413-sys/project_management_plan_cnpm_2026/blob/main/docs/SRS/PMP-56-Business-Policy-G0.md)
+- [PMP-56 – Business Policy G0](https://github.com/dinhthanh413-sys/project_management_plan_cnpm_2026/blob/9297bb8c1cc4ac29ef986c76f402a6aecf20a759/docs/SRS/PMP-56-Business-Policy-G0.md), mục 1–8, 10–11; [PR #20](https://github.com/dinhthanh413-sys/project_management_plan_cnpm_2026/pull/20).
 (https://github.com/dinhthanh413-sys/project_management_plan_cnpm_2026/pull/20).
 - [PMP-36 v0.1, commit c00ddcb](https://github.com/dinhthanh413-sys/project_management_plan_cnpm_2026/blob/c00ddcb74a741f286d72b1b5f45008e7c6494ba7/docs/SRS/PMP-36-SIG-UR-04.md), mục 8, 10–16; [PR #26](https://github.com/dinhthanh413-sys/project_management_plan_cnpm_2026/pull/26).
 - [PMP-25](https://dinhthanh413.atlassian.net/browse/PMP-25), tài liệu UR đồng hành cùng bản nháp này.
