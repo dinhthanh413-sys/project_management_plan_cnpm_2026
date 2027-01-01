@@ -9,9 +9,9 @@
 | Dự án | Odoo 19 – Sign ERP – CNPM 2026 |
 | Người thực hiện | Nguyễn Quốc Tuấn |
 | Reviewer | Nguyễn Thiên Phúc |
-| Phiên bản | v0.5 |
+| Phiên bản | v0.6 |
 | Trạng thái tài liệu | Draft for Review |
-| Ngày cập nhật | 31/12/2026 |
+| Ngày cập nhật | 01/01/2027 |
 | Vị trí lưu | `docs/SRS/PMP-21-SIG-BR-05.md` |
 | Pull Request | [PR #48](https://github.com/dinhthanh413-sys/project_management_plan_cnpm_2026/pull/48) |
 | Trạng thái G0 | Chưa Passed |
@@ -71,7 +71,7 @@ Rà soát thủ công trước ký tốn thời gian và phụ thuộc kinh nghi
 
 **Trong phạm vi:** trích thông tin và điều khoản; đối chiếu với playbook; hiển thị bằng chứng nguồn; human review; kiểm soát quyền và phiên bản; lưu dấu vết.
 
-**Ngoài phạm vi:** huấn luyện model trong PMP-21; chọn dataset chưa có quyền; tự ký, tự từ chối, tự thêm người ký, tự sửa hợp đồng; kết luận chữ ký thật hoặc hiệu lực hợp đồng; tư vấn pháp lý; dùng API bên ngoài thay phần học.
+**Ngoài phạm vi:** huấn luyện model trong PMP-21; chọn dataset chưa có quyền; tự ký, tự từ chối, tự thêm người ký, tự sửa hợp đồng; kết luận chữ ký thật hoặc hiệu lực hợp đồng; tư vấn pháp lý. AI phải do nhóm tự xây dựng, tự huấn luyện và vận hành nội bộ; không sử dụng API AI bên ngoài hoặc dịch vụ AI đám mây cho huấn luyện, suy luận, đánh giá hoặc xử lý dữ liệu hợp đồng.
 
 ## 6. Yêu cầu AI-01 – Trích thông tin và điều khoản (SIG-UR-06, SIG-FR-06)
 
@@ -113,7 +113,7 @@ Rà soát thủ công trước ký tốn thời gian và phụ thuộc kinh nghi
 | BRR-05-07 | Model lỗi, timeout hoặc hết bộ nhớ thì tác vụ chuyển `failed`, lưu mã/lý do lỗi và thông tin truy vết phù hợp; thông báo không được trình bày như kết quả phân tích hợp lệ. Quy trình cốt lõi vẫn dùng được và người dùng có thể tiếp tục rà soát thủ công. |
 | BRR-05-08 | Gửi lại hoặc retry không tạo hiệu ứng nghiệp vụ trùng; chấp nhận đồng thời chỉ áp dụng một lần. |
 | BRR-05-09 | Người dùng từ chối hoặc sửa gợi ý phải ghi nhận lý do và người thực hiện. Phản hồi chỉ được đưa vào tập dữ liệu huấn luyện có phiên bản sau khi được kiểm tra quyền sử dụng, rà soát nội dung, xác nhận nhãn và phê duyệt theo quy trình quản lý dữ liệu. |
-| BRR-05-10 | Model do nhóm tự huấn luyện hoặc fine-tune; train, infer, evaluate bắt buộc chạy nội bộ; không dùng API bên ngoài thay phần học. |
+| BRR-05-10 | Giải pháp AI do nhóm tự xây dựng, tự huấn luyện và vận hành nội bộ. Toàn bộ hoạt động huấn luyện, suy luận, đánh giá và xử lý dữ liệu hợp đồng phải chạy trên hạ tầng nội bộ được xác định; nghiêm cấm sử dụng API AI bên ngoài hoặc dịch vụ AI đám mây cho bất kỳ hoạt động nào trong các phạm vi này. |
 
 Trạng thái kết quả: proposed, abstained, failed, expired; sau human review là accepted hoặc rejected.
 
@@ -254,3 +254,4 @@ Mã viết tắt AI01-xx, AI02-xx trong bảng tương ứng BR-05-AI01-xx, BR-0
 | v0.3 | 28/12/2026 | Nguyễn Quốc Tuấn | Bản nháp nội bộ: hoàn thiện phân loại dữ liệu và tập test, bổ sung nguồn ngưỡng, yêu cầu bằng chứng cho RQ-02/06/10, điều kiện gán nhãn đôi AI-02, trạng thái expired và thông tin snapshot nguồn. |
 | v0.4 | 28/12/2026 | Nguyễn Quốc Tuấn | Bản Draft for Review: hoàn thiện điều kiện sử dụng phản hồi làm dữ liệu huấn luyện; phân biệt absent, abstained và Insufficient-context; làm rõ điều kiện baseline theo RQ-06; tách truy vết đầu vào và nhãn tại RQ-01 của AI-02. |
 | v0.5 | 31/12/2026 | Nguyễn Quốc Tuấn | Rà soát theo feedback PMP-21: cập nhật baseline PMP-56 đã merge; làm rõ DATA-02, hiệu lực kết quả khi playbook đổi phiên bản, phạm vi/lý do khi AI-01 không có đoạn trích và xử lý lỗi; sửa cách diễn giải nguồn số liệu 0/500 và loại bỏ phép ghi 0/2.000 chưa có căn cứ. |
+| v0.6 | 01/01/2027 | Nguyễn Quốc Tuấn | Làm rõ BRR-05-10 và phạm vi AI: cấm sử dụng API AI bên ngoài hoặc dịch vụ AI đám mây trong huấn luyện, suy luận, đánh giá và xử lý dữ liệu hợp đồng; yêu cầu nhóm tự xây dựng, huấn luyện và vận hành nội bộ theo final review PR #48. |
