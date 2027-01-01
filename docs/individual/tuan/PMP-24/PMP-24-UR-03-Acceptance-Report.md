@@ -333,7 +333,7 @@ Các quyết định được phân loại theo trạng thái chính sách của
 
 ### 10.3. Nội dung Deferred
 
-**Kết luận trạng thái G0 theo PMP-56 v0.6:** Sign Core được Go cho phân tích và thiết kế trong phạm vi PoC; triển khai nghiệp vụ chính thức vẫn Pending xác nhận của chủ nghiệp vụ. AI-01/AI-02 Conditional Go cho thiết kế và chuẩn bị dữ liệu; AI Training No-Go khi chưa đủ điều kiện dữ liệu và các gate. Gate G0 toàn dự án chưa Passed. Trạng thái này không phủ định việc 13 DEC đã được Adopted for PoC; cũng không chứng minh chức năng đã triển khai hoặc kiểm thử Pass.
+**Kết luận trạng thái G0 theo PMP-56 v0.6:** Software Design: Conditional Go trong phạm vi PoC; Implementation: Pending xác nhận của chủ nghiệp vụ; AI-01/AI-02: Conditional Go cho thiết kế và chuẩn bị dữ liệu; AI Training: No-Go khi chưa đủ điều kiện dữ liệu và các gate. Gate G0 toàn dự án chưa Passed. Trạng thái này không phủ định việc 13 DEC đã được Adopted for PoC; cũng không chứng minh chức năng đã triển khai hoặc kiểm thử Pass.
 
 **Deferred, ngoài phạm vi PoC:** xác nhận giá trị pháp lý; chứng thư số và nhà cung cấp chữ ký số bên ngoài; lưu trữ pháp lý dài hạn; ký song song; KYC.
 
@@ -388,7 +388,7 @@ Báo cáo đã làm rõ:
 
 ### 12.2. Giới hạn và điều kiện tiếp theo
 
-- Sign Core: Go cho phân tích và thiết kế PoC; triển khai nghiệp vụ chính thức Pending xác nhận của chủ nghiệp vụ. Gate G0 toàn dự án chưa Passed.
+- Software Design: Conditional Go trong phạm vi PoC; Implementation: Pending xác nhận của chủ nghiệp vụ. Gate G0 toàn dự án chưa Passed.
 - AI-01/AI-02: Conditional Go cho thiết kế và chuẩn bị dữ liệu; AI Training No-Go khi chưa đủ điều kiện.
 - Các TC trong Mục 8 vẫn giữ trạng thái Chưa kiểm thử khi chưa có bằng chứng chạy thực tế.
 - Các DEC Adopted for PoC vẫn cần xác minh kỹ thuật tương ứng.
