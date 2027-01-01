@@ -18,7 +18,7 @@
 | Phiên bản | v0.3 |
 | Trạng thái | Draft for Review |
 | Kết luận theo PMP-56 | Conditional Go cho thiết kế và chuẩn bị dữ liệu; No-Go cho huấn luyện; Gate G0 chưa Passed |
-| Đầu vào tổng hợp | PMP-47 v0.8 Draft for Review (PR #47); PMP-48 v0.4 Draft for Review (PR #32); PMP-56 đã merge vào main qua PR #20 ngày 30/12/2026; PMP-39, PMP-38 và PMP-40 làm nguồn tham chiếu |
+| Đầu vào tổng hợp | PMP-47 v0.8 (PR #47 đã merge vào main ngày 31/12/2026); PMP-48 v0.4 (PR #32 đã merge vào nhánh base PMP-48-AI02-Feasibility, chưa phải main); PMP-56 đã merge vào main qua PR #20 ngày 30/12/2026; PMP-39, PMP-38 và PMP-40 làm nguồn tham chiếu |
 
 > **Quy ước trạng thái nguồn tin và nguyên tắc đánh giá:**
 > - *Đã kiểm chứng*: Thông tin đọc trực tiếp từ tài liệu nguồn/nghiên cứu công khai tại ngày 21/12/2026.
@@ -56,7 +56,7 @@ Nhiệm vụ PMP-49 đối chiếu toàn bộ **20 yêu cầu kỹ thuật bắt
 | Tài liệu | Phiên bản / trạng thái | Ảnh hưởng đến PMP-49 |
 |---|---|---|
 | PMP-47 (AI-01) | v0.8 Draft for Review; PR #47 đang review | Nguồn đầu vào để đối chiếu protocol AI-01; split 70/10/20 là phương án nhóm đề xuất; chưa coi tài liệu là đã nghiệm thu/merge |
-| PMP-48 (AI-02) | v0.4 Draft for Review; PR #32 đang review | Nguồn đầu vào để đối chiếu DATA-02, DATA-04, split, baseline/ablation và Local-only; chưa coi tài liệu là đã nghiệm thu/merge |
+| PMP-48 (AI-02) | v0.4 Draft for Review; PR #32 đã merge vào nhánh base PMP-48-AI02-Feasibility ngày 31/12/2026, chưa phải main | Nguồn đầu vào để đối chiếu DATA-02, DATA-04, split, baseline/ablation và Local-only; không mô tả PR #32 là đang review hoặc đã merge vào main |
 | PMP-56 (chính sách G0) | Baseline đã merge vào main qua PR #20 ngày 30/12/2026 (merge commit `9297bb8c1cc4ac29ef986c76f402a6aecf20a759`) | 13/13 quyết định Adopted for PoC; 0/13 có bằng chứng xác nhận bên ngoài; 13 PEN Resolved và 3 PEN Deferred (PEN-13/14/15). Adopted for PoC không đồng nghĩa phê duyệt sản xuất hoặc xác nhận bên ngoài |
 | PMP-40 (Fit-Gap) | Jira Done | Chỉ dùng làm căn cứ kỹ thuật tham khảo; không mở rộng kết luận vượt quá bằng chứng đã có |
 
@@ -496,7 +496,7 @@ Mục này ghi nhận trạng thái tài liệu nguồn tại ngày cập nhật
 
 | Tài liệu nguồn | Phiên bản/căn cứ hiện hành | Nội dung PMP-49 cần kế thừa | Trạng thái và giới hạn |
 |---|---|---|---|
-| PMP-47 – SIG-AI-01 | v0.8 Draft for Review; PR #47 | Dùng làm đầu vào cho protocol AI-01, nguồn dữ liệu, phần cứng và đánh giá khả thi | Chưa coi là nghiệm thu/merge nếu chưa có xác nhận tương ứng; cập nhật lại khi phiên bản nguồn thay đổi |
+| PMP-47 – SIG-AI-01 | v0.8; PR #47 đã merge vào main ngày 31/12/2026 | Dùng làm đầu vào cho protocol AI-01, nguồn dữ liệu, phần cứng và đánh giá khả thi | Chưa coi là nghiệm thu/merge nếu chưa có xác nhận tương ứng; cập nhật lại khi phiên bản nguồn thay đổi |
 | PMP-48 – SIG-AI-02 | v0.4 Draft for Review; PR #32 đã merge ngày 31/12/2026 vào nhánh base `PMP-48-AI02-Feasibility` | Kế thừa định nghĩa đối tượng độc lập, phân biệt lớp nghiệp vụ với nhãn đầu ra, DATA-04, Group Splitting, gán nhãn kép và Local-only | Không ghi PR #32 là merge vào `main`; trạng thái merge được xác định theo base branch của PR |
 | PMP-56 – Business Policy G0 | Baseline đã merge vào `main` qua PR #20 ngày 30/12/2026 | 13/13 quyết định Adopted for PoC; 0/13 có bằng chứng xác nhận bên ngoài; 13 PEN Resolved và 3 PEN Deferred (PEN-13/14/15) | Adopted for PoC không đồng nghĩa phê duyệt sản xuất hoặc xác nhận bên ngoài; Gate G0 chưa Passed |
 
@@ -511,7 +511,7 @@ Mục này ghi nhận trạng thái tài liệu nguồn tại ngày cập nhật
 
 ### 10.2. Nguyên tắc cập nhật liên tài liệu
 
-- Khi PMP-47 hoặc PMP-48 được cập nhật, đối chiếu lại phiên bản, trạng thái PR và nội dung thay đổi trước khi sửa PMP-49.
+- Khi PMP-47 hoặc PMP-48 có phiên bản mới, đối chiếu lại phiên bản, trạng thái PR/nhánh đích và nội dung thay đổi trước khi sửa PMP-49.
 - Không ghi nhận tài liệu nguồn đã nghiệm thu chỉ dựa trên việc có PR hoặc có commit; phải căn cứ trạng thái review/merge thực tế.
 - Các kết luận về dữ liệu, phần cứng, protocol và G0 trong PMP-49 phải giữ nguyên mức độ bằng chứng của tài liệu nguồn; không nâng đề xuất thành quyết định đã phê duyệt.
 - Không yêu cầu viết lại toàn bộ báo cáo khi chỉ có thay đổi cục bộ ở tài liệu nguồn; cập nhật đúng mục bị ảnh hưởng và ghi Change Log.
@@ -542,4 +542,4 @@ Hoàn thành checklist tài liệu không đồng nghĩa Gate G0 đã Passed, d�
 | Phiên bản | Ngày | Người thực hiện | Nội dung | Trạng thái |
 |---|---|---|---|---|
 | v0.1 | 22/12/2026 | Nguyễn Huỳnh Thiên Phúc | Khởi tạo báo cáo tổng hợp khả thi G0 cho AI-01 và AI-02; xây dựng protocol, tài nguyên, Local-only, rủi ro và điều kiện chưa đáp ứng. | Draft |
-| v0.2 | 31/12/2026 | Nguyễn Quốc Tuấn – tiếp nhận cập nhật | Đồng bộ PMP-56 đã merge; cập nhật trạng thái quyết định/PEN và kết luận Conditional Go cho thiết kế, No-Go cho huấn luyện; làm rõ DATA-02, DATA-04 và lớp nghiệp vụ AI-02; cập nhật nguồn ContractNLI/MAUD, Local-only, phần cứng và truy vết branch. Giữ ghi nhận tác giả bản gốc của Phúc. | Draft for Review |\n| v0.3 | 01/01/2027 | Nguyễn Quốc Tuấn – cập nhật theo feedback review | Làm rõ 2.000 đối tượng độc lập không đồng nghĩa 2.000 cặp Clause–Policy; sửa cách tính mục tiêu 70/15/15 theo đối tượng độc lập, bổ sung kiểm tra DATA-04 sau Group Splitting; thay Mục 10 bằng trạng thái và các điểm kế thừa chính xác từ PMP-47/PMP-48 v0.4/PMP-56, ghi rõ PR #32 merge vào nhánh base chứ không khẳng định merge vào main. | Draft for Review |
+| v0.2 | 31/12/2026 | Nguyễn Quốc Tuấn – tiếp nhận cập nhật | Đồng bộ PMP-56 đã merge; cập nhật trạng thái quyết định/PEN và kết luận Conditional Go cho thiết kế, No-Go cho huấn luyện; làm rõ DATA-02, DATA-04 và lớp nghiệp vụ AI-02; cập nhật nguồn ContractNLI/MAUD, Local-only, phần cứng và truy vết branch. Giữ ghi nhận tác giả bản gốc của Phúc. | Draft for Review |\n| v0.3 | 01/01/2027 | Nguyễn Quốc Tuấn – cập nhật theo feedback review | Làm rõ 2.000 đối tượng độc lập không đồng nghĩa 2.000 cặp Clause–Policy; sửa cách tính mục tiêu 70/15/15 theo đối tượng độc lập, bổ sung kiểm tra DATA-04 sau Group Splitting; thay Mục 10 bằng trạng thái và các điểm kế thừa chính xác từ PMP-47 v0.8 đã merge main, PMP-48 v0.4 đã merge vào nhánh base, và PMP-56, ghi rõ PR #32 merge vào nhánh base chứ không khẳng định merge vào main. | Draft for Review |
