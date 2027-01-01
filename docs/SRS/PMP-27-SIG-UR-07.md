@@ -190,7 +190,7 @@ Nguồn mã: bản PMP-27 gốc tham chiếu REQUIREMENTS.md và PMP-38. Cần �
 
 **Hình 1.** Main Flow Diagram – SIG-MF-07.
 
-Nguồn chỉnh sửa: `diagrams/PMP-27-SIG-MF-07.drawio`. Sơ đồ cần đồng bộ SVG/PNG sau khi sửa các nhánh ngoại lệ và vòng sửa đề nghị.
+Nguồn chỉnh sửa: `diagrams/PMP-27-SIG-MF-07.drawio`. Đã cập nhật và xuất lại SVG/PNG để đồng bộ với sơ đồ nguồn.
 
 ## 7. Functional Requirement – SIG-FR-07
 
@@ -319,7 +319,7 @@ Cần đối chiếu số mục và mã phân rã với PMP-38 mới nhất trư
 |---|---|
 | Đối chiếu đề bài và REQUIREMENTS.md | Đã soạn Draft |
 | Đối chiếu 10 RQ và tám bước MF | Đã cập nhật Draft |
-| Sơ đồ drawio, SVG, PNG | Cần đồng bộ |
+| Sơ đồ drawio, SVG, PNG | Đã cập nhật và đồng bộ |
 | Đối chiếu PMP-56 v0.7 | Đã đối chiếu DEC-13 và BRR-38–45 |
 | Đối chiếu PMP-38 và chuẩn AI | Cần xác nhận mã/ngưỡng |
 | Reviewer xác nhận | Pending |
