@@ -1,0 +1,73 @@
+<mxfile host="app.diagrams.net">
+  <diagram id="br04" name="SIG-BR-04">
+    <mxGraphModel dx="971" dy="756" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1100" pageHeight="850" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="t" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fontSize=13;fillColor=#f5f5f5;strokeColor=#666666;fontColor=#333333;" value="PMP-20 / SIG-BR-04: Vòng đời và đóng hồ sơ ký" vertex="1">
+          <mxGeometry height="40" width="940" x="40" y="20" as="geometry" />
+        </mxCell>
+        <mxCell id="g" parent="1" style="rounded=1;whiteSpace=wrap;html=1;dashed=1;fillColor=none;strokeColor=#6c8ebf;verticalAlign=top;fontStyle=1;" value="Hồ sơ đang hiệu lực" vertex="1">
+          <mxGeometry height="120" width="420" x="270" y="100" as="geometry" />
+        </mxCell>
+        <mxCell id="d" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fontSize=13;fillColor=#f5f5f5;strokeColor=#666666;fontColor=#333333;" value="Draft (nháp)" vertex="1">
+          <mxGeometry height="60" width="150" x="40" y="130" as="geometry" />
+        </mxCell>
+        <mxCell id="w" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fontSize=13;fillColor=#dae8fc;strokeColor=#6c8ebf;" value="Waiting" vertex="1">
+          <mxGeometry height="60" width="160" x="290" y="135" as="geometry" />
+        </mxCell>
+        <mxCell id="s" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fontSize=13;fillColor=#dae8fc;strokeColor=#6c8ebf;" value="Signing" vertex="1">
+          <mxGeometry height="60" width="160" x="510" y="135" as="geometry" />
+        </mxCell>
+        <mxCell id="c" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fontSize=13;fillColor=#d5e8d4;strokeColor=#82b366;" value="Completed (không thu hồi)" vertex="1">
+          <mxGeometry height="60" width="190" x="790" y="130" as="geometry" />
+        </mxCell>
+        <mxCell id="x" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fontSize=13;fillColor=#f5f5f5;strokeColor=#666666;fontColor=#333333;" value="Cancelled" vertex="1">
+          <mxGeometry height="70" width="150" x="40" y="330" as="geometry" />
+        </mxCell>
+        <mxCell id="r" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fontSize=13;fillColor=#ffe6cc;strokeColor=#d79b00;" value="Rejected&lt;br&gt;Signer đúng lượt, có lý do" vertex="1">
+          <mxGeometry height="70" width="190" x="230" y="330" as="geometry" />
+        </mxCell>
+        <mxCell id="e" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fontSize=13;fillColor=#ffe6cc;strokeColor=#d79b00;" value="Expired&lt;br&gt;Đến hạn hồ sơ (mặc định 30 ngày)" vertex="1">
+          <mxGeometry height="70" width="200" x="450" y="330" as="geometry" />
+        </mxCell>
+        <mxCell id="v" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fontSize=13;fillColor=#f8cecc;strokeColor=#b85450;" value="Revoked&lt;br&gt;Requester / Manager, có lý do" vertex="1">
+          <mxGeometry height="70" width="200" x="690" y="330" as="geometry" />
+        </mxCell>
+        <mxCell id="n" parent="1" style="shape=note;whiteSpace=wrap;html=1;align=left;spacingLeft=10;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=12;" value="Lời mời hết hạn (7 ngày) KHÔNG làm hồ sơ Expired: cấp lại nếu hồ sơ còn hạn, token cũ vô hiệu.&lt;br&gt;Đóng hồ sơ: chặn lượt chưa xong, giữ lượt đã ký và chứng cứ.&lt;br&gt;Xung đột: giao dịch hợp lệ commit đầu tiên chi phối; sự kiện muộn không được áp dụng.&lt;br&gt;Cần ký lại: tạo hồ sơ mới liên kết hồ sơ gốc." vertex="1">
+          <mxGeometry height="100" width="940" x="40" y="450" as="geometry" />
+        </mxCell>
+        <mxCell id="l0" edge="1" parent="1" source="d" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=classic;labelBackgroundColor=#ffffff;" target="w" value="Phát hành">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="l1" edge="1" parent="1" source="w" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=classic;labelBackgroundColor=#ffffff;" target="s" value="Có chữ ký hợp lệ đầu tiên">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="l2" edge="1" parent="1" source="s" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=classic;labelBackgroundColor=#ffffff;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" target="c" value="Đủ lượt bắt buộc">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="l3" edge="1" parent="1" source="d" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=classic;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" target="x" value="Hủy nháp, có lý do">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="l4w" edge="1" parent="1" source="w" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=classic;labelBackgroundColor=#ffffff;" target="r" value="Từ chối">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="l4s" edge="1" parent="1" source="s" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=classic;labelBackgroundColor=#ffffff;" target="r" value="Từ chối">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="l5w" edge="1" parent="1" source="w" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=classic;labelBackgroundColor=#ffffff;" target="e" value="Hết hạn hồ sơ">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="l5s" edge="1" parent="1" source="s" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=classic;labelBackgroundColor=#ffffff;" target="e" value="Hết hạn hồ sơ">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="l6w" edge="1" parent="1" source="w" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=classic;labelBackgroundColor=#ffffff;" target="v" value="Thu hồi">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="l6s" edge="1" parent="1" source="s" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=classic;labelBackgroundColor=#ffffff;" target="v" value="Thu hồi">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
