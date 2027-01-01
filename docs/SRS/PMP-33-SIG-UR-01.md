@@ -9,9 +9,10 @@
 | Sprint | Sprint 2 |
 | Người thực hiện | Trần Đình Thành |
 | Reviewer | Nguyễn Quốc Tuấn |
-| Phiên bản | v0.4 · 28/12/2026 |
-| Trạng thái | Draft |
+| Phiên bản | v0.5 · 01/01/2027 |
+| Trạng thái | Revised for Review – chưa nghiệm thu |
 | Baseline kỹ thuật | Odoo 19.0 Community |
+| Chính sách G0 | [PMP-56 đã merge PR #20, commit 9297bb8, 30/12/2026](https://github.com/dinhthanh413-sys/project_management_plan_cnpm_2026/blob/9297bb8c1cc4ac29ef986c76f402a6aecf20a759/docs/SRS/PMP-56-Business-Policy-G0.md) · Sign Core Go cho phân tích và thiết kế PoC; AI-01/02 Conditional Go cho thiết kế và chuẩn bị dữ liệu, No-Go cho huấn luyện khi chưa đủ điều kiện; triển khai nghiệp vụ chính thức chờ xác nhận; Gate G0 chưa Passed. |
 
 ## 2. Mục tiêu và phạm vi
 
@@ -51,7 +52,7 @@ Xây dựng cơ sở cho thiết kế, lập trình và kiểm thử chức năn
 | 7 | Thiết kế cơ sở dữ liệu, lập trình và triển khai Custom Addon. | Giai đoạn thiết kế và lập trình |
 | 8 | Xác nhận giá trị pháp lý của chữ ký điện tử hoặc chữ ký số. | Chính sách G0 |
 
-Các ràng buộc liên quan đến tính toàn vẹn của tài liệu sau khi phát hành vẫn được ghi nhận để bảo đảm tính nhất quán giữa các yêu cầu, nhưng không thực hiện nghiệp vụ phát hành trong phạm vi PMP-33.
+Các ràng buộc về bảo toàn file gốc và tuyến sau phát hành được ghi nhận để bảo đảm nhất quán DEC-03/05/06. Không thực hiện phát hành, thu hồi hoặc lập hồ sơ thay thế trong PMP-33.
 
 ## 3. Tác nhân, vai trò, Input và Output
 
@@ -60,11 +61,11 @@ Các ràng buộc liên quan đến tính toàn vẹn của tài liệu sau khi 
 | Tác nhân | Phân loại | Vai trò và trách nhiệm |
 |---|---|---|
 | Người khởi tạo | Chính | Chuẩn bị hồ sơ và thiết lập tuyến ký theo quyền. |
-| Signer | Liên quan | Xem và quyết định trên lượt được giao ở luồng sau. |
-| Manager | Liên quan | Quản lý trong phạm vi được giao theo hồ sơ và công ty. |
-| Administrator | Hỗ trợ | Quản trị kỹ thuật, không mặc nhiên được ký thay. |
+| Signer | Liên quan | Chỉ xem và quyết định khi đúng lượt, phiên bản, đủ quyền và xác minh ở luồng sau; không có quyền tạo/sửa Draft theo vai trò Signer. |
+| Manager | Liên quan | Tạo/sửa Draft trong phạm vi phân công và quyền trên hồ sơ, tài liệu nguồn, công ty. |
+| Administrator | Hỗ trợ | Quản trị cấu hình kỹ thuật, không mặc định có quyền đọc hợp đồng, tạo/sửa nháp, ký thay hoặc sửa chứng cứ. |
 
-Người khởi tạo (Requester) quản lý hồ sơ mình tạo. Theo DEC-08, máy chủ từ chối mặc định khi thiếu quyền, kể cả truy cập trực tiếp.
+Người khởi tạo (Requester) tạo/sửa hồ sơ mình sở hữu, có quyền trên tài liệu nguồn. Theo DEC-08, máy chủ mặc định từ chối khi thiếu quyền; kiểm tra vai trò, công ty, hồ sơ, phiên bản, lượt và ủy quyền tương ứng trên mọi đường truy cập, kể cả URL/API, tải file, export và tác vụ nền.
 
 ### 3.2. Dữ liệu đầu vào (Input)
 
@@ -72,7 +73,7 @@ Người khởi tạo (Requester) quản lý hồ sơ mình tạo. Theo DEC-08, 
 |---|---|---|---|
 | 1 | Tài liệu gốc | Tài liệu cần ký | Không thay đổi file gốc đang ký. |
 | 2 | Phiên bản tài liệu | Bản tài liệu được lựa chọn | Phải xác định đúng phiên bản. |
-| 3 | Checksum | Giá trị kiểm tra tính toàn vẹn do hệ thống xác định từ tài liệu | Gắn với phiên bản tài liệu. |
+| 3 | Checksum | SHA-256 riêng của file gốc do hệ thống xác định | Gắn đúng phiên bản; không chỉ dựa vào SHA-1 của tệp đính kèm. |
 | 4 | Mục đích ký | Lý do chuẩn bị hồ sơ | Chi tiết chưa được quy định. |
 | 5 | Người khởi tạo | Người chuẩn bị hồ sơ | Có quyền sử dụng đúng phiên bản tài liệu. |
 | 6 | Người ký | Người được chỉ định ký | Người ký không hợp lệ phải sửa. |
@@ -108,7 +109,7 @@ Người khởi tạo (Requester) quản lý hồ sơ mình tạo. Theo DEC-08, 
 - Theo vòng đời tại `REQUIREMENTS.md` mục 4, lượt ký ở trạng thái ban đầu `Chưa đến lượt`; chưa được chuyển sang `Sẵn sàng`.
 - Chưa chuyển hồ sơ sang `Chờ ký`, chưa phát hành lời mời và chưa phát sinh quyết định ký.
 
-**Nguồn tham chiếu:** `REQUIREMENTS.md` – Phân hệ Sign (chuyển thể ngày 16/12/2026), mục 3, mục 4, mục 5, SIG-MF-01, SIG-AC-01 và SIG-RQ-CORE-01; Jira PMP-17 (Epic SIG-BR-01) và PMP-22 (Story SIG-UR-01).
+**Nguồn tham chiếu:** `REQUIREMENTS.md` – Phân hệ Sign (chuyển thể ngày 16/12/2026), mục 3, 4, 5, SIG-MF-01, SIG-AC-01 và SIG-RQ-CORE-01; Jira PMP-17 (SIG-BR-01) và PMP-22 (SIG-UR-01).
 
 ## 4. Business Requirements và Business Rules
 
@@ -128,7 +129,7 @@ Hệ thống cần hỗ trợ người có thẩm quyền chuẩn bị hồ sơ 
 - Hạn chế sai sót trong quá trình chuẩn bị hồ sơ.
 - Tạo cơ sở kiểm tra tính toàn vẹn của tài liệu trong các giai đoạn tiếp theo.
 
-**Truy vết:** SIG-BR-01 → SIG-UR-01 → SIG-MF-01 → SIG-FR-01 → SIG-AC-01.
+**Truy vết:** SIG-BR-01 → SIG-UR-01 → SIG-FR-01 / SIG-MF-01 → SIG-RQ-CORE-01 / SIG-AC-01.
 
 PMP-17 xác định mục tiêu nghiệp vụ SIG-BR-01. PMP-33 phân rã thành luồng, chức năng và tiêu chí kiểm tra cho SIG-UR-01.
 
@@ -144,7 +145,7 @@ Quy ước trạng thái theo PMP-56:
 |---|---|---|---|---|
 | SIG-G0-BRR-01 | Người khởi tạo phải có quyền sử dụng tài liệu và phiên bản được chọn. | PMP-56 BRR-01; REQUIREMENTS mục 3 | SIG-G0-DEC-08 | Specified |
 | SIG-G0-BRR-02 | Hồ sơ ký phải gắn với phiên bản và checksum xác định. | PMP-56 BRR-02; REQUIREMENTS mục 4, RQ-CORE-01 | SIG-G0-DEC-05 | Specified |
-| SIG-G0-BRR-03 | Không thay đổi file gốc của hồ sơ đang ký; thay nội dung phải tạo hồ sơ hoặc phiên bản mới. | PMP-56 BRR-03; REQUIREMENTS mục 5, RQ-CORE-01 | SIG-G0-DEC-05 | Specified |
+| SIG-G0-BRR-03 | Không thay đổi file gốc của hồ sơ đang ký; đổi nội dung sau phát hành phải tạo cả phiên bản mới và hồ sơ thay thế, không chuyển chữ ký cũ. | PMP-56 BRR-03; REQUIREMENTS mục 5, RQ-CORE-01 | SIG-G0-DEC-05 | Specified |
 | SIG-G0-BRR-04 | Tuyến ký phải xác định người ký, vai trò, thứ tự và vị trí hoặc phần cần xác nhận. | PMP-56 BRR-04; REQUIREMENTS mục 4, MF-01 | SIG-G0-DEC-03 | Specified |
 | SIG-G0-BRR-05 | Người ký không hợp lệ phải được yêu cầu chỉnh sửa trước khi lưu hồ sơ hợp lệ. | PMP-56 BRR-05; REQUIREMENTS MF-01 | SIG-G0-DEC-02, SIG-G0-DEC-08 | Specified |
 | SIG-G0-BRR-06 | Hồ sơ phải có phương thức xác minh và hạn ký theo chính sách được chốt. | PMP-56 BRR-06; REQUIREMENTS MF-01, mục 9 | SIG-G0-DEC-02, SIG-G0-DEC-04 | Specified |
@@ -160,7 +161,7 @@ Các mã cũ trong bản nháp PMP-33 được chuẩn hóa theo bảng ánh x�
 |---|---|---|---|
 | SIG-BRR-01-01 | SIG-G0-BRR-01; SIG-G0-BRR-30 | Quyền sử dụng tài liệu và kiểm tra quyền trên mọi đường truy cập. | PMP-56 BRR-01, BRR-30; REQUIREMENTS mục 3 |
 | SIG-BRR-01-02 | SIG-G0-BRR-02 | Phiên bản và checksum của tài liệu. | PMP-56 BRR-02; REQUIREMENTS mục 4, RQ-CORE-01 |
-| SIG-BRR-01-03 | SIG-G0-BRR-03 | Bảo toàn file gốc; thay đổi nội dung phải tạo hồ sơ/phiên bản mới. | PMP-56 BRR-03; REQUIREMENTS mục 5, RQ-CORE-01 |
+| SIG-BRR-01-03 | SIG-G0-BRR-03 | Bảo toàn file gốc; đổi nội dung sau phát hành tạo phiên bản mới và hồ sơ thay thế liên kết bản gốc. | PMP-56 BRR-03; REQUIREMENTS mục 5, RQ-CORE-01 |
 | SIG-BRR-01-04 | SIG-G0-BRR-05 | Điều kiện người ký hợp lệ; tham số cụ thể phụ thuộc DEC-02. | PMP-56 BRR-05; DEC-02, DEC-08 |
 | SIG-BRR-01-05 | SIG-G0-BRR-04 | Người ký, vai trò, thứ tự và vị trí xác nhận. | PMP-56 BRR-04; DEC-03 |
 | SIG-BRR-01-06 | SIG-G0-BRR-04 | Vị trí hoặc phần tài liệu cần xác nhận thuộc cấu hình tuyến ký. | PMP-56 BRR-04; REQUIREMENTS MF-01 |
@@ -171,18 +172,18 @@ Các mã cũ trong bản nháp PMP-33 được chuẩn hóa theo bảng ánh x�
 
 ### 4.4. Quyết định chính sách G0 liên quan
 
-Đối chiếu PMP-56 v0.6 tại commit `fd430e1`. Cả 13 DEC đã được nhóm chọn cho thiết kế PoC. Có 13 PEN Resolved và 3 Deferred. Thiết kế Core ở mức Conditional Go, triển khai Pending, huấn luyện AI No-Go. Trạng thái Specified của quy tắc khác với xác nhận của chủ nghiệp vụ.
+Đối chiếu [PMP-56 đã merge PR #20, commit `9297bb8`, ngày 30/12/2026](https://github.com/dinhthanh413-sys/project_management_plan_cnpm_2026/blob/9297bb8c1cc4ac29ef986c76f402a6aecf20a759/docs/SRS/PMP-56-Business-Policy-G0.md). 13 DEC là baseline thống nhất nội bộ nhóm cho phân tích và thiết kế PoC, không thay thế phê duyệt chính thức của chủ nghiệp vụ. Sign Core: Go cho phân tích và thiết kế PoC; AI-01/02: Conditional Go cho thiết kế và chuẩn bị dữ liệu; No-Go cho huấn luyện khi chưa đủ điều kiện. Triển khai nghiệp vụ chính thức chờ xác nhận, Gate G0 chưa Passed. Trạng thái Specified không đồng nghĩa đã được phê duyệt chính thức.
 
-| Mã cũ | Mã Decision chuẩn | Nội dung cần xác nhận | Trạng thái |
+| Mã cũ | Mã Decision chuẩn | Nội dung chính sách liên quan | Trạng thái |
 |---|---|---|---|
-| G0-SIG-01 | SIG-G0-DEC-02 | Người nội bộ đăng nhập Odoo và cần quyền trên hồ sơ. Người ngoài dùng lời mời có hạn và OTP. Cả hai cần OTP khi ký. | Adopted for PoC |
-| G0-SIG-02 | SIG-G0-DEC-03 | Tuyến tuần tự. Chỉ mở lượt sau khi lượt trước hoàn tất hợp lệ. | Adopted for PoC |
-| G0-SIG-03 | SIG-G0-DEC-02 | OTP Email hoặc SMS, hiệu lực 5 phút, tối đa 5 lần sai, gửi lại OTP sau ít nhất 60 giây. Mã dùng một lần. | Adopted for PoC |
-| G0-SIG-04 | SIG-G0-DEC-04 | Mặc định lời mời 7 ngày, hồ sơ 30 ngày từ phát hành. Hạn mời không vượt hạn hồ sơ. Requester hoặc Manager đủ quyền có thể gia hạn trước khi hết hạn và phải lưu vết. | Adopted for PoC |
-| G0-SIG-05 | SIG-G0-DEC-05 | Cấp lại giữ đúng hồ sơ và người ký, vô hiệu token cũ. Đổi nội dung phải tạo phiên bản hoặc hồ sơ mới và phát hành lại tuyến. | Adopted for PoC |
-| G0-SIG-06 | SIG-G0-DEC-01, SIG-G0-DEC-10 | Ký ảnh có OTP, không tuyên bố là chữ ký số có chứng thư. | Adopted for PoC |
+| G0-SIG-01 | SIG-G0-DEC-02 | Nội bộ đăng nhập Odoo, đúng quyền, lượt và phiên bản để xem; OTP khi ký. Người ngoài có lời mời hợp lệ, đúng người/hồ sơ/phiên bản/lượt và OTP trước khi xem; khi ký cần kết quả OTP còn hiệu lực, không nhập lại mã đã dùng. | Baseline PoC |
+| G0-SIG-02 | SIG-G0-DEC-03 | Tuyến tuần tự; chỉ mở lượt đầu khi phát hành hợp lệ, tối đa một lượt sẵn sàng; chỉ mở lượt sau khi lượt trước ký hợp lệ, không bỏ qua lượt bắt buộc, không đổi tuyến đã phát hành. | Baseline PoC |
+| G0-SIG-03 | SIG-G0-DEC-01/02/04 | OTP Email hoặc SMS, hiệu lực 5 phút, tối đa 5 lần sai (chặn mã đó), gửi lại cách ít nhất 60 giây. Mã dùng một lần, mã mới vô hiệu mã cũ. Kết quả xác minh không vượt hạn OTP. MF-01 chỉ cấu hình. | Baseline PoC |
+| G0-SIG-04 | SIG-G0-DEC-04 | Lời mời mặc định 7 ngày từ phát hành lời mời, hồ sơ 30 ngày từ phát hành hồ sơ; có thể cấu hình, hạn mời không vượt hạn hồ sơ. Không tính hạn khi Draft. Chỉ chủ hồ sơ hoặc quản lý đủ quyền gia hạn trước hạn khi Waiting/Signing; ghi audit, không tự gia hạn lời mời. | Baseline PoC |
+| G0-SIG-05 | SIG-G0-DEC-05/06 | Cấp lại chỉ đúng lượt đang mở khi hồ sơ còn hiệu lực, giữ hồ sơ, phiên bản, người ký và lượt, vô hiệu token cũ. Đổi nội dung sau phát hành: thu hồi hồ sơ còn hiệu lực, tạo phiên bản mới và hồ sơ thay thế liên kết bản gốc, thiết lập tuyến và phát hành lời mời mới; không chuyển chữ ký/chứng cứ cũ để xác nhận bản mới. | Baseline PoC |
+| G0-SIG-06 | SIG-G0-DEC-01/10 | Ký ảnh có OTP, không tuyên bố chữ ký số có chứng thư hay chứng nhận tuân thủ. Chỉ trình diễn giao dịch thật qua kênh đã kiểm thử thành công và có minh chứng. | Baseline PoC |
 
-DEC-08 quy định bốn vai trò ở mục 3.1. DEC-12 và DEC-13 được truy vết qua BRR-40. AI không được tự thêm người ký. Việc chọn kênh tại MF-01 chưa chứng minh tích hợp gửi OTP. Quy trình xác nhận liên hệ, khóa và đặt lại bộ đếm, giới hạn cấp lại lời mời và số lần xác minh riêng của người ngoài vẫn chờ xác nhận.
+DEC-08 quy định bốn vai trò ở mục 3.1. DEC-12/13 được truy vết qua BRR-40; AI không tự thêm người ký. Chọn kênh tại MF-01 chưa chứng minh tích hợp gửi OTP. Các đề xuất phiên xem tối đa 30 phút, giới hạn gửi lại 3 lần/15 phút, bộ đếm 5 lần sai/15 phút và điều kiện khóa/reset vẫn Pending theo PMP-56; thuộc phạm vi MF-02/03, không đưa vào AC của MF-01.
 
 ## 5. User Requirements
 
@@ -240,9 +241,9 @@ User Story trên được giữ theo Jira PMP-22 – SIG-UR-01. Các chi tiết 
 
 | Bước | Nội dung theo REQUIREMENTS.md | Thao tác người dùng | Phản hồi hệ thống |
 |---|---|---|---|
-| S01 | Chọn tài liệu và chụp checksum. | Lựa chọn tài liệu và phiên bản cần ký. | Kiểm tra quyền, xác định phiên bản và checksum. |
+| S01 | Chọn tài liệu và chụp checksum. | Lựa chọn tài liệu và phiên bản cần ký. | Kiểm tra quyền, xác định phiên bản và SHA-256 của file gốc. |
 | S02 | Xác định người ký, vai trò và thứ tự. | Lựa chọn người ký và thiết lập vai trò, thứ tự. | Kiểm tra tính hợp lệ của thông tin tuyến ký. |
-| S03 | Đánh dấu vị trí hoặc phần cần xác nhận. | Xác định vị trí hoặc nội dung cần xác nhận. | Ghi nhận vị trí hoặc phần cần xác nhận trên phiên bản đã chọn. |
+| S03 | Đánh dấu vị trí hoặc phần cần xác nhận. | Xác định vị trí, nội dung cần xác nhận và các trường bắt buộc của từng lượt. | Ghi nhận trên đúng phiên bản và đúng lượt. |
 | S04 | Cấu hình xác minh và hạn. | Chọn Email hoặc SMS, kiểm tra liên hệ và hạn. | Kiểm tra kênh, liên hệ tương ứng và hạn theo DEC-04. Chưa gửi mã. |
 | S05 | Kiểm tra và lưu Draft. | Xem lại hồ sơ rồi lưu. | Kiểm tra mục 3.2, quyền và xung đột phiên bản. Chỉ lưu cấu hình hợp lệ, không nhân đôi lượt ký. |
 
@@ -344,14 +345,14 @@ Nguồn: REQUIREMENTS.md, mục 5.
 | Output | Checksum tương ứng với phiên bản tài liệu. |
 | Tham số nghiệp vụ | Mã tài liệu, mã phiên bản, nội dung file, checksum. |
 | Tiền điều kiện | Tài liệu được phép sử dụng và phiên bản ổn định. |
-| Quy tắc xử lý | Xác định checksum từ nội dung file và liên kết checksum với đúng phiên bản. |
+| Quy tắc xử lý | Xác định SHA-256 riêng từ nội dung file gốc và liên kết checksum với đúng phiên bản. |
 | Hậu điều kiện | Hồ sơ có thông tin phục vụ kiểm tra tính toàn vẹn của tài liệu. |
 | Ngoại lệ | File thay đổi hoặc checksum không còn khớp với nội dung. |
 | Xử lý ngoại lệ | Yêu cầu lựa chọn phiên bản ổn định và xác định lại checksum. |
 | Acceptance Criteria | SIG-AC-01-03, SIG-AC-01-06, SIG-AC-01-07 |
 | Nguồn | SIG-MF-01, SIG-AC-01, SIG-RQ-CORE-01 |
 
-Thuật toán checksum và phương thức lưu trữ được xác định trong giai đoạn thiết kế kỹ thuật, không tự đặt thành yêu cầu nghiệp vụ đã được phê duyệt.
+SHA-256 được xác định theo DEC-03/11 cho baseline PoC; không chỉ dựa vào SHA-1 của tệp đính kèm. Cách tính và lưu giá trị thuộc giai đoạn thiết kế, chưa được kiểm chứng runtime.
 
 ### 8.5. SIG-FR-01-03 – Thiết lập người ký, vai trò và thứ tự
 
@@ -401,7 +402,7 @@ Cấu trúc tọa độ, loại trường ký và định dạng lưu trữ thu�
 | Output | Thông tin xác minh và hạn ký được ghi nhận trong hồ sơ. |
 | Tham số nghiệp vụ | Phương thức xác minh, hạn ký, tham chiếu hồ sơ hoặc lượt ký. |
 | Tiền điều kiện | Đã xác định tài liệu và người tham gia tuyến ký. |
-| Quy tắc xử lý | Kiểm tra kênh và liên hệ. Nếu bỏ trống tùy chỉnh, dùng mặc định hợp lệ. Nếu đã nhập, kiểm tra hạn mời không vượt hạn hồ sơ. Chỉ tính hạn từ khi phát hành. |
+| Quy tắc xử lý | Kiểm tra kênh và liên hệ tương ứng từng người. Nếu bỏ trống tùy chỉnh, dùng mặc định hợp lệ. Nếu đã nhập, kiểm tra giá trị hợp lệ và hạn mời không vượt hạn hồ sơ; không tự dùng mặc định để che lỗi. Hạn hồ sơ tính từ phát hành hồ sơ, hạn lời mời từ phát hành lời mời; chưa tính khi lưu Draft. |
 | Hậu điều kiện | Hồ sơ xác định được phương thức xác minh và hạn ký. |
 | Ngoại lệ | Phương thức xác minh hoặc hạn ký không đáp ứng chính sách. |
 | Xử lý ngoại lệ | Yêu cầu chỉnh sửa thông tin theo chính sách đã xác nhận. |
@@ -420,8 +421,8 @@ Không thực hiện xác minh danh tính hoặc xử lý hồ sơ hết hạn t
 | Output | Hồ sơ ký ở trạng thái Draft. |
 | Tham số nghiệp vụ | Mã hồ sơ, thông tin tài liệu, tuyến ký, checksum, trạng thái. |
 | Tiền điều kiện | Đã thực hiện các bước chuẩn bị từ S01 đến S04. |
-| Quy tắc xử lý | Kiểm tra mục 3.2, quyền và phiên bản mới nhất. Yêu cầu lưu lặp không tạo thêm bản ghi. Khi bản nháp đã được sửa từ phiên khác, báo xung đột, giữ bản hợp lệ mới nhất và yêu cầu tải lại để đối chiếu. |
-| Hậu điều kiện | Hồ sơ được lưu ở trạng thái Draft và ghi rõ nội dung, trách nhiệm ký. |
+| Quy tắc xử lý | Kiểm tra mục 3.2, quyền, phiên bản và SHA-256 file đã chọn, trạng thái Draft. Yêu cầu lưu lặp không tạo thêm bản ghi hoặc lượt; cùng định danh yêu cầu khác nội dung báo xung đột. Khi bản nháp đã được sửa từ phiên khác, báo xung đột, giữ bản hợp lệ mới nhất và yêu cầu tải lại. Kiểm tra và ghi nhất quán theo DEC-09, không ghi đè dữ liệu. |
+| Hậu điều kiện | Hồ sơ được lưu ở trạng thái Draft, ghi rõ nội dung, trách nhiệm ký; mọi lượt Chưa đến lượt, chưa mở lượt, phát hành lời mời, gửi OTP hoặc ghi nhận quyết định ký. |
 | Ngoại lệ | Thiếu dữ liệu, người ký không hợp lệ hoặc phiên bản tài liệu thay đổi. |
 | Xử lý ngoại lệ | Thông báo và yêu cầu chỉnh sửa; không xác nhận hoàn thành bước chuẩn bị khi dữ liệu chưa hợp lệ. |
 | Acceptance Criteria | SIG-AC-01-02, SIG-AC-01-03, SIG-AC-01-04, SIG-AC-01-05, SIG-AC-01-06, SIG-AC-01-09, SIG-AC-01-10, SIG-AC-01-11, SIG-AC-01-12, SIG-AC-01-13, SIG-AC-01-14, SIG-AC-01-15, SIG-AC-01-16, SIG-AC-01-17 |
@@ -429,12 +430,13 @@ Không thực hiện xác minh danh tính hoặc xử lý hồ sơ hết hạn t
 
 ### 8.9. Ràng buộc triển khai
 
-- Kiểm tra quyền tại máy chủ, không chỉ giới hạn thao tác trên giao diện.
-- Tuyến ký phải liên kết với phiên bản và checksum xác định.
-- Không áp dụng yêu cầu ký của phiên bản cũ cho phiên bản tài liệu mới.
+- Kiểm tra quyền tại máy chủ, kể cả URL/API, tải file, export và tác vụ nền; không chỉ giới hạn thao tác trên giao diện.
+- Tuyến ký liên kết với phiên bản và SHA-256 riêng của file gốc.
+- Không áp dụng yêu cầu ký, chữ ký hoặc chứng cứ cũ để xác nhận phiên bản mới. Không đổi file gốc hoặc tuyến sau phát hành; khi cần đổi nội dung áp dụng DEC-05/06.
 - Model AI không có quyền tự bổ sung người ký.
 - Không tự xác nhận giá trị pháp lý của chữ ký.
-- Không tự triển khai chính sách nghiệp vụ chưa được xác nhận tại G0.
+- Chính sách triển khai nghiệp vụ chính thức và các đề xuất Pending phải được xác nhận trước khi triển khai.
+- Khi Sign hoặc phân hệ phụ thuộc bị tắt, chặn thao tác mới bị ảnh hưởng và giữ trạng thái có thể truy vết (BRR-35, DEC-11). Đây là ràng buộc xuyên suốt, không tự tạo thêm mã AC cho MF-01.
 
 Các tham số trong mục 8 là tham số nghiệp vụ ở mức phân tích yêu cầu, không phải tên trường hoặc kiểu dữ liệu Odoo đã được thiết kế chính thức.
 
@@ -450,13 +452,13 @@ Nguồn: REQUIREMENTS.md, SIG-MF-01.
 
 | Mã AC | Given – Điều kiện | When – Thao tác | Then – Kết quả mong đợi |
 |---|---|---|---|
-| SIG-AC-01-01 | Người khởi tạo có quyền và tài liệu có phiên bản ổn định. | Người khởi tạo lựa chọn tài liệu. | Hệ thống xác định được tài liệu, phiên bản và checksum tương ứng. |
+| SIG-AC-01-01 | Người khởi tạo có quyền và tài liệu có phiên bản ổn định. | Người khởi tạo lựa chọn tài liệu. | Hệ thống xác định đúng tài liệu, phiên bản và SHA-256 tương ứng. |
 | SIG-AC-01-02 | Người khởi tạo không có quyền sử dụng tài liệu. | Người khởi tạo yêu cầu chuẩn bị hồ sơ đối với tài liệu đó. | Hệ thống từ chối thao tác tại máy chủ. |
 | SIG-AC-01-03 | File đang thay đổi hoặc không còn khớp với phiên bản đã xác định. | Người khởi tạo lựa chọn hoặc kiểm tra hồ sơ. | Hệ thống yêu cầu lựa chọn phiên bản ổn định trước khi tiếp tục. |
 | SIG-AC-01-04 | Tuyến ký có người ký không hợp lệ theo chính sách được xác nhận. | Người khởi tạo thiết lập hoặc kiểm tra tuyến ký. | Hệ thống thông báo và yêu cầu chỉnh sửa người ký. |
 | SIG-AC-01-05 | Hồ sơ có đầy đủ thông tin hợp lệ theo chính sách nghiệp vụ. | Người khởi tạo kiểm tra và lưu hồ sơ. | Hồ sơ được lưu ở trạng thái Draft, ghi rõ nội dung và trách nhiệm ký. |
-| SIG-AC-01-06 | Hồ sơ ở trạng thái `Draft` đã được lưu. | Kiểm tra bản ghi hồ sơ, tài liệu/phiên bản, checksum, danh sách người ký, vai trò, thứ tự và vị trí xác nhận. | Truy vấn được các trường dữ liệu đã nêu; checksum gắn với đúng phiên bản; lượt ký ở `Chưa đến lượt`; hồ sơ vẫn là `Draft`; chưa có lời mời hoặc quyết định ký. |
-| SIG-AC-01-07 | Tài liệu đã được phát hành lời mời ký trên một phiên bản xác định. | Nội dung tài liệu được thay đổi và hình thành phiên bản mới. | Yêu cầu ký cũ không còn áp dụng cho phiên bản mới. |
+| SIG-AC-01-06 | Hồ sơ ở trạng thái `Draft` đã được lưu. | Kiểm tra hồ sơ, tài liệu/phiên bản, SHA-256, người ký, vai trò, thứ tự, vị trí, kênh/liên hệ và cấu hình hạn. | Truy được các thông tin; checksum gắn đúng phiên bản; mọi lượt `Chưa đến lượt`; hồ sơ vẫn `Draft`, chưa gửi lời mời, OTP hoặc ghi nhận quyết định ký. |
+| SIG-AC-01-07 | File gốc thay đổi sau phát hành. | Kiểm tra yêu cầu đổi nội dung. | Không áp dụng yêu cầu ký, chữ ký hoặc chứng cứ cũ cho bản mới. Chặn ký khi hash sai; nếu cần đổi nội dung, thu hồi hồ sơ còn hiệu lực và tạo phiên bản mới, hồ sơ thay thế liên kết bản gốc theo DEC-05/06. |
 | SIG-AC-01-08 | Hồ sơ có sử dụng kết quả hỗ trợ từ model AI. | Model đưa ra thông tin hoặc đề xuất liên quan đến người ký. | Model không tự động bổ sung người ký vào tuyến ký. |
 | SIG-AC-01-09 | Người khởi tạo thiếu một hoặc nhiều trường bắt buộc theo đặc tả. | Người khởi tạo yêu cầu lưu hồ sơ tại S05. | Hệ thống chỉ rõ trường thiếu; không lưu cấu hình không hợp lệ, không chuyển hồ sơ sang `Chờ ký`, không phát hành lời mời và không ghi nhận quyết định ký. |
 | SIG-AC-01-10 | Một người ký thiếu vai trò hoặc cấu hình thứ tự không hợp lệ/không đầy đủ. | Người khởi tạo lưu cấu hình tuyến ký. | Hệ thống từ chối lưu cấu hình; chỉ rõ người ký/vai trò/thứ tự cần sửa; hồ sơ không chuyển sang `Chờ ký` và không tạo lời mời. |
@@ -464,7 +466,7 @@ Nguồn: REQUIREMENTS.md, SIG-MF-01.
 | SIG-AC-01-12 | Kênh không hỗ trợ, thiếu email khi chọn Email hoặc thiếu số điện thoại khi chọn SMS. | Lưu cấu hình. | Chỉ rõ lỗi theo người ký, không đổi kênh và không gửi OTP. |
 | SIG-AC-01-13 | Hạn nhập sai, hạn mời vượt hạn hồ sơ hoặc không có cấu hình hợp lệ. | Lưu Draft. | Báo lỗi, không thay giá trị sai bằng mặc định, giữ nguyên bản đã lưu. |
 | SIG-AC-01-14 | Không nhập hạn riêng, có mặc định PoC hợp lệ. | Lưu và mở lại Draft. | Hiển thị cấu hình lời mời 7 ngày, hồ sơ 30 ngày. Chưa bắt đầu tính hạn. |
-| SIG-AC-01-15 | Hồ sơ hợp lệ. | Gửi hai lần cùng một yêu cầu lưu. | Chỉ có một bản nháp và một bộ lượt ký tương ứng. |
+| SIG-AC-01-15 | Hồ sơ hợp lệ. | Gửi hai lần cùng yêu cầu lưu. | Chỉ có một bản nháp và một bộ lượt ký tương ứng; cùng định danh yêu cầu nhưng khác nội dung báo xung đột, không ghi đè. |
 | SIG-AC-01-16 | A và B mở cùng phiên bản Draft, A lưu trước. | B gửi thay đổi từ bản đã cũ. | Báo xung đột, yêu cầu tải lại. Dữ liệu A vừa lưu được giữ nguyên. |
 | SIG-AC-01-17 | Hồ sơ vừa lưu Draft. | Xem trạng thái và mô tả phương thức ký. | Hiển thị bản nháp, không ghi đã ký, đã chứng thực hoặc có chữ ký số. |
 
@@ -481,7 +483,7 @@ AC-14 đến AC-17 là mã phân rã đề xuất theo PMP-22, cần nhóm duy�
 | Nội dung | Trạng thái |
 |---|---|
 | Phân tích tiêu chí chấp nhận | Draft |
-| Chính sách G0 | Thiết kế Core Conditional Go, chờ xác nhận triển khai |
+| Chính sách G0 | Sign Core Go cho phân tích/thiết kế PoC; AI Conditional Go thiết kế/chuẩn bị dữ liệu, No-Go huấn luyện chưa đủ điều kiện; triển khai chính thức chờ xác nhận; G0 chưa Passed |
 | Thiết kế test case | Chưa thực hiện |
 | Kiểm thử trên Odoo | Chưa thực hiện |
 | Kết quả nghiệm thu thực tế | Chưa có |
@@ -555,9 +557,9 @@ Số lượng 9 mã là số Business Rules được sử dụng
 trong phạm vi truy vết của PMP-33, không phải tổng số
 Business Rules của toàn phân hệ Sign.
 
-PMP-56 quản lý tổng cộng 45 Business Rules.
-Các quy tắc được lựa chọn trong PMP-33 phải tiếp tục
-đối chiếu với Business Rules Register và Decision Log
+PMP-56 bản đã merge là nguồn chính sách hiện hành.
+Các quy tắc được lựa chọn trong PMP-33 đối chiếu
+với Business Rules Register và các DEC tương ứng
 của PMP-56.
 
 ### 10.5. Đánh giá khả năng truy vết
@@ -579,10 +581,10 @@ Khả năng truy vết ở giai đoạn này mới được thể hiện trong t
 | 5 | REQUIREMENTS.md – Mục 6 | SIG-MF-01, Main Flow, Alternative Flow và SIG-AC-01. |
 | 6 | REQUIREMENTS.md – Mục 11 | Căn cứ phần mềm và các chính sách cần xác nhận G0. |
 | 7 | REQUIREMENTS.md – Mục 12 | SIG-RQ-CORE-01 và ràng buộc triển khai. |
-| 8 | Jira PMP-17 – SIG-BR-01 | Epic xác định mục tiêu chuẩn hóa quá trình chuẩn bị và luân chuyển hồ sơ cần ký. |
-| 9 | Jira PMP-22 – SIG-UR-01 | User Story về chọn tài liệu, người ký, vai trò và thứ tự ký. |
+| 8 | Jira PMP-17 – SIG-BR-01 | Mục tiêu nghiệp vụ quản lý quy trình hồ sơ ký. |
+| 9 | Jira PMP-22 – SIG-UR-01 | Nhu cầu người dùng về tài liệu, người ký, vai trò và thứ tự ký. |
 | 10 | PMP-33 | Phạm vi nhiệm vụ phân tích và đặc tả yêu cầu. |
-| 11 | PMP-56 v0.6 | Business Rules Register và Decision Log của thiết kế PoC. |
+| 11 | PMP-56 đã merge PR #20, `9297bb8` | Business Rules Register và chính sách baseline PoC. |
 | 12 | Odoo 18 – Sign Documentation | Nguồn tham khảo hành vi nghiệp vụ được dẫn trong REQUIREMENTS.md. |
 
 ### Liên kết tham chiếu
@@ -593,7 +595,7 @@ Khả năng truy vết ở giai đoạn này mới được thể hiện trong t
 - Jira PMP-56: https://dinhthanh413.atlassian.net/browse/PMP-56
 - GitHub: https://github.com/dinhthanh413-sys/project_management_plan_cnpm_2026
 - Odoo Sign Documentation: https://www.odoo.com/documentation/18.0/applications/productivity/sign.html
-- [PMP-17 v0.3 – PR #40](https://github.com/dinhthanh413-sys/project_management_plan_cnpm_2026/pull/40) · [PMP-22 – PR #45](https://github.com/dinhthanh413-sys/project_management_plan_cnpm_2026/pull/45) · [PMP-56 v0.6 – PR #20](https://github.com/dinhthanh413-sys/project_management_plan_cnpm_2026/pull/20)
+- [PMP-17 v0.4, commit f500fb4](https://github.com/dinhthanh413-sys/project_management_plan_cnpm_2026/blob/f500fb477d082436eee5b1b82947cd0312c478c3/docs/SRS/PMP-17-SIG-BR-01.md) · [PR #40](https://github.com/dinhthanh413-sys/project_management_plan_cnpm_2026/pull/40) chưa merge; [PMP-22 – PR #45](https://github.com/dinhthanh413-sys/project_management_plan_cnpm_2026/pull/45) đang review; [PMP-56 bản đã merge](https://github.com/dinhthanh413-sys/project_management_plan_cnpm_2026/blob/9297bb8c1cc4ac29ef986c76f402a6aecf20a759/docs/SRS/PMP-56-Business-Policy-G0.md).
 
 
 Tài liệu Odoo 18 được sử dụng làm nguồn tham khảo hành vi theo REQUIREMENTS.md, không phải bằng chứng xác nhận chức năng Sign có sẵn hoặc đã chạy thành công trên Odoo 19 Community.
@@ -606,6 +608,7 @@ Tài liệu Odoo 18 được sử dụng làm nguồn tham khảo hành vi theo 
 | v0.2 | 21/12/2026 | Trần Đình Thành | Sửa lỗi Markdown; đồng bộ Business Rules/Decision với PMP-56; tách trạng thái Specified và Pending G0; bổ sung AC ngoại lệ; làm rõ vòng đời Draft; bổ sung kiểm soát truy cập và giới hạn tuyên bố pháp lý; cập nhật truy vết PMP-17/PMP-22. | Draft |
 | v0.3 | 24/12/2026 | Trần Đình Thành | Hoàn thiện ánh xạ BRR-40 vào RTM; làm rõ ràng buộc BRR-34; rà soát thống kê và đồng bộ truy vết với PMP-56 v0.3. | Draft |
 | v0.4 | 28/12/2026 | Trần Đình Thành (phụ trách) | Đối chiếu PMP-17, PMP-22 và PMP-56 v0.6. Đồng bộ DEC, dữ liệu liên hệ, thời điểm tính hạn, FR và RTM. Đề xuất AC-14 đến AC-17. | Draft – chờ review |
+| v0.5 | 01/01/2027 | Bản đề xuất để Thành rà soát | Đồng bộ PMP-56 đã merge, dẫn chiếu PMP-17 v0.4, SHA-256, quyền, thời hạn và ràng buộc sau phát hành; đồng bộ BRR/DEC, FR, AC/RTM; giữ mã hiện có và AC-14–17 đề xuất. | Revised for Review |
 
 ### 12.1. Nội dung cần xác nhận trước khi phát hành
 
@@ -615,3 +618,4 @@ Tài liệu Odoo 18 được sử dụng làm nguồn tham khảo hành vi theo 
 - Xác nhận quy ước mã yêu cầu phân rã của nhóm.
 - Kiểm tra tính nhất quán giữa Main Flow Diagram, Functional Requirements và Acceptance Criteria.
 - Tiếp nhận nhận xét của Reviewer và cập nhật Change Log theo thay đổi thực tế.
+
