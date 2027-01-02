@@ -9,8 +9,8 @@
 | Owner luồng (MF-05) | Nguyễn Huỳnh Thiên Phúc |
 | Reviewer | Nguyễn Quốc Tuấn |
 | Tích hợp | Leader |
-| Phiên bản | v1.3 |
-| Ngày cập nhật | 31/12/2026 |
+| Phiên bản | v1.4 |
+| Ngày cập nhật | 02/01/2027 |
 | Trạng thái | Draft – chờ review |
 | Baseline chính sách | PMP-56 v0.7, bản trên main ngày 30/12/2026 (thống nhất nội bộ nhóm; G0 chưa Passed) |
 
@@ -110,7 +110,7 @@ Giao dịch hợp lệ commit đầu tiên chi phối; giao dịch sau phải ki
 
 | Mã | Quy tắc | DEC | Tiêu chí kiểm tra cấp nghiệp vụ |
 |---|---|---|---|
-| BRR-25 | Từ chối, hết hạn, thu hồi phải ghi lý do, tác nhân, trạng thái; không mở lượt mới sau trạng thái kết thúc | 06 | Mỗi lần đóng có đủ ba thông tin; lượt kế không được mở |
+| BRR-25 | Hủy nháp, từ chối, hết hạn hoặc thu hồi phải ghi nhận lý do, tác nhân và trạng thái liên quan; không mở lượt mới sau khi hồ sơ ở trạng thái kết thúc | 06 | Mỗi trường hợp kết thúc đều lưu đủ lý do, tác nhân, trạng thái; không mở lượt mới sau khi kết thúc |
 | BRR-26 | Thu hồi có hiệu lực thì lượt chưa hoàn thành không được ký | 06 | Dùng liên kết cũ sau thu hồi không ký được |
 | BRR-27 | Thu hồi không làm mất quyết định đã xảy ra, không sửa lịch sử hồ sơ hoàn tất | 06, 07 | Lượt đã ký còn nguyên; thu hồi hồ sơ Completed bị chặn |
 | BRR-28 | Hồ sơ thay thế liên kết hồ sơ gốc; lượt ký muộn không áp sang hồ sơ thay thế | 05, 06 | Truy được hồ sơ gốc; yêu cầu từ lời mời cũ bị từ chối |
@@ -199,3 +199,4 @@ Mã `05-xx` dưới đây là mã cục bộ của PMP-37 (`SIG-BRR-05-xx`, `SIG
 | v1.1 | 29/12/2026 | Nguyễn Huỳnh Thiên Phúc | Sửa luồng Revoke, hạn lời mời, mã BRR, lượt đã ký khi Reject; thêm Cancelled, hồ sơ thay thế, sự kiện muộn; chuyển trạng thái về Draft |
 | v1.2 | 29/12/2026 | Nguyễn Huỳnh Thiên Phúc | Đối chiếu PMP-37 v0.6, bổ sung mã truy vết, thông báo và các điểm khác biệt |
 | v1.3 | 31/12/2026 | Nguyễn Huỳnh Thiên Phúc | Bỏ trạng thái Waiting/Sent, bổ sung điều kiện Completed (DEC-07), đồng bộ PMP-37 v0.7 và PMP-56 mới nhất; cập nhật sơ đồ |
+| v1.4 | 02/01/2027 | Nguyễn Huỳnh Thiên Phúc | Đồng bộ BRR-25 với PMP-56 DEC-06, bổ sung rõ trường hợp hủy nháp |
