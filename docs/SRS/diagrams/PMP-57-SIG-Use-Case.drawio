@@ -1,0 +1,370 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mxfile host="app.diagrams.net" agent="CNPM 2026" version="24.7.17">
+  <diagram id="uc0" name="Cấp 1 - tổng quan">
+    <mxGraphModel grid="1" gridSize="10" page="1" pageWidth="1200" pageHeight="900" arrows="1">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="bound" value="Odoo Sign — phạm vi nghiệp vụ" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;strokeColor=#64748b;verticalAlign=top;align=center;fontStyle=1;spacingTop=10;" vertex="1" parent="1">
+          <mxGeometry x="270" y="45" width="630" height="810" as="geometry" />
+        </mxCell>
+        <mxCell id="U01" value="UC-01&lt;br&gt;Chuẩn bị hồ sơ và tuyến ký" style="ellipse;whiteSpace=wrap;html=1;fillColor=#eff6ff;strokeColor=#1e3a8a;fontSize=14;" vertex="1" parent="1">
+          <mxGeometry x="375" y="105" width="410" height="66" as="geometry" />
+        </mxCell>
+        <mxCell id="U02" value="UC-02&lt;br&gt;Phát hành lời mời và xác minh" style="ellipse;whiteSpace=wrap;html=1;fillColor=#eff6ff;strokeColor=#1e3a8a;fontSize=14;" vertex="1" parent="1">
+          <mxGeometry x="375" y="207" width="410" height="66" as="geometry" />
+        </mxCell>
+        <mxCell id="U03" value="UC-03&lt;br&gt;Xem và thực hiện quyết định ký" style="ellipse;whiteSpace=wrap;html=1;fillColor=#eff6ff;strokeColor=#1e3a8a;fontSize=14;" vertex="1" parent="1">
+          <mxGeometry x="375" y="309" width="410" height="66" as="geometry" />
+        </mxCell>
+        <mxCell id="U04" value="UC-04&lt;br&gt;Theo dõi hoàn tất và tra cứu chứng cứ" style="ellipse;whiteSpace=wrap;html=1;fillColor=#eff6ff;strokeColor=#1e3a8a;fontSize=14;" vertex="1" parent="1">
+          <mxGeometry x="375" y="411" width="410" height="66" as="geometry" />
+        </mxCell>
+        <mxCell id="U05" value="UC-05&lt;br&gt;Xử lý kết thúc hồ sơ" style="ellipse;whiteSpace=wrap;html=1;fillColor=#eff6ff;strokeColor=#1e3a8a;fontSize=14;" vertex="1" parent="1">
+          <mxGeometry x="375" y="513" width="410" height="66" as="geometry" />
+        </mxCell>
+        <mxCell id="U06" value="UC-06&lt;br&gt;Trích xuất thông tin hợp đồng bằng AI" style="ellipse;whiteSpace=wrap;html=1;fillColor=#eff6ff;strokeColor=#1e3a8a;fontSize=14;" vertex="1" parent="1">
+          <mxGeometry x="375" y="615" width="410" height="66" as="geometry" />
+        </mxCell>
+        <mxCell id="U07" value="UC-07&lt;br&gt;Đối chiếu điều khoản với playbook" style="ellipse;whiteSpace=wrap;html=1;fillColor=#eff6ff;strokeColor=#1e3a8a;fontSize=14;" vertex="1" parent="1">
+          <mxGeometry x="375" y="717" width="410" height="66" as="geometry" />
+        </mxCell>
+        <mxCell id="R" value="Requester" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;fillColor=#ffffff;strokeColor=#334155;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="83" y="120" width="44" height="55" as="geometry" />
+        </mxCell>
+        <mxCell id="M" value="Manager" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;fillColor=#ffffff;strokeColor=#334155;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="1053" y="280" width="44" height="55" as="geometry" />
+        </mxCell>
+        <mxCell id="S" value="Signer" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;fillColor=#ffffff;strokeColor=#334155;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="83" y="510" width="44" height="55" as="geometry" />
+        </mxCell>
+        <mxCell id="I" value="Signer nội bộ" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;fillColor=#ffffff;strokeColor=#334155;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="53" y="660" width="44" height="55" as="geometry" />
+        </mxCell>
+        <mxCell id="E" value="Signer bên ngoài" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;fillColor=#ffffff;strokeColor=#334155;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="153" y="760" width="44" height="55" as="geometry" />
+        </mxCell>
+        <mxCell id="A" value="Người yêu cầu AI" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;fillColor=#ffffff;strokeColor=#334155;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="1053" y="600" width="44" height="55" as="geometry" />
+        </mxCell>
+        <mxCell id="V" value="Reviewer AI" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;fillColor=#ffffff;strokeColor=#334155;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="1053" y="740" width="44" height="55" as="geometry" />
+        </mxCell>
+        <mxCell id="e0" source="R" target="U01" edge="1" parent="1" style="edgeStyle=none;html=1;strokeColor=#475569;endArrow=none;entryX=0;entryY=0.5;" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e1" source="M" target="U01" edge="1" parent="1" style="edgeStyle=none;html=1;strokeColor=#475569;endArrow=none;entryX=1;entryY=0.5;" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e2" source="R" target="U02" edge="1" parent="1" style="edgeStyle=none;html=1;strokeColor=#475569;endArrow=none;entryX=0;entryY=0.5;" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e3" source="M" target="U02" edge="1" parent="1" style="edgeStyle=none;html=1;strokeColor=#475569;endArrow=none;entryX=1;entryY=0.5;" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e4" source="S" target="U02" edge="1" parent="1" style="edgeStyle=none;html=1;strokeColor=#475569;endArrow=none;entryX=0;entryY=0.5;" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e5" source="S" target="U03" edge="1" parent="1" style="edgeStyle=none;html=1;strokeColor=#475569;endArrow=none;entryX=0;entryY=0.5;" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e6" source="R" target="U04" edge="1" parent="1" style="edgeStyle=none;html=1;strokeColor=#475569;endArrow=none;entryX=0;entryY=0.5;" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e7" source="M" target="U04" edge="1" parent="1" style="edgeStyle=none;html=1;strokeColor=#475569;endArrow=none;entryX=1;entryY=0.5;" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e8" source="S" target="U04" edge="1" parent="1" style="edgeStyle=none;html=1;strokeColor=#475569;endArrow=none;entryX=0;entryY=0.5;" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e9" source="S" target="U05" edge="1" parent="1" style="edgeStyle=none;html=1;strokeColor=#475569;endArrow=none;entryX=0;entryY=0.5;" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e10" source="R" target="U05" edge="1" parent="1" style="edgeStyle=none;html=1;strokeColor=#475569;endArrow=none;entryX=0;entryY=0.5;" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e11" source="M" target="U05" edge="1" parent="1" style="edgeStyle=none;html=1;strokeColor=#475569;endArrow=none;entryX=1;entryY=0.5;" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e12" source="A" target="U06" edge="1" parent="1" style="edgeStyle=none;html=1;strokeColor=#475569;endArrow=none;entryX=1;entryY=0.5;" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e13" source="V" target="U06" edge="1" parent="1" style="edgeStyle=none;html=1;strokeColor=#475569;endArrow=none;entryX=1;entryY=0.5;" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e14" source="A" target="U07" edge="1" parent="1" style="edgeStyle=none;html=1;strokeColor=#475569;endArrow=none;entryX=1;entryY=0.5;" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e15" source="V" target="U07" edge="1" parent="1" style="edgeStyle=none;html=1;strokeColor=#475569;endArrow=none;entryX=1;entryY=0.5;" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e16" source="I" target="S" edge="1" parent="1" style="edgeStyle=none;html=1;endArrow=block;endFill=0;strokeColor=#475569;" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e17" source="E" target="S" edge="1" parent="1" style="edgeStyle=none;html=1;endArrow=block;endFill=0;strokeColor=#475569;" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="uc1" name="Cấp 2 - MF-01">
+    <mxGraphModel grid="1" gridSize="10" page="1" pageWidth="960" pageHeight="475" arrows="1">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="bound" value="Odoo Sign — MF-01" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;strokeColor=#64748b;verticalAlign=top;align=center;fontStyle=1;spacingTop=10;" vertex="1" parent="1">
+          <mxGeometry x="265" y="35" width="635" height="380" as="geometry" />
+        </mxCell>
+        <mxCell id="U01.1" value="UC-01.1&lt;br&gt;Tạo hoặc sửa hồ sơ nháp" style="ellipse;whiteSpace=wrap;html=1;fillColor=#eff6ff;strokeColor=#1e3a8a;fontSize=14;" vertex="1" parent="1">
+          <mxGeometry x="385" y="105" width="380" height="74" as="geometry" />
+        </mxCell>
+        <mxCell id="R" value="Requester" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;fillColor=#ffffff;strokeColor=#334155;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="95" y="100" width="44" height="55" as="geometry" />
+        </mxCell>
+        <mxCell id="M" value="Manager" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;fillColor=#ffffff;strokeColor=#334155;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="95" y="230" width="44" height="55" as="geometry" />
+        </mxCell>
+        <mxCell id="e0" source="R" target="U01.1" edge="1" parent="1" style="edgeStyle=none;html=1;strokeColor=#475569;endArrow=none;entryX=0;entryY=0.5;" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e1" source="M" target="U01.1" edge="1" parent="1" style="edgeStyle=none;html=1;strokeColor=#475569;endArrow=none;entryX=0;entryY=0.5;" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="uc2" name="Cấp 2 - MF-02">
+    <mxGraphModel grid="1" gridSize="10" page="1" pageWidth="960" pageHeight="545" arrows="1">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="bound" value="Odoo Sign — MF-02" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;strokeColor=#64748b;verticalAlign=top;align=center;fontStyle=1;spacingTop=10;" vertex="1" parent="1">
+          <mxGeometry x="265" y="35" width="635" height="490" as="geometry" />
+        </mxCell>
+        <mxCell id="U02.1" value="UC-02.1&lt;br&gt;Phát hành hồ sơ và lời mời" style="ellipse;whiteSpace=wrap;html=1;fillColor=#eff6ff;strokeColor=#1e3a8a;fontSize=14;" vertex="1" parent="1">
+          <mxGeometry x="385" y="105" width="380" height="74" as="geometry" />
+        </mxCell>
+        <mxCell id="U02.2" value="UC-02.2&lt;br&gt;Xác minh quyền truy cập lượt ký" style="ellipse;whiteSpace=wrap;html=1;fillColor=#eff6ff;strokeColor=#1e3a8a;fontSize=14;" vertex="1" parent="1">
+          <mxGeometry x="385" y="230" width="380" height="74" as="geometry" />
+        </mxCell>
+        <mxCell id="U02.3" value="UC-02.3&lt;br&gt;Cấp lại lời mời" style="ellipse;whiteSpace=wrap;html=1;fillColor=#eff6ff;strokeColor=#1e3a8a;fontSize=14;" vertex="1" parent="1">
+          <mxGeometry x="385" y="355" width="380" height="74" as="geometry" />
+        </mxCell>
+        <mxCell id="R" value="Requester" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;fillColor=#ffffff;strokeColor=#334155;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="95" y="100" width="44" height="55" as="geometry" />
+        </mxCell>
+        <mxCell id="M" value="Manager" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;fillColor=#ffffff;strokeColor=#334155;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="95" y="230" width="44" height="55" as="geometry" />
+        </mxCell>
+        <mxCell id="S" value="Signer" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;fillColor=#ffffff;strokeColor=#334155;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="95" y="360" width="44" height="55" as="geometry" />
+        </mxCell>
+        <mxCell id="e0" source="R" target="U02.1" edge="1" parent="1" style="edgeStyle=none;html=1;strokeColor=#475569;endArrow=none;entryX=0;entryY=0.5;" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e1" source="M" target="U02.1" edge="1" parent="1" style="edgeStyle=none;html=1;strokeColor=#475569;endArrow=none;entryX=0;entryY=0.5;" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e2" source="S" target="U02.2" edge="1" parent="1" style="edgeStyle=none;html=1;strokeColor=#475569;endArrow=none;entryX=0;entryY=0.5;" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e3" source="R" target="U02.3" edge="1" parent="1" style="edgeStyle=none;html=1;strokeColor=#475569;endArrow=none;entryX=0;entryY=0.5;" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e4" source="M" target="U02.3" edge="1" parent="1" style="edgeStyle=none;html=1;strokeColor=#475569;endArrow=none;entryX=0;entryY=0.5;" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="uc3" name="Cấp 2 - MF-03">
+    <mxGraphModel grid="1" gridSize="10" page="1" pageWidth="960" pageHeight="545" arrows="1">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="bound" value="Odoo Sign — MF-03" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;strokeColor=#64748b;verticalAlign=top;align=center;fontStyle=1;spacingTop=10;" vertex="1" parent="1">
+          <mxGeometry x="265" y="35" width="635" height="490" as="geometry" />
+        </mxCell>
+        <mxCell id="U03.1" value="UC-03.1&lt;br&gt;Xem tài liệu được giao" style="ellipse;whiteSpace=wrap;html=1;fillColor=#eff6ff;strokeColor=#1e3a8a;fontSize=14;" vertex="1" parent="1">
+          <mxGeometry x="385" y="105" width="380" height="74" as="geometry" />
+        </mxCell>
+        <mxCell id="U03.2" value="UC-03.2&lt;br&gt;Xác nhận ký" style="ellipse;whiteSpace=wrap;html=1;fillColor=#eff6ff;strokeColor=#1e3a8a;fontSize=14;" vertex="1" parent="1">
+          <mxGeometry x="385" y="230" width="380" height="74" as="geometry" />
+        </mxCell>
+        <mxCell id="U03.3" value="UC-03.3&lt;br&gt;Kiểm tra xác minh quyết định ký" style="ellipse;whiteSpace=wrap;html=1;fillColor=#eff6ff;strokeColor=#1e3a8a;fontSize=14;" vertex="1" parent="1">
+          <mxGeometry x="385" y="355" width="380" height="74" as="geometry" />
+        </mxCell>
+        <mxCell id="S" value="Signer" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;fillColor=#ffffff;strokeColor=#334155;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="95" y="100" width="44" height="55" as="geometry" />
+        </mxCell>
+        <mxCell id="e0" source="S" target="U03.1" edge="1" parent="1" style="edgeStyle=none;html=1;strokeColor=#475569;endArrow=none;entryX=0;entryY=0.5;" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e1" source="S" target="U03.2" edge="1" parent="1" style="edgeStyle=none;html=1;strokeColor=#475569;endArrow=none;entryX=0;entryY=0.5;" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e2" source="U03.2" target="U03.3" edge="1" parent="1" style="edgeStyle=none;html=1;dashed=1;endArrow=open;endFill=0;strokeColor=#1e3a8a;" value="«include»">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="uc4" name="Cấp 2 - MF-04">
+    <mxGraphModel grid="1" gridSize="10" page="1" pageWidth="960" pageHeight="475" arrows="1">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="bound" value="Odoo Sign — MF-04" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;strokeColor=#64748b;verticalAlign=top;align=center;fontStyle=1;spacingTop=10;" vertex="1" parent="1">
+          <mxGeometry x="265" y="35" width="635" height="380" as="geometry" />
+        </mxCell>
+        <mxCell id="U04.1" value="UC-04.1&lt;br&gt;Tra cứu tiến độ và bộ chứng cứ" style="ellipse;whiteSpace=wrap;html=1;fillColor=#eff6ff;strokeColor=#1e3a8a;fontSize=14;" vertex="1" parent="1">
+          <mxGeometry x="385" y="105" width="380" height="74" as="geometry" />
+        </mxCell>
+        <mxCell id="U04.2" value="UC-04.2&lt;br&gt;Tải bộ chứng cứ được phép" style="ellipse;whiteSpace=wrap;html=1;fillColor=#eff6ff;strokeColor=#1e3a8a;fontSize=14;" vertex="1" parent="1">
+          <mxGeometry x="385" y="230" width="380" height="74" as="geometry" />
+        </mxCell>
+        <mxCell id="R" value="Requester" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;fillColor=#ffffff;strokeColor=#334155;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="95" y="100" width="44" height="55" as="geometry" />
+        </mxCell>
+        <mxCell id="M" value="Manager" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;fillColor=#ffffff;strokeColor=#334155;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="95" y="230" width="44" height="55" as="geometry" />
+        </mxCell>
+        <mxCell id="S" value="Signer" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;fillColor=#ffffff;strokeColor=#334155;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="95" y="360" width="44" height="55" as="geometry" />
+        </mxCell>
+        <mxCell id="e0" source="R" target="U04.1" edge="1" parent="1" style="edgeStyle=none;html=1;strokeColor=#475569;endArrow=none;entryX=0;entryY=0.5;" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e1" source="M" target="U04.1" edge="1" parent="1" style="edgeStyle=none;html=1;strokeColor=#475569;endArrow=none;entryX=0;entryY=0.5;" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e2" source="S" target="U04.1" edge="1" parent="1" style="edgeStyle=none;html=1;strokeColor=#475569;endArrow=none;entryX=0;entryY=0.5;" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e3" source="R" target="U04.2" edge="1" parent="1" style="edgeStyle=none;html=1;strokeColor=#475569;endArrow=none;entryX=0;entryY=0.5;" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e4" source="M" target="U04.2" edge="1" parent="1" style="edgeStyle=none;html=1;strokeColor=#475569;endArrow=none;entryX=0;entryY=0.5;" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e5" source="S" target="U04.2" edge="1" parent="1" style="edgeStyle=none;html=1;strokeColor=#475569;endArrow=none;entryX=0;entryY=0.5;" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e6" source="U04.2" target="U04.1" edge="1" parent="1" style="edgeStyle=none;html=1;dashed=1;endArrow=open;endFill=0;strokeColor=#1e3a8a;" value="«extend»">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="uc5" name="Cấp 2 - MF-05">
+    <mxGraphModel grid="1" gridSize="10" page="1" pageWidth="960" pageHeight="675" arrows="1">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="bound" value="Odoo Sign — MF-05" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;strokeColor=#64748b;verticalAlign=top;align=center;fontStyle=1;spacingTop=10;" vertex="1" parent="1">
+          <mxGeometry x="265" y="35" width="635" height="620" as="geometry" />
+        </mxCell>
+        <mxCell id="U05.1" value="UC-05.1&lt;br&gt;Từ chối ký" style="ellipse;whiteSpace=wrap;html=1;fillColor=#eff6ff;strokeColor=#1e3a8a;fontSize=14;" vertex="1" parent="1">
+          <mxGeometry x="385" y="105" width="380" height="74" as="geometry" />
+        </mxCell>
+        <mxCell id="U05.2" value="UC-05.2&lt;br&gt;Hủy hồ sơ nháp" style="ellipse;whiteSpace=wrap;html=1;fillColor=#eff6ff;strokeColor=#1e3a8a;fontSize=14;" vertex="1" parent="1">
+          <mxGeometry x="385" y="230" width="380" height="74" as="geometry" />
+        </mxCell>
+        <mxCell id="U05.3" value="UC-05.3&lt;br&gt;Thu hồi hồ sơ đang ký" style="ellipse;whiteSpace=wrap;html=1;fillColor=#eff6ff;strokeColor=#1e3a8a;fontSize=14;" vertex="1" parent="1">
+          <mxGeometry x="385" y="355" width="380" height="74" as="geometry" />
+        </mxCell>
+        <mxCell id="U05.4" value="UC-05.4&lt;br&gt;Gia hạn hồ sơ" style="ellipse;whiteSpace=wrap;html=1;fillColor=#eff6ff;strokeColor=#1e3a8a;fontSize=14;" vertex="1" parent="1">
+          <mxGeometry x="385" y="480" width="380" height="74" as="geometry" />
+        </mxCell>
+        <mxCell id="S" value="Signer" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;fillColor=#ffffff;strokeColor=#334155;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="95" y="100" width="44" height="55" as="geometry" />
+        </mxCell>
+        <mxCell id="R" value="Requester" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;fillColor=#ffffff;strokeColor=#334155;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="95" y="230" width="44" height="55" as="geometry" />
+        </mxCell>
+        <mxCell id="M" value="Manager" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;fillColor=#ffffff;strokeColor=#334155;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="95" y="360" width="44" height="55" as="geometry" />
+        </mxCell>
+        <mxCell id="e0" source="S" target="U05.1" edge="1" parent="1" style="edgeStyle=none;html=1;strokeColor=#475569;endArrow=none;entryX=0;entryY=0.5;" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e1" source="R" target="U05.2" edge="1" parent="1" style="edgeStyle=none;html=1;strokeColor=#475569;endArrow=none;entryX=0;entryY=0.5;" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e2" source="M" target="U05.2" edge="1" parent="1" style="edgeStyle=none;html=1;strokeColor=#475569;endArrow=none;entryX=0;entryY=0.5;" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e3" source="R" target="U05.3" edge="1" parent="1" style="edgeStyle=none;html=1;strokeColor=#475569;endArrow=none;entryX=0;entryY=0.5;" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e4" source="M" target="U05.3" edge="1" parent="1" style="edgeStyle=none;html=1;strokeColor=#475569;endArrow=none;entryX=0;entryY=0.5;" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e5" source="R" target="U05.4" edge="1" parent="1" style="edgeStyle=none;html=1;strokeColor=#475569;endArrow=none;entryX=0;entryY=0.5;" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e6" source="M" target="U05.4" edge="1" parent="1" style="edgeStyle=none;html=1;strokeColor=#475569;endArrow=none;entryX=0;entryY=0.5;" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="uc6" name="Cấp 2 - MF-06">
+    <mxGraphModel grid="1" gridSize="10" page="1" pageWidth="960" pageHeight="475" arrows="1">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="bound" value="Odoo Sign — MF-06" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;strokeColor=#64748b;verticalAlign=top;align=center;fontStyle=1;spacingTop=10;" vertex="1" parent="1">
+          <mxGeometry x="265" y="35" width="635" height="380" as="geometry" />
+        </mxCell>
+        <mxCell id="U06.1" value="UC-06.1&lt;br&gt;Yêu cầu trích xuất thông tin" style="ellipse;whiteSpace=wrap;html=1;fillColor=#eff6ff;strokeColor=#1e3a8a;fontSize=14;" vertex="1" parent="1">
+          <mxGeometry x="385" y="105" width="380" height="74" as="geometry" />
+        </mxCell>
+        <mxCell id="U06.2" value="UC-06.2&lt;br&gt;Review đề nghị trích xuất" style="ellipse;whiteSpace=wrap;html=1;fillColor=#eff6ff;strokeColor=#1e3a8a;fontSize=14;" vertex="1" parent="1">
+          <mxGeometry x="385" y="230" width="380" height="74" as="geometry" />
+        </mxCell>
+        <mxCell id="A" value="Người yêu cầu AI" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;fillColor=#ffffff;strokeColor=#334155;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="95" y="100" width="44" height="55" as="geometry" />
+        </mxCell>
+        <mxCell id="V" value="Reviewer AI" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;fillColor=#ffffff;strokeColor=#334155;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="95" y="230" width="44" height="55" as="geometry" />
+        </mxCell>
+        <mxCell id="e0" source="A" target="U06.1" edge="1" parent="1" style="edgeStyle=none;html=1;strokeColor=#475569;endArrow=none;entryX=0;entryY=0.5;" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e1" source="V" target="U06.2" edge="1" parent="1" style="edgeStyle=none;html=1;strokeColor=#475569;endArrow=none;entryX=0;entryY=0.5;" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="uc7" name="Cấp 2 - MF-07">
+    <mxGraphModel grid="1" gridSize="10" page="1" pageWidth="960" pageHeight="475" arrows="1">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="bound" value="Odoo Sign — MF-07" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;strokeColor=#64748b;verticalAlign=top;align=center;fontStyle=1;spacingTop=10;" vertex="1" parent="1">
+          <mxGeometry x="265" y="35" width="635" height="380" as="geometry" />
+        </mxCell>
+        <mxCell id="U07.1" value="UC-07.1&lt;br&gt;Yêu cầu đối chiếu điều khoản" style="ellipse;whiteSpace=wrap;html=1;fillColor=#eff6ff;strokeColor=#1e3a8a;fontSize=14;" vertex="1" parent="1">
+          <mxGeometry x="385" y="105" width="380" height="74" as="geometry" />
+        </mxCell>
+        <mxCell id="U07.2" value="UC-07.2&lt;br&gt;Review đề nghị đối chiếu" style="ellipse;whiteSpace=wrap;html=1;fillColor=#eff6ff;strokeColor=#1e3a8a;fontSize=14;" vertex="1" parent="1">
+          <mxGeometry x="385" y="230" width="380" height="74" as="geometry" />
+        </mxCell>
+        <mxCell id="A" value="Người yêu cầu AI" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;fillColor=#ffffff;strokeColor=#334155;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="95" y="100" width="44" height="55" as="geometry" />
+        </mxCell>
+        <mxCell id="V" value="Reviewer AI" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;fillColor=#ffffff;strokeColor=#334155;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="95" y="230" width="44" height="55" as="geometry" />
+        </mxCell>
+        <mxCell id="e0" source="A" target="U07.1" edge="1" parent="1" style="edgeStyle=none;html=1;strokeColor=#475569;endArrow=none;entryX=0;entryY=0.5;" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e1" source="V" target="U07.2" edge="1" parent="1" style="edgeStyle=none;html=1;strokeColor=#475569;endArrow=none;entryX=0;entryY=0.5;" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
