@@ -10,8 +10,8 @@
 | Tên nhiệm vụ | Yêu cầu nghiệp vụ về lời mời, xác minh và quyết định ký |
 | Owner luồng (MF-02, MF-03) | Nguyễn Huỳnh Thiên Phúc |
 | Reviewer | Trần Đình Thành, Nguyễn Quốc Tuấn |
-| Phiên bản | v0.6 (Revised Draft for Review) |
-| Ngày cập nhật | 01/01/2027 |
+| Phiên bản | v0.7 (Revised Draft for Review) |
+| Ngày cập nhật | 02/01/2027 |
 | Trạng thái | Revised Draft for Review |
 | Baseline chính sách | PMP-56 v0.7 (baseline thiết kế PoC hiện hành trên main; Approved for PoC, chưa phải xác nhận chính thức và Gate G0 chưa Passed) |
 | Vị trí lưu | `docs/SRS/PMP-18-SIG-BR-02.md` |
@@ -86,11 +86,11 @@
 | Phát hành lời mời & xác minh (SIG-MF-02) | **PMP-34 (v0.4 tại PR #21)** | Quy trình phát hành lời mời và xác minh; cấp quyền phù hợp, OTP khi ký theo PMP-56 | Đã đối chiếu phạm vi MF-02 và BRR phân rã; chính sách chi tiết theo PMP-56 v0.7 |
 | Xem & thực hiện quyết định ký (SIG-MF-03) | **PMP-35 (v0.9 được cung cấp; trạng thái PR chưa kiểm chứng)** | Luồng xử lý giao diện xem tài liệu và gửi quyết định Đồng ý / Từ chối | Đã đối chiếu v0.9: kiểm tra token/quyền/lượt/phiên bản, chống trùng và đối soát; PMP-35 còn ghi lý do từ chối và thứ tự ưu tiên là Pending, cần đồng bộ với PMP-56 v0.7. |
 | Hoàn thành tuyến & bộ chứng cứ (SIG-MF-04) | **PMP-19 (v0.1 được cung cấp; PR #43 chưa kiểm chứng)** | Đầu ra: Tiếp nhận quyết định ký hợp lệ để kiểm tra kết thúc tuyến và đóng gói bộ chứng cứ | Đã đối chiếu ranh giới MF-04 với bản PMP-19 v0.1 được cung cấp; PR #43 chưa kiểm chứng |
-| Từ chối, hết hạn, thu hồi (SIG-MF-05) | **PMP-37 (v0.7; đối chiếu bản cập nhật 31/12/2026)** & **PMP-20** | Tiếp nhận quyết định Từ chối từ SIG-BR-02 để đóng hồ sơ; SIG-BR-02 chặn ký khi hồ sơ đã đóng | **PMP-20 là phụ thuộc chưa có tài liệu hoàn chỉnh** |
+| Từ chối, hết hạn, thu hồi (SIG-MF-05) | **PMP-37 (v0.7; đối chiếu bản cập nhật 31/12/2026)** & **PMP-20 (v1.4 tại PR #50)** | Tiếp nhận quyết định Từ chối từ SIG-BR-02 để đóng hồ sơ; SIG-BR-02 chặn ký khi hồ sơ đã đóng | Đã có bản đặc tả PMP-20 v1.4 tại PR #50; đang chờ review/merge |
 | User Requirement phát hành lời mời và xác minh người ký (SIG-UR-02) | **PMP-23 v0.3 (PR #51)** | User story và tiêu chí nghiệm thu cấp UR; PMP-34 tiếp tục đặc tả hành vi hệ thống chi tiết cho MF-02 | Đã có bản Revised Draft for Review ngày 31/12/2026; trạng thái merge/nghiệm thu cần kiểm tra riêng |
 | Tính năng AI (SIG-MF-06, 07 / AI-01, AI-02) | PMP-38, PMP-39, PMP-47, PMP-48 | AI chỉ hỗ trợ trích xuất/gợi ý; AI **tuyệt đối không có quyền ký** hoặc quyết định thay | Ranh giới AI được giữ nguyên |
 
-> **Nguyên tắc xử lý phụ thuộc:** Đối với **PMP-20**, trạng thái tài liệu hoàn chỉnh vẫn cần được xác minh; PMP-18 chỉ tham chiếu ranh giới MF-05, không thực hiện thay. **PMP-23 đã có bản v0.3 ngày 31/12/2026 (PR #51)**; cần tích hợp đúng tầng UR và kiểm tra trạng thái PR/nghiệm thu, không tiếp tục ghi là chưa có tài liệu.
+> **Nguyên tắc xử lý phụ thuộc:** **PMP-20 đã có bản v1.4 tại PR #50, hiện chờ review/merge**; PMP-18 chỉ tham chiếu ranh giới MF-05, không thực hiện thay. **PMP-23 đã có bản v0.3 ngày 31/12/2026 (PR #51)**; cần tích hợp đúng tầng UR và kiểm tra trạng thái PR/nghiệm thu, không tiếp tục ghi là chưa có tài liệu.
 
 ---
 
@@ -232,7 +232,7 @@ flowchart TD
 
 - [ ] Đã rà đầy đủ các tình huống ngoại lệ: URL bị lộ, token hết hạn, xác minh thất bại, sai lượt, sai phiên bản, yêu cầu trùng, từ chối thiếu lý do.
 - [ ] Mỗi quy tắc nghiệp vụ đều có nguồn PMP-56 và tiêu chí kiểm tra cấp nghiệp vụ đi kèm.
-- [ ] Đã rà các nội dung liên quan với REQUIREMENTS.md, PMP-56 v0.7, PMP-17, PMP-34, PMP-35, PMP-19 và PMP-37 v0.7. Trạng thái PMP-20 và trạng thái PR/merge của các tài liệu phụ thuộc cần được xác minh riêng trước khi nghiệm thu.
+- [ ] Đã rà các nội dung liên quan với REQUIREMENTS.md, PMP-56 v0.7, PMP-17, PMP-34, PMP-35, PMP-19 và PMP-37 v0.7. PMP-20 v1.4 tại PR #50 đang chờ review/merge; trạng thái nghiệm thu các tài liệu phụ thuộc cần được kiểm tra riêng.
 - [ ] RTM đầy đủ 7 tầng; phân định rõ ranh giới, không làm thay hay trùng phạm vi với task khác.
 - [ ] Phân định rõ ràng giữa **Approved for PoC** và **Confirmed**; ghi nhận đúng các mục **Pending** theo baseline hiện hành.
 
@@ -246,7 +246,7 @@ flowchart TD
 | 2 | **Xác minh Người bên ngoài:** xác minh theo lời mời và OTP theo DEC-02; OTP xác nhận hành động Đồng ý/ký ảnh theo DEC-01. | **Approved for PoC; chi tiết triển khai cần kiểm chứng** | Không mặc định yêu cầu OTP riêng cho thao tác từ chối. Nếu thiết kế chi tiết phát sinh yêu cầu OTP riêng, nhóm phải xem xét và chốt trước khi triển khai; không tự suy diễn thành chính sách đã được phê duyệt. |
 | 3 | **Quy trình Từ chối:** Bắt buộc có lý do; danh mục và độ dài lý do chưa chốt. | **Approved for PoC / Pending chi tiết** | Đủ quyền, đúng người/đúng lượt và đáp ứng mức xác minh theo DEC-02; không yêu cầu trường ký ảnh. Không mặc định yêu cầu OTP riêng cho thao tác từ chối. Nếu thiết kế chi tiết phát sinh yêu cầu này, nhóm phải xem xét và chốt trước khi triển khai. |
 | 4 | **Tham số OTP và giới hạn bổ sung:** OTP 5 phút, tối đa 5 lần sai, gửi lại cách ít nhất 60 giây. | **Approved for PoC; chi tiết bảo vệ bổ sung Pending** | Không áp dụng 5m/5 lần/60s cho resend lời mời. Chính sách reset/khóa, giới hạn resend lời mời và xác minh liên hệ cần đặc tả/kiểm chứng riêng. |
-| 5 | **Đối chiếu Phụ thuộc PMP-20:** Đặc tả quy tắc nghiệp vụ đóng hồ sơ (Reject/Expire/Revoke). | **Phụ thuộc chưa có tài liệu hoàn chỉnh** | PMP-20 là phụ thuộc chưa hoàn thành/đang lập. PMP-18 chỉ tham chiếu ranh giới, **không tự hoàn thành thay PMP-20**. |
+| 5 | **Đối chiếu Phụ thuộc PMP-20:** Đặc tả quy tắc nghiệp vụ đóng hồ sơ (Reject/Expire/Revoke). | **Đã có bản v1.4 tại PR #50 – chờ review/merge** | PMP-18 tham chiếu quy tắc đóng hồ sơ từ PMP-20; không tự hoàn thành thay PMP-20. |
 | 6 | **Đối chiếu PMP-23 – SIG-UR-02:** User Requirement phát hành lời mời và xác minh người ký. | **Đã có bản v0.3 – Revised Draft for Review; PR #51** | Tích hợp PMP-23 ở tầng UR; PMP-34 giữ vai trò đặc tả hành vi hệ thống chi tiết. Cần kiểm tra trạng thái PR/merge và nghiệm thu riêng, không ghi PMP-23 là chưa có tài liệu. |
 | 7 | **Ký song song, Chữ ký số pháp lý, Lưu trữ pháp lý dài hạn:** Các tính năng nâng cao ngoài phạm vi. | **Deferred / Ngoài phạm vi PoC** | Không triển khai trong phạm vi PoC của đồ án CNPM 2026. |
 
@@ -263,7 +263,7 @@ flowchart TD
 | **PMP-35** | **v0.9 được cung cấp; PR chưa kiểm chứng** | SIG-UR-03: Luồng xem tài liệu, thực hiện quyết định ký/từ chối và xử lý giao dịch MF-03 |
 | **PMP-17** | **v0.3 (PR #40)** | Đối chiếu luồng đầu vào SIG-MF-01 (Chuẩn bị hồ sơ và tuyến ký tuần tự) |
 | **PMP-19** | **v0.1 – Draft for Review; PR #43 chưa kiểm chứng** | Đối chiếu luồng đầu ra SIG-MF-04 (Hoàn thành tuyến ký và đóng gói bộ chứng cứ) |
-| **PMP-20** | *Chưa hoàn chỉnh* | Phụ thuộc luồng đóng hồ sơ (Ghi nhận là phụ thuộc chưa hoàn thành) |
+| **PMP-20** | **v1.4 tại PR #50 – chờ review/merge** | Phụ thuộc luồng đóng hồ sơ; tham chiếu quy tắc Reject/Expire/Revoke |
 | **PMP-37** | **v0.7 – 31/12/2026; Revised Draft for Review** | SIG-UR-05 / SIG-MF-05: từ chối, hết hạn, thu hồi; đối chiếu các quy tắc đóng hồ sơ và xử lý đồng thời. |
 
 ---
@@ -278,5 +278,6 @@ flowchart TD
 | v0.4 | 29/12/2026 | Nguyễn Huỳnh Thiên Phúc | Đối chiếu bổ sung PMP-35 và PMP-37; sửa mô tả OTP, thời hạn, token, chống trùng, xung đột và sơ đồ nghiệp vụ. | Revised Draft for Review |
 | v0.5 | 31/12/2026 | Nguyễn Huỳnh Thiên Phúc | Làm rõ phạm vi sử dụng lại kết quả xác minh, quyền xem theo lượt/phiên bản, trạng thái Pending và cập nhật tham chiếu phụ thuộc. | Revised Draft for Review |
 | **v0.6** | **01/01/2027** | **Nguyễn Huỳnh Thiên Phúc** | **Đối chiếu PMP-56 v0.7, PMP-37 v0.7 và PMP-23 v0.3; sửa BRR-15 theo đúng Register, chuyển quy tắc lý do từ chối sang tham chiếu chéo BRR-25/DEC-06; làm rõ OTP khi từ chối, giới hạn thời hạn lời mời theo hạn hồ sơ, cập nhật RTM/phụ thuộc và gom toàn bộ lịch sử vào một bảng duy nhất.** | **Revised Draft for Review** |
+| **v0.7** | **02/01/2027** | **Nguyễn Huỳnh Thiên Phúc** | **Cập nhật trạng thái tham chiếu PMP-20 theo bản v1.4 tại PR #50; ghi rõ PR đang chờ review/merge và đồng bộ bảng phụ thuộc, nguyên tắc xử lý phụ thuộc, checklist và danh mục tài liệu tham chiếu.** | **Revised Draft for Review** |
 
 > Lịch sử phiên bản được trình bày trong một bảng duy nhất. Các mô tả trạng thái ở Change Log phản ánh trạng thái tài liệu tại thời điểm cập nhật, không phải xác nhận nghiệm thu, merge hoặc kiểm thử runtime.
