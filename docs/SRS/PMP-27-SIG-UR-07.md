@@ -225,6 +225,8 @@ FR-09 là đề xuất từ bản cha; cần đối chiếu phạm vi FR-09 củ
 
 Các ngưỡng trên là tiêu chí cần đối chiếu chuẩn AI/PMP-38, không phải kết quả đã đạt.
 
+**Chính sách triển khai AI theo SIG-G0-BRR-43 (PMP-56 v0.7):** Nhóm phải tự xây dựng giải pháp AI, tự huấn luyện hoặc fine-tune mô hình và vận hành toàn bộ quy trình trên hạ tầng nội bộ được xác định. Không sử dụng API AI bên thứ ba hoặc dịch vụ AI đám mây trong huấn luyện, suy luận, đánh giá và xử lý dữ liệu hợp đồng. Mô hình phải có checkpoint hợp lệ và đáp ứng các Gate tương ứng trước khi đưa vào sử dụng. Các yêu cầu này là chính sách bắt buộc, không phải bằng chứng cho thấy mô hình đã được huấn luyện hoặc đạt Gate.
+
 ## 9. Acceptance Criteria – SIG-AC-07
 
 ### 9.1. Nghiệm thu tài liệu
@@ -266,7 +268,9 @@ Hoàn thành tài liệu không đồng nghĩa model đạt hoặc G0 Passed.
 - Kiểm tra quyền khi tạo job, chạy, trả và áp kết quả.
 - Lưu snapshot, version, người thực hiện, thời điểm và lý do.
 - Queue có idempotency, timeout, retry, failed state.
-- Model registry có version/checksum; xử lý nội bộ.
+- Model registry phải quản lý version và checksum; mô hình được huấn luyện hoặc fine-tune, lưu checkpoint hợp lệ và vận hành trên hạ tầng nội bộ được xác định.
+- Không sử dụng API AI bên thứ ba, dịch vụ AI đám mây hoặc cloud fallback cho huấn luyện, suy luận, đánh giá và xử lý dữ liệu hợp đồng.
+- Chỉ đưa mô hình vào sử dụng sau khi có checkpoint hợp lệ và đáp ứng các Gate tương ứng theo SIG-G0-BRR-43.
 - Không công khai hợp đồng/playbook hạn chế khi chưa có quyền.
 - Không gián đoạn nghiệp vụ gốc khi model lỗi.
 
