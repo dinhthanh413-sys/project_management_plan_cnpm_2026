@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="1050" viewBox="0 0 1100 1050" role="img" aria-labelledby="title desc">
+<title id="title">SIG-MF-05 – Reject, Expire, Revoke và Hủy nháp</title><desc id="desc">Sơ đồ phân nhánh Reject, Expire, Revoke hồ sơ Waiting hoặc Signing và hủy hồ sơ Draft; các thay đổi được ghi trong transaction rồi commit hoặc rollback.</desc>
+<defs><marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#475569"/></marker></defs>
+<style>text{font-family:Arial,sans-serif;fill:#172033;font-size:16px;text-anchor:middle}.node{fill:#f8fafc;stroke:#475569;stroke-width:2}.decision{fill:#eef2ff;stroke:#4f46e5;stroke-width:2}.edge{fill:none;stroke:#475569;stroke-width:2;marker-end:url(#arrow)}.label{font-size:14px;fill:#334155}</style>
+<rect x="470" y="20" width="160" height="50" rx="25" class="node"/><text x="550" y="51">Bắt đầu</text>
+<path class="edge" d="M550 70 V100"/><polygon points="550,100 640,145 550,190 460,145" class="decision"/><text x="550" y="151">Sự kiện?</text>
+<path class="edge" d="M460 145 H130 V230"/><text x="300" y="132" class="label">Reject</text>
+<path class="edge" d="M520 190 L380 230"/><text x="420" y="213" class="label">Expire</text>
+<path class="edge" d="M580 190 L630 230"/><text x="620" y="213" class="label">Revoke</text>
+<path class="edge" d="M640 145 H880 V230"/><text x="790" y="132" class="label">Hủy nháp</text>
+<rect x="20" y="230" width="220" height="100" rx="12" class="node"/><text x="130" y="265"><tspan x="130">REJECT</tspan><tspan x="130" dy="22">Nội bộ: Odoo, đủ quyền, đúng</tspan><tspan x="130" dy="22">người/lượt/phiên bản; không OTP thêm.</tspan><tspan x="130" dy="22">Bên ngoài: lời mời hợp lệ + OTP</tspan><tspan x="130" dy="22">còn hiệu lực</tspan></text>
+<rect x="270" y="230" width="220" height="100" rx="12" class="node"/><text x="380" y="265"><tspan x="380">EXPIRE</tspan><tspan x="380" dy="22">System kiểm tra riêng hạn</tspan><tspan x="380" dy="22">hạn thực tế sau gia hạn;</tspan><tspan x="380" dy="22">chỉ Waiting/Signing</tspan></text>
+<rect x="520" y="230" width="220" height="100" rx="12" class="node"/><text x="630" y="265"><tspan x="630">REVOKE</tspan><tspan x="630" dy="22">Requester sở hữu hoặc</tspan><tspan x="630" dy="22">Manager được phân quyền</tspan></text>
+<rect x="770" y="230" width="220" height="100" rx="12" class="node"/><text x="880" y="265"><tspan x="880">HỦY NHÁP</tspan><tspan x="880" dy="22">Requester sở hữu hoặc</tspan><tspan x="880" dy="22">Manager được phân quyền</tspan></text>
+<path class="edge" d="M130 330 V390 M380 330 V390 M630 330 V390 M880 330 V390"/>
+<rect x="20" y="390" width="220" height="100" rx="12" class="node"/><text x="130" y="420"><tspan x="130">Bắt buộc lý do;</tspan><tspan x="130" dy="22">kiểm tra quyền, lượt,</tspan><tspan x="130" dy="22">token và phiên bản</tspan></text>
+<rect x="270" y="390" width="220" height="110" rx="12" class="node"/><text x="380" y="417"><tspan x="380">Lời mời hết hạn: vô hiệu</tspan><tspan x="380" dy="22">lời mời/token; hồ sơ không đổi.</tspan><tspan x="380" dy="22">Hồ sơ hết hạn: kiểm tra</tspan><tspan x="380" dy="22">Waiting/Signing</tspan></text>
+<rect x="520" y="390" width="220" height="100" rx="12" class="node"/><text x="630" y="420"><tspan x="630">Bắt buộc lý do;</tspan><tspan x="630" dy="22">chỉ Waiting/Signing,</tspan><tspan x="630" dy="22">chưa Completed</tspan></text>
+<rect x="770" y="390" width="220" height="100" rx="12" class="node"/><text x="880" y="420"><tspan x="880">Bắt buộc lý do;</tspan><tspan x="880" dy="22">chỉ Draft;</tspan><tspan x="880" dy="22">chuyển Cancelled</tspan></text>
+<path class="edge" d="M130 490 V540 H500 V570 M380 500 V540 H500 M630 490 V540 H500 M880 490 V540 H600 V570"/>
+<rect x="395" y="570" width="210" height="90" rx="12" class="node"/><text x="500" y="605"><tspan x="500">Kiểm tra quyền/trạng thái/hạn;</tspan><tspan x="500" dy="22">Completed chỉ khi đủ lượt bắt buộc,</tspan><tspan x="500" dy="22">lưu file kết quả + toàn bộ chứng cứ</tspan></text>
+<path class="edge" d="M500 660 V720"/><polygon points="500,720 590,765 500,810 410,765" class="decision"/><text x="500" y="771">Commit thành công?</text>
+<path class="edge" d="M410 765 H260 V870"/><text x="330" y="750" class="label">Không</text>
+<path class="edge" d="M590 765 H750 V870"/><text x="680" y="750" class="label">Có</text>
+<rect x="130" y="870" width="260" height="90" rx="12" class="node"/><text x="260" y="905"><tspan x="260">Rollback; không báo thành công,</tspan><tspan x="260" dy="22">không để lại cập nhật dở dang</tspan></text>
+<rect x="610" y="870" width="280" height="90" rx="12" class="node"/><text x="750" y="900"><tspan x="750">Commit thành công mới có hiệu lực;</tspan><tspan x="750" dy="22">vô hiệu token, ghi lịch sử và</tspan><tspan x="750" dy="22">thông báo đúng một lần</tspan></text>
+</svg>
