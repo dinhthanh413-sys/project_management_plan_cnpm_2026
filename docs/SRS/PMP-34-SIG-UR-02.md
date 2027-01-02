@@ -20,7 +20,7 @@
 | Deadline | 20/12/2026 |
 | Ngày lập bản nháp | 18/12/2026 |
 | Phiên bản | v0.5 |
-| Ngày cập nhật | 01/01/2027 |
+| Ngày cập nhật | 02/01/2027 |
 | Trạng thái | Draft |
 | Baseline kỹ thuật | Odoo 19.0 Community |
 | Gate | Sign Core: Go cho phân tích và thiết kế PoC; AI: Conditional Go cho thiết kế và chuẩn bị dữ liệu, No-Go cho huấn luyện khi chưa đủ điều kiện; triển khai nghiệp vụ chính thức chờ xác nhận; Gate G0 chưa Passed. |
@@ -277,7 +277,7 @@ Các mã này được tạo để phân rã và truy vết yêu cầu, không t
 | SIG-BRR-02-15 | Quyền truy cập phải được kiểm tra tại máy chủ, kể cả khi mở URL trực tiếp. | SRC-01, mục 3 và 8 | Specified |
 | SIG-BRR-02-16 | Không áp dụng lời mời hoặc quyết định ký của phiên bản cũ cho phiên bản tài liệu mới. | SRC-01, mục 5 và RQ-CORE-01 | Derived |
 | SIG-BRR-02-17 | Gửi lại cùng yêu cầu không được tạo thêm tác động nghiệp vụ ngoài ý muốn. | SRC-01, mục 8 | Specified |
-| SIG-BRR-02-18 | Các thao tác nhạy cảm cần có thông tin truy vết phù hợp. | SRC-01, mục 8 | Proposed |
+| SIG-BRR-02-18 | Các thao tác nhạy cảm phải truy vết được người thao tác, thời điểm, trạng thái trước/sau và lý do theo SIG-G0-BRR-31/DEC-07; gồm phát hành, cấp lại/vô hiệu lời mời, xác minh thành công/thất bại và thay đổi quyền liên quan; không ghi OTP rõ, token hoặc secret. | SRC-01, mục 8; SRC-04, SIG-G0-BRR-31/DEC-07 | Specified |
 | SIG-BRR-02-19 | Không tự khẳng định mọi phương thức ký và xác minh có giá trị pháp lý tương đương. | SRC-01, mục 5 và 9 | Specified |
 
 ### 8.3. Giải thích trạng thái
@@ -303,7 +303,7 @@ Specified không đồng nghĩa với việc mọi tham số chính sách liên 
 | BRR-02-12, 17 | Không tạo dữ liệu trùng khi gửi lại |
 | BRR-02-13 | Bảo mật secret |
 | BRR-02-14 | Thứ tự ký |
-| BRR-02-18 | Truy vết thao tác |
+| BRR-02-18 | SIG-G0-BRR-31 (DEC-07) → BRR-02-18 → FR-02-11 → AC-02-19; truy vết hành động nhạy cảm |
 | BRR-02-19 | Giới hạn pháp lý |
 
 Đối chiếu mã BRR cụ thể theo SRC-04: BRR-07–15 (phát hành, xác minh, thời hạn và quyết định), BRR-25–28 (vòng đời, cấp lại và hồ sơ thay thế), BRR-30–35 (quyền, bảo mật). Các đề xuất Pending không được coi là quy tắc đã chốt.
@@ -734,7 +734,7 @@ Nguồn: Sign/REQUIREMENTS.md, mục 5.
 | FR-02-08 | Danh tính, hồ sơ, lượt, lời mời nếu áp dụng | actor_ref, invitation_ref, verification_result, order, state, version_ref | Kiểm tra quyền xem, ký và từ chối theo DEC-02/06/08 và mục 10.8; kiểm tra lại tại máy chủ, chặn kết quả hết hiệu lực và vô hiệu sau quyết định | Quyết định cấp quyền hoặc từ chối thao tác | AC-02-07, 10, 11, 12, 13, 14, 20 |
 | FR-02-09 | Yêu cầu cấp lại | invitation_ref, issuer_ref, request_ref, signer_ref, version_ref, turn_ref, reissue_policy | Chỉ chủ hồ sơ hoặc quản lý có quyền, hồ sơ còn hiệu lực, đúng lượt đang mở; giữ nguyên người ký, hồ sơ, phiên bản, lượt; vô hiệu token cũ, hạn mới không vượt hạn hồ sơ, không tạo dữ liệu trùng | Kết quả cấp lại hoặc từ chối | AC-02-15, 16, 17 |
 | FR-02-10 | Yêu cầu lặp hoặc token đã dùng | request_key, token_state, invitation_ref, signer_ref | Kiểm soát yêu cầu phát hành và phát hành lại được gửi lặp; ngăn tạo người ký trùng, quyết định ký trùng và sử dụng lại token trái quy định | Kết quả xử lý nhất quán, không phát sinh tác động nghiệp vụ trùng | AC-02-08, 16, 17 |
-| FR-02-11 | Sự kiện nghiệp vụ | actor_ref, event_time, result | Truy vết theo policy, không ghi secret | Audit Information | AC-02-18, 19 |
+| FR-02-11 | Sự kiện nghiệp vụ nhạy cảm | actor_ref, event_time, state_before, state_after, reason, result | Ghi nối tiếp người thao tác, thời điểm, trạng thái trước/sau, lý do, kết quả theo SIG-G0-BRR-31/DEC-07; không ghi secret | Audit Information | AC-02-18, 19 |
 
 Các mã FR và AC rút gọn trong bảng thuộc namespace SIG.
 
@@ -851,7 +851,7 @@ Nguồn: Sign/REQUIREMENTS.md, mục 6.
 | SIG-AC-02-16 | Phát hành lại lời mời hợp lệ | Giữ nguyên hồ sơ, phiên bản, người ký và lượt đang mở; vô hiệu token cũ, hạn mới không vượt hạn hồ sơ, không tạo người ký hoặc quyết định trùng |
 | SIG-AC-02-17 | Gửi lặp cùng yêu cầu phát hành hoặc phát hành lại lời mời | Không tạo người ký trùng, không ghi nhận quyết định ký trùng và không phát sinh tác động nghiệp vụ ngoài ý muốn |
 | SIG-AC-02-18 | Kiểm tra log và dữ liệu xuất | Không có secret bị lộ |
-| SIG-AC-02-19 | Thao tác nhạy cảm cần truy vết | Có thông tin truy vết theo chính sách được xác nhận |
+| SIG-AC-02-19 | Thao tác nhạy cảm như phát hành, cấp lại/vô hiệu lời mời hoặc xác minh | Truy vết được người thao tác, thời điểm, trạng thái trước/sau, lý do và kết quả theo SIG-G0-BRR-31/DEC-07; không ghi secret |
 | SIG-AC-02-20 | Hiển thị phương thức ký và mức xác minh | Không tuyên bố giá trị pháp lý vượt quá căn cứ |
 
 ### 15.3. Tình huống nghiệm thu trọng tâm
@@ -986,7 +986,7 @@ Tất cả các dòng thuộc phạm vi SIG-BR-02 và SIG-UR-02.
 | BRR-02-15 | FR-02-01, 08 | S01, S05 | Mục 3, 8 | AC-02-01, 12 |
 | BRR-02-16 | FR-02-02, 03, 05, 08, 09 | S02–S05, AF-02-14 | CORE-01 | AC-02-14, 16 |
 | BRR-02-17 | FR-02-04, 10 | S03, AF-02-14 | Mục 8 | AC-02-05, 17 |
-| BRR-02-18 | FR-02-11 | S01–S05, AF-02-07, AF-02-09, AF-02-14 | Mục 8 | AC-02-19 |
+| BRR-02-18 | FR-02-11 | S01–S05, AF-02-07, AF-02-09, AF-02-14 | SRC-01 mục 8; SRC-04 SIG-G0-BRR-31/DEC-07 | AC-02-19 |
 | BRR-02-19 | FR-02-06, 08 | S04, S05 | Mục 5, 9 | AC-02-20 |
 
 ### 16.3. Đánh giá độ bao phủ
@@ -1292,14 +1292,14 @@ Chưa xác nhận khả năng triển khai đầy đủ của từng thành ph�
 | Kiểm soát phát hành lại lời mời | Đã rà soát và cập nhật |
 | Kiểm soát xác minh danh tính thất bại | Đã rà soát và cập nhật |
 | Kiểm soát lời mời hết hạn | Đã rà soát và cập nhật |
-| Đối chiếu mã chi tiết PMP-56 | DEC-01–06, DEC-08, DEC-10 và các quy tắc liên quan theo bản merge PR #20; chờ reviewer xác nhận |
+| Đối chiếu mã chi tiết PMP-56 | DEC-01–11 (gồm DEC-07 audit, DEC-09 chống trùng, DEC-11 tích hợp) và BRR-31 theo bản merge PR #20; chờ reviewer xác nhận |
 | Người thực hiện tự rà soát | Đang thực hiện |
 | Reviewer xác nhận bản v0.5 | Pending |
 | Rà soát liên kết FR-02-09 và Acceptance Criteria | Đã cập nhật |
 | Runtime Odoo | Ngoài phạm vi |
 | Gate G0 Passed | Chưa xác nhận |
 
-Tài liệu Draft v0.5, cập nhật ngày 01/01/2027, đồng bộ chính sách từ PMP-56 đã merge; chưa được nghiệm thu cuối cùng và Gate G0 chưa Passed.
+Tài liệu Draft v0.5, cập nhật ngày 02/01/2027, đồng bộ chính sách từ PMP-56 đã merge; chưa được nghiệm thu cuối cùng và Gate G0 chưa Passed.
 
 Chưa có nghiệm thu cuối cùng cho bản v0.5. Thống nhất nội bộ chính sách PoC không thay thế xác nhận của chủ nghiệp vụ.
 
@@ -1341,4 +1341,5 @@ Tài liệu Draft v0.5 chờ reviewer nghiệm thu. Chưa xác nhận Gate G0 Pa
 | v0.3 | 21/12/2026 | Trần Đình Thành | Đồng bộ Mục 21 và Mục 22 theo feedback review lần 3; hoàn thiện kết luận phiên bản v0.3, giữ Pending G0 | Draft - Pending Review |
 | v0.4 | 28/12/2026 | Bản đề xuất để Thành rà soát | Đồng bộ PMP-56 v0.6 theo góp ý PR #21. Giữ nguyên sơ đồ và mã yêu cầu. | Draft |
 | v0.5 | 01/01/2027 | Bản đề xuất để Thành rà soát | Đồng bộ baseline PMP-56 đã merge PR #20; phân biệt người ký nội bộ/bên ngoài, OTP khi ký/từ chối, thời hạn và cấp lại; giữ mã truy vết và các đề xuất Pending. | Draft |
+| v0.5 | 02/01/2027 | Bản đề xuất để Thành rà soát | Bổ sung truy vết SIG-G0-BRR-31/DEC-07 và đồng bộ BRR-02-18, FR-02-11, AC-02-19, RTM, checklist DEC-07/09/11; giữ nguyên mã yêu cầu. | Draft |
 
