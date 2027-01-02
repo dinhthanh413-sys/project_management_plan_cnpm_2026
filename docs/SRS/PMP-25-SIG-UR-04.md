@@ -10,7 +10,7 @@
 | Owner / Assignee | Trần Đình Thành |
 | Reviewer | Nguyễn Thiên Phúc |
 | Deadline | 29/12/2026 |
-| Phiên bản | v0.2 – Revised for Review (01/01/2027) |
+| Phiên bản | v0.2 – Revised for Review (02/01/2027) |
 | Ngày lập | 27/12/2026 |
 | Business Requirement | SIG-BR-03 (PMP-19, v0.3 Revised for Review, chưa merge) |
 | User Requirement | SIG-UR-04 |
@@ -18,7 +18,7 @@
 | Nền tảng | Odoo 19 Community với addon `erp_sign_student` |
 | Chính sách | [PMP-56 · 30/12/2026 · `9297bb8`](https://github.com/dinhthanh413-sys/project_management_plan_cnpm_2026/blob/9297bb8c1cc4ac29ef986c76f402a6aecf20a759/docs/SRS/PMP-56-Business-Policy-G0.md) trên `main`. Sign Core Go cho phân tích và thiết kế PoC. AI-01/02 Conditional Go cho thiết kế và chuẩn bị dữ liệu; No-Go cho huấn luyện khi chưa đủ điều kiện. Baseline thống nhất nội bộ nhóm, chưa thay thế phê duyệt chính thức của chủ nghiệp vụ. Triển khai nghiệp vụ chờ xác nhận. G0 chưa Passed. |
 | Tài liệu | `docs/SRS/PMP-25-SIG-UR-04.md` |
-| Tình trạng ngày 01/01/2027 | Jira In Progress · [PR #44](https://github.com/dinhthanh413-sys/project_management_plan_cnpm_2026/pull/44) đang mở · Bản nháp chờ review lại |
+| Tình trạng ngày 02/01/2027 | Jira In Progress · [PR #44](https://github.com/dinhthanh413-sys/project_management_plan_cnpm_2026/pull/44) đang mở · Bản nháp chờ review lại |
 
 ## 2. Nhu cầu người dùng và giá trị
 
@@ -92,7 +92,7 @@ Ví dụ với tuyến A → B → C, sau khi A ký hợp lệ, A hiển thị *
 | Completed | Đã đáp ứng đủ DEC-07. Người có quyền có thể tra cứu kết quả và chứng cứ đúng phiên bản. Không thu hồi hoặc sửa lịch sử. |
 | Rejected / Expired / Revoked / Cancelled | Kết thúc không thành công; biết lý do theo quyền, không Completed, giữ quyết định đã xảy ra; MF-05 phụ trách. |
 | Đủ chữ ký nhưng chưa lưu đủ file hoặc chứng cứ | Giữ `Signing`, không mở thêm lượt hoặc yêu cầu ký lại. Hiển thị nguyên nhân để đối soát và xử lý lại phần còn thiếu khi hồ sơ còn hiệu lực. |
-| Đồng bộ lỗi hoặc chưa có phản hồi (ACK) | Hiển thị trạng thái đồng bộ riêng. Không báo đã trả kết quả cho phân hệ nguồn khi chưa có xác nhận. Lỗi đồng bộ không tự làm mất kết quả ký đã hoàn tất theo DEC-07. |
+| Đồng bộ lỗi hoặc chưa có phản hồi (ACK) | Hiển thị trạng thái đồng bộ riêng. Không báo đã trả kết quả cho phân hệ nguồn khi chưa có xác nhận. ACK từ hệ thống nguồn không phải điều kiện chuyển Completed nếu đủ điều kiện DEC-07 và hồ sơ còn hiệu lực. Lỗi hoặc thiếu ACK được theo dõi riêng theo DEC-11. |
 
 Theo DEC-06/07/09, hồ sơ `Signing` đã đủ chữ ký nhưng còn thiếu file hoặc chứng cứ vẫn có thể bị thu hồi hợp lệ trước hạn. Đến hạn mà chưa đủ điều kiện hoàn tất thì chuyển sang `Expired`. Cả hai trường hợp đều giữ quyết định đã ghi nhận. `Cancelled` chỉ áp dụng khi hủy nháp.
 
@@ -146,11 +146,11 @@ CORE-04 còn yêu cầu đủ chứng cứ, không hoàn tất khi có từ ch�
 | Đủ lượt nhưng file hoặc chứng cứ còn thiếu | Manager xem kết quả khi hồ sơ còn hiệu lực | Hiển thị `Signing` và nguyên nhân, không mở thêm lượt | AC-04-09, 12, 16 |
 | Một sự kiện được gửi lại | Manager tra cứu tiến độ/chứng cứ | Không tăng lượt/file/chứng cứ hoặc lời mời trùng | AC-04-14, 15 |
 | Người dùng được cấp quyền | Tra cứu/tải/kiểm hash | Đúng file và version; thông tin trong phạm vi quyền | AC-04-11, 18 |
-| Người dùng khác công ty hoặc không quyền | Thử URL/API/export | Không lộ tài liệu hoặc chứng cứ | AC-04-19, 22 |
+| Người dùng khác công ty hoặc không quyền | Thử URL/API/export | Không lộ tài liệu hoặc chứng cứ | AC-04-19 |
 | Kết quả tích hợp chưa được xác nhận | Manager theo dõi đồng bộ | Không báo đồng bộ thành công, có thông tin đối soát | AC-04-17 |
 | Sign hoặc phân hệ cần thiết bị tắt | Người dùng yêu cầu thao tác phụ thuộc | Chặn thao tác mới bị ảnh hưởng, nêu lý do, giữ lịch sử và trạng thái có thể đối soát | BRR-35 của PMP-56, REQUIREMENTS §3 và §7. AC-04-17 liên quan lỗi tích hợp |
 | File đã Completed có dấu hiệu thay đổi hoặc không kiểm được | Người có quyền kiểm hash | Cảnh báo Mismatch/Unavailable, audit, không sửa hash/lịch sử | AC-04-20, 23 |
-| Chỉ có ký ảnh + OTP theo PoC | Xem kết quả/chứng cứ | Không mô tả thành chữ ký số pháp lý hoặc chứng thư số | AC-04-21, 22 |
+| Chỉ có ký ảnh + OTP theo PoC | Xem kết quả/chứng cứ | Không mô tả thành chữ ký số pháp lý hoặc chứng thư số | AC-04-21 |
 
 Các kịch bản minh họa yêu cầu, chưa được chạy trên Odoo. DEC-03 giới hạn PoC ở ký tuần tự. Giữ tham chiếu AC-04-06 của PMP-36 cho phạm vi ký song song khi đối chiếu SRS, không dùng để nghiệm thu PoC.
 
@@ -180,6 +180,7 @@ Tài liệu PMP-36 mục 10–15 là nơi đặc tả FR, các bước, alternat
 |---|---|---|
 | PMP-56 trên `main` (PR #20, `9297bb8`, 30/12/2026) | Dùng chính sách nhóm thống nhất cho phân tích và thiết kế PoC. Tham chiếu v0.6 trong mô tả Jira là căn cứ trước khi merge. | Chờ xác nhận của chủ nghiệp vụ trước khi triển khai chính thức. G0 chưa Passed. |
 | PMP-36 S03/AF-04-05/AC-04-06 có ký song song | Chỉ ký tuần tự theo DEC-03; không đưa nhánh song song vào phạm vi PoC | Ghi rõ scope khi hợp nhất RTM/SRS; owner/reviewer quyết định đồng bộ đặc tả |
+| PMP-36 AC-04-13 và AF-04-12 còn chưa đồng bộ điều kiện tích hợp/ACK | Theo DEC-07/11 của PMP-56, chỉ điều kiện hoàn tất ký (đủ các lượt bắt buộc hợp lệ trên cùng phiên bản, không từ chối/trạng thái kết thúc khác, hồ sơ còn hiệu lực, file kết quả mới và bộ chứng cứ lưu đủ, hash/link đúng) quyết định Completed; ACK nguồn không phải điều kiện bắt buộc. Không báo đồng bộ thành công khi thiếu ACK. | Ghi nhận chênh lệch để owner cập nhật PMP-36 riêng và đối chiếu PMP-55; không thay đổi artifact đã merge trong phạm vi PMP-25. |
 | PMP-36 còn nêu một số điểm G0 về quyền, hash và lưu trữ | DEC-07/08/09/11 quy định SHA-256, chứng cứ ghi nối tiếp, kiểm tra quyền tại máy chủ và chống trùng trong thiết kế PoC. | Chưa có kết quả kiểm thử các cơ chế này. |
 | Documents là đích lưu theo yêu cầu nguồn | Lưu nội bộ qua `ir.attachment` chưa chứng minh đã chuyển file sang Documents. Theo dõi trạng thái trả kết quả riêng theo DEC-11. | PMP-55 làm rõ liên kết, ACK và xử lý lại. Không tự đặt thêm điều kiện ACK cho `Completed`. |
 | PMP-36 PR #26 đã merged ngày 27/12/2026 | Sử dụng artifact đã tích hợp làm căn cứ đối chiếu | Bảo đảm nhất quán khi review PMP-25 |
@@ -213,7 +214,7 @@ Tài liệu PMP-36 mục 10–15 là nơi đặc tả FR, các bước, alternat
 - PR: [#44](https://github.com/dinhthanh413-sys/project_management_plan_cnpm_2026/pull/44)
 - Jira: [PMP-25](https://dinhthanh413.atlassian.net/browse/PMP-25)
 - Reviewer: Nguyễn Thiên Phúc.
-- Jira ngày 01/01/2027 đang ở In Progress. Chưa có nghiệm thu bản chỉnh này.
+- Jira ngày 02/01/2027 đang ở In Progress. Chưa có nghiệm thu bản chỉnh này.
 
 ## 11. Change Log
 
@@ -223,6 +224,8 @@ Tài liệu PMP-36 mục 10–15 là nơi đặc tả FR, các bước, alternat
 | v0.2 | 28/12/2026 | Cập nhật metadata, trạng thái Jira/PR, thông tin tích hợp PMP-36 và chuẩn hóa dẫn chiếu baseline PMP-56 v0.6; không thay đổi phạm vi yêu cầu nghiệp vụ | In Review |
 | v0.2 | 31/12/2026 | Chỉnh theo review của Phúc. Bổ sung bốn trạng thái lượt, ngoại lệ BRR-35, ranh giới với MF-05 và tham chiếu PMP-19. Đồng bộ điều kiện hoàn tất, trạng thái đồng bộ và baseline PMP-56 đã merge. | Bản nháp chờ review lại |
 | v0.2 | 01/01/2027 | Cập nhật dẫn chiếu PMP-19 v0.3, ranh giới Pending nhận file hoàn tất theo DEC-07 và trạng thái G0 theo PMP-56 đã merge; giữ phạm vi UR và mã truy vết. | Revised for Review |
+| v0.2 | 02/01/2027 | Làm rõ Completed độc lập ACK, ghi chênh lệch PMP-36 AC-04-13/AF-04-12 và sửa tham chiếu AC-04-19/21 tại mục 6 theo feedback. | Revised for Review |
 
 Tài liệu chỉ đặc tả yêu cầu người dùng và đối chiếu baseline thiết kế PoC. Chưa thực hiện kiểm thử trên Odoo, chưa xác nhận kết quả runtime, chưa có xác nhận chính thức của chủ nghiệp vụ hoặc phê duyệt reviewer.
+
 
