@@ -9,7 +9,7 @@
 | Sprint | Sprint 2 |
 | Người thực hiện | Trần Đình Thành |
 | Reviewer | Nguyễn Quốc Tuấn |
-| Phiên bản | v0.5 · 01/01/2027 |
+| Phiên bản | v0.5 · 02/01/2027 |
 | Trạng thái | Revised for Review – chưa nghiệm thu |
 | Baseline kỹ thuật | Odoo 19.0 Community |
 | Chính sách G0 | [PMP-56 đã merge PR #20, commit 9297bb8, 30/12/2026](https://github.com/dinhthanh413-sys/project_management_plan_cnpm_2026/blob/9297bb8c1cc4ac29ef986c76f402a6aecf20a759/docs/SRS/PMP-56-Business-Policy-G0.md) · Sign Core Go cho phân tích và thiết kế PoC; AI-01/02 Conditional Go cho thiết kế và chuẩn bị dữ liệu, No-Go cho huấn luyện khi chưa đủ điều kiện; triển khai nghiệp vụ chính thức chờ xác nhận; Gate G0 chưa Passed. |
@@ -352,7 +352,7 @@ Nguồn: REQUIREMENTS.md, mục 5.
 | Acceptance Criteria | SIG-AC-01-03, SIG-AC-01-06, SIG-AC-01-07 |
 | Nguồn | SIG-MF-01, SIG-AC-01, SIG-RQ-CORE-01 |
 
-SHA-256 được xác định theo DEC-05/11 cho baseline PoC: DEC-05 là căn cứ về phiên bản/checksum, DEC-11 là căn cứ về lưu trữ file và liên kết kết quả với hồ sơ nguồn. Không chỉ dựa vào SHA-1 của tệp đính kèm. Cách tính và lưu giá trị thuộc giai đoạn thiết kế, chưa được kiểm chứng runtime.
+Việc gắn hồ sơ với phiên bản và checksum xác định được truy vết theo SIG-G0-BRR-02 và DEC-05. SHA-256 của file gốc được nêu tại DEC-03 (chuẩn bị hồ sơ và tuyến ký); DEC-11 bổ sung căn cứ kiểm tra toàn vẹn khi lưu trữ file, không chỉ dựa vào SHA-1 của tệp đính kèm. DEC-05 là căn cứ chính cho mapping phiên bản/checksum. Cơ chế triển khai và lưu trữ cụ thể thuộc giai đoạn thiết kế, chưa được kiểm chứng runtime.
 
 ### 8.5. SIG-FR-01-03 – Thiết lập người ký, vai trò và thứ tự
 
@@ -609,6 +609,7 @@ Tài liệu Odoo 18 được sử dụng làm nguồn tham khảo hành vi theo 
 | v0.3 | 24/12/2026 | Trần Đình Thành | Hoàn thiện ánh xạ BRR-40 vào RTM; làm rõ ràng buộc BRR-34; rà soát thống kê và đồng bộ truy vết với PMP-56 v0.3. | Draft |
 | v0.4 | 28/12/2026 | Trần Đình Thành (phụ trách) | Đối chiếu PMP-17, PMP-22 và PMP-56 v0.6. Đồng bộ DEC, dữ liệu liên hệ, thời điểm tính hạn, FR và RTM. Đề xuất AC-14 đến AC-17. | Draft – chờ review |
 | v0.5 | 01/01/2027 | Bản đề xuất để Thành rà soát | Đồng bộ PMP-56 đã merge, dẫn chiếu PMP-17 v0.4, SHA-256, quyền, thời hạn và ràng buộc sau phát hành; đồng bộ BRR/DEC, FR, AC/RTM; giữ mã hiện có và AC-14–17 đề xuất. | Revised for Review |
+| v0.5 | 02/01/2027 | Bản đề xuất để Thành rà soát | Xác nhận và làm rõ mapping BRR-02/DEC-05 cho phiên bản/checksum, DEC-03 và DEC-11 là căn cứ bổ sung; giữ AC-14–17 đề xuất. | Revised for Review |
 
 ### 12.1. Nội dung cần xác nhận trước khi phát hành
 
@@ -618,4 +619,5 @@ Tài liệu Odoo 18 được sử dụng làm nguồn tham khảo hành vi theo 
 - Xác nhận quy ước mã yêu cầu phân rã của nhóm.
 - Kiểm tra tính nhất quán giữa Main Flow Diagram, Functional Requirements và Acceptance Criteria.
 - Tiếp nhận nhận xét của Reviewer và cập nhật Change Log theo thay đổi thực tế.
+
 
