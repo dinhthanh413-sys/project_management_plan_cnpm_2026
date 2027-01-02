@@ -21,7 +21,7 @@
 | Người phụ trách       | Trần Đình Thành                                                                                                                                                           |
 | Reviewer | Nguyễn Quốc Tuấn (reviewer tài liệu/PR) |
 | Ngày lập              | 25/12/2026                                                                                                                                                                |
-| Ngày cập nhật | 01/01/2027 |
+| Ngày cập nhật | 02/01/2027 |
 | Phiên bản | v0.4 |
 | Trạng thái tài liệu | Revised for Review – chờ reviewer xác nhận |
 | Baseline kỹ thuật     | Odoo 19.0 Community                                                                                                                                                       |
@@ -208,6 +208,7 @@ nhận chuyên môn/bên ngoài.
 | SIG-G0-BRR-05 | Người ký không hợp lệ phải được yêu cầu chỉnh sửa trước khi lưu hồ sơ hợp lệ. | PMP-56 §10; DEC-02, DEC-08 |
 | SIG-G0-BRR-06 | Hồ sơ phải có phương thức xác minh và hạn ký theo DEC-02 và DEC-04. | PMP-56 §10; DEC-02, DEC-04 |
 | SIG-G0-BRR-30 | Mọi thao tác phải được kiểm tra quyền tại máy chủ, kể cả URL trực tiếp, tải file, export và tác vụ nền. | PMP-56 §10; DEC-08 |
+| SIG-G0-BRR-31 | Hành động nhạy cảm phải truy vết được người thao tác, thời điểm, trạng thái trước/sau và lý do. Áp dụng cho tạo/chỉnh Draft, thay đổi tài liệu/phiên bản, khai báo hoặc sửa người ký, vai trò, thứ tự, vị trí xác nhận, kênh xác minh và cấu hình hạn; ghi lý do theo nghiệp vụ, không ghi secret. | PMP-56 §10; DEC-07 |
 | SIG-G0-BRR-34 | Không tuyên bố quy trình review hoặc ảnh chữ ký là chữ ký số có chứng thư khi chưa có căn cứ xác nhận. | PMP-56 §10; DEC-01, DEC-10 |
 | SIG-G0-BRR-40 | AI chỉ tạo đề nghị. Không tự ký, tự thêm người ký, tự từ chối hợp đồng hoặc kết luận pháp lý. | PMP-56 §10; DEC-12, DEC-13 |
 
@@ -406,6 +407,7 @@ Các tiêu chí BR-AC dưới đây là tiêu chí review tài liệu đặc t�
 | Business Rule | SIG-G0-BRR-04 | Tuyến ký phải xác định người ký, vai trò, thứ tự và vị trí hoặc phần cần xác nhận. | PMP-56 §10; DEC-03 |
 | Business Rule | SIG-G0-BRR-05 | Người ký không hợp lệ phải được yêu cầu chỉnh sửa trước khi lưu hồ sơ hợp lệ. | PMP-56 §10; DEC-02, DEC-08 |
 | Business Rule | SIG-G0-BRR-06 | Hồ sơ phải có phương thức xác minh và hạn ký theo DEC-02 và DEC-04. | PMP-56 §10; DEC-02, DEC-04 |
+| Business Rule dùng chung | SIG-G0-BRR-31 | Truy vết hành động nhạy cảm khi tạo/chỉnh Draft, chọn file/phiên bản và thiết lập tuyến, người ký, kênh/hạn; liên kết SIG-UR-01, SIG-FR-01, SIG-MF-01 (S01–S05) và SIG-RQ-CORE-01; không tự tạo AC nguồn mới | PMP-56 §10; DEC-07 |
 | Business Rule dùng chung | SIG-G0-BRR-30, 34, 40 | Kiểm quyền server-side; không gọi ký ảnh là chữ ký số; AI không tự thêm signer/ký | PMP-56 §10; DEC-08, DEC-01/10, DEC-12/13 |
 | Decision | SIG-G0-DEC-01..06, DEC-08, DEC-11 | Phương thức ký, xác minh, tuyến tuần tự, hạn, cấp lại, ranh giới Draft/hồ sơ đã phát hành, quyền và native/custom | PMP-56 §1–5, §8 |
 | User Requirement | SIG-UR-01 | Nhu cầu chuẩn bị hồ sơ và tuyến ký | PMP-22; đặc tả chi tiết PMP-33 (PR #19 đang chờ chỉnh sửa) |
@@ -495,6 +497,8 @@ Tài liệu này không thay thế SIG-UR-01/PMP-22 và đặc tả MF-01/PMP-33
 | v0.2      | 25/12/2026 | Trần Đình Thành | Rà soát lại theo PMP-56 v0.5 trên GitHub; sửa mô hình Hybrid Signing Workflow, thời hạn cấu hình, trạng thái Conditional Go và ranh giới AI; chuẩn hóa benchmark và truy vết |
 | v0.3 | 27/12/2026 | Trần Đình Thành (bản nháp hỗ trợ AI, chờ kiểm tra/commit) | Đồng bộ PMP-56 v0.6: OTP nội bộ, tuần tự, hạn 7/30 ngày, 4 vai trò, ranh giới Draft/implementation, PEN/DEC, benchmark, RTM và metadata Jira/PR. |
 | v0.4 | 01/01/2027 | Trần Đình Thành | Đồng bộ PMP-56 đã merge; cập nhật BRR-01–06, quyết định liên quan, trạng thái G0, điều kiện thay đổi tài liệu, xác minh, RTM, tham chiếu và checklist theo feedback PR #40. |
+| v0.4 | 02/01/2027 | Bản đề xuất để Thành rà soát | Bổ sung BRR-31/DEC-07 trong mục 7, RTM và checklist; xác định phạm vi audit thao tác chuẩn bị hồ sơ. |
+
 ## 18. Checklist review tài liệu
 
 Checklist dành cho người thực hiện và reviewer; đánh dấu sau khi kiểm tra thực tế. Đây là bản nháp, không tự ghi đã nghiệm thu.
@@ -506,10 +510,12 @@ Checklist dành cho người thực hiện và reviewer; đánh dấu sau khi ki
 - [ ] Tuyến chỉ ký tuần tự; nội bộ cần OTP khi ký, bên ngoài cần xác minh trước khi xem và kết quả xác minh còn hiệu lực khi ký; kênh và liên hệ rõ ràng.
 - [ ] Mặc định lời mời 7 ngày từ phát hành lời mời, hồ sơ 30 ngày từ phát hành hồ sơ; hạn lời mời không vượt hạn hồ sơ. OTP 5 phút/5 lần sai/ít nhất 60 giây gửi lại; kiểm thử kỹ thuật ở giai đoạn sau.
 - [ ] Bốn vai trò DEC-08, default deny và kiểm tra server-side; không nhầm reviewer tài liệu với actor.
+- [ ] Đối chiếu BRR-31/DEC-07: truy vết người thao tác, thời điểm, trạng thái trước/sau và lý do của các hành động nhạy cảm trong chuẩn bị Draft; không ghi secret.
 - [ ] MF-01 kết thúc Draft; MF-02 phát hành; đổi nội dung sau phát hành phải tạo cả phiên bản mới và hồ sơ thay thế, không chuyển chữ ký cũ.
 - [ ] Không đồng nhất ký ảnh OTP với chữ ký số; không mặc định native Sign có sẵn trong Odoo 19 Community.
 - [ ] RTM bảo toàn SIG-UR-01, SIG-FR-01, SIG-MF-01, SIG-RQ-CORE-01, SIG-AC-01; liên kết PMP-22, PMP-33 và PMP-56.
 - [ ] Benchmark ghi rõ FPT IS/Nestlé Việt Nam và nguồn Odoo/Adobe/Docusign, không tuyên bố xác nhận doanh nghiệp hoặc chính sách benchmark là policy dự án.
 - [ ] Tài liệu không khai build/test/integration/legal approval khi thiếu minh chứng.
 - [ ] Nguyễn Quốc Tuấn review, PR #40 được nghiệm thu và merge trước khi chuyển Done.
+
 
